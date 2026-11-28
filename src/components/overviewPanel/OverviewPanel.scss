@@ -230,6 +230,21 @@
   .app-overview-metric--primary {
     grid-column: 1 / -1;
   }
+
+  .app-overview-metric--featured {
+    align-items: end;
+    column-gap: var(--space-2);
+    grid-template-columns: minmax(0, 1fr) 3.1rem;
+    overflow: hidden;
+  }
+
+  .app-overview-metric-image {
+    align-self: end;
+    justify-self: end;
+    max-height: 4.35rem;
+    max-width: 3.1rem;
+    width: 100%;
+  }
 }
 
 @container overview-panel (max-width: 20rem) {

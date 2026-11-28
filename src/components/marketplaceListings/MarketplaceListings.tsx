@@ -2,13 +2,15 @@ import {
   useId,
   useLayoutEffect,
   useRef,
+  useState,
   type CSSProperties,
   type ReactNode,
   type UIEventHandler,
 } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import { SegmentedRadioGroup } from "../ui/SegmentedRadioGroup";
 import { RadioButtonGroup } from "../radioButtonGroup/RadioButtonGroup";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import "./MarketplaceListings.scss";
 import {
   MarketplaceKeywordFilters,
@@ -30,6 +32,7 @@ type Props = {
   datesAvailable?: boolean;
   sideStates?: Record<Side, SideState>;
   filters?: ReactNode;
+  modeControls?: ReactNode;
   keywordFilters?: MarketplaceKeywordFiltersProps;
   clearFilters?: ReactNode;
   expansion: { expanded: boolean };
@@ -40,6 +43,8 @@ type Props = {
   renderPanel: (side: Side) => ReactNode;
   footer?: ReactNode;
 };
+
+const COMPACT_CHROME = "(max-width: 56rem)";
 
 /** Shared presentation; providers own retrieval, filtering, and price semantics. */
 export function MarketplaceListings({
@@ -54,6 +59,7 @@ export function MarketplaceListings({
   datesAvailable = true,
   sideStates,
   filters,
+  modeControls,
   keywordFilters,
   clearFilters,
   expansion,
@@ -65,9 +71,13 @@ export function MarketplaceListings({
   footer,
 }: Props) {
   const id = useId();
+  const filterPanelId = `${id}-filters`;
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const compactChrome = useMediaQuery(COMPACT_CHROME);
+  const compactEbay = source === "Ebay" && compactChrome;
   return (
     <div
-      className={`marketplace-listings ui-render-fade${source === "TCG" && !dual ? " marketplace-listings--tcg-single-view" : ""}`}
+      className={`marketplace-listings ui-render-fade${source === "TCG" && !dual ? " marketplace-listings--tcg-single-view" : ""}${compactEbay ? " marketplace-listings--compact-ebay" : ""}`}
       style={
         {
           "--marketplace-accent":
@@ -112,9 +122,26 @@ export function MarketplaceListings({
               ]}
             />
           </div>
+          {compactEbay ? modeControls : null}
+          {compactEbay ? (
+            <button
+              type="button"
+              className={`marketplace-listings__filter-toggle${filtersOpen ? " is-open" : ""}`}
+              aria-controls={filterPanelId}
+              aria-expanded={filtersOpen}
+              onClick={() => setFiltersOpen((open) => !open)}
+            >
+              <SlidersHorizontal aria-hidden="true" size={16} />
+              Filters
+            </button>
+          ) : null}
         </div>
-        <div className="marketplace-listings__filter-panel">
+        <div
+          className={`marketplace-listings__filter-panel${filtersOpen ? " is-open" : ""}`}
+          id={filterPanelId}
+        >
           <div className="marketplace-listings__filter-row">
+            {compactEbay ? null : modeControls}
             {filters}
             <div className="marketplace-listings__view-controls">
               {clearFilters}

@@ -222,8 +222,31 @@
   width: 100%;
 }
 
-@media (max-width: 365px) {
+@media (max-width: 40rem) {
   .pokemon-card__badge-row {
     flex-wrap: wrap;
+  }
+
+  .pokemon-card__rarity,
+  .pokemon-card__variant {
+    flex: 0 0 auto;
+    max-width: 100%;
+    min-width: auto;
+    width: fit-content;
+  }
+
+  .pokemon-card__rarity .app-badge {
+    flex: 0 0 auto;
+    width: fit-content;
+  }
+
+  .pokemon-card__set {
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 }

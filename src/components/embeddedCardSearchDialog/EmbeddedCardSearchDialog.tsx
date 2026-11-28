@@ -52,18 +52,20 @@ export function EmbeddedCardSearchDialog({
       role="dialog"
       tabIndex={-1}
     >
-      <CloseButton
-        ariaLabel="Close card search"
-        className="embedded-card-search__close"
-        onClick={onClose}
-      />
-      <div className="embedded-card-search__content">
-        <DatabaseSearch
-          autoFocusName
-          embedded
-          initialProductType={initialProductType}
-          onClose={onClose}
+      <div className="embedded-card-search__sheet">
+        <CloseButton
+          ariaLabel="Close card search"
+          className="embedded-card-search__close"
+          onClick={onClose}
         />
+        <div className="embedded-card-search__content">
+          <DatabaseSearch
+            autoFocusName
+            embedded
+            initialProductType={initialProductType}
+            onClose={onClose}
+          />
+        </div>
       </div>
     </div>,
     document.body,

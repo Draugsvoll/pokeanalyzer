@@ -24,8 +24,8 @@
   max-width: min(24rem, calc(100vw - 2rem));
   padding: 0.8rem 0.85rem;
   position: fixed;
-  right: 1rem;
-  top: 5.25rem;
+  right: max(1rem, var(--safe-right));
+  top: calc(5.25rem + var(--safe-top));
   width: max-content;
   z-index: 3000;
 
@@ -85,10 +85,17 @@
 
 @media (max-width: 40rem) {
   .app-notification {
-    left: 1rem;
-    right: 1rem;
-    top: 4.75rem;
+    grid-template-columns: 1.15rem minmax(0, 1fr) var(--header-control-height);
+    left: max(1rem, var(--safe-left));
+    right: max(1rem, var(--safe-right));
+    top: calc(4.75rem + var(--safe-top));
     width: auto;
+
+    button {
+      height: var(--header-control-height);
+      justify-self: end;
+      width: var(--header-control-height);
+    }
   }
 }
 

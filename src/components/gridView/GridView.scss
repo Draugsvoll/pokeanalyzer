@@ -9,10 +9,7 @@
 
 @media (max-width: 365px) {
   .grid-view {
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scrollbar-color: var(--border-color-strong) transparent;
-    scrollbar-width: thin;
+    overflow-x: visible;
   }
 }
 
@@ -154,6 +151,8 @@
     z-index: 2;
   }
 }
+
+
 
 @media (prefers-reduced-motion: reduce) {
   .card-grid.ui-card-grid-enter > * {

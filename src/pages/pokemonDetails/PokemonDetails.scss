@@ -55,7 +55,7 @@
   }
 
   &__set-top-cards {
-    --set-top-shell-padding: calc(var(--page-pad-x) - var(--space-2));
+    --set-top-shell-padding: calc(var(--page-pad-x-lg) - var(--space-3));
 
     align-self: center;
     box-sizing: border-box;
@@ -63,8 +63,8 @@
       min(100vw, var(--shell-wide-max-width)) - 2 * var(--set-top-shell-padding)
     );
 
-    @media (min-width: 1024px) {
-      --set-top-shell-padding: calc(var(--page-pad-x-lg) - var(--space-3));
+    @media (max-width: 40rem) {
+      --set-top-shell-padding: calc(var(--page-pad-x) - var(--space-2));
     }
   }
 
@@ -471,6 +471,10 @@
     width: 100%;
     margin-top: -1.25rem;
 
+    @media (max-width: 56rem) {
+      scroll-margin-top: calc(var(--header-height) + 0.5rem);
+    }
+
     .card-feature-header,
     .ebay-section__results,
     .tcg-explorer__results,
@@ -644,6 +648,8 @@
   }
 }
 
+
+
 @media (max-width: 40rem) {
   .card-view {
     padding: 0;
@@ -683,7 +689,6 @@
     .feature-button {
       justify-content: center;
       justify-self: stretch;
-      min-height: 3.5rem;
       padding: 0.65rem 0.55rem;
       text-align: center;
       width: 100%;

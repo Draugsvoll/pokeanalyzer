@@ -18,9 +18,16 @@
 
   box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
   position: fixed;
-  right: clamp(1rem, 2vw, 1.5rem);
-  top: clamp(1rem, 2vw, 1.5rem);
+  right: max(var(--safe-right), clamp(1rem, 2vw, 1.5rem));
+  top: max(var(--safe-top), clamp(1rem, 2vw, 1.5rem));
   z-index: 1;
+}
+
+.embedded-card-search__sheet {
+  margin: 0 auto;
+  max-width: var(--shell-wide-max-width);
+  position: relative;
+  width: 100%;
 }
 
 .embedded-card-search__content {
@@ -46,7 +53,41 @@
 }
 
 @media (max-width: 40rem) {
+  .embedded-card-search {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--bg);
+    padding: 0;
+  }
+
+  .embedded-card-search__sheet {
+    background: var(--bg);
+    border-bottom: 0;
+    box-shadow: none;
+    margin: 0;
+    max-width: none;
+    padding: max(0.75rem, var(--safe-top)) max(1rem, var(--safe-right))
+      1.15rem max(1rem, var(--safe-left));
+  }
+
+  .embedded-card-search__close {
+    height: var(--header-control-height);
+    position: absolute;
+    right: max(0.65rem, var(--safe-right));
+    top: max(0.65rem, var(--safe-top));
+    width: var(--header-control-height);
+    z-index: 2;
+  }
+
   .embedded-card-search__content {
-    margin-top: max(1rem, calc(45dvh - 7rem));
+    margin: 0;
+    padding: 0 0 0.25rem;
+    width: 100%;
+  }
+
+  .embedded-card-search__content .product-type-switch {
+    margin: 0 auto 0.9rem;
+    max-width: calc(100% - 2 * (var(--header-control-height) + 0.65rem));
+    width: fit-content;
   }
 }

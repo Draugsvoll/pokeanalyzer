@@ -1,6 +1,7 @@
 .tcg-explorer {
   display: grid;
   gap: 1rem;
+  scroll-margin-top: calc(var(--header-height) + 0.75rem);
 
   .marketplace-listings__filters.radio-group {
     --radio-track-bg: var(--surface4);
@@ -25,5 +26,28 @@
     font-size: var(--font-size-label);
     font-weight: var(--font-weight-medium);
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .tcg-explorer .marketplace-listings__filter-row {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .tcg-explorer .marketplace-listings__grade-controls {
+    width: 100%;
+  }
+
+  .tcg-explorer .marketplace-listings__view-controls {
+    justify-content: flex-start;
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .tcg-explorer .marketplace-listings__sorting,
+  .tcg-explorer .marketplace-listings__sorting .radio-button-group {
+    width: 100%;
   }
 }

@@ -47,6 +47,13 @@
   }
 }
 
+@media (max-width: 56rem) {
+  .not-found {
+    min-height: calc(100dvh - var(--header-height) - 14rem);
+  }
+
+}
+
 @media (max-width: 32rem) {
   .not-found {
     margin-top: var(--space-5);

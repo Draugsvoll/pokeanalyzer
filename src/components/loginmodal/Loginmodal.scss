@@ -5,13 +5,14 @@
   display: flex;
   inset: 0;
   justify-content: center;
-  padding: 1.25rem;
+  padding: max(1.25rem, var(--safe-top)) max(1.25rem, var(--safe-right))
+    max(1.25rem, var(--safe-bottom)) max(1.25rem, var(--safe-left));
   position: fixed;
   z-index: 2000;
 }
 
 .login-modal {
-  max-height: calc(100vh - 2.5rem);
+  max-height: calc(100dvh - 2.5rem);
   overflow-y: auto;
 
   > .auth-notice {
@@ -44,10 +45,11 @@
 
 @media (max-width: 32rem) {
   .login-overlay {
-    padding: 0.75rem;
+    padding: max(0.75rem, var(--safe-top)) max(0.75rem, var(--safe-right))
+      max(0.75rem, var(--safe-bottom)) max(0.75rem, var(--safe-left));
   }
 
   .login-modal {
-    max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
   }
 }

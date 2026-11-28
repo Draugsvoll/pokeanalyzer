@@ -3,6 +3,7 @@
 
   box-sizing: border-box;
   min-width: 0;
+  scroll-margin-top: calc(var(--header-height) + 0.75rem);
   width: 100%;
 
   &__filters {
@@ -46,6 +47,12 @@
 
     .radio-button-group__option {
       min-width: 5rem;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .marketplace-listings__toggles &__mode {
+      margin-top: 0;
     }
   }
 

@@ -3,13 +3,21 @@ $pokemon-card-size-token: 1 !default;
 :root {
   /*
    * Pokemon card layout sizing.
-   * Cards stay readable and the fluid grid drops columns as space runs out.
+   * Fixed pixel mins so columns drop when they no longer fit.
    */
-  --pokemon-card-grid-min-width: clamp(
-    #{9rem * $pokemon-card-size-token},
-    31vw,
-    #{12.5rem * $pokemon-card-size-token}
-  );
+  --pokemon-card-grid-min-width: #{210px * $pokemon-card-size-token};
+}
+
+@media (max-width: 1249px) {
+  :root {
+    --pokemon-card-grid-min-width: #{195px * $pokemon-card-size-token};
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --pokemon-card-grid-min-width: #{160px * $pokemon-card-size-token};
+  }
 }
 
 @media (max-width: 40rem) {

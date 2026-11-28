@@ -14,6 +14,9 @@ import { BrandMark } from "../brand/BrandMark";
 import { AccountDropdown } from "./AccountDropdown";
 import { DISABLE_CARD_AI_ANALYSIS } from "../../config/cardFeatures";
 import { useEbayCredits } from "../../ebay/useEbayCredits";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
+
+const COMPACT_NAV = "(max-width: 56rem)";
 
 function formatAccountName(value?: string | null) {
   const name = value?.trim();
@@ -26,11 +29,14 @@ function formatAccountName(value?: string | null) {
 
 export const Header: React.FC = () => {
   const { user } = useAuth();
+  const compactNav = useMediaQuery(COMPACT_NAV);
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileLayerRef = useRef<HTMLDivElement>(null);
   const [mobileNavState, setMobileNavState] = useState({
     open: false,
     pathname: location.pathname,
@@ -47,6 +53,10 @@ export const Header: React.FC = () => {
   const { subscription } = useMembershipSubscription();
   const { creditsRemaining } = useCredits(subscription);
   const { credits: ebayCredits } = useEbayCredits();
+
+  useEffect(() => {
+    if (!compactNav && mobileNavState.open) closeMobileNav();
+  }, [compactNav, mobileNavState.open]);
 
   const savedFirstName =
     profileName?.uid === user?.uid ? (profileName?.firstName ?? "") : "";
@@ -117,17 +127,110 @@ export const Header: React.FC = () => {
   useEffect(() => {
     if (!mobileNavOpen) return;
 
-    const closeOnEscape = (event: KeyboardEvent) => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const layer = mobileLayerRef.current;
+    const toggle = menuToggleRef.current;
+    layer
+      ?.querySelector<HTMLElement>(
+        ".header__mobile-nav a, .header__mobile-nav button",
+      )
+      ?.focus({ preventScroll: true });
+
+    const trapElements = () => {
+      const inLayer = layer
+        ? Array.from(
+            layer.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]):not(.header__mobile-backdrop), [tabindex]:not([tabindex="-1"]):not(.header__mobile-backdrop)',
+            ),
+          )
+        : [];
+      return [toggle, ...inLayer].filter((element): element is HTMLElement =>
+        Boolean(element),
+      );
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.preventDefault();
         setMobileNavState({ open: false, pathname: location.pathname });
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const elements = trapElements();
+      if (elements.length === 0) return;
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+      const active = document.activeElement;
+      const inTrap = elements.includes(active as HTMLElement);
+      if (event.shiftKey && (active === first || !inTrap)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !inTrap)) {
+        event.preventDefault();
+        first.focus();
       }
     };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      if (toggle?.isConnected) {
+        toggle.focus({ preventScroll: true });
+      }
+    };
   }, [location.pathname, mobileNavOpen]);
 
+  const creditsAriaLabel = `${DISABLE_CARD_AI_ANALYSIS ? "" : `${creditsRemaining} AI credits remaining; `}${ebayCredits?.unlimited ? "Unlimited Market credits" : ebayCredits ? `${ebayCredits.creditsRemaining} Market credits remaining` : "Market credit balance unavailable"}. View credits`;
+
+  const creditsContent = (
+    <>
+      <span className="header__credits-full">
+        {!DISABLE_CARD_AI_ANALYSIS && (
+          <>
+            <span className="header__credits-balance">
+              <strong>{creditsRemaining}</strong> AI{" "}
+              {creditsRemaining === 1 ? "credit" : "credits"}
+            </span>
+            <span className="header__credits-separator" aria-hidden="true" />
+          </>
+        )}
+        <span
+          className={`header__credits-balance${ebayCredits?.unlimited ? " header__credits-balance--unlimited" : ""}`}
+        >
+          <strong>
+            {ebayCredits?.unlimited
+              ? "∞"
+              : (ebayCredits?.creditsRemaining ?? "—")}
+          </strong>{" "}
+          Market{" "}
+          {!ebayCredits?.unlimited && ebayCredits?.creditsRemaining === 1
+            ? "credit"
+            : "credits"}
+        </span>
+      </span>
+      <span aria-hidden="true" className="header__credits-compact">
+        {!DISABLE_CARD_AI_ANALYSIS && (
+          <>
+            <strong>{creditsRemaining}</strong>
+            <span className="header__credits-compact-sep">·</span>
+          </>
+        )}
+        <strong>
+          {ebayCredits?.unlimited
+            ? "∞"
+            : (ebayCredits?.creditsRemaining ?? "—")}
+        </strong>
+      </span>
+    </>
+  );
+
   return (
-    <header className={`header${isScrolled ? " header--scrolled" : ""}`}>
+    <header
+      className={`header${isScrolled ? " header--scrolled" : ""}${mobileNavOpen ? " header--menu-open" : ""}`}
+    >
       <div className="nav-container">
         <div className="header__left">
           <Link to="/" className="logo" aria-label="Pokélyzer home">
@@ -201,34 +304,9 @@ export const Header: React.FC = () => {
                 to="/profile"
                 className="header__credits"
                 title="View credits"
-                aria-label={`${DISABLE_CARD_AI_ANALYSIS ? "" : `${creditsRemaining} AI credits remaining; `}${ebayCredits?.unlimited ? "Unlimited Market credits" : ebayCredits ? `${ebayCredits.creditsRemaining} Market credits remaining` : "Market credit balance unavailable"}. View credits`}
+                aria-label={creditsAriaLabel}
               >
-                {!DISABLE_CARD_AI_ANALYSIS && (
-                  <>
-                    <span className="header__credits-balance">
-                      <strong>{creditsRemaining}</strong> AI{" "}
-                      {creditsRemaining === 1 ? "credit" : "credits"}
-                    </span>
-                    <span
-                      className="header__credits-separator"
-                      aria-hidden="true"
-                    />
-                  </>
-                )}
-                <span
-                  className={`header__credits-balance${ebayCredits?.unlimited ? " header__credits-balance--unlimited" : ""}`}
-                >
-                  <strong>
-                    {ebayCredits?.unlimited
-                      ? "∞"
-                      : (ebayCredits?.creditsRemaining ?? "—")}
-                  </strong>{" "}
-                  Market{" "}
-                  {!ebayCredits?.unlimited &&
-                  ebayCredits?.creditsRemaining === 1
-                    ? "credit"
-                    : "credits"}
-                </span>
+                {creditsContent}
               </Link>
               <AccountDropdown
                 key={`${user.uid}:${location.key}`}
@@ -263,6 +341,7 @@ export const Header: React.FC = () => {
                 pathname: location.pathname,
               })
             }
+            ref={menuToggleRef}
             type="button"
           >
             {mobileNavOpen ? (
@@ -274,35 +353,57 @@ export const Header: React.FC = () => {
         </div>
       </div>
       {mobileNavOpen && (
-        <div className="header__mobile-panel" id="header-mobile-navigation">
-          <nav aria-label="Mobile" className="header__mobile-nav">
-            <NavLink to="/" end onClick={closeMobileNav}>
-              Home
-            </NavLink>
-            <Link
-              aria-current={cardsRouteActive ? "page" : undefined}
-              className={cardsRouteActive ? "active" : undefined}
-              onClick={closeMobileNav}
-              to="/search"
-            >
-              Cards
-            </Link>
-            <NavLink to="/set" onClick={closeMobileNav}>
-              Explore sets
-            </NavLink>
-            <NavLink to="/grading-calculator" onClick={closeMobileNav}>
-              Grading
-            </NavLink>
-            <NavLink to="/portfolio" onClick={closeMobileNav}>
-              Portfolio
-            </NavLink>
-            <NavLink
-              to={user ? "/profile" : "/signup"}
-              onClick={closeMobileNav}
-            >
-              {user ? "Account" : "Create account"}
-            </NavLink>
-          </nav>
+        <div className="header__mobile-layer" ref={mobileLayerRef}>
+          <button
+            aria-label="Dismiss menu"
+            className="header__mobile-backdrop"
+            onClick={closeMobileNav}
+            type="button"
+          />
+          <div className="header__mobile-panel" id="header-mobile-navigation">
+            <nav aria-label="Mobile" className="header__mobile-nav">
+              <NavLink to="/" end onClick={closeMobileNav}>
+                Home
+              </NavLink>
+              <Link
+                aria-current={cardsRouteActive ? "page" : undefined}
+                className={cardsRouteActive ? "active" : undefined}
+                onClick={closeMobileNav}
+                to="/search"
+              >
+                Cards
+              </Link>
+              <NavLink to="/set" onClick={closeMobileNav}>
+                Explore sets
+              </NavLink>
+              <NavLink to="/grading-calculator" onClick={closeMobileNav}>
+                Grading
+              </NavLink>
+              <NavLink to="/portfolio" onClick={closeMobileNav}>
+                Portfolio
+              </NavLink>
+              {user ? (
+                <NavLink to="/profile" onClick={closeMobileNav}>
+                  Account
+                </NavLink>
+              ) : (
+                <>
+                  <NavLink to="/signup" onClick={closeMobileNav}>
+                    Sign up
+                  </NavLink>
+                  <button
+                    onClick={() => {
+                      closeMobileNav();
+                      setOpen(true);
+                    }}
+                    type="button"
+                  >
+                    Log in
+                  </button>
+                </>
+              )}
+            </nav>
+          </div>
         </div>
       )}
       <LoginModal isOpen={open} onClose={() => setOpen(false)} />

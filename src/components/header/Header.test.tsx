@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { stubViewportMatchMedia } from "../../test/viewportMatchMedia";
 import { Header } from "./Header";
 
 const mocks = vi.hoisted(() => ({
@@ -70,8 +71,13 @@ describe("Header", () => {
   });
 
   beforeEach(() => {
+    stubViewportMatchMedia({ compact: true });
     mocks.auth.user = null;
     mocks.unlimitedEbay = false;
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   test("provides the full navigation from the compact menu", () => {
@@ -102,7 +108,10 @@ describe("Header", () => {
       .map((link) => link.textContent);
     expect(labels.indexOf("Grading")).toBeLessThan(labels.indexOf("Portfolio"));
     expect(
-      within(navigation).getByRole("link", { name: "Create account" }),
+      within(navigation).getByRole("link", { name: "Sign up" }),
+    ).toBeVisible();
+    expect(
+      within(navigation).getByRole("button", { name: "Log in" }),
     ).toBeVisible();
   });
 
@@ -111,6 +120,53 @@ describe("Header", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
     fireEvent.keyDown(window, { key: "Escape" });
+
+    expect(
+      screen.queryByRole("navigation", { name: "Mobile" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Open navigation" }),
+    ).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("moves focus into the compact menu and restores it on Escape", () => {
+    renderHeader();
+
+    const toggle = screen.getByRole("button", { name: "Open navigation" });
+    fireEvent.click(toggle);
+
+    expect(
+      within(screen.getByRole("navigation", { name: "Mobile" })).getByRole(
+        "link",
+        { name: "Home" },
+      ),
+    ).toHaveFocus();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(toggle).toHaveFocus();
+  });
+
+  test("keeps Tab inside the compact menu", () => {
+    renderHeader();
+
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    const toggle = screen.getByRole("button", { name: "Close navigation" });
+    const login = within(
+      screen.getByRole("navigation", { name: "Mobile" }),
+    ).getByRole("button", { name: "Log in" });
+    login.focus();
+    fireEvent.keyDown(window, { key: "Tab" });
+    expect(toggle).toHaveFocus();
+
+    fireEvent.keyDown(window, { key: "Tab", shiftKey: true });
+    expect(login).toHaveFocus();
+  });
+
+  test("closes the compact menu when the dismiss overlay is clicked", () => {
+    renderHeader();
+
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss menu" }));
 
     expect(
       screen.queryByRole("navigation", { name: "Mobile" }),

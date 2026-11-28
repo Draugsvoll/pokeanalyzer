@@ -6,7 +6,7 @@
   /* Match the card-page details shell: 1280px minus main-content padding. */
   max-width: min(
     100%,
-    calc(var(--shell-max-width) - 2 * (var(--page-pad-x) - var(--space-2)))
+    calc(var(--shell-max-width) - 2 * (var(--page-pad-x-lg) - var(--space-3)))
   );
   width: 100%;
 
@@ -15,10 +15,10 @@
   }
   padding: 0;
 
-  @media (min-width: 1024px) {
+  @media (max-width: 40rem) {
     max-width: min(
       100%,
-      calc(var(--shell-max-width) - 2 * (var(--page-pad-x-lg) - var(--space-3)))
+      calc(var(--shell-max-width) - 2 * (var(--page-pad-x) - var(--space-2)))
     );
   }
 
@@ -26,15 +26,13 @@
   .main-content > .container > & {
     max-width: min(
       100%,
-      calc(var(--shell-max-width) - 2 * (var(--page-pad-x) - var(--space-2)))
+      calc(var(--shell-max-width) - 2 * (var(--page-pad-x-lg) - var(--space-3)))
     );
 
-    @media (min-width: 1024px) {
+    @media (max-width: 40rem) {
       max-width: min(
         100%,
-        calc(
-          var(--shell-max-width) - 2 * (var(--page-pad-x-lg) - var(--space-3))
-        )
+        calc(var(--shell-max-width) - 2 * (var(--page-pad-x) - var(--space-2)))
       );
     }
   }
@@ -1176,6 +1174,10 @@
       &:hover {
         color: var(--font-color-primary);
       }
+    }
+
+    @media (max-width: 56rem) {
+      margin-left: 0.1rem;
     }
   }
 

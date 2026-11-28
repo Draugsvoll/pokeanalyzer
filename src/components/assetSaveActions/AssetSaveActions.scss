@@ -118,3 +118,27 @@
   + .asset-save-button {
   margin-inline-start: var(--space-2);
 }
+
+@media (hover: none) and (max-width: 56rem) {
+  .asset-save-actions--card .asset-save-button {
+    flex-basis: var(--header-control-height);
+    height: var(--header-control-height);
+    width: var(--header-control-height);
+  }
+
+  .product-card .asset-save-button,
+  .portfolio-item-card .asset-save-button {
+    margin-inline-end: 0;
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .product-card .asset-save-actions--card > .asset-save-button + .asset-save-button,
+  .portfolio-item-card
+    .asset-save-actions--card
+    > .asset-save-button
+    + .asset-save-button {
+    margin-inline-start: var(--space-2);
+  }
+}

@@ -14,6 +14,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   background-color: var(--bg);
 }
 
@@ -155,7 +157,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  min-height: 100vh;
+  min-height: 100dvh;
   color: var(--font-color-body);
   font-family: var(--font-family-base);
   font-size: var(--font-size-paragraph);
@@ -165,16 +167,22 @@ body {
   background: transparent;
 }
 
+@media (max-width: 56rem) {
+  body {
+    min-width: 0;
+  }
+}
+
 #root {
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
   background: transparent;
 }
 
 .app {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
   width: 100%;
   background: transparent;
@@ -234,13 +242,20 @@ body {
   margin-left: auto;
   margin-right: auto;
   padding-top: var(--page-pad-y);
-  padding-bottom: calc(var(--page-pad-y) + var(--space-7));
+  padding-bottom: calc(var(--page-pad-y) + var(--space-7) + var(--safe-bottom));
+  padding-left: max(
+    var(--safe-left),
+    calc(var(--page-pad-x-lg) - var(--space-3))
+  );
+  padding-right: max(
+    var(--safe-right),
+    calc(var(--page-pad-x-lg) - var(--space-3))
+  );
   background: transparent;
 
   @media (min-width: 1024px) {
-    padding-inline: calc(var(--page-pad-x-lg) - var(--space-3));
     padding-top: calc(var(--space-9) - var(--space-2));
-    padding-bottom: calc(var(--space-10) + var(--space-2));
+    padding-bottom: calc(var(--space-10) + var(--space-2) + var(--safe-bottom));
   }
 }
 
@@ -250,8 +265,13 @@ body {
 
 @media (max-width: 40rem) {
   .main-content {
+    padding-left: max(var(--safe-left), calc(var(--page-pad-x) - var(--space-2)));
+    padding-right: max(
+      var(--safe-right),
+      calc(var(--page-pad-x) - var(--space-2))
+    );
     padding-top: var(--space-5);
-    padding-bottom: var(--space-8);
+    padding-bottom: calc(var(--space-8) + var(--safe-bottom));
   }
 
   .main-content:has(> .search-page) {
@@ -265,14 +285,14 @@ body {
   .card-view__marketplace-panel:not([hidden])
     .marketplace-listings__result-panels--advanced:not([hidden] *)
 ) {
-  --details-shell-padding: calc(var(--page-pad-x) - var(--space-2));
+  --details-shell-padding: calc(var(--page-pad-x-lg) - var(--space-3));
   --details-content-max-width: calc(
     var(--shell-max-width) - 2 * var(--details-shell-padding)
   );
   max-width: var(--shell-wide-max-width);
 
-  @media (min-width: 1024px) {
-    --details-shell-padding: calc(var(--page-pad-x-lg) - var(--space-3));
+  @media (max-width: 40rem) {
+    --details-shell-padding: calc(var(--page-pad-x) - var(--space-2));
   }
 
   .details-page__primary,

@@ -6,7 +6,23 @@ import {
   within,
 } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
+import { viewportMatchMedia } from "../../../../test/viewportMatchMedia";
 import EbaySoldView from "./EbaySoldView";
+
+function stubDualViewMatchMedia() {
+  const previousMatchMedia = window.matchMedia;
+  Object.defineProperty(window, "matchMedia", {
+    configurable: true,
+    value: (query: string) =>
+      viewportMatchMedia(query, { dual: true, compact: false }),
+  });
+  return () => {
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: previousMatchMedia,
+    });
+  };
+}
 
 function gradeOption(options: { name: string | RegExp }) {
   const toggle = screen.getByRole("button", { name: "Filter by grade" });
@@ -171,15 +187,7 @@ test("keyword filters change results without changing grade or company options, 
 });
 
 test("grade counts follow Sold/Listed in Single view and combine both in Dual view independently of keywords", async () => {
-  const previousMatchMedia = window.matchMedia;
-  Object.defineProperty(window, "matchMedia", {
-    configurable: true,
-    value: () => ({
-      matches: true,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    }),
-  });
+  const restoreMatchMedia = stubDualViewMatchMedia();
   try {
     render(
       <EbaySoldView
@@ -237,10 +245,7 @@ test("grade counts follow Sold/Listed in Single view and combine both in Dual vi
     );
     expect(screen.getByRole("option", { name: "PSA (3)" })).toBeVisible();
   } finally {
-    Object.defineProperty(window, "matchMedia", {
-      configurable: true,
-      value: previousMatchMedia,
-    });
+    restoreMatchMedia();
   }
 });
 
@@ -455,16 +460,7 @@ test("omits shipping metadata from sold results", () => {
 });
 
 test("shows sold and listed results together in the wide advanced view", () => {
-  const previousMatchMedia = window.matchMedia;
-  Object.defineProperty(window, "matchMedia", {
-    configurable: true,
-    value: () => ({
-      matches: true,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    }),
-  });
-
+  const restoreMatchMedia = stubDualViewMatchMedia();
   try {
     render(
       <EbaySoldView
@@ -501,24 +497,12 @@ test("shows sold and listed results together in the wide advanced view", () => {
       expect(row).not.toHaveClass("marketplace-listings__result--expanded");
     }
   } finally {
-    Object.defineProperty(window, "matchMedia", {
-      configurable: true,
-      value: previousMatchMedia,
-    });
+    restoreMatchMedia();
   }
 });
 
 test("keeps a pending dual-view panel visible with a loading spinner", () => {
-  const previousMatchMedia = window.matchMedia;
-  Object.defineProperty(window, "matchMedia", {
-    configurable: true,
-    value: () => ({
-      matches: true,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    }),
-  });
-
+  const restoreMatchMedia = stubDualViewMatchMedia();
   try {
     const { rerender } = render(
       <EbaySoldView
@@ -555,10 +539,7 @@ test("keeps a pending dual-view panel visible with a loading spinner", () => {
     ).toBeVisible();
     expect(screen.getByText("No matching Ebay listings found.")).toBeVisible();
   } finally {
-    Object.defineProperty(window, "matchMedia", {
-      configurable: true,
-      value: previousMatchMedia,
-    });
+    restoreMatchMedia();
   }
 });
 

@@ -442,10 +442,6 @@
     width: 100%;
   }
 
-  .set-category-grid__timeframe.radio-button-group {
-    height: 3rem;
-  }
-
   .set-category-grid__sort,
   .set-category-grid__sort .ui-select-dropdown__toggle {
     width: 100%;
@@ -463,10 +459,11 @@
   .set-category-grid__sort .ui-select-dropdown__toggle,
   .set-category-grid__result-control-group > .rarity-filter,
   .set-category-grid__result-control-group > .rarity-filter .ui-select-dropdown,
-  .set-category-grid__result-control-group > .rarity-filter .ui-select-dropdown__toggle {
+  .set-category-grid__result-control-group
+    > .rarity-filter
+    .ui-select-dropdown__toggle {
     width: 100%;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {

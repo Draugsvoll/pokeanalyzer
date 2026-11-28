@@ -1067,9 +1067,9 @@ export default function EbaySoldView({
           <ClearFiltersButton label="Clear filters" onClick={clearFilters} />
         )
       }
+      modeControls={topControls}
       filters={
         <div className="ebay-section__filters">
-          {topControls}
           {mode === "raw" ? (
             <div className="marketplace-listings__condition-controls">
               <fieldset

@@ -146,7 +146,11 @@ test.each(["sold", "active"] as const)(
     expect(
       await screen.findByRole("heading", { name: "Pikachu First Result" }),
     ).toBeVisible();
-    expect(screen.queryByText("Sales & listings")).not.toBeInTheDocument();
+    expect(
+      screen.getByText("Sales & listings", {
+        selector: ".marketplace-listings__eyebrow",
+      }),
+    ).toBeVisible();
     const firstTab = screen.getByRole("radio", {
       name: first === "sold" ? "Sold" : "Listed",
     });
@@ -213,7 +217,11 @@ test("restores the header on a late failure while keeping the first result", asy
     stream.close();
   });
   expect(
-    screen.getByText("Sales & listings").closest("header"),
+    screen
+      .getByText("Sales & listings", {
+        selector: ".card-feature-header__label",
+      })
+      .closest("header"),
   ).toContainElement(screen.getByRole("alert"));
   expect(
     screen.getByRole("heading", { name: "Pikachu Available" }),
@@ -302,7 +310,11 @@ test("keeps only the header when both streamed sides fail and refreshes the refu
     "couldn't load Ebay sales and listings.",
   );
   expect(
-    screen.getByText("Sales & listings").closest("header"),
+    screen
+      .getByText("Sales & listings", {
+        selector: ".card-feature-header__label",
+      })
+      .closest("header"),
   ).toContainElement(screen.getByRole("alert"));
   expect(
     screen.queryByRole("radiogroup", { name: "Sort Ebay listings" }),
@@ -369,7 +381,9 @@ beforeEach(() => {
 
 test("replaces the intro with results after an explicit search and does not refetch on rerenders", async () => {
   const { rerender } = render(view());
-  const heading = screen.getByText("Sales & listings");
+  const heading = screen.getByText("Sales & listings", {
+    selector: ".card-feature-header__label",
+  });
   expect(heading).toBeVisible();
   expect(screen.queryByText("10 Market credits")).not.toBeInTheDocument();
   expect(mocks.authenticatedFetch).not.toHaveBeenCalled();
@@ -436,7 +450,11 @@ test("keeps the intro while loading, prevents duplicate requests, and leaves res
   fireEvent.click(action);
   fireEvent.click(action);
   expect(mocks.authenticatedFetch).toHaveBeenCalledTimes(1);
-  expect(screen.getByText("Sales & listings")).toBeVisible();
+  expect(
+    screen.getByText("Sales & listings", {
+      selector: ".card-feature-header__label",
+    }),
+  ).toBeVisible();
   expect(screen.queryByText("10 Market credits")).not.toBeInTheDocument();
   const pendingAction = screen.getByRole("button", {
     name: "Loading listings and sales...",
@@ -553,8 +571,16 @@ test.each(["sold", "active"] as const)(
     render(view());
     fireEvent.click(screen.getByRole("button", { name: "1 Market credit" }));
     await screen.findByRole("radiogroup", { name: "Sort Ebay listings" });
-    expect(screen.getByText("Sales & listings")).toBeVisible();
-    const header = screen.getByText("Sales & listings").closest("header");
+    expect(
+      screen.getByText("Sales & listings", {
+        selector: ".card-feature-header__label",
+      }),
+    ).toBeVisible();
+    const header = screen
+      .getByText("Sales & listings", {
+        selector: ".card-feature-header__label",
+      })
+      .closest("header");
     expect(header).toContainElement(screen.getByRole("alert"));
     expect(screen.getByRole("alert")).toHaveTextContent(
       `We couldn't load Ebay ${failedSide === "sold" ? "sales" : "listings"}. Please try again.`,
@@ -586,7 +612,11 @@ test.each(["sold", "active"] as const)(
 
     fireEvent.click(screen.getByRole("button", { name: "1 Market credit" }));
     await waitFor(() =>
-      expect(screen.getByText("Sales & listings")).toBeVisible(),
+      expect(
+        screen.getByText("Sales & listings", {
+          selector: ".card-feature-header__label",
+        }),
+      ).toBeVisible(),
     );
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(
@@ -613,7 +643,11 @@ test("keeps a single error inside the header when both Ebay responses are missin
     "We couldn't load Ebay sales and listings. Please try again.",
   );
   expect(
-    screen.getByText("Sales & listings").closest("header"),
+    screen
+      .getByText("Sales & listings", {
+        selector: ".card-feature-header__label",
+      })
+      .closest("header"),
   ).toContainElement(alert);
   expect(screen.getAllByRole("alert")).toHaveLength(1);
   expect(screen.queryByText(/No matching Ebay/)).not.toBeInTheDocument();
@@ -662,7 +696,11 @@ test.each([409, 502])(
         : "We couldn't load Ebay sales and listings. Please try again.",
     );
     expect(
-      screen.getByText("Sales & listings").closest("header"),
+      screen
+        .getByText("Sales & listings", {
+          selector: ".card-feature-header__label",
+        })
+        .closest("header"),
     ).toContainElement(screen.getByRole("alert"));
     expect(mocks.refreshCredits).toHaveBeenCalledTimes(1);
     expect(mocks.updateCredits).not.toHaveBeenCalled();
@@ -672,7 +710,11 @@ test.each([409, 502])(
     expect(
       screen.queryByRole("searchbox", { name: "Include keywords" }),
     ).not.toBeInTheDocument();
-    expect(screen.getByText("Sales & listings")).toBeVisible();
+    expect(
+      screen.getByText("Sales & listings", {
+        selector: ".card-feature-header__label",
+      }),
+    ).toBeVisible();
     expect(
       screen.getByRole("button", { name: "1 Market credit" }),
     ).toBeEnabled();

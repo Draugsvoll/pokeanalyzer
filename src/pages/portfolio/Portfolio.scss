@@ -210,6 +210,10 @@
     min-height: 18rem;
     text-align: center;
 
+    @media (max-width: 56rem) {
+      min-height: calc(100dvh - var(--header-height) - 14rem);
+    }
+
     h2 {
       color: var(--font-color-primary);
       font-size: var(--font-size-h3);
@@ -239,7 +243,7 @@
     width: fit-content;
   }
 
-  @media (max-width: 48rem) {
+  @media (max-width: 56rem) {
     &__controls {
       align-items: stretch;
       grid-template-columns: 1fr;
@@ -266,18 +270,38 @@
     padding-top: 0;
 
     &__page-header {
-      align-items: stretch;
+      align-items: flex-start;
       flex-direction: column;
       margin-bottom: var(--space-6);
     }
 
-    &__page-actions .app-btn,
+    &__page-actions .app-btn {
+      flex: 0 0 auto;
+      width: auto;
+    }
+
     &__guest-actions .app-btn {
       flex: 1 1 auto;
     }
 
     &__control-group {
       flex-direction: column;
+    }
+
+    &__timeframe,
+    &__timeframe .price-change-period-selector {
+      width: 100%;
+    }
+
+    &__timeframe .radio-button-group__option {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .rarity-filter,
+    .rarity-filter .ui-select-dropdown,
+    .rarity-filter .ui-select-dropdown__toggle {
+      width: 100%;
     }
 
     &__guest-actions .app-btn {
@@ -308,3 +332,5 @@
 .portfolio .sealed-product-view__image-shell {
   aspect-ratio: 245 / 342;
 }
+
+

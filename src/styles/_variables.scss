@@ -166,6 +166,10 @@
   --avatar-initials-ring:
     0 0 0 3px color-mix(in srgb, var(--blue) 10%, transparent),
     0 0 0 6px color-mix(in srgb, var(--blue) 4%, transparent);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
   --page-pad-x: 24px;
   --page-pad-y: 32px;
   --page-pad-x-lg: 32px;
@@ -338,5 +342,7 @@
     --search-grid-gap: var(--space-3);
   }
 }
+
+
 
 $price-value-letter-spacing: 0.04em;

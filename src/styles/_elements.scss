@@ -1005,26 +1005,19 @@ input[type="radio"] {
   background: transparent;
   display: grid;
   gap: var(--card-gap);
+  /* Floor at 2 columns: never drop to 1 when the container is narrower than 2×min. */
   grid-template-columns: repeat(
     auto-fill,
-    minmax(min(100%, var(--pokemon-card-grid-min-width)), 1fr)
+    minmax(
+      min(
+        var(--pokemon-card-grid-min-width),
+        calc((100% - var(--card-gap)) / 2)
+      ),
+      1fr
+    )
   );
+  min-width: 0;
   width: 100%;
-}
-
-@media (max-width: 40rem) {
-  .card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 365px) {
-  .card-grid {
-    min-width: calc(
-      365px - var(--page-pad-x) - var(--page-pad-x) + var(--space-2) +
-        var(--space-2)
-    );
-  }
 }
 
 /*

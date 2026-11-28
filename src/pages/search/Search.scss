@@ -2,7 +2,7 @@
   align-content: start;
   display: grid;
   gap: 0;
-  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
   padding-bottom: var(--space-6);
   width: 100%;
 

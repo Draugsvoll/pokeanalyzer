@@ -1,5 +1,6 @@
 .poketrace-market {
   border-top: 1px solid var(--border-divider);
+  container-type: inline-size;
   margin-top: 1rem;
   padding-top: 1rem;
   position: relative;
@@ -38,9 +39,10 @@
   }
 
   &__grid {
-    display: grid;
     column-gap: 0.56rem;
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--poketrace-panel-gap);
   }
 
   &__access {
@@ -299,7 +301,7 @@
     gap: 1rem;
     justify-content: space-between;
     min-width: 0.2rem;
-    margin-top: 0.35rem;
+    margin-top: 0.3rem;
   }
 
   &__price-summary {
@@ -320,7 +322,7 @@
   }
 
   &__grid &__quote strong {
-    font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+    font-size: clamp(1.4rem, 2.4vw, 1.6rem);
   }
 
   &__range {
@@ -755,8 +757,8 @@
     flex-wrap: wrap;
     gap: var(--space-9);
     justify-content: center;
-    margin-bottom: -0.2rem;
-    margin-top: -0.2rem;
+    margin-bottom: -0.25rem;
+    margin-top: -0.25rem;
   }
 
   &__history-legend-item {
@@ -1081,12 +1083,106 @@
   }
 }
 
-@media (max-width: 1160px) {
-  .poketrace-market {
-    &__grid {
-      grid-template-columns: 1fr;
-      row-gap: var(--poketrace-panel-gap);
+@media (max-width: 56rem) {
+  .poketrace-market__history-chart {
+    min-height: 14rem;
+
+    svg {
+      height: 14rem;
     }
+  }
+
+  .poketrace-market__marketplace {
+    padding: 0.85rem 0.85rem 0.95rem;
+  }
+
+  .poketrace-market__source-heading {
+    gap: 0.45rem 0.6rem;
+  }
+
+  .poketrace-market__condition-tabs {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    justify-content: flex-end;
+  }
+
+  .poketrace-market__graded-grid {
+    --graded-price-min-width: 6.25rem;
+    --graded-price-max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .poketrace-market__population-summary,
+  .poketrace-market__population-summary:has(:nth-child(3)) {
+    grid-template-columns: 1fr;
+  }
+
+  .poketrace-market__population-summary .poketrace-market__graded-price {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    padding: 0.7rem 0.95rem;
+    text-align: left;
+  }
+
+  .poketrace-market__history-body--locked,
+  .poketrace-market__graded-body:has(> .poketrace-market__locked-overlay) {
+    min-height: 10.25rem;
+  }
+
+  .poketrace-market__history-body--locked
+    > :not(.poketrace-market__locked-overlay),
+  .poketrace-market__graded-body:has(> .poketrace-market__locked-overlay)
+    > :not(.poketrace-market__locked-overlay) {
+    max-height: 10.25rem;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .poketrace-market__locked-overlay {
+    backdrop-filter: none;
+    background: var(--bg2);
+    border: var(--border);
+    gap: 0.7rem;
+    padding: 1.15rem 1rem;
+  }
+
+  .poketrace-market__locked-overlay p {
+    color: var(--font-color-secondary);
+    font-size: var(--font-size-paragraph-sm);
+    max-width: 16.5rem;
+  }
+
+  .poketrace-market__locked-overlay a {
+    align-items: center;
+    display: inline-flex;
+  }
+
+  .poketrace-market__locked-overlay .poketrace-market__locked-icon > svg {
+    height: 1.35rem;
+    width: 1.35rem;
+  }
+}
+
+@container (max-width: 50rem) {
+  .poketrace-market__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .poketrace-market__grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 32rem) {
+  .poketrace-market__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .poketrace-market__grid > :last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
 
@@ -1098,9 +1194,14 @@
       width: 100%;
     }
 
+    &__source-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
     &__condition-tabs {
-      gap: 0.85rem;
-      overflow-x: auto;
+      flex-wrap: wrap;
+      justify-content: flex-start;
     }
 
     &__header {
@@ -1110,10 +1211,6 @@
 
     &__history {
       padding: 1rem var(--poketrace-history-padding) var(--space-3);
-    }
-
-    &__history-chart {
-      min-height: 0;
     }
 
     &__history-header {

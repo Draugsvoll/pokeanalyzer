@@ -8,6 +8,10 @@ import {
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import {
+  stubViewportMatchMedia,
+  viewportMatchMedia,
+} from "../../../../test/viewportMatchMedia";
 import { TcgExplorerSection } from "./TcgExplorerSection";
 import { TcgExplorerView } from "./TcgExplorerView";
 import { getTcgPriceSummary } from "./tcgPrices";
@@ -146,11 +150,7 @@ test.each(["sold", "active"] as const)(
 beforeEach(() => {
   vi.stubGlobal(
     "matchMedia",
-    vi.fn(() => ({
-      matches: true,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    })),
+    vi.fn((query: string) => viewportMatchMedia(query)),
   );
   vi.clearAllMocks();
   mocks.user = { uid: "user", emailVerified: true };
@@ -506,18 +506,7 @@ test("demo without saved TCG data stays unavailable and never searches", () => {
 });
 
 test("falls back to single mode on narrow screens and restores dual on widening", () => {
-  let change = () => {};
-  const media = {
-    matches: true,
-    addEventListener: (_event: string, callback: () => void) => {
-      change = callback;
-    },
-    removeEventListener: vi.fn(),
-  };
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn(() => media),
-  );
+  const viewport = stubViewportMatchMedia({ dual: true, compact: false });
   render(<TcgExplorerView data={snapshot} />);
   fireEvent.click(
     within(
@@ -526,8 +515,7 @@ test("falls back to single mode on narrow screens and restores dual on widening"
   );
   expect(screen.getByRole("radio", { name: "Sold" })).not.toBeChecked();
   act(() => {
-    media.matches = false;
-    change();
+    viewport.set({ dual: false, compact: true });
   });
   expect(
     within(
@@ -536,8 +524,7 @@ test("falls back to single mode on narrow screens and restores dual on widening"
   ).not.toBeInTheDocument();
   expect(screen.getByRole("radio", { name: "Sold" })).toBeChecked();
   act(() => {
-    media.matches = true;
-    change();
+    viewport.set({ dual: true, compact: false });
   });
   expect(
     within(

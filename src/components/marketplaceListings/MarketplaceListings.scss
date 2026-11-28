@@ -144,6 +144,10 @@
     justify-items: center;
   }
 
+  &__filter-toggle {
+    display: none;
+  }
+
   @container marketplace-controls (max-width: 50rem) {
     &__toggles {
       display: flex;
@@ -917,7 +921,7 @@
 
 @media (max-width: 1199px) {
   .marketplace-listings__surface {
-    gap: var(--space-1);
+    gap: var(--space-4);
   }
 }
 
@@ -964,4 +968,195 @@
 
 .marketplace-listings__result--expanded {
   padding-block: 0.7rem;
+}
+
+@media (max-width: 56rem) {
+  .marketplace-listings__expand-all {
+    height: auto;
+  }
+
+  .marketplace-listings__result {
+    align-items: start;
+  }
+
+  .marketplace-listings__header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .marketplace-listings__header h3,
+  .marketplace-listings__listing-meta {
+    max-height: none;
+    overflow: visible;
+    text-overflow: unset;
+    white-space: normal;
+  }
+
+  .marketplace-listings__title-toggle {
+    display: none;
+    pointer-events: none;
+  }
+
+  .marketplace-listings .marketplace-listings__toggles {
+    align-items: center;
+    column-gap: 0.5rem;
+    display: flex;
+    flex-direction: unset;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 0;
+    row-gap: 0.75rem;
+    width: 100%;
+  }
+
+  .marketplace-listings__listing-selector {
+    justify-items: center;
+    min-width: 0;
+  }
+
+  .marketplace-listings__listing-toggle.segmented-radio-group {
+    align-items: stretch;
+    box-sizing: border-box;
+    height: var(--dropdown-trigger-height);
+    max-width: 100%;
+    padding: 0.2rem;
+    width: fit-content;
+
+    .segmented-radio-group__option {
+      flex: 0 1 auto;
+      height: 100%;
+      min-width: 4.75rem;
+    }
+
+    .segmented-radio-group__option > span {
+      align-items: center;
+      box-sizing: border-box;
+      display: inline-flex;
+      height: 100%;
+      justify-content: center;
+      min-height: 0;
+      padding: 0 0.9rem;
+    }
+  }
+
+  .ebay-section .marketplace-listings__filter-toggle {
+    align-items: center;
+    background: var(--surface4);
+    border: 1px solid var(--border-color-strong);
+    border-radius: var(--border-radius-pill);
+    color: var(--font-color-primary);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-medium);
+    gap: 0.35rem;
+    height: var(--dropdown-trigger-height);
+    justify-content: center;
+    padding: 0 0.8rem;
+  }
+
+  .ebay-section .marketplace-listings__filter-toggle.is-open {
+    background: color-mix(in srgb, var(--marketplace-accent) 80%, var(--bg2));
+    border-color: transparent;
+    color: var(--button-font-color);
+  }
+
+  .marketplace-listings .ebay-section__mode {
+    flex: 0 0 auto;
+    height: var(--dropdown-trigger-height);
+    margin: 0;
+    width: auto;
+  }
+
+  .marketplace-listings--compact-ebay .marketplace-listings__filter-panel {
+    display: none;
+  }
+
+  .marketplace-listings--compact-ebay
+    .marketplace-listings__filter-panel.is-open {
+    display: grid;
+    margin-top: 0.35rem;
+  }
+
+  .marketplace-listings__filter-row .ui-select-dropdown:has(.is-open) {
+    z-index: calc(var(--dropdown-z-index) + 2);
+  }
+
+  .marketplace-listings--compact-ebay .marketplace-listings__filter-row {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .marketplace-listings--compact-ebay
+    .marketplace-listings__filter-row
+    > .marketplace-listings__view-controls {
+    width: 100%;
+  }
+
+  .marketplace-listings--compact-ebay
+    .marketplace-listings__filter-row
+    > .ebay-section__filters {
+    align-self: flex-start;
+    display: block;
+    width: auto;
+  }
+
+  .marketplace-listings--compact-ebay
+    .ebay-section__filters
+    > .marketplace-listings__grade-controls {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    width: auto;
+  }
+
+  .marketplace-listings--compact-ebay .marketplace-listings__control-group {
+    align-items: stretch;
+    flex-basis: auto;
+    flex-direction: column;
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .marketplace-listings--compact-ebay .marketplace-listings__keyword-filter,
+  .marketplace-listings--compact-ebay .marketplace-listings__text-filter {
+    width: 100%;
+  }
+
+  .marketplace-listings--compact-ebay
+    .marketplace-listings__filter-row
+    .marketplace-listings__view-controls {
+    margin-left: 0;
+  }
+
+  .marketplace-listings--compact-ebay
+    .marketplace-listings__grade-controls:has(
+      .marketplace-listings__grader-filter
+    ) {
+    display: flex;
+    max-width: 100%;
+    width: auto;
+  }
+
+  .marketplace-listings--compact-ebay .marketplace-listings__grader-filter,
+  .marketplace-listings--compact-ebay
+    .marketplace-listings__grader-filter
+    .ui-select-dropdown,
+  .marketplace-listings--compact-ebay
+    .marketplace-listings__grader-filter
+    .ui-select-dropdown__toggle {
+    width: auto;
+  }
+
+  .marketplace-listings__price {
+    align-items: flex-start;
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .marketplace-listings__sale-link {
+    align-items: center;
+    display: inline-flex;
+  }
 }
