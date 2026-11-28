@@ -175,6 +175,20 @@ function findCategory(payload: MarketCategoriesPayload, categoryId: string) {
   return category;
 }
 
+function categoryFetchedAt(
+  payload: MarketCategoriesPayload,
+  category: JsonRecord,
+) {
+  const generatedAt = category.generatedAt;
+  if (
+    typeof generatedAt === "string" &&
+    Number.isFinite(Date.parse(generatedAt))
+  ) {
+    return generatedAt;
+  }
+  return payload.generatedAt;
+}
+
 function parseCategory(
   payload: MarketCategoriesPayload,
   categoryId: string,
@@ -193,7 +207,7 @@ function parseCategory(
   }
 
   return {
-    fetchedAt: payload.generatedAt,
+    fetchedAt: categoryFetchedAt(payload, category),
     items: category.items.map(parseItem),
     periodDays,
     query: {
@@ -243,7 +257,7 @@ function parseMostSoldCategory(
     comparisonSnapshotDate: category.comparisonSnapshotDate,
     condition,
     currentSnapshotDate: category.currentSnapshotDate,
-    fetchedAt: payload.generatedAt,
+    fetchedAt: categoryFetchedAt(payload, category),
     items: category.items.map((item) => {
       if (!isRecord(item) || !isRecord(item.prices)) {
         throw new Error("Invalid most-sold category item");
@@ -273,7 +287,10 @@ function parseMostSoldCategory(
 
 function hasInsufficientHistory(payload: MarketCategoriesPayload) {
   return payload.categories.some(
-    (category) => category.status === "insufficient_history",
+    (category) =>
+      !(
+        typeof category.id === "string" && category.id.startsWith("timeframe-")
+      ) && category.status === "insufficient_history",
   );
 }
 
@@ -394,6 +411,15 @@ export function dailyTcgNearMintGainers(signal?: AbortSignal) {
   return fetchMarketCategory("daily-tcg-near-mint-gainers", signal);
 }
 
+export function tcgNearMintMovers(
+  direction: "gainers" | "losers",
+  periodDays: 1 | 7 | 30,
+  signal?: AbortSignal,
+) {
+  const id = `timeframe-${periodDays}d-tcg-near-mint-${direction}`;
+  return loadCategory((payload) => parseCategory(payload, id), signal);
+}
+
 export function dailyTcgNearMintLosers(signal?: AbortSignal) {
   return fetchMarketCategory("daily-tcg-near-mint-losers", signal);
 }
@@ -483,7 +509,7 @@ function parseGradingOpportunities(
     throw new Error("Invalid market category: grading-opportunities");
   }
   return {
-    fetchedAt: payload.generatedAt,
+    fetchedAt: categoryFetchedAt(payload, category),
     items: category.items.map(parseGradingOpportunity),
     status: category.status,
   };
@@ -549,7 +575,7 @@ export function tcgCardmarketPriceGaps(signal?: AbortSignal) {
       throw new Error("Invalid market category: tcg-cardmarket-price-gaps");
     }
     return {
-      fetchedAt: payload.generatedAt,
+      fetchedAt: categoryFetchedAt(payload, category),
       items: category.items.map(parsePriceGap),
       status: category.status,
     } satisfies PriceGapsResponse;

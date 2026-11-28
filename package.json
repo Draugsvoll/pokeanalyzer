@@ -40,7 +40,7 @@
     "poketrace:warm-sealed-catalog": "tsx server/scripts/warmPokeTraceSealedCatalog.ts",
     "poketrace:warm-all-catalogs": "tsx server/scripts/warmPokeTraceCatalogs.ts",
     "poketrace:generate-set-list": "tsx server/scripts/generatePokeTraceSetList.ts",
-    "poketrace:generate-market-categories": "tsx server/scripts/generateMarketCategories.ts && tsx server/scripts/generateGradingOpportunityList.ts",
+    "poketrace:generate-market-categories": "tsx server/scripts/runMarketCategoryJobs.ts",
     "poketrace:generate-grading-list": "tsx server/scripts/generateGradingOpportunityList.ts",
     "news:generate": "tsx server/scripts/generateNews.ts",
     "news:generate:dry-run": "tsx server/scripts/generateNews.ts --dry-run",

@@ -1,6 +1,6 @@
 import type { Client } from "@libsql/client";
 import {
-  MARKET_CATEGORY_DEFINITIONS,
+  ACTIVE_MARKET_CATEGORY_DEFINITIONS,
   type MarketCategoryDefinition,
 } from "../config/marketCategories.js";
 import { findGradingOpportunities } from "./gradingOpportunities.js";
@@ -17,7 +17,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 export async function generateMarketCategories(
   database: MarketCategoryDatabase,
-  definitions: readonly MarketCategoryDefinition[] = MARKET_CATEGORY_DEFINITIONS,
+  definitions: readonly MarketCategoryDefinition[] = ACTIVE_MARKET_CATEGORY_DEFINITIONS,
 ) {
   const ids = new Set<string>();
   const categories = [];
@@ -49,6 +49,12 @@ export async function generateMarketCategories(
     generatedAt: new Date().toISOString(),
     categories,
   };
+}
+
+export function generateActiveMarketCategories(
+  database: MarketCategoryDatabase,
+) {
+  return generateMarketCategories(database, ACTIVE_MARKET_CATEGORY_DEFINITIONS);
 }
 
 export type MarketCategoriesPayload = Awaited<
@@ -134,4 +140,29 @@ export async function loadMarketCategories(
   const stored = result.rows[0]?.payload_json;
   if (typeof stored !== "string") return null;
   return parseMarketCategoriesPayload(JSON.parse(stored) as unknown);
+}
+
+export async function saveGeneratedMarketCategories(
+  database: MarketCategoryDatabase,
+  payload: MarketCategoriesPayload,
+) {
+  const existingPayload = await loadMarketCategories(database);
+  const generatedCategories = payload.categories.map((category) => ({
+    ...category,
+    generatedAt: payload.generatedAt,
+  }));
+  const generatedIds = new Set(generatedCategories.map(({ id }) => id));
+  const categories = [
+    ...(existingPayload?.categories.filter(
+      (category) => !generatedIds.has(category.id),
+    ) ?? []),
+    ...generatedCategories,
+  ];
+  const mergedPayload = {
+    schemaVersion: payload.schemaVersion,
+    generatedAt: existingPayload?.generatedAt ?? payload.generatedAt,
+    categories,
+  };
+  await saveMarketCategories(database, mergedPayload);
+  return { ...payload, categories: generatedCategories };
 }

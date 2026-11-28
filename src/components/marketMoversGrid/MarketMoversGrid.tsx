@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type {
   MarketMoverItem,
   MarketMoversResponse,
@@ -9,6 +9,7 @@ import {
 } from "../../../shared/priceChangePeriod";
 import { isAbortError } from "../../hooks/useAbortableRequest";
 import type { PokemonCard } from "../../types/pokemon";
+import { PriceChangePeriodSelector } from "../priceChangePeriodSelector/PriceChangePeriodSelector";
 import { logClientError } from "../../utils/logClientError";
 import { waitForCardImages } from "../../utils/waitForCardImages";
 import {
@@ -20,16 +21,27 @@ type MarketMoversFetcher = (
   signal?: AbortSignal,
 ) => Promise<MarketMoversResponse>;
 
-type MarketMoversGridProps = {
+type MarketMoversGridBaseProps = {
   waitForImages?: boolean;
   minimized?: boolean;
   changeLabel?: string;
   emptyMessage?: ReactNode;
-  loadMovers: MarketMoversFetcher;
   showMarketLabel?: boolean;
   subtitle?: ReactNode;
   title: ReactNode;
 };
+
+type MarketMoversGridProps = MarketMoversGridBaseProps &
+  (
+    | { loadMovers: MarketMoversFetcher; loadMoversByPeriod?: never }
+    | {
+        loadMovers?: never;
+        loadMoversByPeriod: (
+          period: PriceChangePeriod,
+          signal?: AbortSignal,
+        ) => Promise<MarketMoversResponse>;
+      }
+  );
 
 const GRADER_LABELS = new Set(["ACE", "BGS", "CGC", "PSA", "SGC", "TAG"]);
 
@@ -128,20 +140,78 @@ export function MarketMoversGrid({
   changeLabel,
   emptyMessage,
   loadMovers,
+  loadMoversByPeriod,
   showMarketLabel = true,
   subtitle,
   title,
 }: MarketMoversGridProps) {
   const [result, setResult] = useState<{
     error: string | null;
+    period: PriceChangePeriod | null;
     status?: MarketMoversResponse["status"];
     items: CardCategoryGridItem[];
     loading: boolean;
-  }>({ error: null, items: [], loading: true });
+  }>({ error: null, period: null, items: [], loading: true });
+  const [availablePeriods, setAvailablePeriods] = useState<PriceChangePeriod[]>(
+    [],
+  );
+  const [selectedPeriod, setSelectedPeriod] = useState<PriceChangePeriod>("1d");
+  const skipPeriodImageWait = useRef(false);
+  const [periodResults, setPeriodResults] = useState<
+    Partial<Record<PriceChangePeriod, MarketMoversResponse>>
+  >({});
 
   useEffect(() => {
+    if (!loadMoversByPeriod) return;
     const controller = new AbortController();
 
+    void Promise.allSettled(
+      (["1d", "7d", "30d"] as const).map((period) =>
+        loadMoversByPeriod(period, controller.signal),
+      ),
+    )
+      .then((responses) => {
+        if (controller.signal.aborted) return;
+        const valid = responses.flatMap((response, index) =>
+          response.status === "fulfilled" && response.value.status === "ready"
+            ? [
+                {
+                  period: (["1d", "7d", "30d"] as const)[index],
+                  response: response.value,
+                },
+              ]
+            : [],
+        );
+        setAvailablePeriods(valid.map(({ period }) => period));
+        if (valid.length === 0)
+          throw new Error("No qualifying market mover periods");
+        const byPeriod = Object.fromEntries(
+          valid.map(({ period, response }) => [period, response]),
+        );
+        setPeriodResults(byPeriod);
+        setSelectedPeriod((current) =>
+          valid.some(({ period }) => period === current)
+            ? current
+            : valid[0].period,
+        );
+      })
+      .catch((requestError: unknown) => {
+        if (controller.signal.aborted || isAbortError(requestError)) return;
+        logClientError("Failed to load market movers", requestError);
+        setResult({
+          error: "Market movers are temporarily unavailable.",
+          period: null,
+          items: [],
+          loading: false,
+        });
+      });
+
+    return () => controller.abort();
+  }, [loadMoversByPeriod]);
+
+  useEffect(() => {
+    if (loadMoversByPeriod || !loadMovers) return;
+    const controller = new AbortController();
     void loadMovers(controller.signal)
       .then(async (response) => {
         if (waitForImages) {
@@ -154,6 +224,7 @@ export function MarketMoversGrid({
         const changePeriod = resolveChangePeriod(response.periodDays);
         setResult({
           error: null,
+          period: changePeriod,
           status: response.status,
           items: response.items.map((item) =>
             toGridItem(item, changePeriod, changeLabel, showMarketLabel),
@@ -166,25 +237,97 @@ export function MarketMoversGrid({
         logClientError("Failed to load market movers", requestError);
         setResult({
           error: "Market movers are temporarily unavailable.",
+          period: null,
           items: [],
           loading: false,
         });
       });
 
     return () => controller.abort();
-  }, [changeLabel, loadMovers, showMarketLabel, waitForImages]);
+  }, [
+    changeLabel,
+    loadMovers,
+    loadMoversByPeriod,
+    showMarketLabel,
+    waitForImages,
+  ]);
+
+  useEffect(() => {
+    const response = periodResults[selectedPeriod];
+    if (!response) return;
+    const controller = new AbortController();
+    const changePeriod = resolveChangePeriod(response.periodDays);
+    void (async () => {
+      try {
+        if (waitForImages && !skipPeriodImageWait.current) {
+          await waitForCardImages(
+            response.items.map((item) => item.image ?? ""),
+            controller.signal,
+          );
+          skipPeriodImageWait.current = true;
+        }
+        if (controller.signal.aborted) return;
+        setResult({
+          error: null,
+          period: selectedPeriod,
+          status: response.status,
+          items: response.items.map((item) =>
+            toGridItem(item, changePeriod, changeLabel, showMarketLabel),
+          ),
+          loading: false,
+        });
+      } catch (requestError) {
+        if (controller.signal.aborted || isAbortError(requestError)) return;
+        logClientError("Failed to load market movers", requestError);
+        setResult({
+          error: "Market movers are temporarily unavailable.",
+          period: selectedPeriod,
+          items: [],
+          loading: false,
+        });
+      }
+    })();
+    return () => controller.abort();
+  }, [
+    changeLabel,
+    periodResults,
+    selectedPeriod,
+    showMarketLabel,
+    waitForImages,
+  ]);
+
+  const selectedPeriodPending = Boolean(
+    loadMoversByPeriod && result.period !== selectedPeriod,
+  );
+
+  if (loadMoversByPeriod && !result.loading && availablePeriods.length === 0) {
+    return null;
+  }
 
   return (
     <CardCategoryGrid
+      toggleControls={
+        loadMoversByPeriod && availablePeriods.length > 0 ? (
+          <PriceChangePeriodSelector
+            className="price-change-period-selector--grid"
+            onChange={(period) => {
+              skipPeriodImageWait.current = true;
+              setSelectedPeriod(period);
+            }}
+            value={selectedPeriod}
+            periods={availablePeriods}
+          />
+        ) : undefined
+      }
       minimized={minimized}
       emptyMessage={
         result.status === "insufficient_history"
           ? "This ranking is temporarily unavailable. Please check back later."
           : emptyMessage
       }
-      error={result.error}
-      items={result.items}
-      loading={result.loading}
+      error={selectedPeriodPending ? undefined : result.error}
+      items={selectedPeriodPending ? [] : result.items}
+      loading={result.loading || selectedPeriodPending}
       subtitle={subtitle}
       title={title}
     />

@@ -55,7 +55,7 @@ export function GradingOpportunitiesGrid({
   defaultExpanded = false,
   loadCards = gradingOpportunities,
   minimized = false,
-  title = "Grading Opportunities",
+  title = "Grading opportunities",
 }: GradingOpportunitiesGridProps = {}) {
   const [result, setResult] = useState<{
     error: string | null;

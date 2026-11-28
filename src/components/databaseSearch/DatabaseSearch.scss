@@ -650,6 +650,7 @@
 @media (max-width: 40rem) {
   .database-search-control {
     max-width: none;
+    margin-block: var(--space-2);
   }
 
   .database-search-bar {

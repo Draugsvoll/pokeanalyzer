@@ -41,46 +41,35 @@ export type MarketCategoryDefinition =
   | PriceGapsCategoryDefinition
   | PriceMoversCategoryDefinition;
 
-// Add or duplicate entries here to export more categories in the same JSON file.
-export const MARKET_CATEGORY_DEFINITIONS = [
-  {
-    id: "daily-tcg-near-mint-gainers",
-    parameters: {
-      condition: "NEAR_MINT",
-      direction: "gainers",
-      limit: 12,
-      minimumChange: 0,
-      minimumChangePercent: 0,
-      minimumPrice: 20,
-      minimumSales: 200,
-      minimumSalesIncrease: 2,
-      periodDays: 1,
-      useCachedOneDayComparison: true,
-      sortBy: "percentage",
-      source: "tcgplayer",
-    },
-    query: "priceMovers",
-    title: "Daily TCGPlayer Near Mint Gainers",
+const priceMoverCategory = (
+  direction: "gainers" | "losers",
+  periodDays: 1 | 7 | 30,
+  timeframe = false,
+): PriceMoversCategoryDefinition => ({
+  id: timeframe
+    ? `timeframe-${periodDays}d-tcg-near-mint-${direction}`
+    : `daily-tcg-near-mint-${direction}`,
+  parameters: {
+    condition: "NEAR_MINT",
+    direction,
+    limit: 12,
+    minimumChange: 0,
+    minimumChangePercent: 0,
+    minimumPrice: 20,
+    minimumSales: 175,
+    minimumSalesIncrease: periodDays === 7 ? 4 : periodDays === 30 ? 6 : 2,
+    periodDays,
+    ...(periodDays === 1 && { useCachedOneDayComparison: true }),
+    sortBy: "percentage",
+    source: "tcgplayer",
   },
-  {
-    id: "daily-tcg-near-mint-losers",
-    parameters: {
-      condition: "NEAR_MINT",
-      direction: "losers",
-      limit: 12,
-      minimumChange: 0,
-      minimumChangePercent: 0,
-      minimumPrice: 20,
-      minimumSales: 200,
-      minimumSalesIncrease: 2,
-      periodDays: 1,
-      useCachedOneDayComparison: true,
-      sortBy: "percentage",
-      source: "tcgplayer",
-    },
-    query: "priceMovers",
-    title: "Daily TCGPlayer Near Mint Losers",
-  },
+  query: "priceMovers",
+  title: timeframe
+    ? `${periodDays}-day TCGPlayer Near Mint ${direction}`
+    : `Daily TCGPlayer Near Mint ${direction}`,
+});
+
+const OTHER_MARKET_CATEGORIES = [
   {
     id: "most-sold",
     parameters: {
@@ -115,7 +104,7 @@ export const MARKET_CATEGORY_DEFINITIONS = [
       limit: 12,
     },
     query: "priceGaps",
-    title: "Price Gaps - TCG and Cardmarket",
+    title: "Price gap - TCG and Cardmarket",
   },
   {
     id: "grading-opportunities",
@@ -124,6 +113,24 @@ export const MARKET_CATEGORY_DEFINITIONS = [
       limit: 12,
     },
     query: "gradingOpportunities",
-    title: "Grading Opportunities",
+    title: "Grading opportunities",
   },
+] satisfies MarketCategoryDefinition[];
+
+export const MARKET_CATEGORY_DEFINITIONS = [
+  priceMoverCategory("gainers", 1),
+  priceMoverCategory("losers", 1),
+  ...OTHER_MARKET_CATEGORIES,
+] satisfies MarketCategoryDefinition[];
+
+export const TIMEFRAME_MARKET_CATEGORY_DEFINITIONS = (
+  [1, 7, 30] as const
+).flatMap((period) => [
+  priceMoverCategory("gainers", period, true),
+  priceMoverCategory("losers", period, true),
+]) satisfies MarketCategoryDefinition[];
+
+export const ACTIVE_MARKET_CATEGORY_DEFINITIONS = [
+  ...OTHER_MARKET_CATEGORIES,
+  ...TIMEFRAME_MARKET_CATEGORY_DEFINITIONS,
 ] satisfies MarketCategoryDefinition[];

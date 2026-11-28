@@ -150,9 +150,9 @@ test("daily categories rank cached 1d changes with Near Mint sales qualification
     currentPrice: 20,
     comparisonPrice: 40,
   });
-  await seedCachedMover(database, "under-200", {
-    currentSales: 199,
-    previousSales: 197,
+  await seedCachedMover(database, "under-175", {
+    currentSales: 174,
+    previousSales: 172,
   });
   await seedCachedMover(database, "only-one-new-sale", { previousSales: 199 });
   await seedCachedMover(database, "declining-sales", { previousSales: 201 });
@@ -296,6 +296,63 @@ test("finds customizable TCGPlayer Near Mint price gainers", async () => {
   assert.equal(result.items[0]?.name, "Alpha");
   assert.equal(result.items[0]?.changePercent, 50);
   database.close();
+});
+
+test("7d and 30d mover comparisons prefer exact, then -1d, then +1d snapshots", async () => {
+  const periods = [7, 30] as const;
+  const scenarios = [
+    { name: "exact target", offsets: [-1, 0, 1], expectedOffset: 0 },
+    { name: "both nearby dates", offsets: [-1, 1], expectedOffset: -1 },
+    { name: "only the previous date", offsets: [-1], expectedOffset: -1 },
+    { name: "only the following date", offsets: [1], expectedOffset: 1 },
+  ] as const;
+
+  for (const periodDays of periods) {
+    for (const scenario of scenarios) {
+      const database = await createDatabase();
+      const currentDate = "2026-10-31";
+      const target = new Date(`${currentDate}T00:00:00.000Z`);
+      target.setUTCDate(target.getUTCDate() - periodDays);
+      const targetDate = target.toISOString().slice(0, 10);
+      const comparisonDates = scenario.offsets.map((offset) => {
+        const date = new Date(`${targetDate}T00:00:00.000Z`);
+        date.setUTCDate(date.getUTCDate() + offset);
+        return date.toISOString().slice(0, 10);
+      });
+      const expectedDate = new Date(`${targetDate}T00:00:00.000Z`);
+      expectedDate.setUTCDate(
+        expectedDate.getUTCDate() + scenario.expectedOffset,
+      );
+      const expectedComparisonDate = expectedDate.toISOString().slice(0, 10);
+
+      await database.batch(
+        [
+          ["a", currentDate, 30, "USD"],
+          ...comparisonDates.map((date) => ["a", date, 20, "USD"]),
+        ].map((args) => ({
+          sql: `INSERT INTO poketrace_tcg_market_prices
+            (card_id, recorded_at, market_price, currency) VALUES (?, ?, ?, ?)`,
+          args,
+        })),
+        "write",
+      );
+
+      const result = await findPriceMovers(database, {
+        minimumPrice: 1,
+        periodDays,
+      });
+
+      assert.equal(result.status, "ready", `${periodDays}d ${scenario.name}`);
+      assert.equal(
+        result.comparisonSnapshotDate,
+        expectedComparisonDate,
+        `${periodDays}d ${scenario.name}`,
+      );
+      assert.equal(result.items[0]?.previousPrice, 20);
+      assert.equal(result.items[0]?.change, 10);
+      database.close();
+    }
+  }
 });
 
 test("finds and ranks TCGPlayer Near Mint price losers", async () => {

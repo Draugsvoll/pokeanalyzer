@@ -45,7 +45,7 @@ function toGridItem(item: PriceGapItem): CardCategoryGridItem {
 export function PriceGapGrid({
   loadCards = tcgCardmarketPriceGaps,
   minimized = false,
-  title = "Price Gaps - TCG and Cardmarket",
+  title = "Price gap - TCG and Cardmarket",
 }: {
   loadCards?: PriceGapFetcher;
   minimized?: boolean;

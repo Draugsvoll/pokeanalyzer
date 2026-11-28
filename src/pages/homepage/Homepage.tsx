@@ -1,4 +1,5 @@
 import { NewsLane } from "../../components/newslane/Newslane";
+import { useCallback } from "react";
 import { MarketMoversGrid } from "../../components/marketMoversGrid/MarketMoversGrid";
 import { HomeFeatureRow } from "../../components/homeFeatureRow/HomeFeatureRow";
 import {
@@ -7,12 +8,21 @@ import {
 } from "../../components/welcomeView/WelcomeView";
 import { useAuth } from "../../context/authContextValue";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
-import { dailyTcgNearMintGainers } from "../../services/marketCategoriesApi";
+import { tcgNearMintMovers } from "../../services/marketCategoriesApi";
 import "./Homepage.scss";
 
 export default function Homepage() {
   const { user, loading: authLoading } = useAuth();
   const featuresRevealRef = useScrollReveal<HTMLDivElement>();
+  const loadGainers = useCallback(
+    (period: "1d" | "7d" | "30d", signal?: AbortSignal) =>
+      tcgNearMintMovers(
+        "gainers",
+        Number.parseInt(period, 10) as 1 | 7 | 30,
+        signal,
+      ),
+    [],
+  );
 
   return (
     <div className="page-container homepage">
@@ -31,11 +41,11 @@ export default function Homepage() {
       <MarketMoversGrid
         waitForImages
         minimized
-        changeLabel="Daily change in the TCGPlayer Near Mint price"
-        loadMovers={dailyTcgNearMintGainers}
+        changeLabel="Change in the TCGPlayer Near Mint price"
+        loadMoversByPeriod={loadGainers}
         showMarketLabel={false}
         subtitle=""
-        title="TCG Daily Gainers"
+        title="TCG Gainers"
       />
       <NewsLane />
     </div>

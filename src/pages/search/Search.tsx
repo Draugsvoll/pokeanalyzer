@@ -1,11 +1,11 @@
 import { DatabaseSearch } from "../../components/databaseSearch/DatabaseSearch";
+import { useCallback } from "react";
 import { GradingOpportunitiesGrid } from "../../components/gradingOpportunitiesGrid/GradingOpportunitiesGrid";
 import { MarketMoversGrid } from "../../components/marketMoversGrid/MarketMoversGrid";
 import { MostSoldGrid } from "../../components/mostSoldGrid/MostSoldGrid";
 import { PriceGapGrid } from "../../components/priceGapGrid/PriceGapGrid";
 import {
-  dailyTcgNearMintGainers,
-  dailyTcgNearMintLosers,
+  tcgNearMintMovers,
   mostSoldEbayCards,
 } from "../../services/marketCategoriesApi";
 import type { ProductType } from "../../components/productTypeSwitch/ProductTypeSwitch";
@@ -16,11 +16,29 @@ export default function Search({
 }: {
   initialProductType?: ProductType;
 }) {
+  const loadLosers = useCallback(
+    (period: "1d" | "7d" | "30d", signal?: AbortSignal) =>
+      tcgNearMintMovers(
+        "losers",
+        Number.parseInt(period, 10) as 1 | 7 | 30,
+        signal,
+      ),
+    [],
+  );
+  const loadGainers = useCallback(
+    (period: "1d" | "7d" | "30d", signal?: AbortSignal) =>
+      tcgNearMintMovers(
+        "gainers",
+        Number.parseInt(period, 10) as 1 | 7 | 30,
+        signal,
+      ),
+    [],
+  );
   return (
     <div className="search-page">
       <DatabaseSearch initialProductType={initialProductType} />
-      <GradingOpportunitiesGrid minimized title="Grading Opportunities" />
-      <PriceGapGrid minimized title="Price Gaps - TCG and Cardmarket" />
+      <GradingOpportunitiesGrid minimized title="Grading opportunities" />
+      <PriceGapGrid minimized title="Price gap - TCG and Cardmarket" />
       <MostSoldGrid minimized title="TCG high volume this week" />
       <MostSoldGrid
         minimized
@@ -29,19 +47,19 @@ export default function Search({
       />
       <MarketMoversGrid
         minimized
-        changeLabel="Daily change in the TCGPlayer Near Mint price"
-        loadMovers={dailyTcgNearMintLosers}
+        changeLabel="Change in the TCGPlayer Near Mint price"
+        loadMoversByPeriod={loadLosers}
         showMarketLabel={false}
         subtitle=""
-        title="TCG Daily Losers"
+        title="TCG Losers"
       />
       <MarketMoversGrid
         minimized
-        changeLabel="Daily change in the TCGPlayer Near Mint price"
-        loadMovers={dailyTcgNearMintGainers}
+        changeLabel="Change in the TCGPlayer Near Mint price"
+        loadMoversByPeriod={loadGainers}
         showMarketLabel={false}
         subtitle=""
-        title="TCG Daily Gainers"
+        title="TCG Gainers"
       />
     </div>
   );

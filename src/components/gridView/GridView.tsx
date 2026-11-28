@@ -7,6 +7,7 @@ type GridViewProps = {
   children: React.ReactNode;
   defaultExpanded?: boolean;
   headerControls?: React.ReactNode;
+  toggleControls?: React.ReactNode;
   minimized?: boolean;
   revealOnScroll?: boolean;
   replayKey?: React.Key;
@@ -19,6 +20,7 @@ export function GridView({
   children,
   defaultExpanded = false,
   headerControls,
+  toggleControls,
   minimized = false,
   replayKey,
   revealOnScroll = true,
@@ -75,9 +77,9 @@ export function GridView({
       className={`grid-view${revealOnScroll ? " ui-scroll-reveal" : ""}`}
       ref={revealOnScroll ? revealRef : undefined}
     >
-      {(title || subtitle || headerControls) && (
+      {(title || subtitle || headerControls || toggleControls) && (
         <header
-          className={`grid-header${toggleable ? " grid-header--minimized" : ""}${headerControls ? " grid-header--with-controls" : ""}`}
+          className={`grid-header${toggleable ? " grid-header--minimized" : ""}${headerControls ? " grid-header--with-controls" : ""}${toggleControls ? " grid-header--toggle-controls" : ""}`}
         >
           {title && <h3>{title}</h3>}
           {subtitle && (
@@ -86,7 +88,32 @@ export function GridView({
           {headerControls && (
             <div className="grid-header__controls">{headerControls}</div>
           )}
-          {toggleable && (
+          {toggleControls ? (
+            <div className="grid-header__toggle-group">
+              {toggleControls}
+              {toggleable && (
+                <button
+                  aria-controls={contentId}
+                  aria-expanded={showAll}
+                  aria-label={toggleLabel}
+                  className="grid-header__toggle"
+                  onClick={() => setShowAll((current) => !current)}
+                  title={toggleLabel}
+                  type="button"
+                >
+                  <span className="grid-header__toggle-label">
+                    {showAll ? "Show less" : "Show more"}
+                  </span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="grid-header__chevron"
+                    size={18}
+                    strokeWidth={1.75}
+                  />
+                </button>
+              )}
+            </div>
+          ) : toggleable ? (
             <button
               aria-controls={contentId}
               aria-expanded={showAll}
@@ -106,7 +133,7 @@ export function GridView({
                 strokeWidth={1.75}
               />
             </button>
-          )}
+          ) : null}
         </header>
       )}
       <div

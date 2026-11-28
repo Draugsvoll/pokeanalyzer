@@ -34,6 +34,12 @@
     z-index: 1;
   }
 
+  @media (max-width: 71.875rem) {
+    &__search {
+      margin-bottom: 0.25rem;
+    }
+  }
+
   @media (max-width: 64rem) {
     &__title {
       font-size: var(--font-size-h1);

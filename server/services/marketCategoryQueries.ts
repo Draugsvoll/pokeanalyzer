@@ -263,6 +263,12 @@ function dateDaysBefore(date: string, days: number) {
   return parsed.toISOString().slice(0, 10);
 }
 
+function dateDaysAfter(date: string, days: number) {
+  const parsed = new Date(`${date}T00:00:00.000Z`);
+  parsed.setUTCDate(parsed.getUTCDate() + days);
+  return parsed.toISOString().slice(0, 10);
+}
+
 function optionalText(value: unknown) {
   return typeof value === "string" && value ? value : null;
 }
@@ -312,6 +318,21 @@ async function snapshotDateExists(
     args: [date],
   });
   return result.rows.length > 0;
+}
+
+async function nearbySnapshotDate(
+  database: Pick<Client, "execute">,
+  table: "poketrace_market_snapshots" | "poketrace_tcg_market_prices",
+  targetDate: string,
+) {
+  for (const candidate of [
+    targetDate,
+    dateDaysBefore(targetDate, 1),
+    dateDaysAfter(targetDate, 1),
+  ]) {
+    if (await snapshotDateExists(database, table, candidate)) return candidate;
+  }
+  return null;
 }
 
 type MarketSnapshotSourceColumn = "ebay" | "tcg";
@@ -552,15 +573,26 @@ export async function findPriceMovers(
       );
   } else {
     currentSnapshotDate = await latestDate(database, historyTable);
-    comparisonSnapshotDate = currentSnapshotDate
-      ? dateDaysBefore(currentSnapshotDate, parameters.periodDays)
-      : null;
+    if (currentSnapshotDate) {
+      const targetDate = dateDaysBefore(
+        currentSnapshotDate,
+        parameters.periodDays,
+      );
+      comparisonSnapshotDate =
+        parameters.periodDays === 7 || parameters.periodDays === 30
+          ? await nearbySnapshotDate(database, historyTable, targetDate)
+          : targetDate;
+    } else {
+      comparisonSnapshotDate = null;
+    }
   }
 
   if (
     !currentSnapshotDate ||
     !comparisonSnapshotDate ||
     (!parameters.useCachedOneDayComparison &&
+      parameters.periodDays !== 7 &&
+      parameters.periodDays !== 30 &&
       !(await snapshotDateExists(
         database,
         historyTable,

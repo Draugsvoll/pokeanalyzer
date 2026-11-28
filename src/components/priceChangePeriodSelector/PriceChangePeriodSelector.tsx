@@ -16,6 +16,7 @@ type PriceChangePeriodSelectorProps = {
   disabled?: boolean;
   onChange: (period: PriceChangePeriod) => void;
   value: PriceChangePeriod;
+  periods?: readonly PriceChangePeriod[];
 };
 
 export function PriceChangePeriodSelector({
@@ -24,6 +25,7 @@ export function PriceChangePeriodSelector({
   disabled = false,
   onChange,
   value,
+  periods = PRICE_CHANGE_PERIODS,
 }: PriceChangePeriodSelectorProps) {
   return (
     <RadioButtonGroup<PriceChangePeriod>
@@ -33,7 +35,7 @@ export function PriceChangePeriodSelector({
         .join(" ")}
       disabled={disabled}
       onChange={onChange}
-      options={OPTIONS}
+      options={OPTIONS.filter(({ value: period }) => periods.includes(period))}
       value={value}
     />
   );

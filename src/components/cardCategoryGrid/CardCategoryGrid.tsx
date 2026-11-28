@@ -23,6 +23,8 @@ type CardCategoryGridProps = {
   emptyMessage?: ReactNode;
   error?: ReactNode;
   footer?: ReactNode;
+  headerControls?: ReactNode;
+  toggleControls?: ReactNode;
   items: CardCategoryGridItem[];
   loading?: boolean;
   minimized?: boolean;
@@ -40,6 +42,8 @@ export function CardCategoryGrid({
   emptyMessage = "No cards are available in this category yet.",
   error,
   footer,
+  headerControls,
+  toggleControls,
   items,
   loading = false,
   minimized = false,
@@ -61,15 +65,20 @@ export function CardCategoryGrid({
       <GridView
         defaultExpanded={defaultExpanded}
         headerControls={
-          grading.available &&
-          qualifyingItems.length > 0 && (
-            <GradingOpportunityFilter
-              checked={grading.active}
-              count={qualifyingItems.length}
-              onChange={grading.setEnabled}
-            />
+          grading.available && qualifyingItems.length > 0 ? (
+            <>
+              {headerControls}
+              <GradingOpportunityFilter
+                checked={grading.active}
+                count={qualifyingItems.length}
+                onChange={grading.setEnabled}
+              />
+            </>
+          ) : (
+            headerControls
           )
         }
+        toggleControls={toggleControls}
         minimized={minimized}
         revealOnScroll={revealOnScroll}
         replayKey={replayKey ?? (grading.active ? "grading" : "all")}
