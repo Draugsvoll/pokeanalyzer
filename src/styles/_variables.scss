@@ -281,7 +281,7 @@
   --button-font-color: #08111d;
   --price-value-positive: color-mix(
     in srgb,
-    var(--font-color-success) 72%,
+    var(--font-color-success) 85%,
     var(--font-color-secondary)
   );
   --price-value-negative: var(--font-color-error);
@@ -342,7 +342,5 @@
     --search-grid-gap: var(--space-3);
   }
 }
-
-
 
 $price-value-letter-spacing: 0.04em;

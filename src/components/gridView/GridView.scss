@@ -25,13 +25,14 @@
 
 .grid-header__toggle-group .price-change-period-selector--grid {
   height: 2rem;
-  width: 7.5rem;
+  min-width: 7.5rem;
   margin-bottom: -0.65rem;
   padding: 0.2rem;
 
   .radio-button-group__option {
+    flex: 1 1 0;
     font-size: 0.62rem;
-    min-width: 1.9rem;
+    min-width: 2.25rem;
     padding: 0 0.28rem;
   }
 }

@@ -1,7 +1,7 @@
 .app-price-change {
   --font-size-price-change: var(--font-size-caption);
   align-items: baseline;
-  border-radius: var(--radius-sm);
+  transform: translateY(-0.1rem);
   box-sizing: border-box;
   display: inline-flex;
   flex: 0 0 auto;
@@ -9,11 +9,10 @@
   font-size: var(--font-size-price-change);
   font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-medium);
-  gap: 0.23rem;
+  gap: 0.35rem;
   justify-content: center;
   letter-spacing: var(--font-tracking-price-change);
   line-height: 1.4;
-  padding: 0;
   white-space: nowrap;
   margin-left: 0.05rem;
 
@@ -31,6 +30,42 @@
 
   &--unavailable {
     color: var(--font-color-faint);
+  }
+}
+
+.app-price-change__value {
+  align-items: baseline;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  gap: 0.23rem;
+  padding: 0.15rem 0.4rem;
+  --percent-color-strength: 9%;
+
+  &--up {
+    background: color-mix(
+      in srgb,
+      var(--price-value-positive) var(--percent-color-strength),
+      transparent
+    );
+    color: var(--price-value-positive);
+  }
+
+  &--down {
+    background: color-mix(
+      in srgb,
+      var(--price-value-negative) var(--percent-color-strength),
+      transparent
+    );
+    color: var(--price-value-negative);
+  }
+
+  &--flat {
+    background: color-mix(
+      in srgb,
+      var(--font-color-muted) var(--percent-color-strength),
+      transparent
+    );
+    color: var(--font-color-muted);
   }
 }
 
