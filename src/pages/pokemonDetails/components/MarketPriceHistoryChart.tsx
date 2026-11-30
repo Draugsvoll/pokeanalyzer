@@ -425,6 +425,11 @@ export function MarketPriceHistoryChart({
       area: monotoneAreaPath(positionedPoints, endX, plotBottom),
     };
   });
+  const volumeSeries = gradedHistory
+    ? plottedSeries.filter(({ source }) => source === "graded")
+    : plottedSeries;
+  const visiblePriceSeries =
+    showSalesMarkers && gradedHistory ? volumeSeries : plottedSeries;
   const dateTickCount = Math.min(
     chartHeight > HEIGHT ? 3 : 7,
     Math.round((lastTimestamp - firstTimestamp) / DAY_MS) + 1,
@@ -568,15 +573,16 @@ export function MarketPriceHistoryChart({
                 </linearGradient>
               ))}
             </defs>
-            {plottedSeries.map(({ source, area }) => (
-              <path
-                aria-hidden="true"
-                className={`poketrace-market__history-area poketrace-market__history-area--${source} ui-render-fade`}
-                d={area}
-                fill={`url(#market-history-area-${chartId}-${source})`}
-                key={`${source}:${period}:${area}`}
-              />
-            ))}
+            {!showSalesMarkers &&
+              plottedSeries.map(({ source, area }) => (
+                <path
+                  aria-hidden="true"
+                  className={`poketrace-market__history-area poketrace-market__history-area--${source} ui-render-fade`}
+                  d={area}
+                  fill={`url(#market-history-area-${chartId}-${source})`}
+                  key={`${source}:${period}:${area}`}
+                />
+              ))}
             {dateTicks.map((tick) => (
               <line
                 className="poketrace-market__history-grid-line poketrace-market__history-grid-line--vertical"
@@ -610,31 +616,21 @@ export function MarketPriceHistoryChart({
                 </g>
               );
             })}
-            {showSalesMarkers &&
-              plottedSeries.flatMap(({ source, points }) => {
-                return points.flatMap(({ point, value }) => {
-                  if (point.saleCount == null || point.saleCount <= 0)
-                    return [];
-                  const salesRatio = Math.min(1, point.saleCount / 15);
-                  const columnHeight = 8 + salesRatio * 48;
-                  const growsDown = source === "ebay" || source === "graded";
-                  const anchorY = y(value);
-                  return [
-                    <rect
-                      aria-hidden="true"
-                      className={`poketrace-market__history-sales-column poketrace-market__history-sales-column--${source}`}
-                      fill="var(--history-source-color)"
-                      opacity={0.35 + salesRatio * 0.5}
-                      x={x(point.date) - 2}
-                      y={growsDown ? anchorY : anchorY - columnHeight}
-                      width="4"
-                      height={columnHeight}
-                      rx="1.5"
-                      key={`${source}:${point.date}`}
-                    />,
-                  ];
-                });
-              })}
+            {showSalesMarkers && (
+              <rect
+                aria-hidden="true"
+                fill="#04010a32"
+                height={55}
+                pointerEvents="none"
+                stroke="var(--border-divider)"
+                strokeOpacity={0.75}
+                strokeWidth={0.5}
+                width={plotWidth}
+                x={leftPadding}
+                y={plotBottom - 55}
+                fillOpacity={0.7}
+              />
+            )}
             <line
               className="poketrace-market__history-latest-guide"
               x1={activeX}
@@ -642,7 +638,7 @@ export function MarketPriceHistoryChart({
               y1={PADDING.top}
               y2={PADDING.top + plotHeight}
             />
-            {plottedSeries.map(({ source, line }) => (
+            {visiblePriceSeries.map(({ source, line }) => (
               <path
                 className={`poketrace-market__history-line poketrace-market__history-line--${source} ui-render-fade`}
                 d={line}
@@ -650,7 +646,32 @@ export function MarketPriceHistoryChart({
                 key={`${source}:${period}:${line}`}
               />
             ))}
-            {plottedSeries.map(({ source, points }) => {
+            {showSalesMarkers &&
+              volumeSeries.flatMap(({ source, points }) =>
+                points.flatMap(({ point }) => {
+                  if (point.saleCount == null || point.saleCount <= 0)
+                    return [];
+                  const salesRatio = Math.min(1, point.saleCount / 15);
+                  const columnHeight = 3 + salesRatio * 52;
+                  const columnX =
+                    x(point.date) - 2 + (source === "ebay" ? 2 : 0);
+                  return [
+                    <rect
+                      aria-hidden="true"
+                      className={`poketrace-market__history-sales-column poketrace-market__history-sales-column--${source}`}
+                      fill="var(--history-source-color)"
+                      height={columnHeight}
+                      key={`${source}:${point.date}`}
+                      opacity={0.6}
+                      rx="1.5"
+                      width="4"
+                      x={columnX}
+                      y={plotBottom - columnHeight}
+                    />,
+                  ];
+                }),
+              )}
+            {visiblePriceSeries.map(({ source, points }) => {
               const onlyPoint = points.length === 1 ? points[0] : null;
               return onlyPoint ? (
                 <circle
@@ -663,24 +684,29 @@ export function MarketPriceHistoryChart({
                 />
               ) : null;
             })}
-            {activePoints.map(({ source, point }) =>
-              point ? (
-                <g key={source}>
-                  <circle
-                    className={`poketrace-market__history-point-halo poketrace-market__history-point-halo--${source}`}
-                    cx={activeX}
-                    cy={y(point.value)}
-                    r="6"
-                  />
-                  <circle
-                    className={`poketrace-market__history-point poketrace-market__history-point--${source}`}
-                    cx={activeX}
-                    cy={y(point.value)}
-                    r="2.5"
-                  />
-                </g>
-              ) : null,
-            )}
+            {activePoints
+              .filter(
+                ({ source }) =>
+                  !showSalesMarkers || !gradedHistory || source === "graded",
+              )
+              .map(({ source, point }) =>
+                point ? (
+                  <g key={source}>
+                    <circle
+                      className={`poketrace-market__history-point-halo poketrace-market__history-point-halo--${source}`}
+                      cx={activeX}
+                      cy={y(point.value)}
+                      r="6"
+                    />
+                    <circle
+                      className={`poketrace-market__history-point poketrace-market__history-point--${source}`}
+                      cx={activeX}
+                      cy={y(point.value)}
+                      r="2.5"
+                    />
+                  </g>
+                ) : null,
+              )}
             {hoverDateIndex !== null && !loading && (
               <foreignObject
                 className="poketrace-market__history-tooltip"
@@ -791,7 +817,7 @@ export function MarketPriceHistoryChart({
             </label>
             <div
               aria-label="Sales volume scale"
-              className="poketrace-market__sales-scale"
+              className={`poketrace-market__sales-scale${market === "EU" ? " poketrace-market__sales-scale--eu" : ""}`}
             >
               <span>Low</span>
               <i className="poketrace-market__sales-scale-column poketrace-market__sales-scale-column--low" />

@@ -768,6 +768,10 @@
     }
   }
 
+  &__sales-scale--eu &__sales-scale-column {
+    background: var(--history-cardmarket);
+  }
+
   &__history-title,
   &__history-controls {
     align-items: center;
