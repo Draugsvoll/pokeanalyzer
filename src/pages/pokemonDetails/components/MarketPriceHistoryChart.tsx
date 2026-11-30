@@ -199,6 +199,7 @@ export function MarketPriceHistoryChart({
   market?: PokeTraceMarket;
 }) {
   const [selectedPeriod, setSelectedPeriod] = useState<HistoryPeriod>("90");
+  const [showSalesMarkers, setShowSalesMarkers] = useState(false);
   const today = dateTimestamp(new Date().toISOString().slice(0, 10));
   const rawSources: ChartSource[] =
     market === "EU" ? ["cardmarket", "cardmarket_unsold"] : SOURCES;
@@ -609,6 +610,31 @@ export function MarketPriceHistoryChart({
                 </g>
               );
             })}
+            {showSalesMarkers &&
+              plottedSeries.flatMap(({ source, points }) => {
+                return points.flatMap(({ point, value }) => {
+                  if (point.saleCount == null || point.saleCount <= 0)
+                    return [];
+                  const salesRatio = Math.min(1, point.saleCount / 15);
+                  const columnHeight = 8 + salesRatio * 48;
+                  const growsDown = source === "ebay" || source === "graded";
+                  const anchorY = y(value);
+                  return [
+                    <rect
+                      aria-hidden="true"
+                      className={`poketrace-market__history-sales-column poketrace-market__history-sales-column--${source}`}
+                      fill="var(--history-source-color)"
+                      opacity={0.35 + salesRatio * 0.5}
+                      x={x(point.date) - 2}
+                      y={growsDown ? anchorY : anchorY - columnHeight}
+                      width="4"
+                      height={columnHeight}
+                      rx="1.5"
+                      key={`${source}:${point.date}`}
+                    />,
+                  ];
+                });
+              })}
             <line
               className="poketrace-market__history-latest-guide"
               x1={activeX}
@@ -741,7 +767,9 @@ export function MarketPriceHistoryChart({
                   key={source}
                 >
                   <i aria-hidden="true" />
-                  <span>{sourceLabel(source, gradedHistory?.label)}</span>
+                  <span className="poketrace-market__history-legend-label">
+                    {sourceLabel(source, gradedHistory?.label)}
+                  </span>
                   <span
                     className="poketrace-market__history-sales-count ui-render-fade ui-render-fade--counter"
                     key={countLabel}
@@ -751,6 +779,26 @@ export function MarketPriceHistoryChart({
                 </span>
               );
             })}
+          </div>
+          <div className="poketrace-market__history-sales-controls">
+            <label className="poketrace-market__history-sales-toggle">
+              <input
+                checked={showSalesMarkers}
+                onChange={(event) => setShowSalesMarkers(event.target.checked)}
+                type="checkbox"
+              />
+              <span>Show volume</span>
+            </label>
+            <div
+              aria-label="Sales volume scale"
+              className="poketrace-market__sales-scale"
+            >
+              <span>Low</span>
+              <i className="poketrace-market__sales-scale-column poketrace-market__sales-scale-column--low" />
+              <i className="poketrace-market__sales-scale-column poketrace-market__sales-scale-column--mid" />
+              <i className="poketrace-market__sales-scale-column poketrace-market__sales-scale-column--high" />
+              <span>High</span>
+            </div>
           </div>
           {(history.stale || gradedHistory?.stale) && <span>Cached</span>}
         </div>
