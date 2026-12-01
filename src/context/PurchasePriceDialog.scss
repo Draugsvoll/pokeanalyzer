@@ -131,10 +131,10 @@
   }
 
   &:disabled {
-    background: var(--bg);
-    color: var(--font-color-muted);
+    background: var(--surface2);
+    color: var(--font-color-secondary);
     cursor: not-allowed;
-    opacity: 0.45;
+    opacity: 1;
   }
 }
 

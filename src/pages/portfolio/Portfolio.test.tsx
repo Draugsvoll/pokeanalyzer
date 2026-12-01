@@ -487,7 +487,7 @@ describe("Portfolio", () => {
     renderPortfolio();
     fireEvent.click(
       await screen.findByRole("button", {
-        name: "Show portfolio performance",
+        name: /^Show portfolio performance/,
       }),
     );
 
@@ -524,7 +524,7 @@ describe("Portfolio", () => {
       renderPortfolio();
       fireEvent.click(
         await screen.findByRole("button", {
-          name: "Show portfolio performance",
+          name: /^Show portfolio performance/,
         }),
       );
 
@@ -556,7 +556,7 @@ describe("Portfolio", () => {
     renderPortfolio();
     fireEvent.click(
       await screen.findByRole("button", {
-        name: "Show portfolio performance",
+        name: /^Show portfolio performance/,
       }),
     );
 

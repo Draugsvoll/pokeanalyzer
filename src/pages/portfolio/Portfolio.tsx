@@ -406,6 +406,10 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
   );
   const performance = useMemo(() => getPortfolioPerformance(items), [items]);
   const changePeriodLong = formatPriceChangePeriodLong(changePeriod);
+  const pnlToggleAmount =
+    performance.currentPnlPercent == null
+      ? "—"
+      : `${performance.currentPnl > 0 ? "+" : ""}${formatPokeTraceMoney(performance.currentPnl)}`;
 
   if (loading) return <PortfolioLoading mode={mode} />;
 
@@ -413,8 +417,8 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
     <Button
       aria-label={
         performanceOpen
-          ? "Hide portfolio performance"
-          : "Show portfolio performance"
+          ? `Hide portfolio performance. Total P&L ${pnlToggleAmount}`
+          : `Show portfolio performance. Total P&L ${pnlToggleAmount}`
       }
       aria-expanded={performanceOpen}
       aria-controls="portfolio-performance-panels"
@@ -425,6 +429,18 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
       variant="micro"
     >
       <span>P&amp;L</span>
+      <span
+        className="portfolio__pnl-toggle-amount"
+        data-tone={
+          performance.currentPnlPercent == null || performance.currentPnl === 0
+            ? "neutral"
+            : performance.currentPnl > 0
+              ? "positive"
+              : "negative"
+        }
+      >
+        {pnlToggleAmount}
+      </span>
       <ChevronDown aria-hidden="true" />
     </Button>
   ) : undefined;
@@ -593,8 +609,8 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                   <h2>{panel.title}</h2>
                   <p className="portfolio__performance-description">
                     {panel.pnl
-                      ? "Compares your purchase prices with today's market prices"
-                      : "Market performance of your collection."}
+                      ? "Compares your purchase prices with today's market prices."
+                      : "Recent performance of your collection."}
                   </p>
                   <div className="portfolio__performance-periods">
                     {performance.periods.map((period) => {
@@ -664,13 +680,13 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                       </p>
                     )}
                   {panel.pnl && performance.missingPurchasePrices > 0 && (
-                    <p>
+                    <div className="portfolio__performance-warning">
                       <OverviewWarningMessage>
                         {performance.missingPurchasePrices === 1
                           ? "1 asset has no entered purchase price."
                           : `${integer.format(performance.missingPurchasePrices)} assets have no entered purchase price.`}
                       </OverviewWarningMessage>
-                    </p>
+                    </div>
                   )}
                 </article>
               ))}

@@ -98,3 +98,10 @@
   white-space: nowrap;
   line-height: inherit;
 }
+
+@media (max-width: 400px) {
+  .pokemon-card-view .app-price-change__period,
+  .sealed-product-view .app-price-change__period {
+    display: none;
+  }
+}

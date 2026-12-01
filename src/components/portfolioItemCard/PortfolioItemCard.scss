@@ -26,11 +26,14 @@
 
 .portfolio-item-card__edit-purchase-anchor {
   align-items: center;
-  display: grid;
-  inset: 0;
-  justify-items: center;
+  display: flex;
+  justify-content: center;
+  left: 0;
   pointer-events: none;
   position: absolute;
+  right: 0;
+  top: 59.5%;
+  transform: translateY(-50%);
   z-index: 11;
 }
 

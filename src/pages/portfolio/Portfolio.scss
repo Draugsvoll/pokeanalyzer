@@ -328,6 +328,10 @@
   }
 }
 
+.portfolio__summary .portfolio__metric--value .app-overview-value {
+  align-items: flex-end;
+}
+
 // Both saved lists use portrait media frames to align mixed singles/sealed rows.
 .portfolio .sealed-product-view__image-shell {
   aspect-ratio: 245 / 342;
@@ -335,16 +339,31 @@
 
 .portfolio__pnl-toggle {
   flex: 0 0 auto;
-  gap: 0.25rem;
-  margin-left: auto;
-  min-width: 0;
-  padding: 0.4rem 0.45rem;
+  gap: 0.35rem;
+  justify-content: space-between;
+  margin-left: 1.25rem;
+  margin-bottom: -0.25rem;
+  padding: 0.45rem;
   white-space: nowrap;
-  background: var(--surface4);
+  transform: translateY(-2px);
 
   svg {
     height: 0.7rem;
     width: 0.7rem;
+  }
+}
+
+.portfolio__pnl-toggle-amount {
+  font-variant-numeric: tabular-nums;
+
+  &[data-tone="positive"] {
+    color: var(--price-value-positive);
+  }
+  &[data-tone="negative"] {
+    color: var(--price-value-negative);
+  }
+  &[data-tone="neutral"] {
+    color: var(--font-color-secondary);
   }
 }
 
@@ -400,6 +419,7 @@
     font-size: var(--font-size-paragraph-sm);
     line-height: var(--font-leading-compact);
     margin-bottom: 0.5rem;
+    text-align: center;
   }
 }
 
@@ -407,6 +427,11 @@
   display: grid;
   gap: 0.65rem;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.portfolio__performance-warning {
+  margin-top: 0.75rem;
+  margin-bottom: -0.75rem;
 }
 
 .portfolio__performance-period {

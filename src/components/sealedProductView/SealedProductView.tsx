@@ -154,9 +154,12 @@ export function SealedProductView({
           )}
         </div>
         <div className="product-card__price-row">
-          <strong className="product-card__price-value">
+          <strong
+            aria-label={product.price === null ? "Price unavailable" : undefined}
+            className="product-card__price-value"
+          >
             {product.price === null
-              ? "Price unavailable"
+              ? "—"
               : formatPokeTraceMoney(product.price)}
           </strong>
           {!previewOnly && (

@@ -195,7 +195,7 @@
   grid-row: 1;
   justify-self: end;
   height: auto;
-  max-height: 4.75rem;
+  max-height: 5.25rem;
   max-width: 100%;
   object-fit: contain;
   object-position: right center;
@@ -274,7 +274,7 @@
 
 .app-overview-scope__selector.segmented-radio-group {
   --radio-track-radius: var(--border-radius-pill);
-
+  margin-left: -0.15rem;
   width: auto;
 }
 
