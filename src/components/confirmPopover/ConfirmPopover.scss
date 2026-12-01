@@ -32,12 +32,10 @@
 
   &__actions {
     display: flex;
-    gap: 0.4rem;
+    gap: 0.5rem;
   }
 
   .app-btn {
     border-radius: var(--border-radius-control);
   }
 }
-
-

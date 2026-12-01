@@ -10,6 +10,7 @@ import { ProductCard } from "../productCard/ProductCard";
 import { Badge } from "../ui/Badge";
 import { useAuth } from "../../context/authContextValue";
 import { usePortfolioCache } from "../../context/portfolioCacheContextValue";
+import { usePurchasePriceDialog } from "../../context/purchasePriceDialogContext";
 import { usePokemonPortfolio } from "../../hooks/pokemonPortfolio";
 import type { PokemonCard as PokemonCardType } from "../../types/pokemon";
 import type {
@@ -33,6 +34,7 @@ import "./PokemonCardView.scss";
 
 export type PokemonCardViewProps = {
   readOnly?: boolean;
+  previewOnly?: boolean;
   card: PokemonCardType;
   badge?: ReactNode;
   comparisonPeriod?: PriceChangePeriod;
@@ -71,6 +73,7 @@ function getVariantBadgeAccent(variant?: string) {
 
 export function PokemonCardView({
   readOnly = false,
+  previewOnly = false,
   card,
   comparisonPeriod,
   comparisonPriceSnapshot,
@@ -134,7 +137,19 @@ export function PokemonCardView({
     try {
       const success = cardIsSaved
         ? await removePokemonFromPortfolio(card.id, false)
-        : await savePokemonToPortfolio(card);
+        : await savePokemonToPortfolio(
+            card,
+            <PokemonCardView
+              badge={badge}
+              card={card}
+              comparisonPeriod={comparisonPeriod}
+              comparisonPriceSnapshot={comparisonPriceSnapshot}
+              marketDisplay={marketDisplay}
+              previewOnly
+              priceChangeLabel={priceChangeLabel}
+              readOnly
+            />,
+          );
 
       if (!success) return;
       onPortfolioChanged?.(!cardIsSaved);
@@ -149,20 +164,22 @@ export function PokemonCardView({
 
   return (
     <ProductCard
-      className="pokemon-card-view"
+      className={`pokemon-card-view${previewOnly ? " product-card--dialog-preview" : ""}`}
       overlay={badge}
       surfaceClassName="pokemon-card-view__card"
     >
-      <button
-        aria-label={`Open ${card.name}`}
-        className="pokemon-card__open"
-        data-result-open
-        onClick={handleCardClick}
-        title={[card.name, card.set?.name, variantName]
-          .filter(Boolean)
-          .join(" · ")}
-        type="button"
-      />
+      {!previewOnly && (
+        <button
+          aria-label={`Open ${card.name}`}
+          className="pokemon-card__open"
+          data-result-open
+          onClick={handleCardClick}
+          title={[card.name, card.set?.name, variantName]
+            .filter(Boolean)
+            .join(" · ")}
+          type="button"
+        />
+      )}
       {authUser && !readOnly && (
         <AssetSaveActions
           key={card.id}
@@ -273,7 +290,7 @@ export function PokemonCardView({
               </span>
             )}
           </span>
-          {showPriceChange && !marketDisplay?.trendPrice && (
+          {showPriceChange && !previewOnly && !marketDisplay?.trendPrice && (
             <PriceChange
               animate
               key={`${priceChangeTitle}:${displayedPriceChangePercent}`}
@@ -298,36 +315,52 @@ export function PokemonCardView({
 
 type PokemonCardPortfolioViewProps = PokemonCardViewProps & {
   card: PortfolioSingle;
-  quantityDialogOpen?: boolean;
-  onQuantityDialogOpenChange?: (open: boolean) => void;
-  onQuantityUpdated?: (cardId: string, quantity: number) => void;
   onRemoved?: (cardId: string) => void;
 };
 
 export function PokemonCardPortfolioView({
   card,
-  quantityDialogOpen,
-  onQuantityDialogOpenChange,
-  onQuantityUpdated,
   onRemoved,
   onPortfolioChanged,
   ...cardViewProps
 }: PokemonCardPortfolioViewProps) {
-  const { updatePokemonQuantity } = usePokemonPortfolio();
+  const { updatePokemonPurchasePrice } = usePokemonPortfolio();
   const { isItemUpdating } = usePortfolioCache();
+  const purchasePriceDialog = usePurchasePriceDialog();
+
+  async function editPurchasePrice() {
+    if (!purchasePriceDialog) return;
+
+    const result = await purchasePriceDialog.requestPurchasePrice({
+      title: "Edit purchase",
+      name: card.name,
+      image: card.image,
+      marketPrice:
+        cardViewProps.marketDisplay?.price ??
+        resolvePokeTraceCardPrice(card)?.price ??
+        null,
+      initialPurchasePrice: card.purchasePrice,
+      initialQuantity: card.quantity,
+      preview: (
+        <PokemonCardView {...cardViewProps} card={card} previewOnly readOnly />
+      ),
+      currency: "USD",
+    });
+    if (!result) return;
+
+    await updatePokemonPurchasePrice(
+      card.id,
+      result.purchasePrice,
+      result.quantity,
+    );
+  }
 
   return (
     <PortfolioItemCard
       busy={isItemUpdating("single", card.id)}
       itemName={card.name}
-      onQuantityDialogOpenChange={onQuantityDialogOpenChange}
+      onEditPurchasePrice={() => void editPurchasePrice()}
       quantity={card.quantity}
-      quantityDialogOpen={quantityDialogOpen}
-      updateQuantity={async (nextQuantity) => {
-        const updated = await updatePokemonQuantity(card.id, nextQuantity);
-        if (updated) onQuantityUpdated?.(card.id, nextQuantity);
-        return updated;
-      }}
     >
       <PokemonCardView
         card={card}

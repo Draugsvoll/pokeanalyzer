@@ -153,7 +153,9 @@ function populationGradeRows(population: PokeTracePsaPopulation) {
   >();
   for (const entry of population.grades) {
     const score = Number(entry.grade);
-    const bucket = Number.isFinite(score) ? String(Math.floor(score)) : entry.grade;
+    const bucket = Number.isFinite(score)
+      ? String(Math.floor(score))
+      : entry.grade;
     const current = merged.get(bucket);
     merged.set(bucket, {
       count: entry.count + (current?.count ?? 0),
@@ -393,9 +395,7 @@ function GradedEbayPrices({
   const showLoader = dataPending;
   const showEmptyState = !hasPrices && !dataPending && !dataRequestFailed;
   const showPrices = hasPrices && !dataPending;
-  const [gradedView, setGradedView] = useState<"prices" | "psa-pop">(
-    "prices",
-  );
+  const [gradedView, setGradedView] = useState<"prices" | "psa-pop">("prices");
   const showPop = Boolean(population) && hasMarketHistoryAccess;
   const viewingPop = showPop && gradedView === "psa-pop";
   const populationUpdatedAt = viewingPop
@@ -504,7 +504,9 @@ function GradedEbayPrices({
             {(population.authentic ?? 0) > 0 && (
               <div className="poketrace-market__graded-price">
                 <span>Authentic (no grade)</span>
-                <strong>{formatPopulationCount(population.authentic ?? 0)}</strong>
+                <strong>
+                  {formatPopulationCount(population.authentic ?? 0)}
+                </strong>
               </div>
             )}
           </div>
@@ -1019,7 +1021,8 @@ export function PokeTraceMarketPrices({
     cardId: string;
     data: CardPriceHistoryResponse | null;
   } | null>(null);
-  const priceHistory = historyState?.cardId === cardId ? historyState.data : null;
+  const priceHistory =
+    historyState?.cardId === cardId ? historyState.data : null;
 
   useEffect(() => {
     if (!cardId) return;

@@ -755,7 +755,7 @@ test("opens a set immediately on suggestion click and sorts the fetched cards lo
   const cardsMetric = within(overview).getByText("Cards").closest("article");
   expect(cardsMetric).toHaveClass("app-overview-metric--compact");
   expect(cardsMetric).toHaveTextContent("2 numbered");
-  expect(cardsMetric).toHaveTextContent("0 variants");
+  expect(cardsMetric).toHaveTextContent("0 all variants");
   const bestPerformerMetric = within(overview)
     .getByText("Best performer")
     .closest("article");
@@ -968,7 +968,7 @@ test("reports cards without price data", async () => {
   const overview = await screen.findByRole("region", {
     name: "Base Set market overview",
   });
-  expect(within(overview).getByText("1 card has no price data")).toBeVisible();
+  expect(within(overview).getByText("1 card has no price")).toBeVisible();
 });
 
 test("shows clean fallbacks when overview metrics are unavailable", async () => {

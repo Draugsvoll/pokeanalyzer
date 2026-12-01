@@ -125,9 +125,7 @@ export function TcgExplorerView({
       ) : panel === "offers" && !data.offersMatched ? (
         <p>No exact product match was returned by the offer search.</p>
       ) : !sorted.length ? (
-        <p>
-          No matching TCG {panel === "sales" ? "sales" : "listings"} found.
-        </p>
+        <p>No matching TCG {panel === "sales" ? "sales" : "listings"} found.</p>
       ) : null;
     return (
       <MarketplaceResultPanel

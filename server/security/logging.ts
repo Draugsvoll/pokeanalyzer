@@ -19,7 +19,10 @@ function safeText(value: unknown) {
       /\b(api[_-]?key|secret|token|password)\s*[:=]\s*[^\s,;]+/gi,
       "$1=[redacted]",
     )
-    .replace(/-----BEGIN [^-]+-----[\s\S]*?-----END [^-]+-----/g, "[redacted-key]")
+    .replace(
+      /-----BEGIN [^-]+-----[\s\S]*?-----END [^-]+-----/g,
+      "[redacted-key]",
+    )
     .slice(0, 300);
 }
 

@@ -5,6 +5,7 @@ import type {
 } from "../../types/portfolio";
 import {
   getPortfolioStats,
+  getPortfolioPerformance,
   getVisiblePortfolioItems,
   portfolioPriceChange,
   portfolioComparisonSnapshot,
@@ -44,6 +45,24 @@ function card(
 }
 
 describe("portfolio utilities", () => {
+  test("uses entered per-copy costs and current price fallback for P&L", () => {
+    const entered = card("1", "Entered", 120, 2, 110);
+    entered.purchasePrice = 80;
+    const legacy = card("2", "Legacy", 50, 1, 40);
+    const result = getPortfolioPerformance([entered, legacy]);
+
+    expect(result.currentPnl).toBe(80);
+    expect(result.currentPnlPercent).toBeCloseTo((80 / 210) * 100);
+    expect(result.missingPurchasePrices).toBe(1);
+    expect(result.periods.find(({ period }) => period === "7d")).toMatchObject({
+      amount: 30,
+      percent: (30 / 260) * 100,
+      pnlAmount: 50,
+      pnlPercent: (50 / 210) * 100,
+      missingAssets: 0,
+    });
+  });
+
   test("newly saved search results retain their cached comparison prices without inventing dates", () => {
     const saved = card("4", "Charizard", 100, 2);
     saved.pokeTrace.marketPriceSnapshots = { "7d": 80, "30d": 50 };

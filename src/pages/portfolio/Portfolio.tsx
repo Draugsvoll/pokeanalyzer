@@ -1,4 +1,5 @@
 import { OverviewScopeControl } from "../../components/overviewPanel/OverviewScopeControl";
+import { OverviewWarningMessage } from "../../components/overviewPanel/OverviewWarningMessage";
 import { useWatchlistCache } from "../../context/watchlistCacheContextValue";
 import { getHydratedWatchlist } from "../../services/watchlistApi";
 import {
@@ -9,7 +10,13 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { AlertTriangle, ArrowLeft, LogIn, Plus } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ChevronDown,
+  LogIn,
+  Plus,
+} from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { formatPokeTraceMoney } from "../../../shared/pokeTraceCurrency";
 import { formatPriceChangePeriodLong } from "../../../shared/priceChangePeriod";
@@ -53,6 +60,7 @@ import type {
 import { logClientError } from "../../utils/logClientError";
 import {
   getPortfolioStats,
+  getPortfolioPerformance,
   getVisiblePortfolioItems,
   portfolioItemNumber,
   portfolioQuantity,
@@ -257,12 +265,10 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
   const [productSearchOpen, setProductSearchOpen] = useState(false);
   const [searchProductType, setSearchProductType] =
     useState<ProductType>("singles");
-  const [quantityDialogItemKey, setQuantityDialogItemKey] = useState<
-    string | null
-  >(null);
   const productSearchTriggerRef = useRef<HTMLButtonElement>(null);
   const [changePeriod, setChangePeriod] =
     useState<PortfolioComparisonPeriod>("7d");
+  const [performanceOpen, setPerformanceOpen] = useState(false);
   const summaryRevealRef = useScrollReveal<HTMLElement>();
   const restoreSelectorFocusRef = useRef(false);
   const summaryRef = useCallback(
@@ -398,33 +404,59 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
     () => getPortfolioStats(items, changePeriod),
     [items, changePeriod],
   );
+  const performance = useMemo(() => getPortfolioPerformance(items), [items]);
   const changePeriodLong = formatPriceChangePeriodLong(changePeriod);
 
   if (loading) return <PortfolioLoading mode={mode} />;
 
-  const scopeControl = (
-    <OverviewScopeControl
-      ariaLabel="Saved list"
-      onChange={(nextMode) => {
-        if (nextMode === mode) return;
-        restoreSelectorFocusRef.current = true;
-        requestControllerRef.current?.abort();
-        setLoading(!loadedLists[nextMode]);
-        setError("");
-        setQuantityDialogItemKey(null);
-        setMode(nextMode);
-        setGradingEnabled(false);
-        setRarity("");
-      }}
-      options={LIST_OPTIONS}
-      value={mode}
-      missingPrices={
-        loading || error
-          ? 0
-          : items.filter((item) => portfolioPrice(item) == null).length
+  const pnlToggle = !isWatchlist ? (
+    <Button
+      aria-label={
+        performanceOpen
+          ? "Hide portfolio performance"
+          : "Show portfolio performance"
       }
-    />
-  );
+      aria-expanded={performanceOpen}
+      aria-controls="portfolio-performance-panels"
+      className="portfolio__pnl-toggle"
+      onClick={() => setPerformanceOpen((open) => !open)}
+      size="xsmall"
+      type="button"
+      variant="micro"
+    >
+      <span>P&amp;L</span>
+      <ChevronDown aria-hidden="true" />
+    </Button>
+  ) : undefined;
+
+  const renderScopeControl = () => {
+    const missingPriceCount =
+      loading || error
+        ? 0
+        : items.filter((item) => portfolioPrice(item) == null).length;
+
+    return (
+      <OverviewScopeControl
+        ariaLabel="Saved list"
+        missingPrices={missingPriceCount}
+        itemLabel="asset"
+        onChange={(nextMode) => {
+          if (nextMode === mode) return;
+          restoreSelectorFocusRef.current = true;
+          requestControllerRef.current?.abort();
+          setLoading(!loadedLists[nextMode]);
+          setError("");
+          setMode(nextMode);
+          setGradingEnabled(false);
+          setRarity("");
+        }}
+        options={LIST_OPTIONS}
+        value={mode}
+      />
+    );
+  };
+
+  const scopeControl = renderScopeControl();
 
   return (
     <div className="portfolio">
@@ -474,7 +506,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
         >
           <OverviewMetric
             className="portfolio__metric portfolio__metric--value"
-            detail={scopeControl}
+            detail={renderScopeControl()}
             label={`${listLabel} value`}
             primary
             value={
@@ -490,6 +522,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                     title={`${changePeriodLong} ${mode} value change`}
                   />
                 )}
+                {pnlToggle}
               </>
             }
             valueClassName="portfolio__collection-value"
@@ -535,6 +568,115 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
             unavailableLabel="No priced assets"
           />
         </OverviewPanel>
+      )}
+
+      {!isWatchlist && items.length > 0 && (
+        <div
+          aria-hidden={!performanceOpen}
+          className="portfolio__performance-expand"
+          data-open={performanceOpen}
+        >
+          <div className="portfolio__performance-expand-inner">
+            <section
+              id="portfolio-performance-panels"
+              className="portfolio__performance"
+              aria-label="Portfolio performance"
+            >
+              {[
+                { title: "Portfolio performance", pnl: false },
+                { title: "Profit & Loss", pnl: true },
+              ].map((panel) => (
+                <article
+                  className="portfolio__performance-panel"
+                  key={panel.title}
+                >
+                  <h2>{panel.title}</h2>
+                  <p className="portfolio__performance-description">
+                    {panel.pnl
+                      ? "Compares your purchase prices with today's market prices"
+                      : "Market performance of your collection."}
+                  </p>
+                  <div className="portfolio__performance-periods">
+                    {performance.periods.map((period) => {
+                      const isTotalPnl = panel.pnl && period.period === "1d";
+                      const amount = isTotalPnl
+                        ? performance.currentPnl
+                        : panel.pnl
+                          ? period.pnlAmount
+                          : period.amount;
+                      const changePercent = isTotalPnl
+                        ? performance.currentPnlPercent
+                        : panel.pnl
+                          ? period.pnlPercent
+                          : period.percent;
+
+                      return (
+                        <div
+                          className="portfolio__performance-period"
+                          key={period.period}
+                        >
+                          <span className="app-overview-label">
+                            {isTotalPnl
+                              ? "TOTAL"
+                              : `${period.period.slice(0, -1)} ${period.period === "1d" ? "DAY" : "DAYS"}`}
+                          </span>
+                          <strong
+                            data-tone={
+                              amount == null || amount === 0
+                                ? "neutral"
+                                : amount > 0
+                                  ? "positive"
+                                  : "negative"
+                            }
+                          >
+                            {amount == null
+                              ? "—"
+                              : `${amount > 0 ? "+" : ""}${formatPokeTraceMoney(amount)}`}
+                          </strong>
+                          {changePercent != null && (
+                            <PriceChange
+                              className="portfolio__performance-change"
+                              percent={changePercent}
+                              title={`${panel.title} ${isTotalPnl ? "total" : formatPriceChangePeriodLong(period.period)} change`}
+                            />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  {!panel.pnl &&
+                    performance.periods.some(
+                      (period) => period.missingAssets > 0,
+                    ) && (
+                      <p>
+                        {performance.periods
+                          .filter((period) => period.missingAssets > 0)
+                          .map((period) => {
+                            const count = period.missingAssets;
+                            const periodLabel = period.period.replace(
+                              "d",
+                              "-day",
+                            );
+
+                            return `${integer.format(count)} ${count === 1 ? "asset is" : "assets are"} missing ${periodLabel} price history.`;
+                          })
+                          .join(" ")}
+                      </p>
+                    )}
+                  {panel.pnl && performance.missingPurchasePrices > 0 && (
+                    <p>
+                      <OverviewWarningMessage>
+                        {performance.missingPurchasePrices === 1
+                          ? "1 asset has no entered purchase price."
+                          : `${integer.format(performance.missingPurchasePrices)} assets have no entered purchase price.`}
+                      </OverviewWarningMessage>
+                    </p>
+                  )}
+                </article>
+              ))}
+            </section>
+          </div>
+        </div>
       )}
 
       {!loading && error && (
@@ -724,18 +866,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                       />
                     );
                   }
-                  const commonProps = {
-                    comparisonPeriod: changePeriod,
-                    quantityDialogOpen: quantityDialogItemKey === itemKey,
-                    onQuantityDialogOpenChange: (open: boolean) =>
-                      setQuantityDialogItemKey((current) =>
-                        open ? itemKey : current === itemKey ? null : current,
-                      ),
-                    onRemoved: () =>
-                      setQuantityDialogItemKey((current) =>
-                        current === itemKey ? null : current,
-                      ),
-                  };
+                  const commonProps = { comparisonPeriod: changePeriod };
                   if (isWatchlist) {
                     return item.type === "single" ? (
                       <PokemonCardView

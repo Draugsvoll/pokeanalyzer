@@ -199,8 +199,7 @@ export function SetExplorerOverview({
             <>
               {overview.uniqueCards.toLocaleString("en-US")} numbered
               <br />
-              {overview.variantCards.toLocaleString("en-US")} variants &
-              treatment
+              {overview.variantCards.toLocaleString("en-US")} all variants
             </>
           }
           label={
@@ -213,7 +212,7 @@ export function SetExplorerOverview({
                   lowest priced variant.
                 </span>
                 <span></span>
-                <strong>Variants & Treatments</strong>
+                <strong>All variants</strong>
                 <span>
                   Includes every variant and treatment of all cards in the set.
                 </span>

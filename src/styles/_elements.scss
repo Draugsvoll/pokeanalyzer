@@ -132,7 +132,7 @@ b {
 .app-overview-value {
   color: var(--font-color-primary);
   font-family: var(--font-family-price);
-  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-size: clamp(1.4rem, 2.5vw, 1.65rem);
   font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--font-tracking-price);
@@ -205,6 +205,87 @@ textarea {
 input[type="checkbox"],
 input[type="radio"] {
   border-radius: var(--border-radius-sm);
+}
+
+.app-field-label {
+  align-items: center;
+  color: var(--font-color-muted);
+  display: flex;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  min-height: 1.25rem;
+}
+
+.app-number-input {
+  align-items: center;
+  background: var(--dropdown-trigger-bg);
+  border: var(--dropdown-border);
+  border-radius: var(--dropdown-trigger-radius);
+  display: flex;
+  height: var(--dropdown-trigger-height);
+  min-height: var(--dropdown-trigger-height);
+  min-width: 0;
+  padding: 0 0.82rem;
+  transition:
+    border-color var(--animation-duration-fast) var(--animation-ease-standard),
+    box-shadow var(--animation-duration-fast) var(--animation-ease-standard);
+  width: 100%;
+
+  > span {
+    align-items: center;
+    color: var(--font-color-muted);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+  }
+
+  input {
+    appearance: textfield;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: var(--font-color-primary);
+    flex: 1;
+    font-family: inherit;
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    height: auto;
+    line-height: 1.2;
+    margin: 0;
+    min-height: 0;
+    min-width: 0;
+    outline: none;
+    padding: 0 0 0 0.35rem;
+    text-align: left;
+    width: 100%;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+  }
+
+  input:focus,
+  input:focus-visible {
+    outline: none;
+  }
+
+  input::placeholder {
+    color: var(--font-color-placeholder);
+  }
+
+  &:hover {
+    border-color: var(--dropdown-border-hover);
+  }
+
+  &:focus-within {
+    border-color: var(--search-border-focus);
+    box-shadow: var(--search-ring-focus);
+  }
 }
 
 .app-checkbox {
@@ -1004,7 +1085,8 @@ input[type="radio"] {
 .card-grid {
   background: transparent;
   display: grid;
-  gap: var(--card-gap);
+  column-gap: var(--card-gap);
+  row-gap: var(--card-row-gap);
   /* Floor at 2 columns: never drop to 1 when the container is narrower than 2×min. */
   grid-template-columns: repeat(
     auto-fill,

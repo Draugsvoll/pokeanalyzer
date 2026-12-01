@@ -1,5 +1,6 @@
 import { DEMO_SOURCE_CARD_ID } from "../../../shared/demoCard";
 import { AssetSaveActions } from "../../components/assetSaveActions/AssetSaveActions";
+import { PokemonCardView } from "../../components/pokemonCardView/PokemonCardView";
 import {
   useCallback,
   useEffect,
@@ -286,8 +287,7 @@ function PokemonDetailsForCard() {
     (!!authUser &&
       !loadingSubscription &&
       (subscription?.planId === "basic" || subscription?.planId === "pro") &&
-      (subscription.status === "active" ||
-        subscription.status === "trialing"));
+      (subscription.status === "active" || subscription.status === "trialing"));
   const marketHistoryAccessPending =
     !isDemo && (authLoading || (!!authUser && loadingSubscription));
 
@@ -323,7 +323,10 @@ function PokemonDetailsForCard() {
     try {
       const success = cardWasSaved
         ? await removePokemonFromPortfolio(card.id, false)
-        : await savePokemonToPortfolio(card);
+        : await savePokemonToPortfolio(
+            card,
+            <PokemonCardView card={card} previewOnly readOnly />,
+          );
 
       if (!success) return;
     } finally {

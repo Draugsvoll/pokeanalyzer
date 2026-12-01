@@ -14,8 +14,5 @@ test("database scripts reject an accidental implicit local database", () => {
 });
 
 test("database scripts accept explicit remote configuration", () => {
-  assert.equal(
-    implicitLocalDatabaseError("libsql://database.example"),
-    null,
-  );
+  assert.equal(implicitLocalDatabaseError("libsql://database.example"), null);
 });

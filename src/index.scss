@@ -265,7 +265,10 @@ body {
 
 @media (max-width: 40rem) {
   .main-content {
-    padding-left: max(var(--safe-left), calc(var(--page-pad-x) - var(--space-2)));
+    padding-left: max(
+      var(--safe-left),
+      calc(var(--page-pad-x) - var(--space-2))
+    );
     padding-right: max(
       var(--safe-right),
       calc(var(--page-pad-x) - var(--space-2))

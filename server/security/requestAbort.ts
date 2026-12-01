@@ -33,6 +33,8 @@ export function getRequestAbortSignal(res: Response): AbortSignal {
 }
 
 export function isRequestAbort(error: unknown, signal: AbortSignal) {
-  return signal.aborted ||
-    (error instanceof DOMException && error.name === "AbortError");
+  return (
+    signal.aborted ||
+    (error instanceof DOMException && error.name === "AbortError")
+  );
 }

@@ -1,8 +1,9 @@
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import {
   SegmentedRadioGroup,
   type SegmentedRadioOption,
 } from "../ui/SegmentedRadioGroup";
+import { OverviewWarningMessage } from "./OverviewWarningMessage";
 import "./OverviewPanel.scss";
 
 export function OverviewScopeControl<T extends string>({
@@ -13,6 +14,7 @@ export function OverviewScopeControl<T extends string>({
   value,
   missingPrices = 0,
   itemLabel = "item",
+  action,
 }: {
   ariaLabel: string;
   disabled?: boolean;
@@ -21,6 +23,7 @@ export function OverviewScopeControl<T extends string>({
   value: T;
   missingPrices?: number;
   itemLabel?: string;
+  action?: ReactNode;
 }) {
   const name = useId();
   return (
@@ -35,10 +38,13 @@ export function OverviewScopeControl<T extends string>({
         size="small"
         value={value}
       />
+      {action}
       {missingPrices > 0 && (
-        <span>
-          {missingPrices.toLocaleString("en-US")} {itemLabel}
-          {missingPrices === 1 ? " has" : "s have"} no price data
+        <span className="app-overview-scope__warning">
+          <OverviewWarningMessage>
+            {missingPrices.toLocaleString("en-US")} {itemLabel}
+            {missingPrices === 1 ? " has" : "s have"} no price
+          </OverviewWarningMessage>
         </span>
       )}
     </div>

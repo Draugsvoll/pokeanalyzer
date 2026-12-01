@@ -68,9 +68,13 @@ function parsePsaEstimateResult(result: string): PsaEstimateData | null {
     .map((item) => asRecord(item))
     .filter((item): item is Record<string, unknown> => Boolean(item))
     .map((item, index) => ({
-      category: asString(item.category) || asString(item.name) || `Category ${index + 1}`,
+      category:
+        asString(item.category) ||
+        asString(item.name) ||
+        `Category ${index + 1}`,
       score: asNumber(item.score),
-      comment: asString(item.comment) || asString(item.text) || asString(item.notes),
+      comment:
+        asString(item.comment) || asString(item.text) || asString(item.notes),
     }))
     .filter((item) => item.category || item.comment || item.score !== null);
 
@@ -150,8 +154,7 @@ export default function PsaEstimateResultView({
   const conditionLabel = formatConditionLabel(data.conditionLabel);
   const hasOverall =
     data.grade !== null || Boolean(conditionLabel) || Boolean(data.summary);
-  const gradeTone =
-    data.grade === null ? "amber" : scoreTone(data.grade);
+  const gradeTone = data.grade === null ? "amber" : scoreTone(data.grade);
 
   const hasAnything =
     hasOverall ||
@@ -182,7 +185,9 @@ export default function PsaEstimateResultView({
                   </strong>
                 )}
                 {conditionLabel && (
-                  <span className="psa-estimate__condition">{conditionLabel}</span>
+                  <span className="psa-estimate__condition">
+                    {conditionLabel}
+                  </span>
                 )}
               </div>
             )}

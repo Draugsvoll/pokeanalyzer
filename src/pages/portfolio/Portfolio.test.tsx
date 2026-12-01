@@ -458,6 +458,120 @@ describe("Portfolio", () => {
     expect(screen.queryByRole("button", { name: "Export CSV" })).toBeNull();
   });
 
+  test("renders missing historical price messages with period-specific counts and grammar", async () => {
+    mocks.auth.user = { uid: "user-1" };
+    const snapshot = (marketPrice: number) => ({
+      marketPrice,
+      recordedAt: "2026-09-20T00:00:00.000Z",
+      sourceUpdatedAt: null,
+    });
+    const charizard = {
+      ...collectionCard(),
+      purchasePrice: 90,
+      priceSnapshots: { "7d": snapshot(80) },
+    };
+    const blastoise = {
+      ...searchCard(),
+      purchasePrice: 90,
+      priceSnapshots: { "30d": snapshot(70) },
+    };
+    mocks.getHydratedPortfolio.mockResolvedValue({
+      items: [charizard, blastoise],
+      entries: [
+        { id: charizard.id, type: "single", quantity: charizard.quantity },
+        { id: blastoise.id, type: "single", quantity: blastoise.quantity },
+      ],
+      missingItems: [],
+    });
+
+    renderPortfolio();
+    fireEvent.click(
+      await screen.findByRole("button", {
+        name: "Show portfolio performance",
+      }),
+    );
+
+    const performancePanel = screen
+      .getByRole("heading", { name: "Portfolio performance" })
+      .closest("article");
+    expect(
+      within(performancePanel!).getByText(
+        "2 assets are missing 1-day price history. 1 asset is missing 7-day price history. 1 asset is missing 30-day price history.",
+      ),
+    ).toBeVisible();
+  });
+
+  test.each([
+    [1, "1 asset has no entered purchase price."],
+    [2, "2 assets have no entered purchase price."],
+  ])(
+    "renders the purchase-price warning for %i missing asset(s)",
+    async (missingCount, expectedMessage) => {
+      mocks.auth.user = { uid: "user-1" };
+      const items = Array.from({ length: missingCount }, (_, index) =>
+        index === 0 ? collectionCard() : searchCard(),
+      );
+      mocks.getHydratedPortfolio.mockResolvedValue({
+        items,
+        entries: items.map(({ id, type, quantity }) => ({
+          id,
+          type,
+          quantity,
+        })),
+        missingItems: [],
+      });
+
+      renderPortfolio();
+      fireEvent.click(
+        await screen.findByRole("button", {
+          name: "Show portfolio performance",
+        }),
+      );
+
+      const pnlPanel = screen
+        .getByRole("heading", { name: "Profit & Loss" })
+        .closest("article");
+      expect(within(pnlPanel!).getByText(expectedMessage)).toBeVisible();
+    },
+  );
+
+  test("omits historical-price and purchase-price messages when all required data is present", async () => {
+    mocks.auth.user = { uid: "user-1" };
+    const card = collectionCard();
+    card.purchasePrice = 75;
+    card.priceSnapshots = {
+      "1d": {
+        marketPrice: 95,
+        recordedAt: "2026-09-26T00:00:00.000Z",
+        sourceUpdatedAt: null,
+      },
+      ...card.priceSnapshots,
+    };
+    mocks.getHydratedPortfolio.mockResolvedValue({
+      items: [card],
+      entries: [{ id: card.id, type: "single", quantity: card.quantity }],
+      missingItems: [],
+    });
+
+    renderPortfolio();
+    fireEvent.click(
+      await screen.findByRole("button", {
+        name: "Show portfolio performance",
+      }),
+    );
+
+    const performancePanel = screen
+      .getByRole("heading", { name: "Portfolio performance" })
+      .closest("article");
+    const pnlPanel = screen
+      .getByRole("heading", { name: "Profit & Loss" })
+      .closest("article");
+    expect(
+      within(performancePanel!).queryByText(/missing .* price history/),
+    ).toBeNull();
+    expect(within(pnlPanel!).queryByText(/entered purchase price/)).toBeNull();
+  });
+
   test.each([
     ["collection", "4/102", "Charizard 004/102"],
     ["watchlist", "4/102", "Charizard 004/102"],
@@ -929,7 +1043,7 @@ describe("Portfolio", () => {
     );
   });
 
-  test("only reports distinct items missing prices, regardless of collection quantity", async () => {
+  test("only reports distinct assets missing prices, regardless of collection quantity", async () => {
     mocks.auth.user = { uid: "user-1" };
     const card = collectionCard();
     card.quantity = 12;
@@ -940,8 +1054,8 @@ describe("Portfolio", () => {
       missingItems: [],
     });
     renderPortfolio();
-    expect(await screen.findByText("1 item has no price data")).toBeVisible();
-    expect(screen.queryByText(/12 items have no price data/)).toBeNull();
+    expect(await screen.findByText("1 asset has no price")).toBeVisible();
+    expect(screen.queryByText(/12 assets have no price/)).toBeNull();
   });
 
   test("updates the watchlist from search without refetching either list", async () => {

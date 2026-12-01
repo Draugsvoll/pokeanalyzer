@@ -134,7 +134,10 @@
     visibility: visible;
   }
 
-  .product-card .asset-save-actions--card > .asset-save-button + .asset-save-button,
+  .product-card
+    .asset-save-actions--card
+    > .asset-save-button
+    + .asset-save-button,
   .portfolio-item-card
     .asset-save-actions--card
     > .asset-save-button

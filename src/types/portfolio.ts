@@ -8,10 +8,12 @@ export type PortfolioReference = {
   id: string;
   type: PortfolioItemType;
   quantity: number;
+  purchasePrice?: number | null;
 };
 
 export type PortfolioSingle = PokemonCard & {
   quantity: number;
+  purchasePrice?: number | null;
   priceSnapshots?: Partial<
     Record<PortfolioComparisonPeriod, PortfolioPriceSnapshot>
   >;
@@ -20,6 +22,7 @@ export type PortfolioSingle = PokemonCard & {
 
 export type PortfolioSealedProduct = PokeTraceSealedCatalogProduct & {
   quantity: number;
+  purchasePrice?: number | null;
   type: "sealed";
 };
 

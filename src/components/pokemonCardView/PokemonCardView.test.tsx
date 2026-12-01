@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { useState, type ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, test, vi } from "vitest";
 import type { PokemonCard } from "../../types/pokemon";
@@ -75,9 +75,9 @@ describe("PokemonCardView default price change", () => {
   });
 
   test("shows the seven-day change for the default TCGPlayer Near Mint price", () => {
-    renderCard();
+    const { container } = renderCard();
 
-    expect(screen.getByText("10.0%")).toHaveAttribute(
+    expect(container.querySelector(".app-price-change")).toHaveAttribute(
       "title",
       "7-day TCGPlayer Near Mint change",
     );
@@ -186,7 +186,7 @@ describe("PokemonCardView default price change", () => {
   });
 
   test("renders the selected portfolio comparison period", () => {
-    renderCard({
+    const { container } = renderCard({
       comparisonPeriod: "30d",
       comparisonPriceSnapshot: {
         marketPrice: 90,
@@ -196,15 +196,15 @@ describe("PokemonCardView default price change", () => {
     });
 
     expect(screen.getByText("30d")).toHaveClass("app-price-change__period");
-    expect(screen.getByText("22.2%")).toHaveAttribute(
+    expect(container.querySelector(".app-price-change")).toHaveAttribute(
       "title",
       "30-day change since 29 Aug 2026",
     );
   });
 });
 
-describe("PokemonCardPortfolioView quantity dialog", () => {
-  test("coordinates dialogs and preserves input-appropriate cancellation", async () => {
+describe("PokemonCardPortfolioView purchase editing", () => {
+  test("offers purchase editing instead of quantity controls", () => {
     const cards: PortfolioSingle[] = [
       {
         ...card(),
@@ -222,81 +222,26 @@ describe("PokemonCardPortfolioView quantity dialog", () => {
       },
     ];
 
-    function QuantityGrid() {
-      const [openCardId, setOpenCardId] = useState<string | null>(null);
-
-      return (
-        <>
-          {cards.map((portfolioCard) => (
-            <PokemonCardPortfolioView
-              key={portfolioCard.id}
-              card={portfolioCard}
-              quantityDialogOpen={openCardId === portfolioCard.id}
-              onQuantityDialogOpenChange={(open) =>
-                setOpenCardId((current) =>
-                  open
-                    ? portfolioCard.id
-                    : current === portfolioCard.id
-                      ? null
-                      : current,
-                )
-              }
-            />
-          ))}
-        </>
-      );
-    }
-
     render(
       <MemoryRouter>
-        <QuantityGrid />
+        {cards.map((portfolioCard) => (
+          <PokemonCardPortfolioView
+            key={portfolioCard.id}
+            card={portfolioCard}
+          />
+        ))}
       </MemoryRouter>,
     );
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Increase Pikachu quantity" }),
-    );
-    expect(screen.getByRole("dialog")).toHaveTextContent("Quantity: 2");
-
-    fireEvent.click(
-      screen.getByRole("button", { name: "Increase Sylveon quantity" }),
-    );
-
-    expect(screen.getAllByRole("dialog")).toHaveLength(1);
-    expect(screen.getByRole("dialog")).toHaveTextContent("Quantity: 6");
-    expect(screen.queryByText("Quantity: 2")).not.toBeInTheDocument();
-
-    const sylveonIncrease = screen.getByRole("button", {
-      name: "Increase Sylveon quantity",
-    });
-    const sylveonCard = sylveonIncrease.closest(".portfolio-item-card");
-    fireEvent.click(
-      screen.getByRole("button", { name: "Cancel quantity change" }),
-      { detail: 1 },
-    );
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(sylveonCard).toHaveClass(
-      "portfolio-item-card--quantity-controls-dismissed",
-    );
-
-    fireEvent.pointerEnter(sylveonCard!);
-    expect(sylveonCard).not.toHaveClass(
-      "portfolio-item-card--quantity-controls-dismissed",
-    );
-
-    fireEvent.click(sylveonIncrease);
-    const keyboardCancel = screen.getByRole("button", {
-      name: "Cancel quantity change",
-    });
-    keyboardCancel.focus();
-    fireEvent.click(keyboardCancel, { detail: 0 });
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(sylveonCard).not.toHaveClass(
-      "portfolio-item-card--quantity-controls-dismissed",
-    );
-    await waitFor(() => expect(sylveonIncrease).toHaveFocus());
+    expect(
+      screen.getByRole("button", { name: "Edit purchase for Pikachu" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Edit purchase for Sylveon" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /increase .* quantity/i }),
+    ).not.toBeInTheDocument();
   });
 });
 
@@ -312,9 +257,9 @@ test("read-only cards hide save actions even for signed-in demo viewers", () => 
     );
     expect(screen.queryByTestId("save-actions")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Open Pikachu" })).toBeEnabled();
-    expect(screen.getByRole("button", { name: "Open Pikachu" })).toHaveAttribute(
-      "data-result-open",
-    );
+    expect(
+      screen.getByRole("button", { name: "Open Pikachu" }),
+    ).toHaveAttribute("data-result-open");
   } finally {
     auth.user = null;
   }

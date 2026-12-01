@@ -3,6 +3,7 @@
 En moderne markedsplass for kjøp og salg av Pokémon kort.
 
 ## Teknologi
+
 - React 19.2.7 + Vite 8.0.12
 - TypeScript
 - Lucide Icons
@@ -12,3 +13,4 @@ En moderne markedsplass for kjøp og salg av Pokémon kort.
 ```bash
 npm install
 npm run dev
+```

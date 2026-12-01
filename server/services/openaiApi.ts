@@ -27,7 +27,10 @@ export class OpenAiApiError extends Error {
 }
 
 function getOpenAiApiKey() {
-  const apiKey = process.env.OPENAI_API_KEY?.replace(/^(Bearer|Token)\s+/i, "").trim();
+  const apiKey = process.env.OPENAI_API_KEY?.replace(
+    /^(Bearer|Token)\s+/i,
+    "",
+  ).trim();
 
   if (!apiKey || apiKey === "your_openai_api_key_here") {
     throw new OpenAiApiError("OpenAI API key is not configured", 500);
@@ -71,7 +74,7 @@ export async function testOpenAiChat(text: string) {
     console.error(
       `OpenAI query request failed with status ${response.status}${
         data.error?.code ? ` and code ${data.error.code}` : ""
-      }`
+      }`,
     );
     throw new OpenAiApiError("OpenAI query request failed", response.status);
   }

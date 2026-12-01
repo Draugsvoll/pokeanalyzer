@@ -10,6 +10,7 @@ import { PortfolioProvider } from "./context/PortfolioCacheContext.tsx";
 import { NotificationProvider } from "./context/NotificationContext.tsx";
 import { MembershipSubscriptionProvider } from "./subscriptions";
 import { EbayCreditsProvider } from "./ebay/useEbayCredits";
+import { PurchasePriceDialogProvider } from "./context/PurchasePriceDialogProvider";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -19,9 +20,11 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <MembershipSubscriptionProvider>
             <EbayCreditsProvider>
               <PortfolioProvider>
-                <WatchlistProvider>
-                  <App />
-                </WatchlistProvider>
+                <PurchasePriceDialogProvider>
+                  <WatchlistProvider>
+                    <App />
+                  </WatchlistProvider>
+                </PurchasePriceDialogProvider>
               </PortfolioProvider>
             </EbayCreditsProvider>
           </MembershipSubscriptionProvider>

@@ -743,6 +743,7 @@ function FieldLink({ href, label }: { href: string; label: string }) {
 
 function moneyClass(value: string, percent = false) {
   return [
+    "app-number-input",
     "grading-calculator__money",
     percent ? "grading-calculator__money--percent" : "",
     !percent && value ? "grading-calculator__money--clearable" : "",

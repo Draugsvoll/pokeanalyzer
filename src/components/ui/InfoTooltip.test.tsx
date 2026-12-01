@@ -36,17 +36,16 @@ test("toggles on click and closes on an outside press", () => {
 });
 
 test("a click keeps the tooltip open after the pointer leaves", () => {
-  window.matchMedia = ((query: string) =>
-    ({
-      matches: query === "(hover: hover)",
-      media: query,
-      onchange: null,
-      addListener: () => {},
-      removeListener: () => {},
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      dispatchEvent: () => false,
-    })) as typeof window.matchMedia;
+  window.matchMedia = ((query: string) => ({
+    matches: query === "(hover: hover)",
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  })) as typeof window.matchMedia;
 
   render(<InfoTooltip label="Market hint">Score reasons</InfoTooltip>);
   const button = screen.getByRole("button", { name: "Market hint" });

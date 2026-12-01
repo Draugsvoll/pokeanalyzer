@@ -230,6 +230,11 @@ export function useAssetListCache<T extends WatchlistReference>(
             "quantity" in entry && typeof entry.quantity === "number"
               ? entry.quantity
               : 1,
+          ...("purchasePrice" in entry &&
+          (typeof entry.purchasePrice === "number" ||
+            entry.purchasePrice === null)
+            ? { purchasePrice: entry.purchasePrice }
+            : {}),
         });
       } else {
         missingItems.push(entry);

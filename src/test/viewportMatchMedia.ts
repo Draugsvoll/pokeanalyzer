@@ -11,10 +11,7 @@ function matchesQuery(query: string, viewport: Required<Viewport>) {
   return false;
 }
 
-export function viewportMatchMedia(
-  query: string,
-  viewport: Viewport = {},
-) {
+export function viewportMatchMedia(query: string, viewport: Viewport = {}) {
   return {
     matches: matchesQuery(query, {
       compact: viewport.compact ?? false,

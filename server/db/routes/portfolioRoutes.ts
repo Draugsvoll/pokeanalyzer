@@ -22,6 +22,7 @@ export type PortfolioAssetEntry = {
   id: string;
   type: PortfolioAssetType;
   quantity: number;
+  purchasePrice?: number | null;
 };
 
 const router = Router();
@@ -98,7 +99,17 @@ export function parseAssetEntry(
   const id = getAssetId(
     fields.id === undefined && type === "single" ? documentId : fields.id,
   );
-  return { id, type, quantity: getQuantity(fields.quantity) };
+  const purchasePrice = fields.purchasePrice;
+  return {
+    id,
+    type,
+    quantity: getQuantity(fields.quantity),
+    ...(typeof purchasePrice === "number" &&
+    Number.isFinite(purchasePrice) &&
+    purchasePrice >= 0
+      ? { purchasePrice }
+      : {}),
+  };
 }
 
 function portfolioCollection(uid: string) {
@@ -267,14 +278,27 @@ export async function getHydratedAssets(
   for (const entry of entries) {
     if (entry.type === "single") {
       const single = singlesById.get(entry.id);
-      if (single) items.push(single);
+      if (single)
+        items.push({
+          ...single,
+          ...(entry.purchasePrice != null && {
+            purchasePrice: entry.purchasePrice,
+          }),
+        });
       else missingItems.push(entry);
       continue;
     }
 
     const sealed = sealedById.get(entry.id);
     if (sealed) {
-      items.push({ ...sealed, quantity: entry.quantity, type: "sealed" });
+      items.push({
+        ...sealed,
+        quantity: entry.quantity,
+        type: "sealed",
+        ...(entry.purchasePrice != null && {
+          purchasePrice: entry.purchasePrice,
+        }),
+      });
     } else {
       missingItems.push(entry);
     }
@@ -339,6 +363,8 @@ export async function addPortfolioAsset(
   type: PortfolioAssetType,
   id: string,
   dependencies: Partial<PortfolioWriteDependencies> = {},
+  purchasePrice?: number,
+  quantity = 1,
 ) {
   await (dependencies.requireAsset ?? requireLocalAsset)(type, id);
   const assetDocument = (dependencies.assetDocument ?? portfolioAssetDocument)(
@@ -355,7 +381,12 @@ export async function addPortfolioAsset(
         entry: parseAssetEntry(assetDocument.id, existing.data()),
       };
     }
-    const entry = { id, type, quantity: 1 };
+    const entry = {
+      id,
+      type,
+      quantity,
+      ...(purchasePrice !== undefined ? { purchasePrice } : {}),
+    };
     transaction.create(assetDocument, entry);
     return { created: true, entry };
   });
@@ -379,8 +410,68 @@ export async function updatePortfolioAssetQuantity(
     if (!existing.exists) {
       throw new PortfolioHttpError("Portfolio asset not found", 404);
     }
-    transaction.update(assetDocument, { id, type, quantity });
-    return { id, type, quantity };
+    const entry = {
+      ...parseAssetEntry(assetDocument.id, existing.data()),
+      quantity,
+    };
+    transaction.update(assetDocument, entry);
+    return entry;
+  });
+}
+
+export async function updatePortfolioAssetPurchasePrice(
+  uid: string,
+  type: PortfolioAssetType,
+  id: string,
+  purchasePrice: number,
+  dependencies: Partial<PortfolioWriteDependencies> = {},
+) {
+  const assetDocument = (dependencies.assetDocument ?? portfolioAssetDocument)(
+    uid,
+    type,
+    id,
+  );
+  const runTransaction = dependencies.runTransaction ?? runPortfolioTransaction;
+  return runTransaction(async (transaction) => {
+    const existing = await transaction.get(assetDocument);
+    if (!existing.exists) {
+      throw new PortfolioHttpError("Portfolio asset not found", 404);
+    }
+    const entry = {
+      ...parseAssetEntry(assetDocument.id, existing.data()),
+      purchasePrice,
+    };
+    transaction.update(assetDocument, entry);
+    return entry;
+  });
+}
+
+export async function updatePortfolioAssetDetails(
+  uid: string,
+  type: PortfolioAssetType,
+  id: string,
+  purchasePrice: number,
+  quantity: number,
+  dependencies: Partial<PortfolioWriteDependencies> = {},
+) {
+  const assetDocument = (dependencies.assetDocument ?? portfolioAssetDocument)(
+    uid,
+    type,
+    id,
+  );
+  const runTransaction = dependencies.runTransaction ?? runPortfolioTransaction;
+  return runTransaction(async (transaction) => {
+    const existing = await transaction.get(assetDocument);
+    if (!existing.exists) {
+      throw new PortfolioHttpError("Portfolio asset not found", 404);
+    }
+    const entry = {
+      ...parseAssetEntry(assetDocument.id, existing.data()),
+      purchasePrice,
+      quantity,
+    };
+    transaction.update(assetDocument, entry);
+    return entry;
   });
 }
 
@@ -469,6 +560,8 @@ type PortfolioAssetHandlerDependencies = {
   authenticatedUid: (res: Response) => string;
   addAsset: typeof addPortfolioAsset;
   updateAssetQuantity: typeof updatePortfolioAssetQuantity;
+  updateAssetPurchasePrice: typeof updatePortfolioAssetPurchasePrice;
+  updateAssetDetails: typeof updatePortfolioAssetDetails;
   removeAsset: typeof removePortfolioAsset;
 };
 
@@ -479,6 +572,10 @@ export function createPortfolioAssetHandlers(
   const addAsset = dependencies.addAsset ?? addPortfolioAsset;
   const updateAssetQuantity =
     dependencies.updateAssetQuantity ?? updatePortfolioAssetQuantity;
+  const updateAssetPurchasePrice =
+    dependencies.updateAssetPurchasePrice ?? updatePortfolioAssetPurchasePrice;
+  const updateAssetDetails =
+    dependencies.updateAssetDetails ?? updatePortfolioAssetDetails;
   const removeAsset = dependencies.removeAsset ?? removePortfolioAsset;
 
   const add: RequestHandler = async (req, res) => {
@@ -486,7 +583,28 @@ export function createPortfolioAssetHandlers(
       const uid = authenticatedUid(res);
       const type = getAssetType(req.body?.type);
       const id = getAssetId(req.body?.id);
-      const result = await addAsset(uid, type, id);
+      const purchasePrice = req.body?.purchasePrice;
+      const quantity =
+        req.body?.quantity === undefined ? 1 : getQuantity(req.body.quantity);
+      if (
+        purchasePrice !== undefined &&
+        (typeof purchasePrice !== "number" ||
+          !Number.isFinite(purchasePrice) ||
+          purchasePrice < 0)
+      ) {
+        throw new PortfolioHttpError(
+          "purchasePrice must be a non-negative number",
+          400,
+        );
+      }
+      const result = await addAsset(
+        uid,
+        type,
+        id,
+        undefined,
+        purchasePrice,
+        quantity,
+      );
       res.status(result.created ? 201 : 200).json(result);
     } catch (error) {
       sendError(res, error, "Failed to add portfolio asset");
@@ -506,6 +624,64 @@ export function createPortfolioAssetHandlers(
     }
   };
 
+  const updatePurchasePrice: RequestHandler = async (req, res) => {
+    try {
+      const uid = authenticatedUid(res);
+      const type = getAssetType(req.params.type);
+      const id = getAssetId(req.params.id);
+      const purchasePrice = req.body?.purchasePrice;
+      if (
+        typeof purchasePrice !== "number" ||
+        !Number.isFinite(purchasePrice) ||
+        purchasePrice < 0
+      ) {
+        throw new PortfolioHttpError(
+          "purchasePrice must be a non-negative number",
+          400,
+        );
+      }
+      const entry = await updateAssetPurchasePrice(
+        uid,
+        type,
+        id,
+        purchasePrice,
+      );
+      res.json(entry);
+    } catch (error) {
+      sendError(res, error, "Failed to update portfolio asset purchase price");
+    }
+  };
+
+  const updateDetails: RequestHandler = async (req, res) => {
+    try {
+      const uid = authenticatedUid(res);
+      const type = getAssetType(req.params.type);
+      const id = getAssetId(req.params.id);
+      const purchasePrice = req.body?.purchasePrice;
+      if (
+        typeof purchasePrice !== "number" ||
+        !Number.isFinite(purchasePrice) ||
+        purchasePrice < 0
+      ) {
+        throw new PortfolioHttpError(
+          "purchasePrice must be a non-negative number",
+          400,
+        );
+      }
+      const quantity = getQuantity(req.body?.quantity);
+      const entry = await updateAssetDetails(
+        uid,
+        type,
+        id,
+        purchasePrice,
+        quantity,
+      );
+      res.json(entry);
+    } catch (error) {
+      sendError(res, error, "Failed to update portfolio asset details");
+    }
+  };
+
   const remove: RequestHandler = async (req, res) => {
     try {
       const uid = authenticatedUid(res);
@@ -518,7 +694,7 @@ export function createPortfolioAssetHandlers(
     }
   };
 
-  return { add, updateQuantity, remove };
+  return { add, updateQuantity, updatePurchasePrice, updateDetails, remove };
 }
 
 export function createDemoPortfolioHandler(
@@ -541,12 +717,56 @@ export function createDemoPortfolioHandler(
         quantity: 1,
       }));
       const portfolio = await loadAssets(entries);
+      const items =
+        list === "collection"
+          ? portfolio.items.map((item) => {
+              const purchasePrice = getDemoPurchasePrice(item);
+              return purchasePrice == null ? item : { ...item, purchasePrice };
+            })
+          : portfolio.items;
+      const purchasePricesById = new Map(
+        items.flatMap((item) =>
+          typeof item.id === "string" && typeof item.purchasePrice === "number"
+            ? [[item.id, item.purchasePrice] as const]
+            : [],
+        ),
+      );
+      const hydratedEntries = entries.map((entry) => {
+        const purchasePrice = purchasePricesById.get(entry.id);
+        return purchasePrice == null ? entry : { ...entry, purchasePrice };
+      });
       res.setHeader("Cache-Control", "public, max-age=300");
-      res.json({ entries, ...portfolio });
+      res.json({ ...portfolio, entries: hydratedEntries, items });
     } catch (error) {
       sendError(res, error, "Failed to load demo portfolio");
     }
   };
+}
+
+function getDemoPurchasePrice(item: Record<string, unknown>) {
+  const asRecord = (value: unknown): Record<string, unknown> | null =>
+    value && typeof value === "object" && !Array.isArray(value)
+      ? (value as Record<string, unknown>)
+      : null;
+  const validPrice = (value: unknown) =>
+    typeof value === "number" && Number.isFinite(value) && value > 0
+      ? value
+      : null;
+  const pokeTrace = asRecord(item.pokeTrace);
+  const prices = asRecord(pokeTrace?.prices);
+  const tcgplayer = asRecord(prices?.tcgplayer);
+  const nearMint = asRecord(tcgplayer?.NEAR_MINT);
+  const marketPrice = validPrice(nearMint?.avg);
+  if (marketPrice == null) return null;
+
+  let hash = 2166136261;
+  for (const character of String(item.id ?? "")) {
+    hash ^= character.charCodeAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  const randomFraction = (hash >>> 0) / 0xffffffff;
+  const purchasePriceMultiplier = 0.85 + randomFraction * 0.3;
+  return Number((marketPrice * purchasePriceMultiplier).toFixed(2));
 }
 
 router.get(
@@ -581,6 +801,16 @@ router.patch(
   "/assets/:type/:id/quantity",
   writeLimiter,
   portfolioAssetHandlers.updateQuantity,
+);
+router.patch(
+  "/assets/:type/:id/purchase-price",
+  writeLimiter,
+  portfolioAssetHandlers.updatePurchasePrice,
+);
+router.patch(
+  "/assets/:type/:id",
+  writeLimiter,
+  portfolioAssetHandlers.updateDetails,
 );
 router.delete("/assets/:type/:id", writeLimiter, portfolioAssetHandlers.remove);
 

@@ -18,6 +18,11 @@
     right: 0;
     top: 50%;
     transform: translateY(-50%);
+
+    > button > svg {
+      height: 0.85rem;
+      width: 0.85rem;
+    }
   }
 }
 
@@ -62,7 +67,7 @@
   color: var(--font-color-faint);
   display: flex;
   flex-wrap: wrap;
-  font-size: var(--font-size-caption);
+  font-size: var(--font-size-paragraph-sm);
   gap: 0.38rem;
   line-height: var(--font-leading-normal);
   margin: 0;

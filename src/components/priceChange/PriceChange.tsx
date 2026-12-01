@@ -74,7 +74,9 @@ export function PriceChange({
       className={`app-price-change app-price-change--${tone}${animate ? " ui-render-fade" : ""}${className ? ` ${className}` : ""}`}
       title={title}
     >
-      <span className={`app-price-change__value app-price-change__value--${tone}`}>
+      <span
+        className={`app-price-change__value app-price-change__value--${tone}`}
+      >
         <PriceChangeArrow tone={tone} />
         {formattedPercent}
       </span>

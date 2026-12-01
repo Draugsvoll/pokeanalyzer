@@ -75,11 +75,7 @@ function SummaryEntry({ description, label = "", title }: SummaryEntryProps) {
   );
 }
 
-function MarketHealthEyebrow({
-  explanation,
-}: {
-  explanation: string[];
-}) {
+function MarketHealthEyebrow({ explanation }: { explanation: string[] }) {
   return (
     <>
       Market health

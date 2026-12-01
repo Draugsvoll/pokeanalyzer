@@ -25,6 +25,81 @@ export type PortfolioFeaturedMetric = {
   value: number;
 };
 
+export type PortfolioPerformancePeriod = {
+  period: PortfolioComparisonPeriod;
+  amount: number | null;
+  percent: number | null;
+  pnlAmount: number | null;
+  pnlPercent: number | null;
+  missingAssets: number;
+};
+
+export function getPortfolioPerformance(items: PortfolioItem[]) {
+  const periods: PortfolioPerformancePeriod[] = (
+    ["1d", "7d", "30d"] as const
+  ).map((period) => {
+    let currentValue = 0;
+    let previousValue = 0;
+    let purchaseBasis = 0;
+    let pnlMarketValue = 0;
+    let included = 0;
+    let pnlIncluded = 0;
+    for (const item of items) {
+      const current = portfolioPrice(item);
+      const previous = portfolioComparisonPrice(item, period);
+      const quantity = portfolioQuantity(item);
+      if (current != null && previous != null && previous > 0) {
+        currentValue += current * quantity;
+        previousValue += previous * quantity;
+        included++;
+      }
+
+      const cost = item.purchasePrice ?? current;
+      if (previous != null && previous > 0 && cost != null && cost > 0) {
+        pnlMarketValue += previous * quantity;
+        purchaseBasis += cost * quantity;
+        pnlIncluded++;
+      }
+    }
+    const amount = included ? currentValue - previousValue : null;
+    const pnlAmount = pnlIncluded ? pnlMarketValue - purchaseBasis : null;
+    return {
+      period,
+      amount,
+      pnlAmount,
+      percent:
+        amount != null && previousValue > 0
+          ? (amount / previousValue) * 100
+          : null,
+      pnlPercent:
+        pnlAmount != null && purchaseBasis > 0
+          ? (pnlAmount / purchaseBasis) * 100
+          : null,
+      missingAssets: items.length - included,
+    };
+  });
+
+  let currentValue = 0;
+  let costBasis = 0;
+  let missingPurchasePrices = 0;
+  for (const item of items) {
+    if (item.purchasePrice == null) missingPurchasePrices += 1;
+    const current = portfolioPrice(item);
+    if (current == null) continue;
+    const quantity = portfolioQuantity(item);
+    currentValue += current * quantity;
+    costBasis += (item.purchasePrice ?? current) * quantity;
+  }
+
+  return {
+    periods,
+    currentPnl: currentValue - costBasis,
+    currentPnlPercent:
+      costBasis > 0 ? ((currentValue - costBasis) / costBasis) * 100 : null,
+    missingPurchasePrices,
+  };
+}
+
 export function portfolioQuantity(item: PortfolioItem) {
   return Number.isSafeInteger(item.quantity) && item.quantity > 0
     ? item.quantity

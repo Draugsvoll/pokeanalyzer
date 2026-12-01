@@ -18,7 +18,9 @@ function capitalizeSearchTerms(label: string) {
   return label
     .split(" · ")
     .map((term) =>
-      term.length === 0 ? term : `${term.charAt(0).toUpperCase()}${term.slice(1)}`,
+      term.length === 0
+        ? term
+        : `${term.charAt(0).toUpperCase()}${term.slice(1)}`,
     )
     .join(" · ");
 }

@@ -5,7 +5,9 @@ import { GradingCalculator } from "./GradingCalculator";
 test("numeric fields accept decimals and reject nonnumeric values", () => {
   render(<GradingCalculator />);
   expect(
-    screen.queryByRole("button", { name: "Clear tiered selling fee threshold" }),
+    screen.queryByRole("button", {
+      name: "Clear tiered selling fee threshold",
+    }),
   ).not.toBeInTheDocument();
   for (const input of screen.getAllByRole("spinbutton")) {
     fireEvent.change(input, { target: { value: "12.5" } });
@@ -168,7 +170,8 @@ test("keeps each grade's costs separate and updates the weighted outcome", () =>
   expect(gradeArticle("PSA 10")).toHaveTextContent(
     "13.25% on first $7,500, then 2.35%",
   );
-  const profitWithTieredFee = screen.getByLabelText("PSA 10 profit").textContent;
+  const profitWithTieredFee =
+    screen.getByLabelText("PSA 10 profit").textContent;
   expect(
     screen.queryByLabelText("Additional sales tax"),
   ).not.toBeInTheDocument();
@@ -265,9 +268,9 @@ function gradeArticle(name: string) {
   const heading = screen
     .getAllByRole("heading", { name })
     .find((node) =>
-      node.closest("article")?.classList.contains(
-        "grading-calculator__outcome-card",
-      ),
+      node
+        .closest("article")
+        ?.classList.contains("grading-calculator__outcome-card"),
     );
   const article = heading?.closest("article");
   if (!article) throw new Error(`Missing grade card ${name}`);

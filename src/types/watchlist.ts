@@ -4,9 +4,13 @@ import type {
   PortfolioSealedProduct,
 } from "./portfolio";
 
-export type WatchlistReference = Omit<PortfolioReference, "quantity">;
+export type WatchlistReference = Omit<
+  PortfolioReference,
+  "quantity" | "purchasePrice"
+>;
 export type WatchlistItem =
-  Omit<PortfolioSingle, "quantity"> | Omit<PortfolioSealedProduct, "quantity">;
+  | Omit<PortfolioSingle, "quantity" | "purchasePrice">
+  | Omit<PortfolioSealedProduct, "quantity" | "purchasePrice">;
 export type HydratedWatchlistResponse = {
   entries: WatchlistReference[];
   items: WatchlistItem[];

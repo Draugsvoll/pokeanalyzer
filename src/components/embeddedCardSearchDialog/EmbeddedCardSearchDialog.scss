@@ -66,8 +66,8 @@
     box-shadow: none;
     margin: 0;
     max-width: none;
-    padding: max(0.75rem, var(--safe-top)) max(1rem, var(--safe-right))
-      1.15rem max(1rem, var(--safe-left));
+    padding: max(0.75rem, var(--safe-top)) max(1rem, var(--safe-right)) 1.15rem
+      max(1rem, var(--safe-left));
   }
 
   .embedded-card-search__close {

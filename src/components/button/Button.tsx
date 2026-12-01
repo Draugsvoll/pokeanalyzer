@@ -1,10 +1,7 @@
 import React from "react";
 import "./Button.scss";
 
-type ButtonProps = Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  "className"
-> & {
+type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?:
     | "auth"
     | "danger"
@@ -30,18 +27,22 @@ type ButtonProps = Omit<
   grow?: boolean;
 };
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button({
-  variant = "default",
-  fill = "solid",
-  size = "medium",
-  fullWidth = false,
-  fitContent = false,
-  grow = false,
-  children,
-  type = "button",
-  onMouseDown,
-  ...rest
-}, ref) {
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  {
+    variant = "default",
+    fill = "solid",
+    size = "medium",
+    fullWidth = false,
+    fitContent = false,
+    grow = false,
+    className,
+    children,
+    type = "button",
+    onMouseDown,
+    ...rest
+  },
+  ref,
+) {
   const cls = [
     "app-btn",
     variant === "default" ? "app-btn-pill" : `app-btn--${variant}`,
@@ -54,6 +55,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     fullWidth && "app-btn--full-width",
     fitContent && "app-btn--fit-content",
     grow && "app-btn--grow",
+    className,
   ]
     .filter(Boolean)
     .join(" ");

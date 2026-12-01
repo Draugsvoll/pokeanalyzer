@@ -13,6 +13,7 @@ import { formatPokeTraceMoney } from "../../../shared/pokeTraceCurrency";
 import { useAuth } from "../../context/authContextValue";
 import { usePortfolioCache } from "../../context/portfolioCacheContextValue";
 import { useSealedPortfolio } from "../../hooks/sealedPortfolio";
+import { usePurchasePriceDialog } from "../../context/purchasePriceDialogContext";
 import type { PortfolioSealedProduct } from "../../types/portfolio";
 import { PriceChange } from "../priceChange/PriceChange";
 import { PortfolioItemCard } from "../portfolioItemCard/PortfolioItemCard";
@@ -40,11 +41,13 @@ export function SealedProductView({
   hoverOnlySaveAction,
   comparisonPeriod = "7d",
   onPortfolioChanged,
+  previewOnly = false,
   product,
 }: {
   hoverOnlySaveAction?: HoverOnlySaveAction;
   comparisonPeriod?: PriceChangePeriod;
   onPortfolioChanged?: (saved: boolean) => void;
+  previewOnly?: boolean;
   product: PokeTraceSealedCatalogProduct;
 }) {
   const navigate = useNavigate();
@@ -75,7 +78,14 @@ export function SealedProductView({
     try {
       const success = productIsSaved
         ? await removeSealedFromPortfolio(product.id, false)
-        : await saveSealedToPortfolio(product);
+        : await saveSealedToPortfolio(
+            product,
+            <SealedProductView
+              comparisonPeriod={comparisonPeriod}
+              previewOnly
+              product={product}
+            />,
+          );
       if (success) onPortfolioChanged?.(!productIsSaved);
     } finally {
       setUpdatingPortfolio(false);
@@ -85,21 +95,23 @@ export function SealedProductView({
   return (
     <ProductCard
       as="article"
-      className="sealed-product-view"
+      className={`sealed-product-view${previewOnly ? " product-card--dialog-preview" : ""}`}
       surfaceClassName="sealed-product-view__card"
     >
-      <button
-        aria-label={`Open ${product.name}`}
-        className="sealed-product-view__open"
-        data-result-open
-        onClick={() =>
-          navigate(`/sealed/${encodeURIComponent(product.id)}`, {
-            state: { product },
-          })
-        }
-        type="button"
-      />
-      {authUser && (
+      {!previewOnly && (
+        <button
+          aria-label={`Open ${product.name}`}
+          className="sealed-product-view__open"
+          data-result-open
+          onClick={() =>
+            navigate(`/sealed/${encodeURIComponent(product.id)}`, {
+              state: { product },
+            })
+          }
+          type="button"
+        />
+      )}
+      {authUser && !previewOnly && (
         <AssetSaveActions
           key={product.id}
           item={{ ...product, type: "sealed" }}
@@ -147,11 +159,13 @@ export function SealedProductView({
               ? "Price unavailable"
               : formatPokeTraceMoney(product.price)}
           </strong>
-          <PriceChange
-            percent={change}
-            period={comparisonPeriod}
-            title={`${formatPriceChangePeriodLong(comparisonPeriod)} TCGPlayer unopened price change`}
-          />
+          {!previewOnly && (
+            <PriceChange
+              percent={change}
+              period={comparisonPeriod}
+              title={`${formatPriceChangePeriodLong(comparisonPeriod)} TCGPlayer unopened price change`}
+            />
+          )}
         </div>
       </div>
     </ProductCard>
@@ -161,39 +175,56 @@ export function SealedProductView({
 type SealedProductPortfolioViewProps = {
   hoverOnlySaveAction?: HoverOnlySaveAction;
   comparisonPeriod: PriceChangePeriod;
-  onQuantityDialogOpenChange?: (open: boolean) => void;
-  onQuantityUpdated?: (productId: string, quantity: number) => void;
   onRemoved?: (productId: string) => void;
   product: PortfolioSealedProduct;
-  quantityDialogOpen?: boolean;
 };
 
 export function SealedProductPortfolioView({
   hoverOnlySaveAction,
   comparisonPeriod,
-  onQuantityDialogOpenChange,
-  onQuantityUpdated,
   onRemoved,
   product,
-  quantityDialogOpen,
 }: SealedProductPortfolioViewProps) {
-  const { updateSealedQuantity } = useSealedPortfolio();
+  const { updateSealedPurchasePrice } = useSealedPortfolio();
   const { isItemUpdating } = usePortfolioCache();
+  const purchasePriceDialog = usePurchasePriceDialog();
   const quantity = product.quantity;
+
+  async function editPurchasePrice() {
+    if (!purchasePriceDialog) return;
+
+    const result = await purchasePriceDialog.requestPurchasePrice({
+      title: "Edit purchase",
+      name: product.name,
+      image: product.image,
+      marketPrice: product.price,
+      initialPurchasePrice: product.purchasePrice,
+      initialQuantity: quantity,
+      preview: (
+        <SealedProductView
+          comparisonPeriod={comparisonPeriod}
+          previewOnly
+          product={product}
+        />
+      ),
+      currency: product.currency,
+    });
+    if (!result) return;
+
+    await updateSealedPurchasePrice(
+      product.id,
+      result.purchasePrice,
+      result.quantity,
+    );
+  }
 
   return (
     <PortfolioItemCard
       busy={isItemUpdating("sealed", product.id)}
       className="sealed-product-portfolio-view"
       itemName={product.name}
-      onQuantityDialogOpenChange={onQuantityDialogOpenChange}
+      onEditPurchasePrice={() => void editPurchasePrice()}
       quantity={quantity}
-      quantityDialogOpen={quantityDialogOpen}
-      updateQuantity={async (nextQuantity) => {
-        const updated = await updateSealedQuantity(product.id, nextQuantity);
-        if (updated) onQuantityUpdated?.(product.id, nextQuantity);
-        return updated;
-      }}
     >
       <SealedProductView
         hoverOnlySaveAction={hoverOnlySaveAction}

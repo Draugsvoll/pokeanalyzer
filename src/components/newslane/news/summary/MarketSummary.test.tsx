@@ -55,12 +55,12 @@ test("groups each summary section while keeping the lead hero full-width", () =>
   expect(
     screen.queryByRole("img", { name: /Market health score/i }),
   ).not.toBeInTheDocument();
-  expect(
-    container.querySelector(".market-summary__hero"),
-  ).toHaveStyle("--feature-accent: var(--custom-color-blue)");
-  expect(leadHero?.querySelector(".feature-analysis-hero__headline")).toHaveTextContent(
-    "The market remained balanced",
+  expect(container.querySelector(".market-summary__hero")).toHaveStyle(
+    "--feature-accent: var(--custom-color-blue)",
   );
+  expect(
+    leadHero?.querySelector(".feature-analysis-hero__headline"),
+  ).toHaveTextContent("The market remained balanced");
   expect(themesHeading.tagName).toBe("H3");
   expect(leadHero).toContainElement(
     screen.getByText("Older cards offset softness in recent releases."),

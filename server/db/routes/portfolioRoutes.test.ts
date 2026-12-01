@@ -354,16 +354,27 @@ test("portfolio asset persistence creates, updates, and removes sealed entries",
       "sealed",
       "sealed-product-1",
       dependencies,
+      25.5,
     ),
     {
       created: true,
-      entry: { id: "sealed-product-1", type: "sealed", quantity: 1 },
+      entry: {
+        id: "sealed-product-1",
+        type: "sealed",
+        quantity: 1,
+        purchasePrice: 25.5,
+      },
     },
   );
   assert.deepEqual(validatedAssets, ["sealed:sealed-product-1"]);
   assert.deepEqual(
     documents.get("users/user-123/portfolio/sealed:sealed-product-1"),
-    { id: "sealed-product-1", type: "sealed", quantity: 1 },
+    {
+      id: "sealed-product-1",
+      type: "sealed",
+      quantity: 1,
+      purchasePrice: 25.5,
+    },
   );
 
   assert.equal(
@@ -386,11 +397,21 @@ test("portfolio asset persistence creates, updates, and removes sealed entries",
       5,
       dependencies,
     ),
-    { id: "sealed-product-1", type: "sealed", quantity: 5 },
+    {
+      id: "sealed-product-1",
+      type: "sealed",
+      quantity: 5,
+      purchasePrice: 25.5,
+    },
   );
   assert.deepEqual(
     documents.get("users/user-123/portfolio/sealed:sealed-product-1"),
-    { id: "sealed-product-1", type: "sealed", quantity: 5 },
+    {
+      id: "sealed-product-1",
+      type: "sealed",
+      quantity: 5,
+      purchasePrice: 25.5,
+    },
   );
 
   await removePortfolioAsset(
@@ -421,9 +442,17 @@ test("portfolio asset POST, PATCH, and DELETE handlers expose mutation results",
   const calls: string[] = [];
   const handlers = createPortfolioAssetHandlers({
     authenticatedUid: () => "user-123",
-    addAsset: async (uid, type, id) => {
-      calls.push(`add:${uid}:${type}:${id}`);
-      return { created: true, entry: { id, type, quantity: 1 } };
+    addAsset: async (uid, type, id, _dependencies, purchasePrice) => {
+      calls.push(`add:${uid}:${type}:${id}:${purchasePrice}`);
+      return {
+        created: true,
+        entry: {
+          id,
+          type,
+          quantity: 1,
+          ...(purchasePrice !== undefined && { purchasePrice }),
+        },
+      };
     },
     updateAssetQuantity: async (uid, type, id, quantity) => {
       calls.push(`update:${uid}:${type}:${id}:${quantity}`);
@@ -448,13 +477,22 @@ test("portfolio asset POST, PATCH, and DELETE handlers expose mutation results",
     {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ type: "sealed", id: "sealed-product-1" }),
+      body: JSON.stringify({
+        type: "sealed",
+        id: "sealed-product-1",
+        purchasePrice: 22.5,
+      }),
     },
   );
   assert.equal(postResponse.status, 201);
   assert.deepEqual(await postResponse.json(), {
     created: true,
-    entry: { id: "sealed-product-1", type: "sealed", quantity: 1 },
+    entry: {
+      id: "sealed-product-1",
+      type: "sealed",
+      quantity: 1,
+      purchasePrice: 22.5,
+    },
   });
 
   const patchResponse = await requestFromTestServer(
@@ -480,7 +518,7 @@ test("portfolio asset POST, PATCH, and DELETE handlers expose mutation results",
   );
   assert.equal(deleteResponse.status, 204);
   assert.deepEqual(calls, [
-    "add:user-123:sealed:sealed-product-1",
+    "add:user-123:sealed:sealed-product-1:22.5",
     "update:user-123:sealed:sealed-product-1:5",
     "remove:user-123:sealed:sealed-product-1",
   ]);

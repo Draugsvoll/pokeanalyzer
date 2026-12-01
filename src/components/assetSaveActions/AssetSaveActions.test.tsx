@@ -197,14 +197,7 @@ for (const type of ["single", "sealed"] as const) {
     expect(result.current.cache.missingItems).toEqual([]);
   });
 
-  test(`${type} quantity controls and duplicate portfolio buttons share busy state`, async () => {
-    let finish!: (entry: unknown) => void;
-    mocks.updateQuantity.mockImplementationOnce(
-      () =>
-        new Promise((resolve) => {
-          finish = resolve;
-        }),
-    );
+  test(`${type} portfolio cards offer purchase editing instead of quantity controls`, async () => {
     const view =
       type === "single" ? (
         <PokemonCardPortfolioView card={single} />
@@ -222,35 +215,13 @@ for (const type of ["single", "sealed"] as const) {
         screen.getAllByRole("button", { name: "Add to portfolio" })[0],
       ).toBeEnabled(),
     );
-    const first = within(screen.getByRole("region", { name: "First card" }));
     const name = type === "single" ? single.name : sealed.name;
-    fireEvent.click(
-      first.getByRole("button", { name: `Increase ${name} quantity` }),
-    );
-    fireEvent.click(
-      first.getByRole("button", { name: "Apply quantity change" }),
-    );
     expect(
-      screen.getAllByRole("button", { name: "Updating portfolio" }),
+      screen.getAllByRole("button", { name: `Edit purchase for ${name}` }),
     ).toHaveLength(2);
-    for (const button of screen.getAllByRole("button", {
-      name: "Updating portfolio",
-    }))
-      expect(button).toBeDisabled();
-    for (const button of screen.getAllByRole("button", {
-      name: `Increase ${name} quantity`,
-    }))
-      expect(button).toBeDisabled();
     expect(
-      screen.getAllByRole("button", { name: "Add to watchlist" })[0],
-    ).toBeEnabled();
-    await act(async () => {
-      finish({ id: single.id, type, quantity: 3 });
-    });
-    for (const button of screen.getAllByRole("button", {
-      name: `Increase ${name} quantity`,
-    }))
-      expect(button).toBeEnabled();
+      screen.queryByRole("button", { name: /increase .* quantity/i }),
+    ).not.toBeInTheDocument();
   });
 }
 
@@ -349,7 +320,11 @@ for (const type of ["single", "sealed"] as const) {
     ).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(portfolioButton);
     expect(await screen.findByText("Added to portfolio")).toBeVisible();
-    expect(mocks.addPortfolio).toHaveBeenCalledWith(type, "item-1", "user-1");
+    expect(mocks.addPortfolio).toHaveBeenCalledWith(
+      ...(type === "single"
+        ? [type, "item-1", "user-1"]
+        : [type, "item-1", "user-1", 100, 1]),
+    );
     fireEvent.click(
       screen.getByRole("button", { name: "Remove from watchlist" }),
     );

@@ -10,36 +10,43 @@ test.each([
   ["market", MarketAnalysisView],
   ["collector", CollectorAnalysis],
   ["grading", WorthGradingView],
-] as const)("%s results do not render a separate loading message", (_, View) => {
-  const { container } = render(
-    <View grokRequest={{ loading: true, error: "", response: "" }} />,
-  );
-  expect(container).toBeEmptyDOMElement();
-});
+] as const)(
+  "%s results do not render a separate loading message",
+  (_, View) => {
+    const { container } = render(
+      <View grokRequest={{ loading: true, error: "", response: "" }} />,
+    );
+    expect(container).toBeEmptyDOMElement();
+  },
+);
 
 test.each([
   ["market", MarketAnalysisView],
   ["collector", CollectorAnalysis],
   ["grading", WorthGradingView],
-] as const)("contains invalid %s response errors in the header with its action", (_, View) => {
-  render(
-    <View
-      grokRequest={{ loading: false, error: "", response: "{}" }}
-      errorFallback={
-        <CardFeatureHeader
-          card={{ name: "Pikachu" }}
-          color="teal"
-          label="Analysis"
-          actionLabel="1 AI credit"
-          onAction={() => undefined}
-          errorMessage={FEATURE_ERROR_MESSAGE}
-        />
-      }
-    />,
-  );
-  const alert = screen.getByRole("alert");
-  expect(alert).toHaveTextContent(FEATURE_ERROR_MESSAGE);
-  expect(screen.getByRole("button", { name: "1 AI credit" }).closest("header"))
-    .toContainElement(alert);
-  expect(screen.getAllByText(FEATURE_ERROR_MESSAGE)).toHaveLength(1);
-});
+] as const)(
+  "contains invalid %s response errors in the header with its action",
+  (_, View) => {
+    render(
+      <View
+        grokRequest={{ loading: false, error: "", response: "{}" }}
+        errorFallback={
+          <CardFeatureHeader
+            card={{ name: "Pikachu" }}
+            color="teal"
+            label="Analysis"
+            actionLabel="1 AI credit"
+            onAction={() => undefined}
+            errorMessage={FEATURE_ERROR_MESSAGE}
+          />
+        }
+      />,
+    );
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent(FEATURE_ERROR_MESSAGE);
+    expect(
+      screen.getByRole("button", { name: "1 AI credit" }).closest("header"),
+    ).toContainElement(alert);
+    expect(screen.getAllByText(FEATURE_ERROR_MESSAGE)).toHaveLength(1);
+  },
+);

@@ -1005,79 +1005,10 @@
   }
 
   &__money {
-    align-items: center;
-    background: var(--dropdown-trigger-bg);
     position: relative;
-    border: var(--dropdown-border);
-    border-radius: var(--dropdown-trigger-radius);
-    display: flex;
-    flex-shrink: 0;
-    height: var(--dropdown-trigger-height);
-    min-height: var(--dropdown-trigger-height);
     justify-self: end;
     max-width: calc(5.5rem + 2.5rem);
-    min-width: 0;
     width: 100%;
-    padding: 0 0.82rem;
-    transition:
-      border-color var(--animation-duration-fast) var(--animation-ease-standard),
-      box-shadow var(--animation-duration-fast) var(--animation-ease-standard);
-
-    > span:not(.grading-calculator__stepper) {
-      align-items: center;
-      color: var(--font-color-muted);
-      display: inline-flex;
-      flex: none;
-      font-size: var(--font-size-body);
-      font-weight: var(--font-weight-semibold);
-      line-height: 1.2;
-    }
-
-    input {
-      appearance: textfield;
-      background: transparent;
-      border: 0;
-      box-shadow: none;
-      color: var(--font-color-primary);
-      flex: 1;
-      font-family: inherit;
-      font-size: var(--font-size-body);
-      font-weight: var(--font-weight-semibold);
-      font-variant-numeric: tabular-nums;
-      height: auto;
-      line-height: 1.2;
-      margin: 0;
-      min-height: 0;
-      min-width: 0;
-      outline: none;
-      padding: 0 0 0 0.35rem;
-      text-align: left;
-      width: 100%;
-
-      &::-webkit-inner-spin-button,
-      &::-webkit-outer-spin-button {
-        appearance: none;
-        margin: 0;
-      }
-    }
-
-    input:focus,
-    input:focus-visible {
-      outline: none;
-    }
-
-    input::placeholder {
-      color: var(--font-color-placeholder);
-    }
-
-    &:hover {
-      border-color: var(--dropdown-border-hover);
-    }
-
-    &:focus-within {
-      border-color: var(--search-border-focus);
-      box-shadow: var(--search-ring-focus);
-    }
 
     &--empty,
     &--empty:hover,

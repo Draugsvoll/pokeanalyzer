@@ -13,8 +13,7 @@ export type PokeTracePsaPopulation = {
 };
 
 export const POKE_TRACE_POPULATION_FRESH_MS = 7 * 24 * 60 * 60 * 1000;
-export const POKE_TRACE_POPULATION_MISSING_FRESH_MS =
-  30 * 24 * 60 * 60 * 1000;
+export const POKE_TRACE_POPULATION_MISSING_FRESH_MS = 30 * 24 * 60 * 60 * 1000;
 
 export function isPokeTracePopulationFresh(
   population: PokeTracePsaPopulation | null | undefined,

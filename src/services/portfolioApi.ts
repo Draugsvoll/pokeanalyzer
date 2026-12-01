@@ -59,10 +59,12 @@ export function addPortfolioItem(
   type: PortfolioItemType,
   id: string,
   expectedUid: string,
+  purchasePrice?: number,
+  quantity?: number,
 ) {
   return portfolioRequest<AddPortfolioItemResponse>("/assets", expectedUid, {
     method: "POST",
-    body: JSON.stringify({ id, type }),
+    body: JSON.stringify({ id, type, purchasePrice, quantity }),
   });
 }
 
@@ -94,8 +96,52 @@ export function updatePortfolioItemQuantity(
   );
 }
 
-export function addPortfolioCard(cardId: string, expectedUid: string) {
-  return addPortfolioItem("single", cardId, expectedUid);
+export function updatePortfolioItemPurchasePrice(
+  type: PortfolioItemType,
+  id: string,
+  purchasePrice: number,
+  expectedUid: string,
+) {
+  return portfolioRequest<PortfolioReference>(
+    `/assets/${type}/${encodeURIComponent(id)}/purchase-price`,
+    expectedUid,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ purchasePrice }),
+    },
+  );
+}
+
+export function updatePortfolioItemDetails(
+  type: PortfolioItemType,
+  id: string,
+  purchasePrice: number,
+  quantity: number,
+  expectedUid: string,
+) {
+  return portfolioRequest<PortfolioReference>(
+    `/assets/${type}/${encodeURIComponent(id)}`,
+    expectedUid,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ purchasePrice, quantity }),
+    },
+  );
+}
+
+export function addPortfolioCard(
+  cardId: string,
+  expectedUid: string,
+  purchasePrice?: number,
+  quantity?: number,
+) {
+  return addPortfolioItem(
+    "single",
+    cardId,
+    expectedUid,
+    purchasePrice,
+    quantity,
+  );
 }
 
 export function removePortfolioCard(cardId: string, expectedUid: string) {
@@ -108,4 +154,32 @@ export function updatePortfolioCardQuantity(
   expectedUid: string,
 ) {
   return updatePortfolioItemQuantity("single", cardId, quantity, expectedUid);
+}
+
+export function updatePortfolioCardPurchasePrice(
+  cardId: string,
+  purchasePrice: number,
+  expectedUid: string,
+) {
+  return updatePortfolioItemPurchasePrice(
+    "single",
+    cardId,
+    purchasePrice,
+    expectedUid,
+  );
+}
+
+export function updatePortfolioCardDetails(
+  cardId: string,
+  purchasePrice: number,
+  quantity: number,
+  expectedUid: string,
+) {
+  return updatePortfolioItemDetails(
+    "single",
+    cardId,
+    purchasePrice,
+    quantity,
+    expectedUid,
+  );
 }

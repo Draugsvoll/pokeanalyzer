@@ -302,7 +302,9 @@ test("stores each available supported condition by source", async () => {
   database.close();
 });
 
-async function readCardJson(database: Awaited<ReturnType<typeof createDatabase>>) {
+async function readCardJson(
+  database: Awaited<ReturnType<typeof createDatabase>>,
+) {
   return JSON.parse(
     String(
       (

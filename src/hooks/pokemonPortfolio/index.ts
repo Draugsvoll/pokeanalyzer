@@ -3,24 +3,59 @@ import { useAuth } from "../../context/authContextValue";
 import { usePortfolioCache } from "../../context/portfolioCacheContextValue";
 import type { PokemonCard } from "../../types/pokemon";
 import { logClientError } from "../../utils/logClientError";
+import { usePurchasePriceDialog } from "../../context/purchasePriceDialogContext";
+import { resolvePokeTraceCardPrice } from "../../utils/pokeTracePricing";
+import type { ReactNode } from "react";
 import {
   addPortfolioCard,
   removePortfolioCard,
   updatePortfolioCardQuantity,
+  updatePortfolioCardDetails,
 } from "../../services/portfolioApi";
 
 export function usePokemonPortfolio() {
   const { user: authUser } = useAuth();
   const { showNotification } = useNotification();
-  const { upsertPortfolioReference, removePortfolioReference, runMutation } =
-    usePortfolioCache();
+  const {
+    upsertPortfolioReference,
+    removePortfolioReference,
+    runMutation,
+    isItemSaved,
+  } = usePortfolioCache();
+  const purchasePriceDialog = usePurchasePriceDialog();
 
-  const savePokemonToPortfolio = async (card: PokemonCard) => {
+  const savePokemonToPortfolio = async (
+    card: PokemonCard,
+    preview?: ReactNode,
+  ) => {
     if (!authUser) return false;
+
+    const marketPrice = resolvePokeTraceCardPrice(card)?.price;
+    let purchasePrice: number | undefined;
+    let quantity = 1;
+    if (!isItemSaved("single", card.id)) {
+      const enteredPrice = purchasePriceDialog
+        ? await purchasePriceDialog.requestPurchasePrice({
+            name: card.name,
+            image: card.image,
+            marketPrice: marketPrice ?? null,
+            preview,
+            currency: "USD",
+          })
+        : { purchasePrice: marketPrice ?? 0, quantity: 1 };
+      if (enteredPrice == null) return false;
+      purchasePrice = enteredPrice.purchasePrice;
+      quantity = enteredPrice.quantity;
+    }
 
     return runMutation("single", card.id, async () => {
       try {
-        const response = await addPortfolioCard(card.id, authUser.uid);
+        const response = await addPortfolioCard(
+          card.id,
+          authUser.uid,
+          purchasePrice,
+          quantity,
+        );
         if (
           !upsertPortfolioReference(response.entry, {
             ...card,
@@ -98,9 +133,46 @@ export function usePokemonPortfolio() {
     });
   };
 
+  const updatePokemonPurchasePrice = async (
+    cardId: string,
+    purchasePrice: number,
+    quantity: number,
+  ) => {
+    if (
+      !authUser ||
+      !Number.isFinite(purchasePrice) ||
+      purchasePrice < 0 ||
+      !Number.isInteger(quantity) ||
+      quantity < 1
+    )
+      return false;
+
+    return runMutation("single", cardId, async () => {
+      try {
+        const entry = await updatePortfolioCardDetails(
+          cardId,
+          purchasePrice,
+          quantity,
+          authUser.uid,
+        );
+        if (!upsertPortfolioReference(entry)) return false;
+        showNotification("Portfolio updated");
+        return true;
+      } catch (error) {
+        logClientError("Failed to update card", error);
+        showNotification(
+          "We couldn’t update this card. Please try again.",
+          "error",
+        );
+        return false;
+      }
+    });
+  };
+
   return {
     savePokemonToPortfolio,
     removePokemonFromPortfolio,
     updatePokemonQuantity,
+    updatePokemonPurchasePrice,
   };
 }

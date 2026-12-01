@@ -1,9 +1,5 @@
-import { useRef, useState, type ReactNode } from "react";
-import { Check, ChevronDown, ChevronUp, X } from "lucide-react";
-import {
-  ConfirmPopover,
-  type ConfirmPopoverCancelReason,
-} from "../confirmPopover/ConfirmPopover";
+import type { ReactNode } from "react";
+import { Pencil } from "lucide-react";
 import { Badge } from "../ui/Badge";
 import "./PortfolioItemCard.scss";
 
@@ -12,10 +8,8 @@ type PortfolioItemCardProps = {
   children: ReactNode;
   className?: string;
   itemName: string;
-  onQuantityDialogOpenChange?: (open: boolean) => void;
+  onEditPurchasePrice?: () => void;
   quantity: number;
-  quantityDialogOpen?: boolean;
-  updateQuantity: (quantity: number) => Promise<boolean>;
 };
 
 export function PortfolioItemCard({
@@ -23,82 +17,12 @@ export function PortfolioItemCard({
   children,
   className,
   itemName,
-  onQuantityDialogOpenChange,
+  onEditPurchasePrice,
   quantity,
-  quantityDialogOpen,
-  updateQuantity,
 }: PortfolioItemCardProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const quantityTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const [pendingQuantity, setPendingQuantity] = useState<number | null>(null);
-  const [quantityControlsDismissed, setQuantityControlsDismissed] =
-    useState(false);
-  const [updatingQuantity, setUpdatingQuantity] = useState(false);
-  const controlsBusy = busy || updatingQuantity;
-  const quantityDialogVisible =
-    pendingQuantity != null && quantityDialogOpen !== false;
-
-  function requestQuantityChange(amount: number, trigger: HTMLButtonElement) {
-    if (controlsBusy) return;
-
-    const currentQuantity = quantityDialogVisible ? pendingQuantity : quantity;
-    const nextQuantity = currentQuantity + amount;
-    if (nextQuantity < 1) return;
-
-    quantityTriggerRef.current = trigger;
-    setQuantityControlsDismissed(false);
-    setPendingQuantity(nextQuantity);
-    onQuantityDialogOpenChange?.(true);
-  }
-
-  function cancelQuantityChange(reason: ConfirmPopoverCancelReason) {
-    const cancelledWithKeyboard = reason === "keyboard";
-    const activeElement = document.activeElement;
-    if (
-      !cancelledWithKeyboard &&
-      activeElement instanceof HTMLElement &&
-      cardRef.current?.contains(activeElement)
-    ) {
-      activeElement.blur();
-    }
-
-    setQuantityControlsDismissed(!cancelledWithKeyboard);
-    setPendingQuantity(null);
-    onQuantityDialogOpenChange?.(false);
-
-    if (cancelledWithKeyboard) {
-      requestAnimationFrame(() =>
-        quantityTriggerRef.current?.focus({ preventScroll: true }),
-      );
-    }
-  }
-
-  async function confirmQuantityChange() {
-    if (!quantityDialogVisible || controlsBusy) return;
-
-    setUpdatingQuantity(true);
-    try {
-      if (!(await updateQuantity(pendingQuantity))) return;
-      setPendingQuantity(null);
-      onQuantityDialogOpenChange?.(false);
-    } finally {
-      setUpdatingQuantity(false);
-    }
-  }
-
   return (
     <div
-      className={[
-        "portfolio-item-card",
-        className,
-        quantityDialogVisible && "portfolio-item-card--confirming",
-        quantityControlsDismissed &&
-          "portfolio-item-card--quantity-controls-dismissed",
-      ]
-        .filter(Boolean)
-        .join(" ")}
-      onPointerEnter={() => setQuantityControlsDismissed(false)}
-      ref={cardRef}
+      className={["portfolio-item-card", className].filter(Boolean).join(" ")}
     >
       {quantity > 1 && (
         <div className="portfolio-item-card__quantity-anchor">
@@ -114,61 +38,24 @@ export function PortfolioItemCard({
 
       {children}
 
-      <div
-        className="portfolio-item-card__actions ui-fade"
-        onClick={(event) => event.stopPropagation()}
-        onKeyDown={(event) => event.stopPropagation()}
-      >
-        <button
-          aria-label={`Increase ${itemName} quantity`}
-          className="portfolio-item-card__quantity-button"
-          disabled={controlsBusy}
-          onClick={(event) => requestQuantityChange(1, event.currentTarget)}
-          onPointerDown={(event) => event.stopPropagation()}
-          type="button"
-        >
-          <ChevronUp aria-hidden="true" />
-        </button>
-
-        <div className="portfolio-item-card__quantity-display">
-          <output
-            aria-label={`${itemName} quantity`}
-            className="portfolio-item-card__quantity"
+      {onEditPurchasePrice && (
+        <div className="portfolio-item-card__edit-purchase-anchor">
+          <button
+            aria-label={`Edit purchase for ${itemName}`}
+            className="portfolio-item-card__edit-purchase-trigger"
+            disabled={busy}
+            onClick={(event) => {
+              event.stopPropagation();
+              onEditPurchasePrice();
+            }}
+            onPointerDown={(event) => event.stopPropagation()}
+            type="button"
           >
-            {quantityDialogVisible ? pendingQuantity : quantity}
-          </output>
-          {quantityDialogVisible && (
-            <ConfirmPopover
-              actionSize="small"
-              aria-label="Confirm quantity change"
-              cancelAriaLabel="Cancel quantity change"
-              cancelLabel={<X aria-hidden="true" />}
-              className="portfolio-item-card__quantity-confirm"
-              confirmAriaLabel="Apply quantity change"
-              confirmDisabled={busy || pendingQuantity === quantity}
-              confirming={updatingQuantity}
-              confirmLabel={<Check aria-hidden="true" />}
-              label={`Quantity: ${pendingQuantity}`}
-              onCancel={cancelQuantityChange}
-              onConfirm={() => void confirmQuantityChange()}
-            />
-          )}
+            <Pencil aria-hidden="true" />
+            Edit purchase
+          </button>
         </div>
-
-        <button
-          aria-label={`Decrease ${itemName} quantity`}
-          className="portfolio-item-card__quantity-button"
-          disabled={
-            (quantityDialogVisible ? pendingQuantity : quantity) <= 1 ||
-            controlsBusy
-          }
-          onClick={(event) => requestQuantityChange(-1, event.currentTarget)}
-          onPointerDown={(event) => event.stopPropagation()}
-          type="button"
-        >
-          <ChevronDown aria-hidden="true" />
-        </button>
-      </div>
+      )}
     </div>
   );
 }

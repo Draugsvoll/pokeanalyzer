@@ -26,7 +26,9 @@ test("parses the current Grok schema and supplies the server timestamp", () => {
   const result = parseMarketSummaryResponse(
     JSON.stringify({
       market_score: 58,
-      market_score_explanation: ["Indexes eased, with selective vintage strength."],
+      market_score_explanation: [
+        "Indexes eased, with selective vintage strength.",
+      ],
       market_tone: {
         headline: "Demand varied by segment",
         label: "mixed",

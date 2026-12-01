@@ -1,4 +1,5 @@
 import { AssetSaveActions } from "../../components/assetSaveActions/AssetSaveActions";
+import { SealedProductView } from "../../components/sealedProductView/SealedProductView";
 import { ArrowUp, ExternalLink, Search } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
@@ -397,7 +398,10 @@ export default function SealedDetails() {
       if (productIsSaved) {
         await removeSealedFromPortfolio(product.id, false);
       } else {
-        await saveSealedToPortfolio(product);
+        await saveSealedToPortfolio(
+          product,
+          <SealedProductView previewOnly product={product} />,
+        );
       }
     } finally {
       setUpdatingPortfolio(false);
@@ -529,17 +533,17 @@ export default function SealedDetails() {
             )}
           </div>
           <AssetSaveActions
-              key={product.id}
-              item={{ ...product, type: "sealed" }}
-              layout="detail"
-              onRequireAuth={() => setLoginOpen(true)}
-              portfolio={{
-                saved: productIsSaved,
-                busy: portfolioBusy,
-                unavailable: portfolioUnavailable,
-                onToggle: handlePortfolioToggle,
-              }}
-            />
+            key={product.id}
+            item={{ ...product, type: "sealed" }}
+            layout="detail"
+            onRequireAuth={() => setLoginOpen(true)}
+            portfolio={{
+              saved: productIsSaved,
+              busy: portfolioBusy,
+              unavailable: portfolioUnavailable,
+              onToggle: handlePortfolioToggle,
+            }}
+          />
           <div className="sealed-details__change-product">
             <Button
               aria-expanded={showSealedSearch}

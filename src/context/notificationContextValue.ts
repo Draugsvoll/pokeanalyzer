@@ -6,9 +6,9 @@ export type NotificationContextType = {
   showNotification: (message: string, tone?: NotificationTone) => void;
 };
 
-export const NotificationContext = createContext<NotificationContextType | undefined>(
-  undefined,
-);
+export const NotificationContext = createContext<
+  NotificationContextType | undefined
+>(undefined);
 
 export function useNotification() {
   const context = useContext(NotificationContext);

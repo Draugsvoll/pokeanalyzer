@@ -69,7 +69,7 @@ export function OverviewMetric({
       )}
     >
       <div className="app-overview-metric-content">
-        <span>{label}</span>
+        <span className="app-overview-label">{label}</span>
         <strong
           className={joinClassNames("app-overview-value", valueClassName)}
         >

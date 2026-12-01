@@ -70,7 +70,9 @@ function parseAuthenticityResult(result: string): AuthenticityData | null {
     .filter((item): item is Record<string, unknown> => Boolean(item))
     .map((item, index) => ({
       category:
-        asString(item.category) || asString(item.name) || `Category ${index + 1}`,
+        asString(item.category) ||
+        asString(item.name) ||
+        `Category ${index + 1}`,
       score: asNumber(item.score),
       status: asString(item.status),
       comment: asString(item.comment) || asString(item.text),

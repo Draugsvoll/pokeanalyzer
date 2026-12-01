@@ -68,10 +68,7 @@ test("parsePokeTracePsaPopulation keeps a non-zero authentic count", () => {
   assert.equal(
     parsePokeTracePsaPopulation({
       ...population,
-      grades: [
-        ...population.grades,
-        { grade: "AUTH", count: 4, qualified: 0 },
-      ],
+      grades: [...population.grades, { grade: "AUTH", count: 4, qualified: 0 }],
     })?.authentic,
     4,
   );

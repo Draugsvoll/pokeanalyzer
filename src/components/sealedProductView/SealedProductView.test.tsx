@@ -152,19 +152,19 @@ test("adds a sealed search result to the portfolio", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Add to portfolio" }));
 
   await waitFor(() =>
-    expect(mocks.saveSealedToPortfolio).toHaveBeenCalledWith(product),
+    expect(mocks.saveSealedToPortfolio).toHaveBeenCalledWith(
+      product,
+      expect.anything(),
+    ),
   );
   expect(onPortfolioChanged).toHaveBeenCalledWith(true);
 });
 
-test("updates a sealed product quantity through the shared portfolio controls", async () => {
-  const onQuantityUpdated = vi.fn();
-
+test("offers purchase editing instead of quantity controls", () => {
   render(
     <MemoryRouter>
       <SealedProductPortfolioView
         comparisonPeriod="7d"
-        onQuantityUpdated={onQuantityUpdated}
         product={{
           currency: "USD",
           id: "sealed-1",
@@ -180,19 +180,12 @@ test("updates a sealed product quantity through the shared portfolio controls", 
     </MemoryRouter>,
   );
 
-  fireEvent.click(
+  expect(
     screen.getByRole("button", {
-      name: "Increase Base Set Booster Box quantity",
+      name: "Edit purchase for Base Set Booster Box",
     }),
-  );
-  expect(screen.getByRole("dialog")).toHaveTextContent("Quantity: 3");
-
-  fireEvent.click(
-    screen.getByRole("button", { name: "Apply quantity change" }),
-  );
-
-  await waitFor(() =>
-    expect(mocks.updateSealedQuantity).toHaveBeenCalledWith("sealed-1", 3),
-  );
-  expect(onQuantityUpdated).toHaveBeenCalledWith("sealed-1", 3);
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("button", { name: /increase .* quantity/i }),
+  ).not.toBeInTheDocument();
 });
