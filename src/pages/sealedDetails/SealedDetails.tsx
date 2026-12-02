@@ -14,6 +14,10 @@ import {
 import { formatPriceChangePeriodLong } from "../../../shared/priceChangePeriod";
 import { calculateDisplayedPriceChangePercent } from "../../../shared/pokeTracePriceChange";
 import { Badge } from "../../components/ui/Badge";
+import {
+  getSealedProductFamilyBadgeAccent,
+  getSealedProductVariantBadgeAccent,
+} from "../../utils/sealedProductBadges";
 import Button from "../../components/button/Button";
 import { DetailsPage } from "../../components/detailsPage/DetailsPage";
 import { EmbeddedCardSearchDialog } from "../../components/embeddedCardSearchDialog/EmbeddedCardSearchDialog";
@@ -511,13 +515,6 @@ export default function SealedDetails() {
           />
         </section>
       }
-      headerAside={
-        product.variant ? (
-          <span className="sealed-details__variant">
-            {product.variant.replaceAll("_", " ")}
-          </span>
-        ) : undefined
-      }
       media={
         <>
           <div className="sealed-details__image-frame">
@@ -574,7 +571,20 @@ export default function SealedDetails() {
       title={product.name}
       titleMeta={
         <span className="sealed-details__product-family-badge">
-          <Badge accent="neutral" size="md" weight="strong">
+          {product.variant && (
+            <Badge
+              accent={getSealedProductVariantBadgeAccent(product.variant)}
+              size="md"
+              weight="strong"
+            >
+              {product.variant.replaceAll("_", " ")}
+            </Badge>
+          )}
+          <Badge
+            accent={getSealedProductFamilyBadgeAccent(product.productFamily)}
+            size="md"
+            weight="strong"
+          >
             {product.productFamily.replaceAll("_", " ")}
           </Badge>
         </span>

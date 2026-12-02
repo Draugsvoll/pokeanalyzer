@@ -19,6 +19,10 @@ import { PriceChange } from "../priceChange/PriceChange";
 import { PortfolioItemCard } from "../portfolioItemCard/PortfolioItemCard";
 import { ProductCard } from "../productCard/ProductCard";
 import { Badge } from "../ui/Badge";
+import {
+  getSealedProductFamilyBadgeAccent,
+  getSealedProductVariantBadgeAccent,
+} from "../../utils/sealedProductBadges";
 import "./SealedProductView.scss";
 
 function formatLabel(value: string) {
@@ -144,23 +148,29 @@ export function SealedProductView({
         </h2>
         <p className="product-card__metadata">{product.setName}</p>
         <div className="product-card__badges">
-          <Badge accent="neutral" size="sm">
-            {formatLabel(product.productFamily)}
-          </Badge>
           {product.variant && (
-            <Badge accent="neutral" size="sm">
+            <Badge
+              accent={getSealedProductVariantBadgeAccent(product.variant)}
+              size="sm"
+            >
               {formatLabel(product.variant)}
             </Badge>
           )}
+          <Badge
+            accent={getSealedProductFamilyBadgeAccent(product.productFamily)}
+            size="sm"
+          >
+            {formatLabel(product.productFamily)}
+          </Badge>
         </div>
         <div className="product-card__price-row">
           <strong
-            aria-label={product.price === null ? "Price unavailable" : undefined}
+            aria-label={
+              product.price === null ? "Price unavailable" : undefined
+            }
             className="product-card__price-value"
           >
-            {product.price === null
-              ? "—"
-              : formatPokeTraceMoney(product.price)}
+            {product.price === null ? "—" : formatPokeTraceMoney(product.price)}
           </strong>
           {!previewOnly && (
             <PriceChange
