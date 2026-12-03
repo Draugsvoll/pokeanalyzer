@@ -36,7 +36,6 @@ export function NewsLane() {
     useState<MarketSummaryPayload | null>(
       () => cachedSummary?.marketSummary ?? null,
     );
-
   useEffect(() => {
     const controller = new AbortController();
 
@@ -111,9 +110,7 @@ export function NewsLane() {
     return () => controller.abort();
   }, [cachedSummary]);
 
-  if (!newsFeeds?.generalNews && !marketSummary) {
-    return null;
-  }
+  if (!newsFeeds?.generalNews && !marketSummary) return null;
 
   const summaryUpdatedAt = marketSummary
     ? formatUpdatedAt(marketSummary.generatedAt)

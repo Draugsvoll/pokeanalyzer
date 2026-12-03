@@ -503,6 +503,8 @@ You are a researcher for Pokemon TCG collectors and investors. Your job is to co
 `.trim();
 
 export const generalNewsInstructions: string = `
+${extraToolsInstructions}
+
 Provide the latest and most important news from the past 30 days (as of today's date) for Pokemon TCG collectors and investors.
 Focus on (but not limited to): major set announcements, valuable card reveals, population report updates,
 price spikes/crashes, grading news, tournaments, scandals, official PSA/Beckett/CGC updates,
@@ -517,7 +519,7 @@ Respond in the JSON format provided below. Your entire response must only be a v
  [
 { "headline": "Short headline",
   "label": "new release",
-  "summary": "1-4 sentence summary",
+  "summary": "Summary without sacrificing depth. 35-110 words",
    "action": ["Bullet point 1 if valuable", "Bullet point 2"],
    "url": "https://direct-article-link.com" }
     ]
@@ -587,7 +589,7 @@ If you don't have the needed data to supply a field in the schema, simply return
 ],
 "collector_outlook": {
 "label": "negative | neutral-negative | neutral | neutral-positive | positive",
-"outlook": "Clarify the reasoning behind the label you chose. Do not mention the label, I just want the reasoning. Account for different markets and segments when relevant."
+"outlook": ["Clarify the reasoning behind the label you chose. Do not mention the label, I just want the reasoning. Account for different markets and segments when relevant. This is an array so you can turn it into paragraphs if the text is lengthy (minimum 2 entries)"]
 },
 "what_to_watch":[{
 "title":"",

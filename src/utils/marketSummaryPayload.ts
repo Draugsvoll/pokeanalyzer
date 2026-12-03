@@ -22,6 +22,12 @@ function optionalString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
+function hasText(value: string | string[] | null | undefined): boolean {
+  return Array.isArray(value)
+    ? value.some((item) => item.trim().length > 0)
+    : Boolean(value?.trim());
+}
+
 function isMarketSegmentKey(value: unknown): value is MarketSegmentKey {
   return (
     typeof value === "string" &&
@@ -56,13 +62,34 @@ function parseRecordList(value: unknown): JsonRecord[] | null {
 
 function parseLabeledText(
   value: unknown,
+  textKey: "headline",
+): { label: string; text: string } | null | undefined;
+function parseLabeledText(
+  value: unknown,
+  textKey: "outlook",
+): { label: string; text: string | string[] } | null | undefined;
+function parseLabeledText(
+  value: unknown,
   textKey: "headline" | "outlook",
-): { label: string; text: string } | null | undefined {
+): { label: string; text: string | string[] } | null | undefined {
   if (value == null) return null;
   if (!isRecord(value)) return undefined;
   const label = optionalString(value.label);
-  const text = optionalString(value[textKey]);
-  if (!label && !text) return null;
+  const rawText = value[textKey];
+  let text: string | string[] = optionalString(rawText);
+  if (textKey === "outlook" && Array.isArray(rawText)) {
+    if (rawText.some((item) => typeof item !== "string")) return undefined;
+    const paragraphs = parseStringList(rawText);
+    if (!paragraphs) return undefined;
+    text = paragraphs;
+  } else if (
+    textKey === "outlook" &&
+    rawText != null &&
+    typeof rawText !== "string"
+  ) {
+    return undefined;
+  }
+  if (!label && !hasText(text)) return null;
   return { label, text };
 }
 
@@ -135,7 +162,7 @@ export function hasRenderableMarketSummaryContent(
     payload.marketScore != null ||
     payload.marketTone?.headline ||
     payload.marketTone?.label ||
-    payload.collectorOutlook?.outlook ||
+    hasText(payload.collectorOutlook?.outlook) ||
     payload.collectorOutlook?.label ||
     payload.keyThemesAndChanges.some((item) => item.title || item.theme) ||
     payload.marketDrivers.some((item) => item.title || item.description) ||

@@ -52,6 +52,7 @@
   align-items: flex-start;
   height: 100%;
   padding: 1.25rem var(--space-7);
+  padding-bottom: 1.5rem;
 
   .news-card__content {
     align-self: flex-start;
@@ -85,13 +86,14 @@
 .market-summary__card-title {
   justify-content: center;
   text-align: left;
-  margin-block: 0.25rem;
+  margin-block: 0.15rem;
 }
 
 .market-summary__meta .app-badge,
 .market-summary__entry-heading .app-badge {
   flex: 0 0 auto;
   text-transform: capitalize;
+  margin-right: 0.5rem;
 }
 
 .market-summary__entry-heading .app-badge {
@@ -99,21 +101,31 @@
   margin-bottom: -0.15rem;
 }
 
-.market-summary__entry h3 {
-  font-size: var(--font-size-paragraph);
+.market-summary .news-card__body {
+  margin-top: var(--space-4);
+}
+
+.market-summary__outlook-paragraphs {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  width: 100%;
+}
+
+.market-summary__entry h4 {
   line-height: var(--font-leading-snug);
-  font-weight: 500;
+  font-weight: var(--font-weight-bold);
 }
 
 .market-summary__entries {
   display: grid;
-  gap: var(--space-8);
+  gap: 2.35rem;
 }
 
 .market-summary__entries .market-summary__entry {
   align-items: flex-start;
   padding: 0;
-  max-width: 38rem;
+  max-width: 36rem;
   margin: auto;
 
   &::before {
