@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { PokemonCard } from "../../types/pokemon";
 import {
   PokemonCardView,
@@ -14,6 +14,7 @@ export type CardCategoryGridItem = {
   card: PokemonCard;
   badge?: ReactNode;
   marketDisplay?: PokemonCardViewProps["marketDisplay"];
+  content?: ReactNode;
 };
 
 type CardCategoryGridProps = {
@@ -115,22 +116,26 @@ export function CardCategoryGrid({
               : emptyMessage}
           </p>
         ) : displayedItems.length > 0 ? (
-          displayedItems.map(({ card, marketDisplay, badge }) => (
-            <PokemonCardView
-              card={card}
-              key={card.id}
-              marketDisplay={grading.active ? undefined : marketDisplay}
-              badge={
-                grading.active ? (
-                  <GradingOpportunityBadge
-                    multiplier={grading.multiplier(card)!}
-                  />
-                ) : (
-                  badge
-                )
-              }
-            />
-          ))
+          displayedItems.map((item) =>
+            item.content !== undefined ? (
+              <Fragment key={item.card.id}>{item.content}</Fragment>
+            ) : (
+              <PokemonCardView
+                card={item.card}
+                key={item.card.id}
+                marketDisplay={grading.active ? undefined : item.marketDisplay}
+                badge={
+                  grading.active ? (
+                    <GradingOpportunityBadge
+                      multiplier={grading.multiplier(item.card)!}
+                    />
+                  ) : (
+                    item.badge
+                  )
+                }
+              />
+            ),
+          )
         ) : null}
         {footer && !loading && !error && (
           <div className="card-category-grid__footer" data-grid-full-width>

@@ -1,5 +1,5 @@
 import { NewsLane } from "../../components/newslane/Newslane";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { MarketMoversGrid } from "../../components/marketMoversGrid/MarketMoversGrid";
 import { HomeFeatureRow } from "../../components/homeFeatureRow/HomeFeatureRow";
 import {
@@ -8,10 +8,15 @@ import {
 } from "../../components/welcomeView/WelcomeView";
 import { useAuth } from "../../context/authContextValue";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
-import { tcgNearMintMovers } from "../../services/marketCategoriesApi";
+import {
+  sealedTcgMovers,
+  tcgNearMintMovers,
+} from "../../services/marketCategoriesApi";
 import "./Homepage.scss";
+import type { ProductType } from "../../components/productTypeSwitch/ProductTypeSwitch";
 
 export default function Homepage() {
+  const [productType, setProductType] = useState<ProductType>("singles");
   const { user, loading: authLoading } = useAuth();
   const featuresRevealRef = useScrollReveal<HTMLDivElement>();
   const loadGainers = useCallback(
@@ -23,10 +28,15 @@ export default function Homepage() {
       ),
     [],
   );
+  const loadSealedGainers = useCallback(
+    (period: "1d" | "7d" | "30d", signal?: AbortSignal) =>
+      sealedTcgMovers("gainers", period, signal),
+    [],
+  );
 
   return (
     <div className="page-container homepage">
-      <WelcomeView />
+      <WelcomeView onProductTypeChange={setProductType} />
       {!authLoading && !user && (
         <div
           className="homepage__features ui-scroll-reveal"
@@ -38,15 +48,29 @@ export default function Homepage() {
           <HomeFeatureRow />
         </div>
       )}
-      <MarketMoversGrid
-        waitForImages
-        minimized
-        changeLabel="Change in the TCGPlayer Near Mint price"
-        loadMoversByPeriod={loadGainers}
-        showMarketLabel={false}
-        subtitle=""
-        title="TCG Gainers"
-      />
+      {productType === "singles" ? (
+        <MarketMoversGrid
+          key="singles"
+          waitForImages
+          minimized
+          changeLabel="Change in the TCGPlayer Near Mint price"
+          loadMoversByPeriod={loadGainers}
+          showMarketLabel={false}
+          subtitle=""
+          title="TCG Gainers"
+        />
+      ) : (
+        <MarketMoversGrid
+          key="sealed"
+          minimized
+          productType="sealed"
+          changeLabel="Change in the sealed TCGPlayer price"
+          loadMoversByPeriod={loadSealedGainers}
+          showMarketLabel={false}
+          subtitle=""
+          title="TCG Gainers"
+        />
+      )}
       <NewsLane />
     </div>
   );

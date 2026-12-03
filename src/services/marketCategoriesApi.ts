@@ -7,6 +7,8 @@ import {
   parsePokeTraceMarketComparisons,
   type PokeTraceMarketComparisons,
 } from "../../shared/pokeTraceMarketComparisons";
+import type { PokeTraceSealedCatalogProduct } from "../../shared/pokeTraceSealed";
+import type { PriceChangePeriod } from "../../shared/priceChangePeriod";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 const MARKET_CATEGORIES_URL = `${API_URL}/api/market-categories`;
@@ -141,6 +143,7 @@ function parseItem(value: unknown): MarketMoverItem {
     throw new Error("Invalid market category currency");
   }
   const setName = nullableText(value.setName) ?? "Unknown set";
+  const productFamily = nullableText(value.productFamily);
   const saleCount =
     value.saleCount === null ? 0 : finiteNumber(value.saleCount, "saleCount");
 
@@ -156,6 +159,7 @@ function parseItem(value: unknown): MarketMoverItem {
     image: nullableText(value.image),
     name: text(value.name, "name"),
     previousPrice: finiteNumber(value.previousPrice, "previousPrice"),
+    ...(productFamily && { productFamily }),
     rarity: nullableText(value.rarity),
     saleCount,
     set: { name: setName, slug: setSlug(setName) },
@@ -289,7 +293,9 @@ function hasInsufficientHistory(payload: MarketCategoriesPayload) {
   return payload.categories.some(
     (category) =>
       !(
-        typeof category.id === "string" && category.id.startsWith("timeframe-")
+        typeof category.id === "string" &&
+        (category.id.startsWith("timeframe-") ||
+          category.id.startsWith("sealed-"))
       ) && category.status === "insufficient_history",
   );
 }
@@ -436,6 +442,71 @@ export function mostSoldEbayCards(signal?: AbortSignal) {
     (payload) => parseMostSoldCategory(payload, "most-sold-ebay"),
     signal,
   );
+}
+
+export function sealedTcgMovers(
+  direction: "gainers" | "losers",
+  period: PriceChangePeriod,
+  signal?: AbortSignal,
+) {
+  const days = Number.parseInt(period, 10);
+  return loadCategory(
+    (payload) => parseCategory(payload, `sealed-${days}d-tcg-${direction}`),
+    signal,
+  );
+}
+
+export async function sealedCategoryProducts(
+  categoryId: string,
+  signal?: AbortSignal,
+) {
+  return loadCategory((payload) => {
+    const category = findCategory(payload, categoryId);
+    if (!Array.isArray(category.items))
+      throw new Error("Invalid sealed category items");
+    const periodDays = isRecord(category.parameters)
+      ? category.parameters.periodDays
+      : undefined;
+    return {
+      status: category.status,
+      items: category.items.map((item): PokeTraceSealedCatalogProduct => {
+        if (!isRecord(item)) throw new Error("Invalid sealed category item");
+        return {
+          id: text(item.cardId, "cardId"),
+          name: text(item.name, "name"),
+          setName: nullableText(item.setName) ?? "Unknown set",
+          productFamily: text(item.productFamily, "productFamily"),
+          ...(nullableText(item.variant) && {
+            variant: nullableText(item.variant)!,
+          }),
+          ...(nullableText(item.image) && { image: nullableText(item.image)! }),
+          currency: nullableText(item.currency) ?? "USD",
+          price:
+            item.currentPrice === null
+              ? null
+              : finiteNumber(item.currentPrice, "currentPrice"),
+          priceSnapshots: {
+            "1d":
+              periodDays === 1 && typeof item.previousPrice === "number"
+                ? item.previousPrice
+                : null,
+            "7d":
+              periodDays === 7 && typeof item.previousPrice === "number"
+                ? item.previousPrice
+                : null,
+            "30d":
+              periodDays === 30 && typeof item.previousPrice === "number"
+                ? item.previousPrice
+                : null,
+          },
+        };
+      }),
+    };
+  }, signal);
+}
+
+export function sealedMostSoldProducts(signal?: AbortSignal) {
+  return sealedCategoryProducts("sealed-most-sold", signal);
 }
 
 export type GradingOpportunityItem = {

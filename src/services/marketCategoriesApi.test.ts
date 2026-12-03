@@ -7,6 +7,7 @@ import {
   gradingOpportunities,
   mostSoldCards,
   mostSoldEbayCards,
+  sealedCategoryProducts,
 } from "./marketCategoriesApi";
 
 test("keeps the cached 1d price label independent of the sales snapshot interval", async () => {
@@ -290,6 +291,42 @@ test("loads the eBay most-sold category", async () => {
     name: "Blastoise",
     newSales: 5,
     tcgPrices: { NEAR_MINT: { avg: 55 } },
+  });
+});
+
+test("maps the eBay high-volume category's TCG price into the 7-day snapshot", async () => {
+  const basePayload = structuredClone(payload);
+  const response = {
+    ...basePayload,
+    categories: [
+      ...basePayload.categories,
+      {
+        id: "sealed-most-sold-ebay",
+        status: "ready",
+        items: [
+          {
+            cardId: "sealed-1",
+            currency: "USD",
+            currentPrice: 50,
+            image: null,
+            name: "Booster Box",
+            previousPrice: 40,
+            productFamily: "Booster Box",
+            setName: "Example Set",
+          },
+        ],
+        parameters: { periodDays: 7, source: "Ebay" },
+      },
+    ],
+  };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(response)));
+
+  const result = await sealedCategoryProducts("sealed-most-sold-ebay");
+
+  expect(result.items[0]).toMatchObject({
+    id: "sealed-1",
+    price: 50,
+    priceSnapshots: { "1d": null, "7d": 40, "30d": null },
   });
 });
 

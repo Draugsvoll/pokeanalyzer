@@ -174,20 +174,14 @@ function SealedMarketplacePrice({
             label
           )}
         </h4>
-        <span
-          className={
-            aggregated
-              ? "poketrace-market__aggregate-label"
-              : "sealed-details__condition"
-          }
-        >
-          {aggregated ? "Listings" : "Unopened"}
-        </span>
+        {aggregated && (
+          <span className="poketrace-market__aggregate-label">Listings</span>
+        )}
       </div>
       {price === null ? (
         <MarketDataUnavailable
           className="poketrace-market__marketplace-unavailable"
-          description={`No recent ${label} unopened prices were found.`}
+          description={`No recent ${label} prices were found.`}
           title="No price data"
         />
       ) : (

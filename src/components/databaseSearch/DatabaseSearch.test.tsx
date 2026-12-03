@@ -139,6 +139,7 @@ function SearchHistoryControls() {
 }
 
 beforeEach(() => {
+  window.sessionStorage.removeItem("pokelyzer:sealed-mode");
   vi.mocked(getGradingOpportunityList).mockReset().mockResolvedValue(null);
   mocks.loadPokeTraceFilterOptions.mockReset();
   mocks.loadPokeTraceFilterOptions.mockResolvedValue(null);
@@ -194,7 +195,7 @@ test("switches and focuses the shared search hero mode without changing the rout
   const searchHero = document.querySelector(".search-hero");
   const initialSearchMode = document.querySelector(".database-search-mode");
   expect(searchHero).not.toBeNull();
-  expect(initialSearchMode).toHaveClass("ui-render-fade");
+  expect(initialSearchMode).not.toHaveClass("ui-render-fade");
   expect(screen.getByRole("textbox", { name: "Pokemon name" })).toBeVisible();
 
   fireEvent.click(screen.getByRole("radio", { name: "Sealed" }));
@@ -213,14 +214,17 @@ test("switches and focuses the shared search hero mode without changing the rout
     screen.getByRole("spinbutton", { name: "Minimum price" }),
   ).toBeVisible();
   expect(document.querySelector(".search-hero")).toBe(searchHero);
-  expect(document.querySelector(".database-search-mode")).not.toBe(
-    initialSearchMode,
-  );
+  const sealedSearchMode = document.querySelector(".database-search-mode");
+  expect(sealedSearchMode).not.toBe(initialSearchMode);
+  expect(sealedSearchMode).not.toHaveClass("ui-render-fade");
   expect(screen.getByLabelText("Current path")).toHaveTextContent("/");
 
   fireEvent.click(screen.getByRole("radio", { name: "Singles" }));
 
   expect(screen.getByRole("textbox", { name: "Pokemon name" })).toHaveFocus();
+  expect(document.querySelector(".database-search-mode")).not.toHaveClass(
+    "ui-render-fade",
+  );
   expect(document.querySelector(".search-hero")).toBe(searchHero);
   expect(screen.getByLabelText("Current path")).toHaveTextContent("/");
 });

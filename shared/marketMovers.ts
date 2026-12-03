@@ -37,6 +37,7 @@ export type MarketMoverItem = {
   image: string | null;
   name: string;
   previousPrice: number;
+  productFamily?: string;
   rarity: string | null;
   saleCount: number;
   set: {

@@ -7,9 +7,12 @@ import {
   formatPriceChangePeriodLong,
   type PriceChangePeriod,
 } from "../../../shared/priceChangePeriod";
+import type { PokeTraceSealedCatalogProduct } from "../../../shared/pokeTraceSealed";
 import { isAbortError } from "../../hooks/useAbortableRequest";
 import type { PokemonCard } from "../../types/pokemon";
+import type { ProductType } from "../productTypeSwitch/ProductTypeSwitch";
 import { PriceChangePeriodSelector } from "../priceChangePeriodSelector/PriceChangePeriodSelector";
+import { SealedProductView } from "../sealedProductView/SealedProductView";
 import { logClientError } from "../../utils/logClientError";
 import { waitForCardImages } from "../../utils/waitForCardImages";
 import {
@@ -26,6 +29,7 @@ type MarketMoversGridBaseProps = {
   minimized?: boolean;
   changeLabel?: string;
   emptyMessage?: ReactNode;
+  productType?: ProductType;
   showMarketLabel?: boolean;
   subtitle?: ReactNode;
   title: ReactNode;
@@ -80,7 +84,50 @@ function toGridItem(
   changePeriod: PriceChangePeriod | null,
   changeLabel?: string,
   showMarketLabel = true,
+  productType: ProductType = "singles",
 ): CardCategoryGridItem {
+  if (productType === "sealed") {
+    const comparisonPeriod = changePeriod ?? "7d";
+    const priceSnapshots: PokeTraceSealedCatalogProduct["priceSnapshots"] = {
+      "1d": null,
+      "7d": null,
+      "30d": null,
+    };
+    if (item.previousPrice > 0) {
+      priceSnapshots[comparisonPeriod] = item.previousPrice;
+    }
+    const product: PokeTraceSealedCatalogProduct = {
+      id: item.cardId,
+      name: item.name,
+      setName: item.set.name,
+      productFamily: item.productFamily ?? "unknown",
+      ...(item.variant && { variant: item.variant }),
+      ...(item.image && { image: item.image }),
+      currency: item.currency,
+      price: item.currentPrice,
+      priceSnapshots,
+    };
+    return {
+      card: {
+        id: item.cardId,
+        name: item.name,
+        image: item.image ?? "",
+        set: { id: item.set.slug, name: item.set.name },
+        pokeTrace: {
+          currency: item.currency,
+          marketplaceUrls: {},
+          prices: {},
+        },
+      },
+      content: (
+        <SealedProductView
+          comparisonPeriod={comparisonPeriod}
+          product={product}
+        />
+      ),
+    };
+  }
+
   const image = item.image ?? "";
   const priceSource = item.source.trim().toLowerCase();
   const card: PokemonCard = {
@@ -141,6 +188,7 @@ export function MarketMoversGrid({
   emptyMessage,
   loadMovers,
   loadMoversByPeriod,
+  productType = "singles",
   showMarketLabel = true,
   subtitle,
   title,
@@ -227,7 +275,13 @@ export function MarketMoversGrid({
           period: changePeriod,
           status: response.status,
           items: response.items.map((item) =>
-            toGridItem(item, changePeriod, changeLabel, showMarketLabel),
+            toGridItem(
+              item,
+              changePeriod,
+              changeLabel,
+              showMarketLabel,
+              productType,
+            ),
           ),
           loading: false,
         });
@@ -248,6 +302,7 @@ export function MarketMoversGrid({
     changeLabel,
     loadMovers,
     loadMoversByPeriod,
+    productType,
     showMarketLabel,
     waitForImages,
   ]);
@@ -272,7 +327,13 @@ export function MarketMoversGrid({
           period: selectedPeriod,
           status: response.status,
           items: response.items.map((item) =>
-            toGridItem(item, changePeriod, changeLabel, showMarketLabel),
+            toGridItem(
+              item,
+              changePeriod,
+              changeLabel,
+              showMarketLabel,
+              productType,
+            ),
           ),
           loading: false,
         });
@@ -291,6 +352,7 @@ export function MarketMoversGrid({
   }, [
     changeLabel,
     periodResults,
+    productType,
     selectedPeriod,
     showMarketLabel,
     waitForImages,
@@ -300,12 +362,18 @@ export function MarketMoversGrid({
     loadMoversByPeriod && result.period !== selectedPeriod,
   );
 
-  if (loadMoversByPeriod && !result.loading && availablePeriods.length === 0) {
+  if (
+    productType === "singles" &&
+    loadMoversByPeriod &&
+    !result.loading &&
+    availablePeriods.length === 0
+  ) {
     return null;
   }
 
   return (
     <CardCategoryGrid
+      allowGradingFilter={productType === "singles"}
       toggleControls={
         loadMoversByPeriod && availablePeriods.length > 0 ? (
           <PriceChangePeriodSelector
@@ -323,7 +391,10 @@ export function MarketMoversGrid({
       emptyMessage={
         result.status === "insufficient_history"
           ? "This ranking is temporarily unavailable. Please check back later."
-          : emptyMessage
+          : (emptyMessage ??
+            (productType === "sealed"
+              ? "No products are available in this category yet."
+              : undefined))
       }
       error={selectedPeriodPending ? undefined : result.error}
       items={selectedPeriodPending ? [] : result.items}

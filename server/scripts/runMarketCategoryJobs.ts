@@ -6,6 +6,7 @@ const tsxCli = fileURLToPath(
 );
 const jobs = [
   "./server/scripts/generateMarketCategories.ts",
+  "./server/scripts/generateSealedMostSoldCategory.ts",
   "./server/scripts/generateGradingOpportunityList.ts",
 ];
 let failed = false;

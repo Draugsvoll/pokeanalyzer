@@ -53,6 +53,34 @@ import {
 } from "./DatabaseSearchBarShell";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
+const SEALED_MODE_SESSION_KEY = "pokelyzer:sealed-mode";
+
+function getSavedProductType(): ProductType | null {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const savedMode = window.sessionStorage.getItem(SEALED_MODE_SESSION_KEY);
+    if (savedMode === "true") return "sealed";
+    if (savedMode === "false") return "singles";
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
+function saveProductType(productType: ProductType) {
+  if (typeof window === "undefined") return;
+
+  try {
+    window.sessionStorage.setItem(
+      SEALED_MODE_SESSION_KEY,
+      String(productType === "sealed"),
+    );
+  } catch {
+    return;
+  }
+}
 
 type DatabaseSearchProps = {
   autoFocusName?: boolean;
@@ -430,11 +458,18 @@ export const DatabaseSearch: React.FC<DatabaseSearchProps> = ({
   const initialSinglesSearch = embedded
     ? null
     : readSinglesUrlSearch(searchParams);
-  const [productType, setProductType] = useState<ProductType>(() =>
-    !embedded && (urlProductType === "sealed" || urlProductType === "singles")
-      ? urlProductType
-      : initialProductType,
-  );
+  const [productType, setProductType] = useState<ProductType>(() => {
+    if (embedded) return initialProductType;
+
+    if (urlProductType === "sealed" || urlProductType === "singles") {
+      return urlProductType;
+    }
+    if (initialProductType === "sealed") return initialProductType;
+
+    const savedProductType = getSavedProductType();
+    if (savedProductType) return savedProductType;
+    return initialProductType;
+  });
   const [focusModeInput, setFocusModeInput] = useState(false);
   const sealedSearch = useSealedDatabaseSearch(
     productType === "sealed",
@@ -749,6 +784,7 @@ export const DatabaseSearch: React.FC<DatabaseSearchProps> = ({
   }
 
   function handleProductTypeChange(nextProductType: ProductType) {
+    saveProductType(nextProductType);
     if (nextProductType === productType) return;
     setProductType(nextProductType);
     setFocusModeInput(true);
@@ -820,7 +856,7 @@ export const DatabaseSearch: React.FC<DatabaseSearchProps> = ({
       searchBar
     );
   const activeSearchMode = (
-    <div className="database-search-mode ui-render-fade" key={productType}>
+    <div className="database-search-mode" key={productType}>
       {activeSearchBar}
     </div>
   );

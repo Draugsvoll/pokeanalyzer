@@ -279,7 +279,7 @@ test("renders stored sealed details with live graph data", async () => {
   expect(heading.closest(".details-page")).toHaveClass("sealed-details");
   expect(screen.getByText("booster box").closest(".app-badge")).toHaveClass(
     "app-badge--md",
-    "app-badge--accent-neutral",
+    "app-badge--accent-orange",
     "app-badge--weight-strong",
   );
   expect(
@@ -300,7 +300,7 @@ test("renders stored sealed details with live graph data", async () => {
       "US",
     );
   });
-  expect(screen.getAllByText("Unopened")).toHaveLength(2);
+  expect(screen.queryByText("Unopened")).not.toBeInTheDocument();
   expect(screen.getByRole("radio", { name: "3M" })).toBeChecked();
   expect(
     screen.getByText("$150.00", { selector: "strong" }),

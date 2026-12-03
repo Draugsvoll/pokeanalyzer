@@ -3,11 +3,14 @@ import { Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./WelcomeView.scss";
 import { DatabaseSearch } from "../databaseSearch/DatabaseSearch";
+import type { ProductType } from "../productTypeSwitch/ProductTypeSwitch";
 
-export const WelcomeView: React.FC = () => {
+export const WelcomeView: React.FC<{
+  onProductTypeChange?: (value: ProductType) => void;
+}> = ({ onProductTypeChange }) => {
   return (
     <div className="welcome-view">
-      <DatabaseSearch />
+      <DatabaseSearch onProductTypeChange={onProductTypeChange} />
     </div>
   );
 };
