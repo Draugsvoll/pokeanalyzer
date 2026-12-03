@@ -46,12 +46,14 @@ export function SealedProductView({
   comparisonPeriod = "7d",
   onPortfolioChanged,
   previewOnly = false,
+  showSavedBorder = true,
   product,
 }: {
   hoverOnlySaveAction?: HoverOnlySaveAction;
   comparisonPeriod?: PriceChangePeriod;
   onPortfolioChanged?: (saved: boolean) => void;
   previewOnly?: boolean;
+  showSavedBorder?: boolean;
   product: PokeTraceSealedCatalogProduct;
 }) {
   const navigate = useNavigate();
@@ -99,7 +101,13 @@ export function SealedProductView({
   return (
     <ProductCard
       as="article"
-      className={`sealed-product-view${previewOnly ? " product-card--dialog-preview" : ""}`}
+      saved={showSavedBorder && productIsSaved}
+      className={[
+        "sealed-product-view",
+        previewOnly && "product-card--dialog-preview",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       surfaceClassName="sealed-product-view__card"
     >
       {!previewOnly && (
@@ -188,6 +196,7 @@ export function SealedProductView({
 type SealedProductPortfolioViewProps = {
   hoverOnlySaveAction?: HoverOnlySaveAction;
   comparisonPeriod: PriceChangePeriod;
+  showSavedBorder?: boolean;
   onRemoved?: (productId: string) => void;
   product: PortfolioSealedProduct;
 };
@@ -195,6 +204,7 @@ type SealedProductPortfolioViewProps = {
 export function SealedProductPortfolioView({
   hoverOnlySaveAction,
   comparisonPeriod,
+  showSavedBorder,
   onRemoved,
   product,
 }: SealedProductPortfolioViewProps) {
@@ -242,6 +252,7 @@ export function SealedProductPortfolioView({
       <SealedProductView
         hoverOnlySaveAction={hoverOnlySaveAction}
         comparisonPeriod={comparisonPeriod}
+        showSavedBorder={showSavedBorder}
         onPortfolioChanged={(saved) => {
           if (!saved) onRemoved?.(product.id);
         }}

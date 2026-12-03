@@ -26,7 +26,7 @@ export function RarityFilter({
       ariaLabel="Filter by rarity"
       className="rarity-filter"
       options={[
-        { label: "Any rarity", value: "" },
+        { label: "All rarities", value: "" },
         ...names.map((name) => ({
           label: name,
           secondaryLabel: ` (${counts.get(name)!.toLocaleString("en-US")})`,

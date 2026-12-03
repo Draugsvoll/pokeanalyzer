@@ -35,6 +35,7 @@ import "./PokemonCardView.scss";
 export type PokemonCardViewProps = {
   readOnly?: boolean;
   previewOnly?: boolean;
+  showSavedBorder?: boolean;
   card: PokemonCardType;
   badge?: ReactNode;
   comparisonPeriod?: PriceChangePeriod;
@@ -74,6 +75,7 @@ function getVariantBadgeAccent(variant?: string) {
 export function PokemonCardView({
   readOnly = false,
   previewOnly = false,
+  showSavedBorder = true,
   card,
   comparisonPeriod,
   comparisonPriceSnapshot,
@@ -164,7 +166,13 @@ export function PokemonCardView({
 
   return (
     <ProductCard
-      className={`pokemon-card-view${previewOnly ? " product-card--dialog-preview" : ""}`}
+      saved={showSavedBorder && cardIsSaved}
+      className={[
+        "pokemon-card-view",
+        previewOnly && "product-card--dialog-preview",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       overlay={badge}
       surfaceClassName="pokemon-card-view__card"
     >

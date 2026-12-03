@@ -300,7 +300,10 @@
 
     .rarity-filter,
     .rarity-filter .ui-select-dropdown,
-    .rarity-filter .ui-select-dropdown__toggle {
+    .rarity-filter .ui-select-dropdown__toggle,
+    .set-name-filter,
+    .set-name-filter .ui-select-dropdown,
+    .set-name-filter .ui-select-dropdown__toggle {
       width: 100%;
     }
 

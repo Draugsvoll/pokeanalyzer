@@ -92,7 +92,7 @@ describe("Header", () => {
       within(navigation).getByRole("link", { name: "Home" }),
     ).toBeVisible();
     expect(
-      within(navigation).getByRole("link", { name: "Cards" }),
+      within(navigation).getByRole("link", { name: "Browse" }),
     ).toBeVisible();
     expect(
       within(navigation).getByRole("link", { name: "Explore sets" }),
@@ -177,14 +177,13 @@ describe("Header", () => {
   });
 
   test.each(["/card/demo", "/sealed", "/sealed/product-1"])(
-    "keeps Cards active on %s",
+    "keeps Browse active on %s",
     (initialEntry) => {
       renderHeader(initialEntry);
 
-      expect(screen.getAllByRole("link", { name: "Cards" })[0]).toHaveAttribute(
-        "aria-current",
-        "page",
-      );
+      expect(
+        screen.getAllByRole("link", { name: "Browse" })[0],
+      ).toHaveAttribute("aria-current", "page");
     },
   );
 });

@@ -201,16 +201,16 @@ test.each([
 test.each([
   [
     [0.1, 0.4, 0.4],
-    ["$0.40", "$0.30", "$0.20", "$0.10"],
+    ["$6", "$4", "$2", "$0"],
   ],
   [
     [0.001, 0.004, 0.004],
-    ["$0.004", "$0.003", "$0.002", "$0.001"],
+    ["$6", "$4", "$2", "$0"],
   ],
-  [[0], ["$0.03", "$0.02", "$0.01", "$0.00"]],
-  [[0.37], ["$0.40", "$0.39", "$0.38", "$0.37"]],
+  [[0], ["$6", "$4", "$2", "$0"]],
+  [[0.37], ["$6", "$4", "$2", "$0"]],
 ])(
-  "uses fractional intervals and distinct decimal labels for %j",
+  "uses two-unit gaps and finite chart paths for small values %j",
   (prices, expectedLabels) => {
     render(
       <MarketPriceHistoryChart
@@ -234,13 +234,13 @@ test.each([
 
 test.each([
   [3, 45, ["$45", "$30", "$15", "$0"]],
-  [0.3, 4.5, ["$4.50", "$3.00", "$1.50", "$0.00"]],
-  [0.03, 0.45, ["$0.45", "$0.30", "$0.15", "$0.00"]],
+  [0.3, 4.5, ["$6", "$4", "$2", "$0"]],
+  [0.03, 0.45, ["$6", "$4", "$2", "$0"]],
   [0.5, 9, ["$10.00", "$7.50", "$5.00", "$2.50", "$0.00"]],
-  [0.05, 0.9, ["$1.00", "$0.75", "$0.50", "$0.25", "$0.00"]],
+  [0.05, 0.9, ["$6", "$4", "$2", "$0"]],
   [1, 90, ["$100", "$75", "$50", "$25", "$0"]],
   [26, 4050, ["$4,500", "$3,000", "$1,500", "$0"]],
-  [0, 5.5, ["$6.00", "$4.50", "$3.00", "$1.50", "$0.00"]],
+  [0, 5.5, ["$6", "$4", "$2", "$0"]],
 ] as const)(
   "allows tighter 1.5- and 2.5-based intervals for prices %s–%s",
   (low, high, expectedLabels) => {
@@ -261,7 +261,7 @@ test.each([
   },
 );
 
-test("does not exaggerate a two-cent change near $100", () => {
+test("uses two-dollar steps for a small price change near $100", () => {
   render(
     <MarketPriceHistoryChart
       history={history({
@@ -274,11 +274,32 @@ test("does not exaggerate a two-cent change near $100", () => {
       ".poketrace-market__history-axis-label:not(.poketrace-market__history-date-label)",
     ),
   ].map((label) => label.textContent!);
-  expect(labels.every((label) => /^\$\d+\.\d{2}$/.test(label))).toBe(true);
+  expect(labels.every((label) => /^\$\d+$/.test(label))).toBe(true);
   const prices = labels.map((label) => Number(label.replace("$", "")));
-  expect(prices[0] - prices.at(-1)!).toBeGreaterThanOrEqual(4.99);
+  expect(
+    prices.every(
+      (price, index) => index === 0 || prices[index - 1] - price === 2,
+    ),
+  ).toBe(true);
+  expect(prices[0] - prices.at(-1)!).toBeGreaterThanOrEqual(6);
   expect(prices[0]).toBeGreaterThanOrEqual(99.99);
   expect(prices.at(-1)).toBeLessThanOrEqual(99.97);
+});
+
+test("keeps the existing ten-dollar scale near $500", () => {
+  render(
+    <MarketPriceHistoryChart
+      history={history({
+        tcgplayer: [point(daysAgo(0), 490.98)],
+      })}
+    />,
+  );
+  const labels = [
+    ...document.querySelectorAll(
+      ".poketrace-market__history-axis-label:not(.poketrace-market__history-date-label)",
+    ),
+  ].map((label) => label.textContent);
+  expect(labels).toEqual(["$520", "$510", "$500", "$490"]);
 });
 
 test("does not add price-range padding before rounding the axis", () => {

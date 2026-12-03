@@ -181,7 +181,7 @@ test("filters set cards by their available rarities and restores all cards", asy
   const trigger = await screen.findByRole("button", {
     name: "Filter by rarity",
   });
-  expect(trigger).toHaveTextContent("Any rarity");
+  expect(trigger).toHaveTextContent("All rarities");
   fireEvent.click(trigger);
   expect(
     screen.getAllByRole("option", { name: /^Rare\s*\(2\)$/ }),
@@ -197,7 +197,7 @@ test("filters set cards by their available rarities and restores all cards", asy
   expect(screen.getAllByTestId("set-card")).toHaveLength(1);
   fireEvent.click(screen.getByRole("button", { name: "Clear card filter" }));
   fireEvent.click(trigger);
-  fireEvent.click(screen.getByRole("option", { name: "Any rarity" }));
+  fireEvent.click(screen.getByRole("option", { name: "All rarities" }));
   expect(screen.getAllByTestId("set-card")).toHaveLength(3);
   expect(loadPokeTraceSet).toHaveBeenCalledTimes(1);
 });

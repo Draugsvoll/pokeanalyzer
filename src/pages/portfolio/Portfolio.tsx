@@ -25,6 +25,7 @@ import { CardIdentity } from "../../components/cardIdentity/CardIdentity";
 import { EmbeddedCardSearchDialog } from "../../components/embeddedCardSearchDialog/EmbeddedCardSearchDialog";
 import { FilterInput } from "../../components/filterInput/FilterInput";
 import { RarityFilter } from "../../components/rarityFilter/RarityFilter";
+import { SetNameFilter } from "../../components/setNameFilter/SetNameFilter";
 import { useGradingOpportunityFilter } from "../../hooks/useGradingOpportunityFilter";
 import { GradingOpportunityFilter } from "../../components/gradingOpportunitiesGrid/GradingOpportunityFilter";
 import { GradingOpportunityBadge } from "../../components/gradingOpportunitiesGrid/GradingOpportunityBadge";
@@ -56,6 +57,7 @@ import {
 import type {
   PortfolioComparisonPeriod,
   HydratedPortfolioResponse,
+  PortfolioItem,
 } from "../../types/portfolio";
 import { logClientError } from "../../utils/logClientError";
 import {
@@ -74,6 +76,10 @@ import "./Portfolio.scss";
 const integer = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
+
+function portfolioItemSetName(item: PortfolioItem) {
+  return item.type === "single" ? item.set?.name : item.setName;
+}
 
 const SORT_OPTIONS: { value: PortfolioSort; label: string }[] = [
   { value: "name-az", label: "Name: A–Z" },
@@ -259,6 +265,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("");
   const [rarity, setRarity] = useState("");
+  const [setName, setSetName] = useState("");
   const filterInputRef = useRef<HTMLInputElement>(null);
 
   const [sort, setSort] = useState<PortfolioSort>("unsorted");
@@ -343,6 +350,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
 
   function handleFeaturedFilter(value: string) {
     setRarity("");
+    setSetName("");
     setFilter(value);
     requestAnimationFrame(() => {
       filterInputRef.current?.focus();
@@ -383,6 +391,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
           (item) =>
             (!rarity ||
               (item.type === "single" && item.rarity?.trim() === rarity)) &&
+            (!setName || portfolioItemSetName(item)?.trim() === setName) &&
             (!gradingActive ||
               (item.type === "single" && gradingMultiplier(item) !== null)),
         ),
@@ -396,6 +405,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
       filter,
       sort,
       rarity,
+      setName,
       gradingActive,
       gradingMultiplier,
     ],
@@ -465,6 +475,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
           setMode(nextMode);
           setGradingEnabled(false);
           setRarity("");
+          setSetName("");
         }}
         options={LIST_OPTIONS}
         value={mode}
@@ -794,24 +805,24 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                         (item) =>
                           item.type === "single" &&
                           (!rarity || item.rarity?.trim() === rarity) &&
+                          (!setName || item.set?.name?.trim() === setName) &&
                           gradingMultiplier(item) !== null,
                       ).length
                     }
                     onChange={setGradingEnabled}
                   />
                 )}
-                <div className="portfolio__timeframe">
-                  <PriceChangePeriodSelector
-                    onChange={setChangePeriod}
-                    value={changePeriod}
-                  />
-                </div>
                 <RarityFilter
                   rarities={items.flatMap((item) =>
                     item.type === "single" ? [item.rarity] : [],
                   )}
                   value={rarity}
                   onChange={setRarity}
+                />
+                <SetNameFilter
+                  setNames={items.map(portfolioItemSetName)}
+                  value={setName}
+                  onChange={setSetName}
                 />
                 <div className="portfolio__sort-group">
                   <SelectDropdown
@@ -821,6 +832,12 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                     options={SORT_OPTIONS}
                     value={sort}
                     onChange={setSort}
+                  />
+                </div>
+                <div className="portfolio__timeframe">
+                  <PriceChangePeriodSelector
+                    onChange={setChangePeriod}
+                    value={changePeriod}
                   />
                 </div>
               </div>
@@ -852,6 +869,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                       <PokemonCardView
                         key={itemKey}
                         card={item}
+                        showSavedBorder={isWatchlist}
                         readOnly={demo}
                         hoverOnlySaveAction={hoverOnlySaveAction}
                         comparisonPeriod={changePeriod}
@@ -872,6 +890,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                       <PokemonCardView
                         key={itemKey}
                         card={item}
+                        showSavedBorder={isWatchlist}
                         readOnly
                         hoverOnlySaveAction={hoverOnlySaveAction}
                         comparisonPeriod={changePeriod}
@@ -888,6 +907,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                       <PokemonCardView
                         key={itemKey}
                         card={item}
+                        showSavedBorder={isWatchlist}
                         hoverOnlySaveAction={hoverOnlySaveAction}
                         comparisonPeriod={changePeriod}
                         comparisonPriceSnapshot={portfolioComparisonSnapshot(
@@ -899,6 +919,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                       <SealedProductView
                         key={itemKey}
                         product={item}
+                        showSavedBorder={isWatchlist}
                         hoverOnlySaveAction={hoverOnlySaveAction}
                         comparisonPeriod={changePeriod}
                       />
@@ -909,6 +930,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                       {...commonProps}
                       key={itemKey}
                       card={item}
+                      showSavedBorder={isWatchlist}
                       hoverOnlySaveAction={hoverOnlySaveAction}
                       comparisonPriceSnapshot={portfolioComparisonSnapshot(
                         item,
@@ -920,6 +942,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                       {...commonProps}
                       key={itemKey}
                       hoverOnlySaveAction={hoverOnlySaveAction}
+                      showSavedBorder={isWatchlist}
                       product={item}
                     />
                   );

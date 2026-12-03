@@ -6,6 +6,7 @@ type ProductCardProps = {
   children: ReactNode;
   overlay?: ReactNode;
   className?: string;
+  saved?: boolean;
   surfaceClassName?: string;
 };
 
@@ -14,10 +15,15 @@ export function ProductCard({
   children,
   overlay,
   className,
+  saved = false,
   surfaceClassName,
 }: ProductCardProps) {
   return (
-    <Root className={["product-card", className].filter(Boolean).join(" ")}>
+    <Root
+      className={["product-card", saved && "product-card--saved", className]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <div
         className={["product-card__surface", surfaceClassName]
           .filter(Boolean)

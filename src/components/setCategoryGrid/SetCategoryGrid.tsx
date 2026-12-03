@@ -767,12 +767,6 @@ export function SetCategoryGrid() {
             }}
           />
         )}
-        <PriceChangePeriodSelector
-          className="set-category-grid__timeframe"
-          disabled={isUpdatingResults}
-          onChange={setChangePeriod}
-          value={changePeriod}
-        />
         <RarityFilter
           rarities={cards.map((card) => card.rarity)}
           value={rarity}
@@ -790,6 +784,12 @@ export function SetCategoryGrid() {
             value={sort}
           />
         </div>
+        <PriceChangePeriodSelector
+          className="set-category-grid__timeframe"
+          disabled={isUpdatingResults}
+          onChange={setChangePeriod}
+          value={changePeriod}
+        />
       </div>
     </div>
   );
