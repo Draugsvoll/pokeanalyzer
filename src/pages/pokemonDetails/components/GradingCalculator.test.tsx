@@ -41,9 +41,9 @@ test.each([7, 8, 9, 10])(
 test("keeps each grade's costs separate and updates the weighted outcome", () => {
   render(<GradingCalculator />);
 
-  expect(screen.getByLabelText("PSA grading fee")).toHaveValue(59);
+  expect(screen.getByLabelText("Grading fee")).toHaveValue(59);
   expect(screen.getByLabelText("Shipping & insurance")).toHaveValue(35);
-  expect(screen.getByLabelText("Ebay selling fee")).toHaveValue(13.25);
+  expect(screen.getByLabelText("Selling fee")).toHaveValue(13.25);
   expect(screen.getByLabelText("Selling fee price threshold")).toHaveValue(
     7500,
   );
