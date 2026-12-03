@@ -592,7 +592,9 @@ export default function SealedDetails() {
         onClose={closeEmbeddedSearch}
         returnFocusRef={sealedSearchTriggerRef}
       />
-      <SetTopSealedGrid setName={product.setName} />
+      <div className="sealed-details__set-top-grid">
+        <SetTopSealedGrid setName={product.setName} />
+      </div>
     </DetailsPage>
   );
 }

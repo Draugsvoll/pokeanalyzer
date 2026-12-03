@@ -41,6 +41,7 @@
   &__grid {
     column-gap: 0.56rem;
     display: grid;
+    grid-auto-rows: 1fr;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: var(--poketrace-panel-gap);
   }
