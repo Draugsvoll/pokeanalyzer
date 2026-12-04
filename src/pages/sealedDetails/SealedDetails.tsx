@@ -37,6 +37,7 @@ import {
 import { MarketDataUnavailable } from "../pokemonDetails/components/MarketDataUnavailable";
 import { CardmarketPriceRange } from "../pokemonDetails/components/CardmarketPriceRange";
 import { SetTopSealedGrid } from "./SetTopSealedGrid";
+import { SealedMarketplaceSearch } from "./SealedMarketplaceSearch";
 import "./SealedDetails.scss";
 import { RadioButtonGroup } from "../../components/radioButtonGroup/RadioButtonGroup";
 import type {
@@ -592,6 +593,7 @@ export default function SealedDetails() {
         onClose={closeEmbeddedSearch}
         returnFocusRef={sealedSearchTriggerRef}
       />
+      <SealedMarketplaceSearch product={product} details={details} />
       <div className="sealed-details__set-top-grid">
         <SetTopSealedGrid setName={product.setName} />
       </div>

@@ -13,6 +13,7 @@ import pokeTraceRoutes from "./db/routes/pokeTraceRoutes.js";
 import pokeTraceSealedRoutes from "./db/routes/pokeTraceSealedRoutes.js";
 import ebayRoutes from "./ebay/routes.js";
 import tcgRoutes from "./tcg/routes.js";
+import sealedMarketplaceRoutes from "./sealedMarketplace/routes.js";
 import subscriptionRoutes from "./subscriptions/subscriptionRoutes.js";
 import accountRoutes from "./account/accountRoutes.js";
 import { stripeWebhookHandler } from "./subscriptions/stripePayments.js";
@@ -137,6 +138,7 @@ app.use(
 app.use(express.json({ limit: "256kb" }));
 app.use("/ebay", ebayRoutes);
 app.use("/tcg", tcgRoutes);
+app.use("/sealed-marketplace", sealedMarketplaceRoutes);
 app.use("/openai", requireVerifiedUser, paidApiLimiter, openaiRoutes);
 app.use("/api/news", newsRoutes);
 app.use("/api/market-summary", marketSummaryRoutes);

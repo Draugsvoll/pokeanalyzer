@@ -11,7 +11,7 @@ import {
 } from "../../shared/pokeTraceSavedResponses.js";
 
 const reuseDays = 2;
-const EBAY_CACHE_MS = reuseDays * 24 * 60 * 60 * 1000;
+export const EBAY_CACHE_MS = reuseDays * 24 * 60 * 60 * 1000;
 
 export type EbayListingsResponse = JsonRecord & {
   active: JsonRecord & { items: unknown[] };

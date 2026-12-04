@@ -102,6 +102,13 @@
   padding-top: 0;
 }
 
+.sealed-marketplace-search__features {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  width: 100%;
+}
+
 @media (max-width: 48rem) {
   .sealed-details .details-page__media {
     justify-content: center;
