@@ -262,7 +262,7 @@
     align-items: center;
     display: flex;
     justify-content: center;
-    min-height: 6.5rem;
+    min-height: 5.65rem;
   }
 
   &__history--loading &__history-loading-body {
@@ -336,9 +336,9 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem 0.6rem;
-    margin: 0.8rem 0 0;
-    padding-top: 0.75rem;
-    margin-bottom: -0.25rem;
+    margin: 0.85rem 0 0;
+    padding-top: 0.8rem;
+    margin-bottom: -0.2rem;
     justify-content: space-between;
 
     &--cardmarket > div {
