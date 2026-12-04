@@ -62,7 +62,7 @@ function SummaryEntry({ description, label = "", title }: SummaryEntryProps) {
     <li className="market-summary__entry">
       <div className="market-summary__entry-content">
         <div className="market-summary__entry-heading">
-          <h3>{title}</h3>
+          <h4>{title}</h4>
           {label && (
             <Badge accent={labelAccent} size="sm" weight="strong">
               {label}
@@ -101,6 +101,12 @@ export function MarketSummary({ payload }: { payload: MarketSummaryPayload }) {
   const whatToWatch = payload.whatToWatch;
   const marketTone = payload.marketTone;
   const collectorOutlook = payload.collectorOutlook;
+  const outlookParagraphs = collectorOutlook
+    ? (Array.isArray(collectorOutlook.outlook)
+        ? collectorOutlook.outlook
+        : [collectorOutlook.outlook]
+      ).filter((paragraph) => paragraph.trim())
+    : [];
   const marketScore = isScoreNumber(payload.marketScore)
     ? payload.marketScore
     : null;
@@ -110,7 +116,7 @@ export function MarketSummary({ payload }: { payload: MarketSummaryPayload }) {
     marketScore != null ||
     marketTone?.headline ||
     marketTone?.label ||
-    collectorOutlook?.outlook ||
+    outlookParagraphs.length > 0 ||
     collectorOutlook?.label,
   );
 
@@ -143,10 +149,26 @@ export function MarketSummary({ payload }: { payload: MarketSummaryPayload }) {
               score={marketScore}
               scoreLabel="Market health score"
             >
-              {collectorOutlook?.outlook && (
-                <p className="feature-analysis-summary feature-analysis-summary-text">
-                  {collectorOutlook.outlook}
-                </p>
+              {Array.isArray(collectorOutlook?.outlook) ? (
+                <div className="market-summary__outlook-paragraphs">
+                  {outlookParagraphs.map((paragraph, index) => (
+                    <p
+                      className="feature-analysis-summary feature-analysis-summary-text"
+                      key={`collector-outlook-${index}`}
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              ) : (
+                outlookParagraphs.map((paragraph, index) => (
+                  <p
+                    className="feature-analysis-summary feature-analysis-summary-text"
+                    key={`collector-outlook-${index}`}
+                  >
+                    {paragraph}
+                  </p>
+                ))
               )}
             </FeatureAnalysisHero>
           </div>

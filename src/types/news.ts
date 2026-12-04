@@ -43,7 +43,7 @@ export type MarketSummaryPayload = {
   }>;
   collectorOutlook: {
     label: string;
-    outlook: string;
+    outlook: string | string[];
   } | null;
   whatToWatch: Array<{
     title: string;

@@ -233,14 +233,10 @@
     margin-top: var(--space-5);
   }
 
-  &__demo-link {
-    color: var(--font-color-primary);
-    display: block;
-    font-size: var(--font-size-paragraph-sm);
-    margin: var(--space-5) auto 0;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    width: fit-content;
+  &__demo-action {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-5);
   }
 
   @media (max-width: 56rem) {
@@ -300,7 +296,10 @@
 
     .rarity-filter,
     .rarity-filter .ui-select-dropdown,
-    .rarity-filter .ui-select-dropdown__toggle {
+    .rarity-filter .ui-select-dropdown__toggle,
+    .set-name-filter,
+    .set-name-filter .ui-select-dropdown,
+    .set-name-filter .ui-select-dropdown__toggle {
       width: 100%;
     }
 

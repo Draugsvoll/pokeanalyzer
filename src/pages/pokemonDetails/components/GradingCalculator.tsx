@@ -257,7 +257,7 @@ export function GradingCalculator({
           <div className="grading-calculator__settings-row">
             <div className="grading-calculator__field">
               <span className="grading-calculator__field-label">
-                PSA grading fee
+                Grading fee
                 <FieldLink
                   href="https://www.psacard.com/services/tradingcardgrading"
                   label="PSA grading tiers"
@@ -266,7 +266,7 @@ export function GradingCalculator({
               <span className={moneyClass(settings.gradingFee)}>
                 <span aria-hidden="true">{currencySymbol(currency)}</span>
                 <input
-                  aria-label="PSA grading fee"
+                  aria-label="Grading fee"
                   inputMode="decimal"
                   type="number"
                   min={0}
@@ -281,7 +281,7 @@ export function GradingCalculator({
                 />
                 {settings.gradingFee ? (
                   <ClearInputButton
-                    label="Clear PSA grading fee"
+                    label="Clear grading fee"
                     onClear={() =>
                       setSettings((current) => ({ ...current, gradingFee: "" }))
                     }
@@ -319,7 +319,7 @@ export function GradingCalculator({
             </div>
             <div className="grading-calculator__field">
               <span className="grading-calculator__field-label">
-                Ebay selling fee
+                Selling fee
                 <FieldLink
                   href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822"
                   label="Ebay selling fees"
@@ -328,7 +328,7 @@ export function GradingCalculator({
               <span className={moneyClass(settings.sellingFee, true)}>
                 <span aria-hidden="true">%</span>
                 <input
-                  aria-label="Ebay selling fee"
+                  aria-label="Selling fee"
                   inputMode="decimal"
                   type="number"
                   min={0}
@@ -342,7 +342,7 @@ export function GradingCalculator({
                   value={settings.sellingFee}
                 />
                 <NumberStepper
-                  label="Ebay selling fee"
+                  label="Selling fee"
                   onStep={(direction) =>
                     setSettings((current) => ({
                       ...current,
@@ -368,7 +368,7 @@ export function GradingCalculator({
                 <InfoTooltip label="Tiered selling fee">
                   <strong>Tiered selling fee</strong>
                   <span>
-                    Different fee applied to the portion of the sale above the
+                    Different fee applied to the portion of the sale above this
                     threshold.
                   </span>
                 </InfoTooltip>
@@ -378,7 +378,7 @@ export function GradingCalculator({
                 disabled={!tieredFeeEnabled}
                 aria-label="Tiered selling fee settings"
               >
-                <span className="grading-calculator__money">
+                <span className="app-number-input grading-calculator__money">
                   <span aria-hidden="true">{currencySymbol(currency)}</span>
                   <input
                     aria-label="Selling fee price threshold"
@@ -613,7 +613,7 @@ export function GradingCalculator({
                   {priced && (
                     <div className="grading-calculator__ledger">
                       <div className="grading-calculator__ledger-row">
-                        <span>PSA grading fee</span>
+                        <span>Grading fee</span>
                         <strong className="grading-calculator__deduction">
                           <Price>
                             {formatDeduction(gradingFee ?? 0, currency)}

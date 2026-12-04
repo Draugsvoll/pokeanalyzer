@@ -83,6 +83,35 @@ test("parses the current Grok schema", () => {
   ]);
 });
 
+test("accepts collector outlook as either text or paragraphs", () => {
+  const stringOutlook = parseMarketSummaryPayload(grokSummary);
+  const paragraphOutlook = parseMarketSummaryPayload({
+    ...grokSummary,
+    collector_outlook: {
+      label: "neutral",
+      outlook: ["First paragraph.", "Second paragraph."],
+    },
+  });
+
+  expect(stringOutlook?.collectorOutlook?.outlook).toBe(
+    "Conditions stayed usable across segments.",
+  );
+  expect(paragraphOutlook?.collectorOutlook?.outlook).toEqual([
+    "First paragraph.",
+    "Second paragraph.",
+  ]);
+
+  const malformedOutlook = {
+    ...grokSummary,
+    collector_outlook: {
+      label: "neutral",
+      outlook: ["Valid paragraph.", null],
+    },
+  };
+  expect(parseMarketSummaryPayload(malformedOutlook)).toBeNull();
+  expect(isMarketSummaryPayload(malformedOutlook)).toBe(false);
+});
+
 test("rejects empty, old, and unsafe market-summary objects", () => {
   expect(isMarketSummaryPayload({})).toBe(false);
   expect(

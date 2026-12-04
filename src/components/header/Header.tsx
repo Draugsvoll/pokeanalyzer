@@ -256,7 +256,7 @@ export const Header: React.FC = () => {
             aria-current={cardsRouteActive ? "page" : undefined}
             className={`nav-links__item${cardsRouteActive ? " nav-links__item--active" : ""}`}
           >
-            Cards
+            Browse
           </Link>
           <NavLink
             to="/set"
@@ -371,7 +371,7 @@ export const Header: React.FC = () => {
                 onClick={closeMobileNav}
                 to="/search"
               >
-                Cards
+                Browse
               </Link>
               <NavLink to="/set" onClick={closeMobileNav}>
                 Explore sets

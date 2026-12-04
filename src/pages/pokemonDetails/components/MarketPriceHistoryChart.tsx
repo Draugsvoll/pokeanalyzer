@@ -97,11 +97,12 @@ function formatDate(value: string, currentYear?: number) {
 function priceAxis(min: number, max: number) {
   const tolerance = Math.abs(max) * Number.EPSILON * 4;
   const candidates = [4, 3].map((intervals) => {
-    // Keep tiny changes proportional: show at least a 5% range, and avoid
-    // fractional-cent ticks unless the prices themselves are below one cent.
+    // Keep a minimum two-unit gap between price ticks and avoid fractional-cent
+    // ticks unless the prices themselves are below one cent.
     const roughStep = Math.max(
       (max - min) / intervals || (max < 1 ? 0.01 : 1),
       (max * 0.05) / intervals,
+      2,
       max >= 0.01 ? 0.01 : 0,
     );
     const magnitude = 10 ** Math.floor(Math.log10(roughStep));

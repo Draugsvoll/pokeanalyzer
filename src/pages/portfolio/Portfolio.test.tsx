@@ -312,7 +312,7 @@ describe("Portfolio", () => {
     const trigger = await screen.findByRole("button", {
       name: "Filter by rarity",
     });
-    expect(trigger).toHaveTextContent("Any rarity");
+    expect(trigger).toHaveTextContent("All rarities");
     fireEvent.click(trigger);
     fireEvent.click(screen.getByRole("option", { name: /^Rare\s*\(1\)$/ }));
     expect(screen.getByText("Portfolio card: Charizard")).toBeVisible();
@@ -321,7 +321,7 @@ describe("Portfolio", () => {
     expect(await screen.findByText("Watchlist card: Blastoise")).toBeVisible();
     expect(
       screen.getByRole("button", { name: "Filter by rarity" }),
-    ).toHaveTextContent("Any rarity");
+    ).toHaveTextContent("All rarities");
     fireEvent.click(screen.getByRole("button", { name: "Filter by rarity" }));
     expect(screen.queryByRole("option", { name: /^Rare\s*\(1\)$/ })).toBeNull();
     fireEvent.click(screen.getByRole("option", { name: /^Common\s*\(1\)$/ }));
@@ -1365,13 +1365,13 @@ describe("Portfolio", () => {
         </Routes>
       </Providers>,
     );
-    const demoLink = screen.getByRole("link", {
-      name: "Explore demo portfolio",
+    const demoButton = screen.getByRole("button", {
+      name: "Demo portfolio",
     });
     expect(
       screen.getByRole("region", { name: "Log in to view your collection" }),
-    ).not.toContainElement(demoLink);
-    fireEvent.click(demoLink);
+    ).not.toContainElement(demoButton);
+    fireEvent.click(demoButton);
     expect(
       await screen.findByRole("heading", { name: "Demo collection" }),
     ).toBeVisible();

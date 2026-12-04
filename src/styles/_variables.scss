@@ -41,7 +41,7 @@
   --bg-card: #10141c;
   --bg-pokemon-card: color-mix(in srgb, var(--bg2) 45%, var(--bg));
   --bg-card-hover: #151a24;
-  --bg-input: #161c28;
+  --bg-input: #151b27;
   --bg-input-strong: rgba(255, 255, 255, 0.05);
   --popover-surface: #1e2227;
   /*
@@ -77,12 +77,12 @@
   --custom-color-chart: var(--blue);
 
   --border: 1px solid var(--border-color);
-  --border-color: rgba(170, 190, 220, 0.11);
+  --border-color: rgba(152, 172, 203, 0.11);
   --border-hover: 1px solid var(--border-color-strong);
   --border-subtle: 1px solid var(--border-color);
-  --border-divider: #242a33c9;
-  --border-divider-header: #1c222b;
-  --border-divider-soft: rgba(170, 190, 220, 0.1);
+  --border-divider: #242a33be;
+  --border-divider-header: #1c222bf4;
+  --border-divider-soft: rgba(170, 190, 220, 0.09);
 
   /* ----- Spacing (4px grid — use only these) ----- */
   --space-1: 4px;
@@ -226,7 +226,7 @@
   --radio-track-bg: var(--dropdown-trigger-bg);
   --radio-track-radius: var(--dropdown-trigger-radius);
   --radio-track-border: var(--dropdown-border);
-  --radio-neutral-bg: #232c39;
+  --radio-neutral-bg: #1f2a3b;
   --radio-selected-color: var(--button-font-color);
   --padding-row: 0.85rem 0.65rem;
 

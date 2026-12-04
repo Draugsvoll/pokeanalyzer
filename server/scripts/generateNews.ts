@@ -25,6 +25,7 @@ import {
   type GrokChatOptions,
 } from "../services/xaiService.js";
 import { parseGeneralNewsResponse } from "./newsGeneration.js";
+import { NEWS_GENERATION_GROK_OPTIONS } from "./newsGenerationOptions.js";
 import {
   isMarketSummaryFresh,
   MARKET_SUMMARY_GROK_OPTIONS,
@@ -256,6 +257,7 @@ async function main(): Promise<void> {
             generalNewsInstructions,
             parseGeneralNewsResponse,
             (payload) => `${payload.items.length} items`,
+            NEWS_GENERATION_GROK_OPTIONS,
           );
           await renewNewsLock(lock);
           return result;

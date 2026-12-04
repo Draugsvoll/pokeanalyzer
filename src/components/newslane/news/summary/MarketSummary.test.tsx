@@ -144,3 +144,23 @@ test("matches the hero accent to the market tone color", () => {
   );
   expect(screen.getByText("positive Sentiment")).toBeVisible();
 });
+
+test("renders array outlook entries as separate paragraphs", () => {
+  const paragraphs = ["First paragraph.", "Second paragraph."];
+  const { container } = render(
+    <MarketSummary
+      payload={{
+        ...payload,
+        collectorOutlook: { label: "neutral", outlook: paragraphs },
+      }}
+    />,
+  );
+
+  expect(
+    Array.from(
+      container.querySelectorAll(
+        ".market-summary__hero .feature-analysis-summary-text",
+      ),
+    ).map((element) => element.textContent),
+  ).toEqual(paragraphs);
+});
