@@ -187,6 +187,13 @@
 
   &__filter-row:has(
       .marketplace-listings__grader-filter .ui-select-dropdown__toggle.is-open
+    ),
+  &__filter-row:has(
+      .marketplace-listings__variant-filter .ui-select-dropdown__toggle.is-open
+    ),
+  &__filter-row:has(
+      .marketplace-listings__condition-filter
+        .ui-select-dropdown__toggle.is-open
     ) {
     position: relative;
     z-index: calc(var(--dropdown-z-index) + 2);
@@ -200,7 +207,9 @@
     min-width: 0;
   }
 
-  &__grader-filter {
+  &__grader-filter,
+  &__variant-filter,
+  &__condition-filter {
     flex: 0 0 auto;
 
     .ui-select-dropdown__toggle {
@@ -230,9 +239,24 @@
       box-shadow: 0 0 0 3px
         color-mix(in srgb, var(--marketplace-accent) 16%, transparent);
     }
+
+    .ui-select-dropdown--compact .ui-select-dropdown__toggle {
+      height: 2.2rem;
+    }
   }
 
-  &__grader-filter--active {
+  &__variant-filter,
+  &__condition-filter {
+    .ui-select-dropdown__menu {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+    }
+  }
+
+  &__grader-filter--active,
+  &__variant-filter--active,
+  &__condition-filter--active {
     .ui-select-dropdown__toggle,
     .ui-select-dropdown__toggle:hover,
     .ui-select-dropdown__toggle.is-open {
@@ -589,6 +613,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
+    margin-block: -0.1rem;
   }
 
   &__media {
@@ -872,8 +897,14 @@
 
     &__grade-controls,
     &__grader-filter,
+    &__variant-filter,
+    &__condition-filter,
     &__grader-filter .ui-select-dropdown,
-    &__grader-filter .ui-select-dropdown__toggle {
+    &__variant-filter .ui-select-dropdown,
+    &__condition-filter .ui-select-dropdown,
+    &__grader-filter .ui-select-dropdown__toggle,
+    &__variant-filter .ui-select-dropdown__toggle,
+    &__condition-filter .ui-select-dropdown__toggle {
       width: 100%;
     }
 

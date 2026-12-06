@@ -9,6 +9,8 @@ import {
 
 export const SEALED_EBAY_MODES = ["used", "new"] as const;
 export type SealedEbayMode = (typeof SEALED_EBAY_MODES)[number];
+export const SEALED_EBAY_POKEMON_TITLE_FILTER_SET =
+  "Miscellaneous Cards & Products";
 
 export function isSealedEbayMode(value: unknown): value is SealedEbayMode {
   return value === "used" || value === "new";

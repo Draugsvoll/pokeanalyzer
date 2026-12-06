@@ -8,7 +8,7 @@
 }
 
 .sealed-details .details-page__title {
-  font-size: clamp(1.85rem, 3.3vw, 2.25rem);
+  font-size: clamp(1.85rem, 3.3vw, 2.1rem);
 }
 
 .sealed-details__set-top-grid {
@@ -64,7 +64,7 @@
 
 .sealed-details__image-frame {
   align-items: center;
-  background: color-mix(in srgb, #0b1529 25%, transparent);
+  background: color-mix(in srgb, #0b1529 35%, transparent);
   border: var(--default-container-border);
   border-radius: var(--default-container-radius);
   box-shadow: var(--default-container-shadow);
@@ -100,13 +100,6 @@
   border-top: 0;
   margin-top: 0;
   padding-top: 0;
-}
-
-.sealed-marketplace-search__features {
-  display: grid;
-  gap: var(--space-5);
-  min-width: 0;
-  width: 100%;
 }
 
 @media (max-width: 48rem) {

@@ -30,6 +30,7 @@ export type TcgSale = {
   language: string | null;
   quantity: number | null;
   soldDate: string | null;
+  imageUrl?: string | null;
 };
 export type TcgOffer = Omit<TcgSale, "soldDate" | "variant"> & {
   printing: string | null;
@@ -68,6 +69,7 @@ function isPriceRow(value: unknown): value is Record<string, unknown> {
     nonnegative(value.shippingPrice) &&
     nullableText(value.condition) &&
     nullableText(value.language) &&
+    (value.imageUrl === undefined || nullableText(value.imageUrl)) &&
     (value.quantity === null ||
       (nonnegative(value.quantity) && Number.isInteger(value.quantity)))
   );

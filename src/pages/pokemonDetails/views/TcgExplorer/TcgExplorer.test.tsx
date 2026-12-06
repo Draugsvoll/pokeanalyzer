@@ -130,20 +130,23 @@ test.each(["sold", "active"] as const)(
       scrollHeight: { configurable: true, value: 1000 },
       clientHeight: { configurable: true, value: 500 },
     });
-    expect(within(panel).getAllByRole("article")).toHaveLength(15);
+    expect(within(panel).getAllByRole("article")).toHaveLength(25);
     expect(within(panel).getByText("31 results")).toBeInTheDocument();
     fireEvent.scroll(results, { target: { scrollTop: 400 } });
-    expect(within(panel).getAllByRole("article")).toHaveLength(15);
+    expect(within(panel).getAllByRole("article")).toHaveLength(25);
     fireEvent.scroll(results, { target: { scrollTop: 405 } });
-    expect(within(panel).getAllByRole("article")).toHaveLength(30);
+    expect(within(panel).getAllByRole("article")).toHaveLength(31);
     fireEvent.scroll(results, { target: { scrollTop: 500 } });
     expect(within(panel).getAllByRole("article")).toHaveLength(31);
     fireEvent.click(screen.getByRole("radio", { name: "Price ↑" }));
-    expect(within(panel).getAllByRole("article")).toHaveLength(15);
+    expect(within(panel).getAllByRole("article")).toHaveLength(25);
     fireEvent.scroll(results, { target: { scrollTop: 500 } });
-    expect(within(panel).getAllByRole("article")).toHaveLength(30);
-    fireEvent.click(screen.getByRole("radio", { name: "Near Mint" }));
-    expect(within(panel).getAllByRole("article")).toHaveLength(15);
+    expect(within(panel).getAllByRole("article")).toHaveLength(31);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Filter by TCG condition" }),
+    );
+    fireEvent.click(screen.getByRole("option", { name: /Near Mint/ }));
+    expect(within(panel).getAllByRole("article")).toHaveLength(25);
   },
 );
 
@@ -196,6 +199,93 @@ test("single and dual modes are local controls and prices exclude shipping", () 
   expect(screen.getAllByText("$10.00").length).toBeGreaterThan(0);
   expect(mocks.fetch).not.toHaveBeenCalled();
 });
+
+test("shows shipping metadata on TCG listings, not on sales", () => {
+  render(
+    <TcgExplorerView
+      data={{
+        ...snapshot,
+        offers: [
+          {
+            price: 15,
+            shippingPrice: 3,
+            condition: "Near Mint",
+            printing: "Holofoil",
+            language: "English",
+            quantity: 1,
+            sellerName: "Seller",
+            sellerRating: null,
+            verifiedSeller: null,
+            directSeller: null,
+          },
+        ],
+      }}
+    />,
+  );
+
+  const salesPanel = screen.getByRole("region", {
+    name: "TCGplayer recent sales",
+  });
+  expect(
+    within(salesPanel).queryByText("$2.00 Shipping"),
+  ).not.toBeInTheDocument();
+
+  fireEvent.click(
+    within(
+      screen.getByRole("radiogroup", { name: "TCG listing type" }),
+    ).getByRole("radio", { name: "Both" }),
+  );
+
+  expect(
+    within(
+      screen.getByRole("region", { name: "TCGplayer available offers" }),
+    ).getByText("$3.00 Shipping"),
+  ).toBeVisible();
+});
+
+test("renders available sales and listing images with the shared preview", () => {
+  const saleImage = "https://tcgplayer-cdn.tcgplayer.com/product/sale.jpg";
+  const listingImage =
+    "https://tcgplayer-cdn.tcgplayer.com/product/listing.jpg";
+  render(
+    <TcgExplorerView
+      data={{
+        ...snapshot,
+        sales: [{ ...sale, imageUrl: saleImage }],
+        offers: [
+          {
+            price: 15,
+            shippingPrice: 3,
+            condition: "Near Mint",
+            printing: "Holofoil",
+            language: "English",
+            quantity: 1,
+            sellerName: "Shop",
+            sellerRating: null,
+            verifiedSeller: null,
+            directSeller: null,
+            imageUrl: listingImage,
+          },
+        ],
+      }}
+    />,
+  );
+
+  const salePreview = screen.getByRole("button", {
+    name: "Enlarge image: TCGplayer product",
+  });
+  expect(salePreview.querySelector("img")).toHaveAttribute("src", saleImage);
+
+  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
+  const listingPreview = screen.getByRole("button", {
+    name: "Enlarge image: Shop",
+  });
+  expect(listingPreview.querySelector("img")).toHaveAttribute(
+    "src",
+    listingImage,
+  );
+});
+
 test("failed and unmatched offer panels do not claim there are no market listings", () => {
   const { rerender } = render(
     <TcgExplorerView data={{ ...snapshot, offers: null }} />,
@@ -350,7 +440,7 @@ test("Compsniper seller metadata and sample limits are rendered", () => {
   expect(screen.getByText(/1.234 seller sales/)).toBeInTheDocument();
 });
 
-test("condition buttons filter all variants locally and update the summary", () => {
+test("condition dropdown filters all variants locally and updates the summary", () => {
   render(
     <TcgExplorerView
       data={{
@@ -374,13 +464,19 @@ test("condition buttons filter all variants locally and update the summary", () 
     `https://www.tcgplayer.com/product/${snapshot.productId}`,
   );
   fireEvent.click(screen.getByRole("radio", { name: "Sold" }));
-  fireEvent.click(screen.getByRole("radio", { name: "Lightly Played" }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "Filter by TCG condition" }),
+  );
+  fireEvent.click(screen.getByRole("option", { name: /Lightly Played/ }));
   expect(screen.getAllByRole("article")).toHaveLength(1);
   expect(screen.getByRole("article")).toHaveTextContent("$25.00");
+  fireEvent.click(
+    screen.getByRole("button", { name: "Filter by TCG condition" }),
+  );
   expect(
-    screen.queryByRole("radio", { name: "Damaged" }),
+    screen.queryByRole("option", { name: /Damaged/ }),
   ).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole("radio", { name: "All conditions" }));
+  fireEvent.click(screen.getByRole("option", { name: "All conditions" }));
   expect(screen.getAllByRole("article")).toHaveLength(2);
   expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
   expect(mocks.fetch).not.toHaveBeenCalled();
@@ -576,7 +672,10 @@ test("keeps item expansion attached to the original row after sorting and filter
     expect(rows()[1]).toBe(expandedRow);
     expect(expandedRow).toHaveClass("marketplace-listings__result--expanded");
     results.scrollTop = 200;
-    fireEvent.click(screen.getByRole("radio", { name: "Near Mint" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Filter by TCG condition" }),
+    );
+    fireEvent.click(screen.getByRole("option", { name: /Near Mint/ }));
     expect(results.scrollTop).toBe(0);
     fireEvent.click(
       within(

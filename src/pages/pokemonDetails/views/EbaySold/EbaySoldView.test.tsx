@@ -289,7 +289,7 @@ test("counts all matching results while displaying them in batches", () => {
       }}
     />,
   );
-  expect(screen.getAllByRole("article")).toHaveLength(15);
+  expect(screen.getAllByRole("article")).toHaveLength(20);
   expect(screen.getByRole("status")).toHaveTextContent("Sold · 20 results");
   expect(
     screen.queryByRole("button", { name: /Show \d+ more/ }),
@@ -407,7 +407,7 @@ test("shows available listing details without a duplicate Buy It Now price", () 
   expect(screen.getByText("2d 3h left")).toBeVisible();
   expect(screen.getByText("Buy It Now $39.00")).toBeVisible();
   expect(screen.getByText("10 watching")).toBeVisible();
-  expect(screen.getByText("Free shipping")).toBeVisible();
+  expect(screen.getByText("Free Shipping")).toBeVisible();
   expect(
     screen.queryByText(/Buy It Now Price unavailable/),
   ).not.toBeInTheDocument();
@@ -431,8 +431,8 @@ test("shows an available shipping price as the final metadata item", () => {
     />,
   );
 
-  const metadata = screen.getByText("$5.70 shipping").parentElement;
-  expect(metadata?.lastElementChild).toHaveTextContent("$5.70 shipping");
+  const metadata = screen.getByText("$5.70 Shipping").parentElement;
+  expect(metadata?.lastElementChild).toHaveTextContent("$5.70 Shipping");
 });
 
 test("omits shipping metadata from sold results", () => {
@@ -455,8 +455,8 @@ test("omits shipping metadata from sold results", () => {
     />,
   );
 
-  expect(screen.queryByText("$5.70 shipping")).not.toBeInTheDocument();
-  expect(screen.queryByText("Free shipping")).not.toBeInTheDocument();
+  expect(screen.queryByText("$5.70 Shipping")).not.toBeInTheDocument();
+  expect(screen.queryByText("Free Shipping")).not.toBeInTheDocument();
 });
 
 test("shows sold and listed results together in the wide advanced view", () => {
@@ -1635,7 +1635,7 @@ test("exclusion resets pagination and ignores queries shorter than two character
   fireEvent.change(exclude, { target: { value: "p" } });
   expect(screen.getByRole("status")).toHaveTextContent("Sold · 20 results");
   fireEvent.change(exclude, { target: { value: "missing" } });
-  await waitFor(() => expect(screen.getAllByRole("article")).toHaveLength(15));
+  await waitFor(() => expect(screen.getAllByRole("article")).toHaveLength(20));
   expect(screen.getByRole("status")).toHaveTextContent("Sold · 20 results");
   fireEvent.change(exclude, { target: { value: "pikachu" } });
   await waitFor(() =>
@@ -1644,7 +1644,7 @@ test("exclusion resets pagination and ignores queries shorter than two character
   fireEvent.click(
     screen.getByRole("button", { name: "Clear excluded keywords" }),
   );
-  await waitFor(() => expect(screen.getAllByRole("article")).toHaveLength(15));
+  await waitFor(() => expect(screen.getAllByRole("article")).toHaveLength(20));
   expect(screen.getByRole("status")).toHaveTextContent("Sold · 20 results");
 });
 
@@ -1708,13 +1708,15 @@ test.each([
       }}
     />,
   );
+  const conditionFilter = screen.getByRole("button", {
+    name: "Filter by condition",
+  });
+  fireEvent.click(conditionFilter);
   if (matches) {
-    fireEvent.click(screen.getByRole("radio", { name: "Heavily Played" }));
+    fireEvent.click(screen.getByRole("option", { name: /Heavily Played/ }));
     expect(screen.getAllByRole("article")).toHaveLength(1);
   } else {
-    expect(
-      screen.queryByRole("radio", { name: "Heavily Played" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: /Heavily Played/ })).toBeNull();
     expect(screen.getAllByRole("article")).toHaveLength(1);
   }
 });
@@ -1734,13 +1736,17 @@ test("raw mode shows condition filters instead of grading controls and filters l
     />,
   );
   expect(
-    screen.queryByRole("option", { name: /^Grade 10 [(]/ }),
+    screen.queryByRole("button", { name: "Filter by grade" }),
   ).not.toBeInTheDocument();
+  expect(
+    screen.getByRole("button", { name: "Filter by condition" }),
+  ).toBeInTheDocument();
   expect(
     screen.queryByRole("button", { name: "Filter by grading company" }),
   ).not.toBeInTheDocument();
   expect(screen.getAllByRole("article")).toHaveLength(3);
-  fireEvent.click(screen.getByRole("radio", { name: "Lightly Played" }));
+  fireEvent.click(screen.getByRole("button", { name: "Filter by condition" }));
+  fireEvent.click(screen.getByRole("option", { name: /Lightly Played/ }));
   expect(screen.getAllByRole("article")).toHaveLength(1);
   expect(
     screen.getByRole("heading", { name: "Pikachu Lightly Played" }),

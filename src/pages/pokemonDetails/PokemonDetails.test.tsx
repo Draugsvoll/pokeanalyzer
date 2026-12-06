@@ -383,7 +383,7 @@ test("shows links to the card directory and current set in the breadcrumb", asyn
     within(breadcrumb).getByRole("link", { name: "Cards" }),
   ).toHaveAttribute("href", "/search");
   expect(
-    within(breadcrumb).getByRole("link", { name: "Base Set" }),
+    await within(breadcrumb).findByRole("link", { name: "Base Set" }),
   ).toHaveAttribute("href", "/set?set=Base%20Set");
   expect(within(breadcrumb).getByText("Pikachu")).toHaveAttribute(
     "aria-current",

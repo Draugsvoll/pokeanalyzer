@@ -4,7 +4,7 @@ import type {
   MarketplaceStatus,
 } from "../../../../../shared/marketplaceSearch";
 import { getTcgRowPrice, getTcgPriceSummary } from "./tcgPrices";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { ExternalLink, BadgeCheck, PackageCheck } from "lucide-react";
 import {
   MarketplaceListings,
@@ -14,16 +14,19 @@ import {
   MarketplaceResultRow,
   type MarketplaceMetadataItem,
 } from "../../../../components/marketplaceListings/MarketplaceResultRow";
+import { EbayImagePreview } from "../EbaySold/EbayImagePreview";
+import { SelectDropdown } from "../../../../components/selectDropdown/SelectDropdown";
 import {
   TCG_CONDITIONS,
   normalizeTcgLabel,
   type TcgCondition,
+  type TcgOffer,
   type TcgSnapshot,
   type TcgSale,
 } from "../../../../../shared/tcgExplorer";
 
 type Sort = "price-desc" | "price-asc" | "date-desc" | "date-asc";
-const RESULTS_BATCH_SIZE = 15;
+const RESULTS_BATCH_SIZE = 25;
 const money = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
@@ -37,6 +40,11 @@ function saleDate(value: string | null) {
       })
     : "Date unavailable";
 }
+
+function getTcgVariant(row: TcgSale | TcgOffer) {
+  return "variant" in row ? row.variant : row.printing;
+}
+
 export function TcgExplorerView({
   data,
   initialSide = "sold",
@@ -46,8 +54,8 @@ export function TcgExplorerView({
   initialSide?: MarketplaceSide;
   listingStates?: Record<MarketplaceSide, MarketplaceStatus>;
 }) {
-  const conditionId = useId();
   const [condition, setCondition] = useState<TcgCondition>("all");
+  const [variant, setVariant] = useState("all");
   const [expansion, setExpansion] = useState({ expanded: false });
   const [mode, setMode] = useState<"single" | "dual">("single");
   const dualAvailable = useDualViewAvailable();
@@ -70,16 +78,44 @@ export function TcgExplorerView({
     !dual && side === "offers" && sort.startsWith("date") ? "price-desc" : sort;
   const productUrl = `https://www.tcgplayer.com/product/${data.productId}`;
   const conditionCounts = new Map<string, number>();
+  const variantCounts = new Map<string, number>();
+  const variantLabels = new Map<string, string>();
+  const variantCountRows = dual
+    ? [...(data.sales ?? []), ...(data.offers ?? [])]
+    : side === "sales"
+      ? (data.sales ?? [])
+      : (data.offers ?? []);
   for (const row of [...(data.sales ?? []), ...(data.offers ?? [])]) {
-    if (row.condition === null) continue;
-    const key = normalizeTcgLabel(row.condition);
-    conditionCounts.set(key, (conditionCounts.get(key) ?? 0) + 1);
+    if (row.condition !== null) {
+      const conditionKey = normalizeTcgLabel(row.condition);
+      conditionCounts.set(
+        conditionKey,
+        (conditionCounts.get(conditionKey) ?? 0) + 1,
+      );
+    }
+  }
+  for (const row of variantCountRows) {
+    const rowVariant = getTcgVariant(row)?.trim();
+    if (rowVariant) {
+      const variantKey = normalizeTcgLabel(rowVariant);
+      variantLabels.set(
+        variantKey,
+        variantLabels.get(variantKey) ?? rowVariant,
+      );
+      variantCounts.set(variantKey, (variantCounts.get(variantKey) ?? 0) + 1);
+    }
   }
   const availableConditions = TCG_CONDITIONS.filter(
     (item) =>
       item.value === "all" ||
       (conditionCounts.get(normalizeTcgLabel(item.name)) ?? 0) > 0,
   );
+  const availableVariants = [
+    { value: "all", label: "All variants" },
+    ...[...variantLabels.entries()]
+      .sort(([, first], [, second]) => first.localeCompare(second))
+      .map(([key, label]) => ({ value: `variant:${key}`, label })),
+  ];
 
   function renderPanel(panel: "sales" | "offers") {
     const rows = data[panel];
@@ -88,15 +124,21 @@ export function TcgExplorerView({
     const sorted = (rows ?? [])
       // Keep each snapshot row identified by its original position as the view changes.
       .map((row, index) => ({ row, key: `${panel}-${index}` }))
-      .filter(
-        ({ row }) =>
+      .filter(({ row }) => {
+        const matchesCondition =
           condition === "all" ||
           (row.condition !== null &&
             normalizeTcgLabel(row.condition) ===
               normalizeTcgLabel(
                 TCG_CONDITIONS.find((item) => item.value === condition)!.name,
-              )),
-      )
+              ));
+        const rowVariant = getTcgVariant(row);
+        const matchesVariant =
+          variant === "all" ||
+          (rowVariant !== null &&
+            `variant:${normalizeTcgLabel(rowVariant)}` === variant);
+        return matchesCondition && matchesVariant;
+      })
       .sort(({ row: a }, { row: b }) => {
         if (panel === "sales" && sort.startsWith("date")) {
           const first = (a as TcgSale).soldDate;
@@ -130,7 +172,7 @@ export function TcgExplorerView({
     return (
       <MarketplaceResultPanel
         key={panel}
-        scrollResetKey={`${condition}-${sort}`}
+        scrollResetKey={`${condition}-${variant}-${sort}`}
         onScroll={(event) => {
           const element = event.currentTarget;
           if (
@@ -198,12 +240,14 @@ export function TcgExplorerView({
             metadataItems.push({
               label: `${row.quantity} ${offer ? "available" : "in transaction"}`,
             });
-          metadataItems.push({
-            label:
-              row.shippingPrice === 0
-                ? "Free shipping"
-                : `${money.format(row.shippingPrice)} shipping`,
-          });
+          if (panel === "offers") {
+            metadataItems.push({
+              label:
+                row.shippingPrice === 0
+                  ? "Free Shipping"
+                  : `${money.format(row.shippingPrice)} Shipping`,
+            });
+          }
           if (offer?.sellerRating != null)
             metadataItems.push({ label: `${offer.sellerRating}% feedback` });
           if (offer?.sellerSales != null)
@@ -223,17 +267,33 @@ export function TcgExplorerView({
               label: "Direct",
               icon: <PackageCheck size={14} aria-hidden="true" />,
             });
+          const title = offer
+            ? (offer.sellerName ?? "Seller unavailable")
+            : saleDate((row as TcgSale).soldDate);
+          const imageUrl =
+            typeof row.imageUrl === "string" &&
+            /^https?:\/\/[^\s]+$/i.test(row.imageUrl)
+              ? row.imageUrl
+              : null;
           return (
             <MarketplaceResultRow
               key={key}
-              title={
-                offer
-                  ? (offer.sellerName ?? "Seller unavailable")
-                  : saleDate((row as TcgSale).soldDate)
-              }
+              title={title}
               metadataItems={metadataItems}
               price={money.format(getTcgRowPrice(row, false))}
               expansion={expansion}
+              media={
+                imageUrl ? (
+                  <EbayImagePreview
+                    src={imageUrl}
+                    title={
+                      offer
+                        ? (offer.sellerName ?? "TCGplayer listing")
+                        : "TCGplayer product"
+                    }
+                  />
+                ) : undefined
+              }
             />
           );
         })}
@@ -246,42 +306,61 @@ export function TcgExplorerView({
       sideStates={listingStates}
       filters={
         <div className="marketplace-listings__grade-controls">
-          <fieldset className="marketplace-listings__filters radio-group">
-            <legend className="marketplace-listings__condition-legend">
-              Condition
-            </legend>
-            <div>
-              {availableConditions.map((item) => (
-                <label key={item.value}>
-                  <input
-                    type="radio"
-                    name={conditionId}
-                    value={item.value}
-                    checked={condition === item.value}
-                    onChange={() => {
-                      setCondition(item.value);
-                      resetVisibleResults();
-                    }}
-                    aria-label={item.name}
-                  />
-                  <span>
-                    {item.value === "all" ? "All" : item.label}
-                    {item.value !== "all" && (
-                      <small className="ui-select-dropdown__count">
-                        (
-                        {conditionCounts.get(normalizeTcgLabel(item.name)) ?? 0}
-                        )
-                      </small>
-                    )}
-                  </span>
-                </label>
-              ))}
+          {variantLabels.size > 1 && (
+            <div
+              className={`marketplace-listings__variant-filter${variant === "all" ? "" : " marketplace-listings__variant-filter--active"}`}
+            >
+              <SelectDropdown
+                ariaLabel="Filter by TCG variant"
+                compact
+                options={availableVariants.map((item) => ({
+                  ...item,
+                  ...(item.value !== "all"
+                    ? {
+                        count:
+                          variantCounts.get(normalizeTcgLabel(item.label)) ?? 0,
+                      }
+                    : {}),
+                }))}
+                value={variant}
+                onChange={(value) => {
+                  setVariant(value);
+                  resetVisibleResults();
+                }}
+              />
             </div>
-          </fieldset>
+          )}
+          <div
+            className={`marketplace-listings__condition-filter${condition === "all" ? "" : " marketplace-listings__condition-filter--active"}`}
+          >
+            <SelectDropdown<TcgCondition>
+              ariaLabel="Filter by TCG condition"
+              compact
+              options={availableConditions.map((item) => ({
+                value: item.value,
+                label: item.name,
+                ...(item.value !== "all"
+                  ? {
+                      count:
+                        conditionCounts.get(normalizeTcgLabel(item.name)) ?? 0,
+                    }
+                  : {}),
+              }))}
+              value={condition}
+              onChange={(value) => {
+                setCondition(value);
+                resetVisibleResults();
+              }}
+            />
+          </div>
         </div>
       }
       side={side === "sales" ? "sold" : "active"}
-      onSideChange={(value) => setSide(value === "sold" ? "sales" : "offers")}
+      onSideChange={(value) => {
+        setSide(value === "sold" ? "sales" : "offers");
+        setVariant("all");
+        resetVisibleResults();
+      }}
       sort={displayedSort}
       onSortChange={(value) => {
         setSort(value);

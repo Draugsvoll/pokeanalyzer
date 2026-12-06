@@ -1,26 +1,41 @@
 import { CompSniperRateLimitError } from "./compsniperErrors.js";
 import { isEbayListings, type EbayListings } from "../../shared/ebaySearch.js";
-import type { SealedEbayMode } from "../../shared/sealedMarketplace.js";
+import {
+  SEALED_EBAY_POKEMON_TITLE_FILTER_SET,
+  type SealedEbayMode,
+} from "../../shared/sealedMarketplace.js";
 import type { SealedMarketplaceContext } from "../sealedMarketplace/store.js";
 
 const CATEGORY_BY_FAMILY: Record<string, string> = {
+  // eBay US: CCG Sealed Boxes.
   booster_box: "261044",
-  elite_trainer_box: "261044",
+  booster_bundle: "261044",
+  box_collection: "261044",
   collection_box: "261044",
+  elite_trainer_box: "261044",
+  tin: "261044",
+  // eBay US: CCG Sealed Packs.
+  blister: "183456",
   booster_pack: "183456",
+  // eBay US: CCG Sealed Cases.
   booster_case: "261045",
   sealed_case: "261045",
+  // eBay US: CCG Sealed Decks & Kits.
   deck: "183457",
   kit: "183457",
 };
 
 const NEGATIVE_TERMS_BY_FAMILY: Record<string, string[]> = {
+  blister: ["-case"],
   booster_box: ["-case"],
+  booster_bundle: ["-case"],
   elite_trainer_box: ["-case"],
+  box_collection: ["-case"],
   collection_box: ["-case"],
   booster_pack: ["-case"],
   deck: ["-case"],
   kit: ["-case"],
+  tin: ["-case"],
 };
 
 const EXPLICIT_LANGUAGES = [
@@ -52,6 +67,13 @@ function normalizeText(value: string) {
     .trim();
 }
 
+function isMiscellaneousCardsAndProductsSet(setName: string) {
+  return (
+    normalizeText(setName) ===
+    normalizeText(SEALED_EBAY_POKEMON_TITLE_FILTER_SET)
+  );
+}
+
 function findExplicitLanguage(context: SealedMarketplaceContext) {
   const text = `${context.name} ${context.variant}`;
   for (const language of EXPLICIT_LANGUAGES) {
@@ -64,12 +86,18 @@ function buildKeyword(context: SealedMarketplaceContext) {
   const parts = [context.name];
   const normalizedName = normalizeText(context.name);
   const normalizedSet = normalizeText(context.setName);
-  if (context.setName && !normalizedName.includes(normalizedSet)) {
+  if (
+    context.setName &&
+    !isMiscellaneousCardsAndProductsSet(context.setName) &&
+    !normalizedName.includes(normalizedSet)
+  ) {
     parts.push(context.setName);
   }
+  const normalizedVariant = normalizeText(context.variant);
   if (
     context.variant &&
-    !normalizedName.includes(normalizeText(context.variant))
+    normalizedVariant !== "normal" &&
+    !normalizedName.includes(normalizedVariant)
   ) {
     parts.push(context.variant);
   }
@@ -94,6 +122,7 @@ export function buildSealedEbaySearch(
   const keyword = buildKeyword(context);
   const family = normalizeFamily(context.productFamily);
   const categoryId = CATEGORY_BY_FAMILY[family];
+  const exactMatch = isMiscellaneousCardsAndProductsSet(context.setName);
   const aspectFilter: Record<string, string> = { Game: "Pokémon TCG" };
   const language = findExplicitLanguage(context);
   if (language) aspectFilter.Language = language;
@@ -106,7 +135,7 @@ export function buildSealedEbaySearch(
     page: "1",
     bestOfferPrice: "true",
     relevance: "true",
-    exactMatch: "false",
+    exactMatch: String(exactMatch),
   });
   if (categoryId) params.set("categoryId", categoryId);
   params.set("aspectFilter", JSON.stringify(aspectFilter));
@@ -121,7 +150,7 @@ export function buildSealedEbaySearch(
     count: 240,
     bestOfferPrice: true,
     relevance: true,
-    exactMatch: false,
+    exactMatch,
   });
 
   return {
@@ -131,26 +160,25 @@ export function buildSealedEbaySearch(
   };
 }
 
-function clearlyNotSealed(title: string) {
-  const text = title.replace(/\b(?:never|not)\s+opened\b/gi, " ");
-  return (
-    /\b(?:opened|open\s+box|open\s+pack|loose|empty|box\s+only|packaging\s+only|wrapper\s+only|resealed|unsealed|not\s+sealed|proxy|for\s+parts|not\s+working)\b/i.test(
-      text,
-    ) ||
-    /\b(?:damaged|missing)\s+(?:contents?|cards?|packs?)\b|\b(?:contents?|cards?|packs?)\s+(?:are\s+)?(?:damaged|missing)\b/i.test(
-      text,
-    )
+function hasClearlyUnsealedTitle(title: string) {
+  const withoutNegatedOpened = title.replace(
+    /\b(?:never|not)(?:\s+(?:yet|been))*\s+opened\b/gi,
+    " ",
+  );
+  return /\b(?:re[\s-]?sealed|un[\s-]?sealed|open[\s-]+box|empty|opened)\b/i.test(
+    withoutNegatedOpened,
   );
 }
 
-export function filterSealedEbayResponse(value: unknown) {
-  if (!isEbayListings(value)) return value;
-  const items = value.items.filter((item) => {
-    if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+function filterNewSealedEbayResponse(data: EbayListings): EbayListings {
+  const items = data.items.filter((item) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return true;
     const title = (item as Record<string, unknown>).title;
-    return typeof title !== "string" || !clearlyNotSealed(title);
+    return typeof title !== "string" || !hasClearlyUnsealedTitle(title);
   });
-  return { ...value, items, totalItems: items.length } satisfies EbayListings;
+
+  if (items.length === data.items.length) return data;
+  return { ...data, items, totalItems: items.length };
 }
 
 export async function fetchSealedEbayComps(
@@ -175,9 +203,7 @@ export async function fetchSealedEbayComps(
   }
   const data: unknown = await response.json();
   if (!isEbayListings(data)) throw new Error("Invalid sealed eBay response");
-  const filtered = filterSealedEbayResponse(data);
-  if (!isEbayListings(filtered)) throw new Error("Invalid sealed eBay results");
-  return filtered;
+  return mode === "new" ? filterNewSealedEbayResponse(data) : data;
 }
 
 export function sealedEbayCacheKey(

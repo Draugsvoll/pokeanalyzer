@@ -27,15 +27,15 @@ import {
   MarketplaceResultPanel,
 } from "../../components/marketplaceListings/MarketplaceListings";
 import { MarketplaceResultRow } from "../../components/marketplaceListings/MarketplaceResultRow";
+import { EbayImagePreview } from "../pokemonDetails/views/EbaySold/EbayImagePreview";
 import { useDualViewAvailable } from "../../components/marketplaceListings/useDualViewAvailable";
 import LoginModal from "../../components/loginmodal/Loginmodal";
 import { useNavigate } from "react-router-dom";
-import { useLayoutEffect, useRef, useState } from "react";
-import type { EbayCredits } from "../../../shared/ebayCredits";
+import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import "../pokemonDetails/views/TcgExplorer/TcgExplorer.scss";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
-const RESULTS_BATCH_SIZE = 15;
+const RESULTS_BATCH_SIZE = 25;
 const money = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
@@ -188,7 +188,11 @@ function SealedTcgResults({
             panel === "sold"
               ? (row as TcgSale).variant
               : (row as TcgOffer).printing;
-          const metadataItems = [language, variant]
+          const condition =
+            row.condition?.trim().toLowerCase() === "unopened"
+              ? null
+              : row.condition;
+          const metadataItems = [condition, language, variant]
             .filter((label): label is string => Boolean(label))
             .map((label) => ({ label }));
           if (row.quantity !== null && row.quantity !== 1) {
@@ -196,12 +200,14 @@ function SealedTcgResults({
               label: `${row.quantity} ${offer ? "available" : "in transaction"}`,
             });
           }
-          metadataItems.push({
-            label:
-              row.shippingPrice === 0
-                ? "Free shipping"
-                : `${money.format(row.shippingPrice)} shipping`,
-          });
+          if (panel === "active") {
+            metadataItems.push({
+              label:
+                row.shippingPrice === 0
+                  ? "Free Shipping"
+                  : `${money.format(row.shippingPrice)} Shipping`,
+            });
+          }
           if (offer?.sellerRating != null)
             metadataItems.push({ label: `${offer.sellerRating}% feedback` });
           if (offer?.sellerSales != null)
@@ -213,17 +219,26 @@ function SealedTcgResults({
           if (offer?.goldSeller) metadataItems.push({ label: "Gold seller" });
           if (offer?.verifiedSeller) metadataItems.push({ label: "Verified" });
           if (offer?.directSeller) metadataItems.push({ label: "Direct" });
+          const title = offer
+            ? (offer.sellerName ?? "Seller unavailable")
+            : saleDate((row as TcgSale).soldDate);
+          const imageUrl =
+            typeof row.imageUrl === "string" &&
+            /^https?:\/\/[^\s]+$/i.test(row.imageUrl)
+              ? row.imageUrl
+              : null;
           return (
             <MarketplaceResultRow
               key={`${panel}-${index}`}
-              title={
-                offer
-                  ? (offer.sellerName ?? "Seller unavailable")
-                  : saleDate((row as TcgSale).soldDate)
-              }
+              title={title}
               metadataItems={metadataItems}
               price={money.format(getTcgRowPrice(row, false))}
               expansion={{ expanded }}
+              media={
+                imageUrl ? (
+                  <EbayImagePreview src={imageUrl} title={title} />
+                ) : undefined
+              }
             />
           );
         })}
@@ -254,6 +269,7 @@ function SealedTcgResults({
 }
 
 type SealedTcgSectionProps = {
+  onLoadingChange?: (loading: boolean) => void;
   productId: string;
   productName: string;
   setName: string;
@@ -271,10 +287,11 @@ export function SealedTcgSection(props: SealedTcgSectionProps) {
   );
 }
 
-function SealedTcgSectionForAccount({
+const SealedTcgSectionForAccount = memo(function SealedTcgSectionForAccount({
   productId,
   productName,
   setName,
+  onLoadingChange,
   user,
   authLoading,
 }: SealedTcgSectionProps & {
@@ -308,6 +325,11 @@ function SealedTcgSectionForAccount({
   );
 
   useLayoutEffect(() => abortActiveRequest, [abortActiveRequest]);
+
+  useEffect(() => {
+    onLoadingChange?.(loading);
+    return () => onLoadingChange?.(false);
+  }, [loading, onLoadingChange]);
 
   async function runSearch() {
     if (
@@ -468,13 +490,13 @@ function SealedTcgSectionForAccount({
   return (
     <section
       aria-label="Sealed TCGplayer sales and listings"
-      className="tcg-explorer sealed-marketplace-search"
+      className="tcg-explorer sealed-tcg-explorer"
     >
       {(!hasResults || headerError) && (
         <CardFeatureHeader
           card={{ name: productName, set: { name: setName } }}
           color="orange"
-          label="Sealed TCGplayer Sales & Listings"
+          label="Sales & listings"
           actionLabel={noCredits ? "Add credits" : "1 Market credit"}
           actionLoading={loading && !headerError}
           actionLoadingLabel="Loading TCGplayer sealed sales and listings..."
@@ -521,4 +543,4 @@ function SealedTcgSectionForAccount({
       />
     </section>
   );
-}
+});

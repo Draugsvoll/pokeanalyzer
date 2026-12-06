@@ -25,6 +25,12 @@ function hasSellerPhotos(value: unknown) {
   );
 }
 
+function getImageUrl(value: unknown) {
+  if (typeof value !== "string") return null;
+  const imageUrl = value.trim();
+  return /^https?:\/\/[^\s]+$/i.test(imageUrl) ? imageUrl : null;
+}
+
 function requestUrl(
   endpoint: string,
   productId: number,
@@ -69,7 +75,8 @@ async function requestItems(
     throw new Error("TCGplayer did not confirm the requested sealed product");
   }
   return data.items.filter(
-    (row) => !isRecord(row) || !hasSellerPhotos(row.hasPhotos),
+    (row) =>
+      side !== "sold" || !isRecord(row) || !hasSellerPhotos(row.hasPhotos),
   );
 }
 
@@ -80,6 +87,7 @@ function common(row: Record<string, unknown>) {
     condition: row.condition == null ? null : String(row.condition),
     language: row.language == null ? null : String(row.language),
     quantity: row.quantity == null ? null : number(row.quantity),
+    imageUrl: getImageUrl(row.imageUrl),
   };
 }
 

@@ -236,7 +236,9 @@ function SealedMarketplacePrice({
                 <dd>
                   {pricing?.saleCount == null
                     ? "—"
-                    : `${pricing.saleCount}${pricing.approxSaleCount ? "+" : ""}`}
+                    : label === "Ebay"
+                      ? pricing.saleCount
+                      : `${pricing.saleCount}${pricing.approxSaleCount ? "+" : ""}`}
                 </dd>
               </div>
             </dl>
@@ -593,7 +595,11 @@ export default function SealedDetails() {
         onClose={closeEmbeddedSearch}
         returnFocusRef={sealedSearchTriggerRef}
       />
-      <SealedMarketplaceSearch product={product} details={details} />
+      <SealedMarketplaceSearch
+        key={product.id}
+        product={product}
+        details={details}
+      />
       <div className="sealed-details__set-top-grid">
         <SetTopSealedGrid setName={product.setName} />
       </div>

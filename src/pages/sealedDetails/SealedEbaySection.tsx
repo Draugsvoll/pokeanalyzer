@@ -6,6 +6,7 @@ import type {
 } from "../../../shared/marketplaceSearch";
 import {
   isSealedEbayListingsResponse,
+  SEALED_EBAY_POKEMON_TITLE_FILTER_SET,
   type SealedEbayMode,
   type SealedEbayListingsResponse,
 } from "../../../shared/sealedMarketplace";
@@ -22,6 +23,7 @@ import {
 } from "../../utils/ebayComps";
 import { CardFeatureHeader } from "../pokemonDetails/components/CardFeatureHeader";
 import { CardFeatureAuthActions } from "../pokemonDetails/components/CardFeatureAuthActions";
+import { ClearFiltersButton } from "../../components/clearFiltersButton/ClearFiltersButton";
 import { RadioButtonGroup } from "../../components/radioButtonGroup/RadioButtonGroup";
 import {
   MarketplaceListings,
@@ -29,10 +31,16 @@ import {
 } from "../../components/marketplaceListings/MarketplaceListings";
 import { MarketplaceResultRow } from "../../components/marketplaceListings/MarketplaceResultRow";
 import { useDualViewAvailable } from "../../components/marketplaceListings/useDualViewAvailable";
+import {
+  getFilterKeywords,
+  normalizeFilterText,
+} from "../../components/marketplaceListings/keywordFilters";
 import { EbayImagePreview } from "../pokemonDetails/views/EbaySold/EbayImagePreview";
 import LoginModal from "../../components/loginmodal/Loginmodal";
 import { useNavigate } from "react-router-dom";
 import {
+  memo,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -43,7 +51,7 @@ import "../pokemonDetails/views/EbaySold/EbaySection.scss";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 const REQUEST_ERROR = "We couldn't load sealed eBay results. Please try again.";
-const RESULTS_BATCH_SIZE = 15;
+const RESULTS_BATCH_SIZE = 25;
 const RATE_LIMITED_LABELS = {
   pending: "loading",
   success: "ready",
@@ -108,6 +116,17 @@ function formatPrice(value?: string, currency?: string) {
   }
 }
 
+function getShippingLabel(result: EbayCompResult) {
+  if (getField(result, "shippingType")?.trim().toLowerCase() === "free")
+    return "Free Shipping";
+  if (!result.shippingPrice) return null;
+
+  const amount = Number(result.shippingPrice.replace(/[^0-9.-]/g, ""));
+  if (Number.isFinite(amount) && amount === 0) return "Free Shipping";
+
+  return `${formatPrice(result.shippingPrice, result.shippingCurrency ?? undefined)} Shipping`;
+}
+
 function summarizePrices(results: EbayCompResult[], side: MarketplaceSide) {
   const currencyField = side === "sold" ? "soldCurrency" : "currentCurrency";
   const buckets = new Map<string, number[]>();
@@ -151,22 +170,40 @@ function resultDate(value?: string) {
       }).format(date);
 }
 
-function getListingRows(response: unknown, side: MarketplaceSide) {
-  return getVisibleEbayCompResults(response).filter(
-    (result) => getField(result, "listingType") === side,
-  );
+function getListingRows(
+  response: unknown,
+  side: MarketplaceSide,
+  requirePokemonInTitle: boolean,
+) {
+  return getVisibleEbayCompResults(response).filter((result) => {
+    if (getField(result, "listingType") !== side) return false;
+    if (!requirePokemonInTitle) return true;
+    return normalizeFilterText(getField(result, "title") ?? "")
+      .split(" ")
+      .includes("pokemon");
+  });
 }
 
-function SealedEbayResults({
+const SealedEbayResults = memo(function SealedEbayResults({
   data,
   modeControl,
   listingStates,
   initialSide,
+  requirePokemonInTitle,
+  includeFilter,
+  excludeFilter,
+  onIncludeFilterChange,
+  onExcludeFilterChange,
 }: {
   data: SealedEbayListingsResponse;
   modeControl: ReactNode;
   listingStates: Record<MarketplaceSide, MarketplaceStatus>;
   initialSide: MarketplaceSide;
+  requirePokemonInTitle: boolean;
+  includeFilter: string;
+  excludeFilter: string;
+  onIncludeFilterChange: (value: string) => void;
+  onExcludeFilterChange: (value: string) => void;
 }) {
   const [side, setSide] = useState<MarketplaceSide>(initialSide);
   const [sort, setSort] = useState<
@@ -180,11 +217,33 @@ function SealedEbayResults({
     active: RESULTS_BATCH_SIZE,
   });
   const expansion = useMemo(() => ({ expanded }), [expanded]);
+  const includeKeywords = useMemo(
+    () => getFilterKeywords(includeFilter),
+    [includeFilter],
+  );
+  const excludeKeywords = useMemo(
+    () => getFilterKeywords(excludeFilter),
+    [excludeFilter],
+  );
 
   const resultsBySide = useMemo(() => {
     const build = (value: MarketplaceSide) => {
-      const rows = getListingRows(data[value], value);
-      return rows.sort((a, b) => {
+      const rows = getListingRows(
+        data[value],
+        value,
+        requirePokemonInTitle,
+      ).filter((result) => {
+        const searchableText = normalizeFilterText(
+          result.fields.map((field) => field.value).join(" "),
+        );
+        return (
+          includeKeywords.every((keyword) =>
+            searchableText.includes(keyword),
+          ) &&
+          excludeKeywords.every((keyword) => !searchableText.includes(keyword))
+        );
+      });
+      rows.sort((a, b) => {
         const sortByDate = value === "sold" && sort.startsWith("date");
         const first = sortByDate
           ? Date.parse(getField(a, "endedAt") ?? getField(a, "scrapedAt") ?? "")
@@ -197,14 +256,18 @@ function SealedEbayResults({
         if (second === null || !Number.isFinite(second)) return -1;
         return (sort.endsWith("asc") ? 1 : -1) * (first - second);
       });
+      return { rows, summary: summarizePrices(rows, value) };
     };
     return { sold: build("sold"), active: build("active") };
-  }, [data, sort]);
+  }, [data, sort, includeKeywords, excludeKeywords, requirePokemonInTitle]);
+
+  const hasKeywordFilters =
+    includeFilter.trim().length > 0 || excludeFilter.trim().length > 0;
 
   function renderPanel(panel: MarketplaceSide) {
     const isActive = panel === "active";
     const source = data[panel];
-    const rows = resultsBySide[panel];
+    const { rows, summary } = resultsBySide[panel];
     const loading = listingStates[panel] === "pending";
     const state =
       source === null ? (
@@ -230,14 +293,14 @@ function SealedEbayResults({
             ? undefined
             : `${rows.length} ${rows.length === 1 ? "result" : "results"}`
         }
-        summary={loading ? null : summarizePrices(rows, panel)}
+        summary={loading ? null : summary}
         dual={dual}
         loading={loading}
         loadingLabel={`Loading eBay ${isActive ? "listings" : "sales"}`}
         state={
           state && <div className="marketplace-listings__state">{state}</div>
         }
-        scrollResetKey={`${panel}-${sort}`}
+        scrollResetKey={`${panel}-${sort}-${includeFilter}-${excludeFilter}`}
         onScroll={(event) => {
           const element = event.currentTarget;
           if (
@@ -266,17 +329,12 @@ function SealedEbayResults({
             : null;
           const condition = getField(result, "condition");
           const location = getField(result, "itemLocation");
-          const shipping = result.shippingPrice
-            ? formatPrice(
-                result.shippingPrice,
-                result.shippingCurrency ?? undefined,
-              )
-            : null;
+          const shipping = isActive ? getShippingLabel(result) : null;
           const metadata = [
             date,
             condition,
             location,
-            shipping && `${shipping} shipping`,
+            shipping,
             getField(result, "acceptsOffers")?.toLocaleLowerCase("en-US") ===
               "true" && isActive
               ? "Accepts offers"
@@ -332,14 +390,32 @@ function SealedEbayResults({
       datesAvailable={dual || side === "sold"}
       sideStates={listingStates}
       modeControls={modeControl}
+      clearFilters={
+        hasKeywordFilters && (
+          <ClearFiltersButton
+            label="Clear filters"
+            onClick={() => {
+              onIncludeFilterChange("");
+              onExcludeFilterChange("");
+            }}
+          />
+        )
+      }
+      keywordFilters={{
+        include: includeFilter,
+        exclude: excludeFilter,
+        onIncludeChange: onIncludeFilterChange,
+        onExcludeChange: onExcludeFilterChange,
+      }}
       expansion={expansion}
       onExpandChange={setExpanded}
       renderPanel={renderPanel}
     />
   );
-}
+});
 
 type SealedEbaySectionProps = {
+  onLoadingChange?: (loading: boolean) => void;
   productId: string;
   productName: string;
   setName: string;
@@ -357,10 +433,11 @@ export function SealedEbaySection(props: SealedEbaySectionProps) {
   );
 }
 
-function SealedEbaySectionForAccount({
+const SealedEbaySectionForAccount = memo(function SealedEbaySectionForAccount({
   productId,
   productName,
   setName,
+  onLoadingChange,
   user,
   authLoading,
 }: SealedEbaySectionProps & {
@@ -370,6 +447,8 @@ function SealedEbaySectionForAccount({
   const navigate = useNavigate();
   const { credits, refreshCredits, updateCredits } = useEbayCredits();
   const [mode, setMode] = useState<SealedEbayMode>("new");
+  const [includeFilter, setIncludeFilter] = useState("");
+  const [excludeFilter, setExcludeFilter] = useState("");
   const [searches, setSearches] = useState<Record<SealedEbayMode, SearchState>>(
     () => ({
       new: initialSearchState(),
@@ -377,6 +456,7 @@ function SealedEbaySectionForAccount({
     }),
   );
   const [loadingMode, setLoadingMode] = useState<SealedEbayMode | null>(null);
+  const loading = loadingMode !== null;
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [rateLimited, setRateLimited] = useMarketplaceRateLimit();
   const requestPending = useRef(false);
@@ -385,6 +465,9 @@ function SealedEbaySectionForAccount({
   const emailVerified = user?.emailVerified !== false;
   const selected = searches[mode];
   const response = selected.response;
+  const requirePokemonInTitle =
+    normalizeFilterText(setName) ===
+    normalizeFilterText(SEALED_EBAY_POKEMON_TITLE_FILTER_SET);
   const hasResults = Boolean(
     response && (response.sold !== null || response.active !== null),
   );
@@ -397,6 +480,11 @@ function SealedEbaySectionForAccount({
   );
 
   useLayoutEffect(() => abortActiveRequest, [abortActiveRequest]);
+
+  useEffect(() => {
+    onLoadingChange?.(loading);
+    return () => onLoadingChange?.(false);
+  }, [loading, onLoadingChange]);
 
   async function search() {
     if (
@@ -569,7 +657,7 @@ function SealedEbaySectionForAccount({
       ariaLabel="Sealed product condition"
       className="ebay-section__mode"
       options={[
-        { value: "used", label: "Used" },
+        { value: "used", label: "Pre-owned" },
         { value: "new", label: "New" },
       ]}
       value={mode}
@@ -588,7 +676,7 @@ function SealedEbaySectionForAccount({
   return (
     <section
       aria-label="Sealed eBay sales and listings"
-      className="ebay-section sealed-marketplace-search"
+      className="ebay-section"
     >
       <p className="ebay-section__announcement" aria-live="polite">
         {hasResults
@@ -599,8 +687,9 @@ function SealedEbaySectionForAccount({
         <CardFeatureHeader
           card={{ name: productName, set: { name: setName } }}
           color="teal"
-          label="Sealed eBay Sales & Listings"
-          controls={!hasResults ? modeControl : undefined}
+          label="Sales & listings"
+          hideIdentity={hasResults}
+          controls={!hasResults && user ? modeControl : undefined}
           actionLabel={noCredits ? "Add credits" : "1 Market credit"}
           actionLoading={loadingMode === mode && !headerError}
           actionLoadingLabel="Loading sealed eBay sales and listings..."
@@ -631,21 +720,39 @@ function SealedEbaySectionForAccount({
           }
         />
       )}
-      {hasResults && response && (
-        <div className="ebay-section__results default-container">
-          <SealedEbayResults
-            key={mode}
-            data={response}
-            modeControl={modeControl}
-            listingStates={selected.listingStates}
-            initialSide={selected.firstSide}
-          />
-        </div>
-      )}
+      {(["new", "used"] as const).map((viewMode) => {
+        const modeSearch = searches[viewMode];
+        const modeResponse = modeSearch.response;
+        if (
+          !modeResponse ||
+          (modeResponse.sold === null && modeResponse.active === null)
+        ) {
+          return null;
+        }
+        return (
+          <div
+            key={viewMode}
+            className="ebay-section__results default-container"
+            hidden={mode !== viewMode}
+          >
+            <SealedEbayResults
+              data={modeResponse}
+              modeControl={mode === viewMode ? modeControl : null}
+              listingStates={modeSearch.listingStates}
+              initialSide={modeSearch.firstSide}
+              requirePokemonInTitle={requirePokemonInTitle}
+              includeFilter={includeFilter}
+              excludeFilter={excludeFilter}
+              onIncludeFilterChange={setIncludeFilter}
+              onExcludeFilterChange={setExcludeFilter}
+            />
+          </div>
+        );
+      })}
       <LoginModal
         isOpen={showLoginModal}
         onClose={() => setShowLoginModal(false)}
       />
     </section>
   );
-}
+});
