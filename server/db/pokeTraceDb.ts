@@ -173,6 +173,7 @@ export async function migratePokeTraceDatabase(
       image_url TEXT,
       tcgplayer_id TEXT,
       raw_json TEXT NOT NULL CHECK (json_valid(raw_json)),
+      saved_responses TEXT NOT NULL DEFAULT '{}',
       fetched_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       last_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       last_seen_crawl_id TEXT,
@@ -185,6 +186,12 @@ export async function migratePokeTraceDatabase(
     "poketrace_sealed_products",
     "last_seen_crawl_id",
     "TEXT",
+  );
+  await ensureTableColumn(
+    database,
+    "poketrace_sealed_products",
+    "saved_responses",
+    "TEXT NOT NULL DEFAULT '{}'",
   );
   await ensureTableColumn(
     database,

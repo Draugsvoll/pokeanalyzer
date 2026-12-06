@@ -162,6 +162,32 @@ test("Compsniper listings use exact product ID and preserve seller metadata", as
     },
   );
 });
+test("TCG sales and listings preserve valid provider image URLs", async (t) => {
+  const imageUrl = "https://tcgplayer-cdn.tcgplayer.com/product/123.jpg";
+  t.mock.method(globalThis, "fetch", async (input: URL) => {
+    const isSale = String(input).includes("/sales");
+    return Response.json({
+      product: { productId: 123 },
+      items: [
+        isSale ? { ...providerSale, imageUrl } : { ...providerOffer, imageUrl },
+      ],
+    });
+  });
+
+  const sales = await fetchTcgSales(
+    context,
+    new AbortController().signal,
+    config,
+  );
+  const offers = await fetchTcgOffers(
+    context,
+    new AbortController().signal,
+    config,
+  );
+
+  assert.equal(sales[0].imageUrl, imageUrl);
+  assert.equal(offers.offers[0].imageUrl, imageUrl);
+});
 test("wrong products and missing prices fail rather than fabricating empty or free results", async (t) => {
   const mock = t.mock.method(globalThis, "fetch", async () =>
     Response.json({ product: { productId: 999 }, items: [providerSale] }),

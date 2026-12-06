@@ -919,7 +919,8 @@ test("raw and graded searches preserve independent results and view state withou
   expect(String(mocks.authenticatedFetch.mock.calls[1][0])).toContain(
     "mode=raw",
   );
-  fireEvent.click(screen.getByRole("radio", { name: "Near Mint" }));
+  fireEvent.click(screen.getByRole("button", { name: "Filter by condition" }));
+  fireEvent.click(screen.getByRole("option", { name: /Near Mint/ }));
   fireEvent.change(
     screen.getByRole("searchbox", { name: "Include keywords" }),
     { target: { value: "raw" } },
@@ -936,7 +937,9 @@ test("raw and graded searches preserve independent results and view state withou
   expect(screen.getByRole("heading", { name: "Pikachu Psa 10" })).toBeVisible();
   fireEvent.click(screen.getByRole("radio", { name: "Raw" }));
   expect(screen.getByRole("radio", { name: "Raw" })).toHaveFocus();
-  expect(screen.getByRole("radio", { name: "Near Mint" })).toBeChecked();
+  expect(
+    screen.getByRole("button", { name: "Filter by condition" }),
+  ).toHaveTextContent("Near Mint");
   expect(
     screen.getByRole("searchbox", { name: "Include keywords" }),
   ).toHaveValue("raw");
@@ -945,7 +948,9 @@ test("raw and graded searches preserve independent results and view state withou
   expect(
     screen.getByRole("searchbox", { name: "Include keywords" }),
   ).toHaveValue("raw");
-  expect(screen.getByRole("radio", { name: "Near Mint" })).toBeChecked();
+  expect(
+    screen.getByRole("button", { name: "Filter by condition" }),
+  ).toHaveTextContent("Near Mint");
   expect(mocks.authenticatedFetch).toHaveBeenCalledTimes(2);
 });
 

@@ -2,6 +2,7 @@ import { DEMO_SOURCE_CARD_ID } from "../../../shared/demoCard";
 import { AssetSaveActions } from "../../components/assetSaveActions/AssetSaveActions";
 import { PokemonCardView } from "../../components/pokemonCardView/PokemonCardView";
 import {
+  type MouseEvent,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -9,15 +10,19 @@ import {
   useRef,
   useState,
 } from "react";
+import {
+  FeatureBar,
+  FeatureBarPanel,
+  type FeatureBarItem,
+} from "../../components/featureBar/FeatureBar";
+import { getMarketplaceFeatureItems } from "../../components/featureBar/marketplaceFeatureItems";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowUp,
-  CircleDollarSign,
   Calculator,
   Gem,
   LineChart,
   ScanSearch,
-  Gavel,
   Search,
   type LucideIcon,
 } from "lucide-react";
@@ -110,7 +115,8 @@ function getDemoFeatureResponse(
 
 function withoutPopulation(card: PokemonCard): PokemonCard {
   if (!card.pokeTrace.population) return card;
-  const { population: _population, ...pokeTrace } = card.pokeTrace;
+  const pokeTrace = { ...card.pokeTrace };
+  delete pokeTrace.population;
   return { ...card, pokeTrace };
 }
 
@@ -175,7 +181,6 @@ function PokemonDetailsForCard() {
   const [selectedPanel, setSelectedPanel] = useState<
     "ebay" | "tcg" | "analysis" | "calculator"
   >("ebay");
-  const showEbay = selectedPanel === "ebay";
   const [tcgLoading, setTcgLoading] = useState(false);
   const [ebayLoading, setEbayLoading] = useState(false);
   const [activeView, setActiveView] = useState<ActiveView>("prices");
@@ -733,6 +738,59 @@ function PokemonDetailsForCard() {
     />
   );
 
+  const selectedFeatureId =
+    selectedPanel === "analysis" && activeView !== "empty_view"
+      ? `analysis:${activeView}`
+      : selectedPanel === "analysis"
+        ? ""
+        : selectedPanel;
+
+  const featureBarItems: FeatureBarItem[] = [
+    ...getMarketplaceFeatureItems({ ebayLoading, tcgLoading }),
+    ...(DISABLE_CARD_AI_ANALYSIS
+      ? [
+          {
+            id: "calculator",
+            title: "Grading calculator",
+            icon: <Calculator size={22} strokeWidth={2} />,
+            style: getCustomColors("pink"),
+          },
+        ]
+      : aiFeatures.map((aiFeature) => {
+          const Icon = aiFeature.icon;
+          const isFeatureLoading = activeView === aiFeature.view && grokLoading;
+          return {
+            id: `analysis:${aiFeature.view}`,
+            title: aiFeature.title,
+            description: aiFeature.description,
+            icon: <Icon size={22} strokeWidth={2} />,
+            style: getCustomColors(aiFeature.color),
+            loading: isFeatureLoading,
+            disabled: grokLoading && activeView !== aiFeature.view,
+            onMouseDown: (event: MouseEvent<HTMLButtonElement>) =>
+              event.preventDefault(),
+          };
+        })),
+  ];
+
+  function handleFeatureSelect(featureId: string) {
+    if (featureId === "ebay" || featureId === "tcg") {
+      setSelectedPanel(featureId);
+      return;
+    }
+    if (featureId === "calculator") {
+      setSelectedPanel("calculator");
+      return;
+    }
+    const aiFeature = aiFeatures.find(
+      (feature) => `analysis:${feature.view}` === featureId,
+    );
+    if (aiFeature) {
+      setSelectedPanel("analysis");
+      setActiveView(aiFeature.view);
+    }
+  }
+
   // RENDERING
   return (
     <DetailsPage
@@ -909,118 +967,24 @@ function PokemonDetailsForCard() {
 
       {!DISABLE_CARD_AI_ANALYSIS && gradingCalculator}
 
-      <section aria-label="Card insights" className="card-view__analysis-panel">
-        <div className="card-view__analysis-divider" aria-hidden="true" />
-        <div className="card-view__actions">
-          <button
-            type="button"
-            className={`feature-button${showEbay ? " is-active" : ""}${ebayLoading ? " is-loading" : ""}`}
-            style={getCustomColors("teal")}
-            onMouseDown={(event) => event.preventDefault()}
-            onClick={() => setSelectedPanel("ebay")}
-            aria-pressed={showEbay}
-            aria-busy={ebayLoading}
+      <FeatureBar
+        activeFeature={selectedFeatureId}
+        ariaLabel="Card features"
+        features={featureBarItems}
+        onFeatureSelect={handleFeatureSelect}
+        sectionLabel="Card insights"
+      >
+        {DISABLE_CARD_AI_ANALYSIS && (
+          <FeatureBarPanel
+            active={selectedPanel === "calculator"}
+            animate={false}
+            className="feature-bar__calculator-panel"
           >
-            <span className="feature-button__icon" aria-hidden="true">
-              {ebayLoading ? (
-                <span className="feature-button__spinner" />
-              ) : (
-                <Gavel size={22} strokeWidth={2} />
-              )}
-            </span>
-            <span className="feature-button__text">
-              <span className="feature-button__title">Available on Ebay</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className={`feature-button${selectedPanel === "tcg" ? " is-active" : ""}${tcgLoading ? " is-loading" : ""}`}
-            style={getCustomColors("orange")}
-            onClick={() => setSelectedPanel("tcg")}
-            aria-pressed={selectedPanel === "tcg"}
-            aria-busy={tcgLoading}
-          >
-            <span className="feature-button__icon" aria-hidden="true">
-              {tcgLoading ? (
-                <span className="feature-button__spinner" />
-              ) : (
-                <CircleDollarSign size={22} strokeWidth={2} />
-              )}
-            </span>
-            <span className="feature-button__text">
-              <span className="feature-button__title">Available on TCG</span>
-            </span>
-          </button>
-          {DISABLE_CARD_AI_ANALYSIS && (
-            <button
-              type="button"
-              className={`feature-button${selectedPanel === "calculator" ? " is-active" : ""}`}
-              style={getCustomColors("pink")}
-              onClick={() => setSelectedPanel("calculator")}
-              aria-pressed={selectedPanel === "calculator"}
-            >
-              <span className="feature-button__icon" aria-hidden="true">
-                <Calculator size={22} strokeWidth={2} />
-              </span>
-              <span className="feature-button__text">
-                <span className="feature-button__title">
-                  Grading calculator
-                </span>
-              </span>
-            </button>
-          )}
-          {!DISABLE_CARD_AI_ANALYSIS &&
-            aiFeatures.map((aiFeature) => {
-              const Icon = aiFeature.icon;
-              const isFeatureLoading =
-                activeView === aiFeature.view && grokLoading;
+            {gradingCalculator}
+          </FeatureBarPanel>
+        )}
 
-              return (
-                <button
-                  key={aiFeature.view}
-                  type="button"
-                  className={`feature-button${selectedPanel === "analysis" && activeView === aiFeature.view ? " is-active" : ""}${
-                    isFeatureLoading ? " is-loading" : ""
-                  }`}
-                  style={getCustomColors(aiFeature.color)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    setSelectedPanel("analysis");
-                    setActiveView(aiFeature.view);
-                  }}
-                  disabled={grokLoading && activeView !== aiFeature.view}
-                  aria-pressed={
-                    selectedPanel === "analysis" &&
-                    activeView === aiFeature.view
-                  }
-                  aria-busy={isFeatureLoading}
-                >
-                  <span className="feature-button__icon" aria-hidden="true">
-                    {isFeatureLoading ? (
-                      <span className="feature-button__spinner" />
-                    ) : (
-                      <Icon size={22} strokeWidth={2} />
-                    )}
-                  </span>
-                  <span className="feature-button__text">
-                    <span className="feature-button__title">
-                      {aiFeature.title}
-                    </span>
-                    <span className="feature-button__description">
-                      {aiFeature.description}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-        </div>
-
-        {DISABLE_CARD_AI_ANALYSIS && gradingCalculator}
-
-        <div
-          className="card-view__marketplace-panel ui-render-fade"
-          hidden={selectedPanel !== "tcg"}
-        >
+        <FeatureBarPanel active={selectedPanel === "tcg"}>
           <TcgExplorerSection
             key={card.id}
             cardId={card.id}
@@ -1032,12 +996,9 @@ function PokemonDetailsForCard() {
             demoResponse={isDemo ? card.tcg_listings : undefined}
             onLoadingChange={setTcgLoading}
           />
-        </div>
-        {/* Tab changes preserve eBay's independent request and results. */}
-        <div
-          className="card-view__ebay-panel card-view__marketplace-panel ui-render-fade"
-          hidden={!showEbay}
-        >
+        </FeatureBarPanel>
+
+        <FeatureBarPanel active={selectedPanel === "ebay"}>
           <EbaySection
             onLoadingChange={setEbayLoading}
             key={card.id}
@@ -1049,14 +1010,15 @@ function PokemonDetailsForCard() {
             demoResponse={isDemo ? card.ebay : undefined}
             demoRawResponse={isDemo ? card.ebay_raw : undefined}
           />
-        </div>
+        </FeatureBarPanel>
 
-        <div
-          hidden={selectedPanel !== "analysis"}
+        <FeatureBarPanel
+          active={selectedPanel === "analysis"}
+          animate={false}
+          ariaLive="polite"
           className={`card-view__page${
             activeView === "prices" ? " card-view__page--prices" : ""
           }`}
-          aria-live="polite"
         >
           {!DISABLE_CARD_AI_ANALYSIS &&
             activeFeature &&
@@ -1095,10 +1057,10 @@ function PokemonDetailsForCard() {
             )}
 
           {activeView === "empty_view" && (
-            <div className="card-view__empty-view" aria-hidden="true"></div>
+            <div className="card-view__empty-view" aria-hidden="true" />
           )}
-        </div>
-      </section>
+        </FeatureBarPanel>
+      </FeatureBar>
 
       <div className="card-view__set-top-cards">
         <SetTopCardsGrid setName={card.set?.name} />

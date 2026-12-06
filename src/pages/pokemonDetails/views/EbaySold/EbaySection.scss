@@ -30,6 +30,12 @@
     }
   }
 
+  .marketplace-listings__grade-controls
+    > .marketplace-listings__condition-help.info-tooltip {
+    align-self: center;
+    margin-left: 0;
+  }
+
   &__announcement {
     position: absolute;
     width: 1px;

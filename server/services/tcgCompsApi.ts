@@ -74,13 +74,20 @@ function number(value: unknown) {
     ? Number(value)
     : value;
 }
+function getImageUrl(value: unknown) {
+  if (typeof value !== "string") return null;
+  const url = value.trim();
+  return /^https?:\/\/[^\s]+$/i.test(url) ? url : null;
+}
 function common(row: Record<string, unknown>) {
+  const image = getImageUrl(row.imageUrl);
   return {
     price: number(row.price),
     shippingPrice: number(row.shipping),
     condition: row.condition ?? null,
     language: row.language ?? null,
     quantity: row.quantity ?? null,
+    ...(image ? { imageUrl: image } : {}),
   };
 }
 export async function fetchTcgSales(

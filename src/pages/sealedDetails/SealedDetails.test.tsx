@@ -16,6 +16,7 @@ import {
   fetchSealedMarketPriceHistory,
   fetchSealedProduct,
 } from "../../services/sealedApi";
+import { EbayCreditsProvider } from "../../ebay/useEbayCredits";
 import SealedDetails from "./SealedDetails";
 
 vi.mock("../../services/sealedApi", () => ({
@@ -127,22 +128,24 @@ test("late product and price-history responses cannot replace the next product",
     )
     .mockResolvedValueOnce(history);
   render(
-    <MemoryRouter
-      initialEntries={[
-        { pathname: "/sealed/first", state: { product: first } },
-      ]}
-    >
-      <Link to="/sealed/second">Next product</Link>
-      <Routes>
-        <Route element={<SealedDetails />} path="/sealed/:id" />
-      </Routes>
-    </MemoryRouter>,
+    <EbayCreditsProvider>
+      <MemoryRouter
+        initialEntries={[
+          { pathname: "/sealed/first", state: { product: first } },
+        ]}
+      >
+        <Link to="/sealed/second">Next product</Link>
+        <Routes>
+          <Route element={<SealedDetails />} path="/sealed/:id" />
+        </Routes>
+      </MemoryRouter>
+    </EbayCreditsProvider>,
   );
   expect(
-    screen.getByRole("heading", { name: "First box" }),
+    screen.getByRole("heading", { level: 1, name: "First box" }),
   ).toBeInTheDocument();
   fireEvent.click(screen.getByRole("link", { name: "Next product" }));
-  await screen.findByRole("heading", { name: "Second box" });
+  await screen.findByRole("heading", { level: 1, name: "Second box" });
   const emptyHistoryText =
     "Historical prices are not available for this sealed product yet.";
   await screen.findByText(emptyHistoryText);
@@ -150,7 +153,7 @@ test("late product and price-history responses cannot replace the next product",
   expect(screen.getByText(emptyHistoryText)).toBeInTheDocument();
   await act(async () => resolveProduct(first));
   expect(
-    screen.getByRole("heading", { name: "Second box" }),
+    screen.getByRole("heading", { level: 1, name: "Second box" }),
   ).toBeInTheDocument();
   expect(screen.getByText(emptyHistoryText)).toBeInTheDocument();
 });
@@ -266,14 +269,17 @@ test("renders stored sealed details with live graph data", async () => {
   });
 
   render(
-    <MemoryRouter initialEntries={[`/sealed/${productId}`]}>
-      <Routes>
-        <Route element={<SealedDetails />} path="/sealed/:id" />
-      </Routes>
-    </MemoryRouter>,
+    <EbayCreditsProvider>
+      <MemoryRouter initialEntries={[`/sealed/${productId}`]}>
+        <Routes>
+          <Route element={<SealedDetails />} path="/sealed/:id" />
+        </Routes>
+      </MemoryRouter>
+    </EbayCreditsProvider>,
   );
 
   const heading = await screen.findByRole("heading", {
+    level: 1,
     name: "XY Booster Box",
   });
   expect(heading.closest(".details-page")).toHaveClass("sealed-details");
@@ -381,11 +387,13 @@ test("opens the embedded search with sealed selected", async () => {
   });
 
   render(
-    <MemoryRouter initialEntries={[`/sealed/${productId}`]}>
-      <Routes>
-        <Route element={<SealedDetails />} path="/sealed/:id" />
-      </Routes>
-    </MemoryRouter>,
+    <EbayCreditsProvider>
+      <MemoryRouter initialEntries={[`/sealed/${productId}`]}>
+        <Routes>
+          <Route element={<SealedDetails />} path="/sealed/:id" />
+        </Routes>
+      </MemoryRouter>
+    </EbayCreditsProvider>,
   );
 
   const trigger = await screen.findByRole("button", { name: "Next Sealed" });

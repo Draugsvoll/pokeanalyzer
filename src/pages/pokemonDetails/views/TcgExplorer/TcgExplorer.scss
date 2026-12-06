@@ -3,6 +3,12 @@
   gap: 1rem;
   scroll-margin-top: calc(var(--header-height) + 0.75rem);
 
+  &.sealed-tcg-explorer {
+    .marketplace-listings__surface {
+      gap: 0;
+    }
+  }
+
   .marketplace-listings__filters.radio-group {
     --radio-track-bg: var(--surface4);
   }

@@ -17,7 +17,6 @@ import {
 import { MarketplaceResultRow } from "../../../../components/marketplaceListings/MarketplaceResultRow";
 import {
   useEffect,
-  useId,
   useMemo,
   useRef,
   useState,
@@ -38,7 +37,7 @@ import type {
   EbayListingType,
 } from "../../../../../shared/ebaySearch";
 
-const RESULTS_BATCH_SIZE = 15;
+const RESULTS_BATCH_SIZE = 25;
 const FILTER_TRANSITION_MS = 250;
 
 type EbaySoldViewProps = {
@@ -245,8 +244,8 @@ function formatShipping(
   shippingType: string | undefined,
   shippingPrice: string | null,
 ) {
-  if (shippingType?.trim().toLowerCase() === "free") return "Free shipping";
-  return shippingPrice ? `${shippingPrice} shipping` : null;
+  if (shippingType?.trim().toLowerCase() === "free") return "Free Shipping";
+  return shippingPrice ? `${shippingPrice} Shipping` : null;
 }
 
 type EbayResultCardProps = {
@@ -548,14 +547,6 @@ function matchesAnyTextFilter(result: EbayCompResult, query: string) {
   return keywords.some((keyword) => searchableText.includes(keyword));
 }
 
-const RAW_CONDITION_LABELS: Record<PokeTraceRawCondition, string> = {
-  NEAR_MINT: "NM",
-  LIGHTLY_PLAYED: "LP",
-  MODERATELY_PLAYED: "MP",
-  HEAVILY_PLAYED: "HP",
-  DAMAGED: "DMG",
-};
-
 const RAW_CONDITION_PATTERNS: Record<PokeTraceRawCondition, RegExp> = {
   NEAR_MINT: /\b(?:near[ -]?mint|nm|mint)\b/i,
   LIGHTLY_PLAYED: /\b(?:light(?:ly)?[ -]?played|lp|excellent)\b/i,
@@ -664,7 +655,6 @@ export default function EbaySoldView({
   listingStates,
   mode = "graded",
 }: EbaySoldViewProps) {
-  const filterGroupName = useId();
   const [rawCondition, setRawCondition] = useState<
     "all" | PokeTraceRawCondition
   >("all");
@@ -1071,45 +1061,28 @@ export default function EbaySoldView({
       filters={
         <div className="ebay-section__filters">
           {mode === "raw" ? (
-            <div className="marketplace-listings__condition-controls">
-              <fieldset
-                aria-label="Condition"
-                className="marketplace-listings__filters radio-group"
+            <div className="marketplace-listings__grade-controls">
+              <div
+                className={`marketplace-listings__grader-filter${rawCondition === "all" ? "" : " marketplace-listings__grader-filter--active"}`}
               >
-                <div>
-                  {(["all", ...availableRawConditions] as const).map(
-                    (value) => (
-                      <label key={value}>
-                        <input
-                          type="radio"
-                          name={`${filterGroupName}-condition`}
-                          aria-label={
-                            value === "all"
-                              ? "All"
-                              : POKETRACE_RAW_CONDITION_LABELS[value]
-                          }
-                          value={value}
-                          checked={rawCondition === value}
-                          onChange={() => {
-                            setRawCondition(value);
-                            resetVisibleResults();
-                          }}
-                        />
-                        <span>
-                          {value === "all"
-                            ? "All"
-                            : RAW_CONDITION_LABELS[value]}
-                          {value !== "all" && (
-                            <small className="ui-select-dropdown__count">
-                              ({rawConditionCounts[value]})
-                            </small>
-                          )}
-                        </span>
-                      </label>
-                    ),
-                  )}
-                </div>
-              </fieldset>
+                <SelectDropdown<"all" | PokeTraceRawCondition>
+                  ariaLabel="Filter by condition"
+                  compact
+                  options={[
+                    { value: "all", label: "All conditions" },
+                    ...availableRawConditions.map((condition) => ({
+                      value: condition,
+                      label: POKETRACE_RAW_CONDITION_LABELS[condition],
+                      count: rawConditionCounts[condition],
+                    })),
+                  ]}
+                  value={rawCondition}
+                  onChange={(value) => {
+                    setRawCondition(value);
+                    resetVisibleResults();
+                  }}
+                />
+              </div>
               <InfoTooltip
                 className="marketplace-listings__condition-help"
                 label="How eBay condition filters work"

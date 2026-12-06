@@ -283,9 +283,9 @@ body {
   }
 }
 
-/* Only the visible marketplace in dual mode uses the wider browsing layout. */
+/* Only the visible shared feature panel in dual mode uses the wider layout. */
 .main-content--details:has(
-  .card-view__marketplace-panel:not([hidden])
+  .feature-bar__panel:not([hidden])
     .marketplace-listings__result-panels--advanced:not([hidden] *)
 ) {
   --details-shell-padding: calc(var(--page-pad-x-lg) - var(--space-3));
@@ -299,8 +299,8 @@ body {
   }
 
   .details-page__primary,
-  .card-view__analysis-divider,
-  .card-view__actions,
+  .feature-bar-section__divider,
+  .feature-bar,
   .card-view__page,
   .card-view__demo-pricing,
   .ebay-section > .card-feature-header {
