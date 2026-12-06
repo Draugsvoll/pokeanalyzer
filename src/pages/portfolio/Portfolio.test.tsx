@@ -1365,13 +1365,13 @@ describe("Portfolio", () => {
         </Routes>
       </Providers>,
     );
-    const demoLink = screen.getByRole("link", {
-      name: "Explore demo portfolio",
+    const demoButton = screen.getByRole("button", {
+      name: "Demo portfolio",
     });
     expect(
       screen.getByRole("region", { name: "Log in to view your collection" }),
-    ).not.toContainElement(demoLink);
-    fireEvent.click(demoLink);
+    ).not.toContainElement(demoButton);
+    fireEvent.click(demoButton);
     expect(
       await screen.findByRole("heading", { name: "Demo collection" }),
     ).toBeVisible();

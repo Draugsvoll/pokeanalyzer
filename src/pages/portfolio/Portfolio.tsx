@@ -17,7 +17,7 @@ import {
   LogIn,
   Plus,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { formatPokeTraceMoney } from "../../../shared/pokeTraceCurrency";
 import { formatPriceChangePeriodLong } from "../../../shared/priceChangePeriod";
 import Button from "../../components/button/Button";
@@ -216,9 +216,15 @@ function PortfolioGuest() {
         </div>
       </section>
 
-      <Link className="portfolio__demo-link" to="/portfolio/demo">
-        Explore demo portfolio
-      </Link>
+      <div className="portfolio__demo-action">
+        <Button
+          fill="ghost"
+          size="large"
+          onClick={() => navigate("/portfolio/demo")}
+        >
+          Demo portfolio
+        </Button>
+      </div>
 
       <LoginModal isOpen={loginOpen} onClose={() => setLoginOpen(false)} />
     </div>

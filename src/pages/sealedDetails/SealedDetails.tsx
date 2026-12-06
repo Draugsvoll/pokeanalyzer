@@ -1,6 +1,6 @@
 import { AssetSaveActions } from "../../components/assetSaveActions/AssetSaveActions";
 import { SealedProductView } from "../../components/sealedProductView/SealedProductView";
-import { ArrowUp, ExternalLink, Search } from "lucide-react";
+import { ArrowUp, Search, ShoppingCart } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import {
@@ -136,6 +136,7 @@ function SealedMarketplacePrice({
   change,
   currency,
   label,
+  loading = false,
   price,
   pricing,
   url,
@@ -144,6 +145,7 @@ function SealedMarketplacePrice({
   change?: number | null;
   currency: string;
   label: "Ebay" | "TCGPlayer" | "Cardmarket";
+  loading?: boolean;
   price: number | null;
   pricing?: PokeTraceSealedMarketplacePricing;
   url?: string;
@@ -154,6 +156,13 @@ function SealedMarketplacePrice({
   const linkLabel = label === "TCGPlayer" ? "View on TCG" : `View on ${label}`;
   const low = pricing?.low;
   const high = pricing?.high;
+  const saleCount = pricing?.saleCount;
+  const displaySaleCount =
+    saleCount == null
+      ? "—"
+      : `${saleCount}${
+          label !== "Ebay" && pricing?.approxSaleCount ? "+" : ""
+        }`;
   return (
     <article className="poketrace-market__marketplace default-container-inner">
       <div className="poketrace-market__source-heading">
@@ -169,17 +178,31 @@ function SealedMarketplacePrice({
               target="_blank"
             >
               {label}
-              <ExternalLink aria-hidden="true" />
+              <ShoppingCart aria-hidden="true" />
             </a>
           ) : (
             label
           )}
         </h4>
-        {aggregated && (
-          <span className="poketrace-market__aggregate-label">Listings</span>
-        )}
+        <span
+          className={
+            aggregated
+              ? "poketrace-market__aggregate-label"
+              : "sealed-details__condition"
+          }
+        >
+          {aggregated ? "Listings" : "Sales"}
+        </span>
       </div>
-      {price === null ? (
+      {loading ? (
+        <div
+          aria-label={`Loading ${label} prices`}
+          className="poketrace-market__marketplace-loading"
+          role="status"
+        >
+          <span aria-hidden="true" className="app-loading-spinner" />
+        </div>
+      ) : price === null ? (
         <MarketDataUnavailable
           className="poketrace-market__marketplace-unavailable"
           description={`No recent ${label} prices were found.`}
@@ -233,13 +256,7 @@ function SealedMarketplacePrice({
               </div>
               <div>
                 <dt>Sold</dt>
-                <dd>
-                  {pricing?.saleCount == null
-                    ? "—"
-                    : label === "Ebay"
-                      ? pricing.saleCount
-                      : `${pricing.saleCount}${pricing.approxSaleCount ? "+" : ""}`}
-                </dd>
+                <dd>{displaySaleCount}</dd>
               </div>
             </dl>
           )}
@@ -346,7 +363,9 @@ export default function SealedDetails() {
   }>({
     error: null,
     id,
-    loading: Boolean(id && !initialProduct),
+    loading: Boolean(
+      id && (!initialProduct || !isPokeTraceSealedDetails(initialProduct)),
+    ),
     product: initialProduct,
   });
   const requestMatchesRoute = request.id === id;
@@ -484,6 +503,7 @@ export default function SealedDetails() {
               change={ebayPriceChange}
               currency={product.currency}
               label="Ebay"
+              loading={loading}
               price={ebayPricing?.price ?? null}
               pricing={ebayPricing}
               url={details?.marketplaceUrls.ebay}
@@ -491,6 +511,7 @@ export default function SealedDetails() {
             <SealedMarketplacePrice
               label="Cardmarket"
               currency={details?.markets?.EU?.currency ?? "EUR"}
+              loading={loading}
               price={cardmarketTrend?.avg ?? null}
               trend={cardmarketTrend}
               change={calculateDisplayedPriceChangePercent(

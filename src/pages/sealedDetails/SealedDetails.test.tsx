@@ -306,7 +306,7 @@ test("renders stored sealed details with live graph data", async () => {
       "US",
     );
   });
-  expect(screen.queryByText("Unopened")).not.toBeInTheDocument();
+  expect(screen.getAllByText("Sales")).toHaveLength(2);
   expect(screen.getByRole("radio", { name: "3M" })).toBeChecked();
   expect(
     screen.getByText("$150.00", { selector: "strong" }),

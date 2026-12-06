@@ -4,7 +4,7 @@
 
   &__features {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-1);
     min-width: 0;
   }
 
@@ -14,7 +14,7 @@
   }
 
   .welcome-view + &__features {
-    margin-top: var(--space-6);
+    margin-top: var(--space-5);
   }
 
   .welcome-view + .card-category-grid {
