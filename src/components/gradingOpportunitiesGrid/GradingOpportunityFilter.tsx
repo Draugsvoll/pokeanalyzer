@@ -20,7 +20,7 @@ export function GradingOpportunityFilter({
         onChange={(event) => onChange(event.target.checked)}
       />
       <span>
-        {count.toLocaleString("en-US")} grading{" "}
+        {count.toLocaleString("en-US")} Grading{" "}
         {count === 1 ? "opportunity" : "opportunities"}
       </span>
     </label>

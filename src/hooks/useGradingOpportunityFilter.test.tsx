@@ -74,7 +74,7 @@ test("matches exact IDs, uses current TCG NM price for the badge, and restores n
   });
   render(<Harness />);
   const checkbox = await screen.findByRole("checkbox", {
-    name: "1 grading opportunity",
+    name: "1 Grading opportunity",
   });
   expect(checkbox).not.toBeChecked();
   expect(screen.getAllByTestId("card")).toHaveLength(3);
@@ -142,7 +142,7 @@ test("an open grid retries a missing list after 10 minutes", async () => {
     await vi.advanceTimersByTimeAsync(1);
   });
   expect(
-    screen.getByRole("checkbox", { name: "1 grading opportunity" }),
+    screen.getByRole("checkbox", { name: "1 Grading opportunity" }),
   ).not.toBeChecked();
   expect(getGradingOpportunityList).toHaveBeenCalledTimes(2);
 });

@@ -67,6 +67,7 @@ import {
   portfolioItemNumber,
   portfolioQuantity,
   portfolioPrice,
+  portfolioPnl,
   portfolioComparisonSnapshot,
   type PortfolioFeaturedMetric,
   type PortfolioSort,
@@ -260,6 +261,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
       ? watchlist
       : collection;
   const isWatchlist = mode === "watchlist";
+  const collectionPnlEnabled = !demo && !isWatchlist;
   const listLabel = isWatchlist ? "Watchlist" : "Collection";
   const requestControllerRef = useRef<AbortController | null>(null);
   const initialLoadCompleteRef = useRef(false);
@@ -275,6 +277,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
   const filterInputRef = useRef<HTMLInputElement>(null);
 
   const [sort, setSort] = useState<PortfolioSort>("unsorted");
+  const [showPnl, setShowPnl] = useState(false);
   const [productSearchOpen, setProductSearchOpen] = useState(false);
   const [searchProductType, setSearchProductType] =
     useState<ProductType>("singles");
@@ -416,6 +419,13 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
       gradingMultiplier,
     ],
   );
+  const sortOptions = collectionPnlEnabled
+    ? [
+        ...SORT_OPTIONS,
+        { value: "pnl-high" as const, label: "P&L: high–low" },
+        { value: "pnl-low" as const, label: "P&L: low–high" },
+      ]
+    : SORT_OPTIONS;
   const stats = useMemo(
     () => getPortfolioStats(items, changePeriod),
     [items, changePeriod],
@@ -480,6 +490,8 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
           setError("");
           setMode(nextMode);
           setGradingEnabled(false);
+          setSort("unsorted");
+          setShowPnl(false);
           setRarity("");
           setSetName("");
         }}
@@ -818,6 +830,17 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                     onChange={setGradingEnabled}
                   />
                 )}
+                {collectionPnlEnabled && (
+                  <label className="portfolio__pnl-filter">
+                    <input
+                      checked={showPnl}
+                      className="app-checkbox"
+                      onChange={(event) => setShowPnl(event.target.checked)}
+                      type="checkbox"
+                    />
+                    <span>Show P&amp;L</span>
+                  </label>
+                )}
                 <RarityFilter
                   rarities={items.flatMap((item) =>
                     item.type === "single" ? [item.rarity] : [],
@@ -835,7 +858,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                     ariaLabel={`Sort ${mode} assets`}
                     placeholder="Sort by"
                     className="portfolio__sort"
-                    options={SORT_OPTIONS}
+                    options={sortOptions}
                     value={sort}
                     onChange={setSort}
                   />
@@ -870,7 +893,34 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                   const hoverOnlySaveAction = isWatchlist
                     ? "watchlist"
                     : "portfolio";
+                  const cardPnl = collectionPnlEnabled
+                    ? portfolioPnl(item)
+                    : undefined;
+                  const showCardPnl = collectionPnlEnabled && showPnl;
                   if (gradingActive && item.type === "single") {
+                    const gradingBadge = (
+                      <GradingOpportunityBadge
+                        multiplier={gradingMultiplier(item)!}
+                      />
+                    );
+                    if (collectionPnlEnabled) {
+                      return (
+                        <PokemonCardPortfolioView
+                          key={itemKey}
+                          card={item}
+                          badge={gradingBadge}
+                          showSavedBorder={isWatchlist}
+                          hoverOnlySaveAction={hoverOnlySaveAction}
+                          comparisonPeriod={changePeriod}
+                          portfolioPnl={cardPnl}
+                          showPnl={showCardPnl}
+                          comparisonPriceSnapshot={portfolioComparisonSnapshot(
+                            item,
+                            changePeriod,
+                          )}
+                        />
+                      );
+                    }
                     return (
                       <PokemonCardView
                         key={itemKey}
@@ -879,15 +929,13 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                         readOnly={demo}
                         hoverOnlySaveAction={hoverOnlySaveAction}
                         comparisonPeriod={changePeriod}
+                        portfolioPnl={cardPnl}
+                        showPnl={showCardPnl}
                         comparisonPriceSnapshot={portfolioComparisonSnapshot(
                           item,
                           changePeriod,
                         )}
-                        badge={
-                          <GradingOpportunityBadge
-                            multiplier={gradingMultiplier(item)!}
-                          />
-                        }
+                        badge={gradingBadge}
                       />
                     );
                   }
@@ -907,7 +955,11 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                       />
                     );
                   }
-                  const commonProps = { comparisonPeriod: changePeriod };
+                  const commonProps = {
+                    comparisonPeriod: changePeriod,
+                    portfolioPnl: cardPnl,
+                    showPnl: showCardPnl,
+                  };
                   if (isWatchlist) {
                     return item.type === "single" ? (
                       <PokemonCardView
@@ -950,6 +1002,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                       hoverOnlySaveAction={hoverOnlySaveAction}
                       showSavedBorder={isWatchlist}
                       product={item}
+                      portfolioPnl={cardPnl}
                     />
                   );
                 })}

@@ -12,14 +12,14 @@ test("hides the shared filter when there are no grading opportunities", () => {
     <GradingOpportunityFilter count={2} checked={false} onChange={onChange} />,
   );
   fireEvent.click(
-    screen.getByRole("checkbox", { name: "2 grading opportunities" }),
+    screen.getByRole("checkbox", { name: "2 Grading opportunities" }),
   );
   expect(onChange).toHaveBeenCalledWith(true);
   rerender(
     <GradingOpportunityFilter count={1} checked={false} onChange={onChange} />,
   );
   expect(
-    screen.getByRole("checkbox", { name: "1 grading opportunity" }),
+    screen.getByRole("checkbox", { name: "1 Grading opportunity" }),
   ).toBeVisible();
   rerender(<GradingOpportunityFilter count={0} checked onChange={onChange} />);
   expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();

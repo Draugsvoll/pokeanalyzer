@@ -218,7 +218,7 @@ export async function findGradingOpportunities(
           WHEN near_mint_price < ? THEN ?
           ELSE ?
         END
-      ORDER BY multiplier DESC, price_increase DESC, id
+      ORDER BY price_increase DESC, multiplier DESC, id
       LIMIT ?
     `,
     args: [

@@ -68,7 +68,7 @@ async function insertCard(
   });
 }
 
-test("uses the displayed TCG Near Mint average and only the PSA 10 30-day median", async (t) => {
+test("ranks by absolute price increase and uses displayed TCG Near Mint and PSA 10 30-day prices", async (t) => {
   t.mock.timers.enable({
     apis: ["Date"],
     now: new Date("2026-11-01T12:00:00Z"),
@@ -139,11 +139,16 @@ test("uses the displayed TCG Near Mint average and only the PSA 10 30-day median
       item.multiplier,
     ]),
     [
-      ["thirty-day-only", 40, "30d", 2_200, 55],
       ["larger-gap", 100, "30d", 4_000, 40],
       ["no-ebay-raw-median", 100, "30d", 4_000, 40],
+      ["thirty-day-only", 40, "30d", 2_200, 55],
       ["high-multiple", 50, "30d", 1_500, 30],
     ],
+  );
+  const topOpportunity = await findGradingOpportunities(database, { limit: 1 });
+  assert.deepEqual(
+    topOpportunity.items.map(({ cardId }) => cardId),
+    ["larger-gap"],
   );
   database.close();
 });
@@ -251,7 +256,7 @@ test("rejects cards outside the sales, gap, and freshness rules", async (t) => {
 
   assert.deepEqual(
     result.items.map((item) => item.cardId),
-    ["cheap", "boundary", "qualified"],
+    ["qualified", "cheap", "boundary"],
   );
   database.close();
 });

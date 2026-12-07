@@ -140,7 +140,7 @@ test("grading checkbox filters loaded cards before pagination and toggles multip
   });
   renderSetExplorer("/set?set=Base%20Set");
   const checkbox = await screen.findByRole("checkbox", {
-    name: "1 grading opportunity",
+    name: "1 Grading opportunity",
   });
   await waitFor(() =>
     expect(screen.getAllByTestId("set-card")).toHaveLength(50),

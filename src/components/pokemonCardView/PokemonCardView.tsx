@@ -5,6 +5,7 @@ import {
 import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { PortfolioItemCard } from "../portfolioItemCard/PortfolioItemCard";
+import { PortfolioPnlControl } from "../portfolioItemCard/PortfolioPnlControl";
 import { PriceChange } from "../priceChange/PriceChange";
 import { ProductCard } from "../productCard/ProductCard";
 import { Badge } from "../ui/Badge";
@@ -14,6 +15,7 @@ import { usePurchasePriceDialog } from "../../context/purchasePriceDialogContext
 import { usePokemonPortfolio } from "../../hooks/pokemonPortfolio";
 import type { PokemonCard as PokemonCardType } from "../../types/pokemon";
 import type {
+  PortfolioPnl,
   PortfolioPriceSnapshot,
   PortfolioSingle,
 } from "../../types/portfolio";
@@ -38,6 +40,10 @@ export type PokemonCardViewProps = {
   showSavedBorder?: boolean;
   card: PokemonCardType;
   badge?: ReactNode;
+  portfolioPnl?: PortfolioPnl;
+  showPnl?: boolean;
+  editPurchaseBusy?: boolean;
+  onEditPurchasePrice?: () => void;
   comparisonPeriod?: PriceChangePeriod;
   comparisonPriceSnapshot?: PortfolioPriceSnapshot | null;
   marketDisplay?: {
@@ -81,6 +87,10 @@ export function PokemonCardView({
   comparisonPriceSnapshot,
   marketDisplay,
   badge,
+  portfolioPnl,
+  showPnl = false,
+  editPurchaseBusy = false,
+  onEditPurchasePrice,
   onPortfolioChanged,
   priceChangeLabel,
   hoverOnlySaveAction,
@@ -215,6 +225,15 @@ export function PokemonCardView({
             aria-label="Card image unavailable"
             className="pokemon-card__image-placeholder"
             role="img"
+          />
+        )}
+        {!previewOnly && (portfolioPnl || onEditPurchasePrice) && (
+          <PortfolioPnlControl
+            busy={editPurchaseBusy}
+            itemName={card.name}
+            onEditPurchasePrice={onEditPurchasePrice}
+            portfolioPnl={portfolioPnl}
+            showPnl={showPnl}
           />
         )}
       </div>
@@ -364,15 +383,12 @@ export function PokemonCardPortfolioView({
   }
 
   return (
-    <PortfolioItemCard
-      busy={isItemUpdating("single", card.id)}
-      itemName={card.name}
-      onEditPurchasePrice={() => void editPurchasePrice()}
-      quantity={card.quantity}
-    >
+    <PortfolioItemCard quantity={card.quantity}>
       <PokemonCardView
         card={card}
         {...cardViewProps}
+        editPurchaseBusy={isItemUpdating("single", card.id)}
+        onEditPurchasePrice={() => void editPurchasePrice()}
         onPortfolioChanged={(saved) => {
           onPortfolioChanged?.(saved);
           if (!saved) onRemoved?.(card.id);

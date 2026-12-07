@@ -24,85 +24,13 @@
   }
 }
 
-.portfolio-item-card__edit-purchase-anchor {
-  align-items: center;
-  display: flex;
-  justify-content: center;
-  left: 0;
-  pointer-events: none;
-  position: absolute;
-  right: 0;
-  top: 59.5%;
-  transform: translateY(-50%);
-  z-index: 11;
-}
-
-.portfolio-item-card__edit-purchase-trigger {
-  align-items: center;
-  background: var(--bg5);
-  border: 1px solid var(--border-color-strong);
-  border-radius: var(--border-radius-pill);
-  box-shadow: 0 0.3rem 0.8rem rgba(0, 0, 0, 0.3);
-  color: var(--font-color-secondary);
-  cursor: pointer;
-  display: flex;
-  font: inherit;
-  font-size: var(--font-size-caption);
-  gap: 0.35rem;
-  justify-content: center;
-  max-width: min(17rem, calc(100vw - 2rem));
-  opacity: 0;
-  overflow: hidden;
-  padding: 0.35rem 0.65rem;
-  pointer-events: auto;
-  text-overflow: ellipsis;
-  transition:
-    color var(--delay-short) ease,
-    opacity var(--delay-short) ease,
-    visibility var(--delay-short) ease;
-  visibility: hidden;
-  white-space: nowrap;
-
-  svg {
-    flex: 0 0 auto;
-    height: 0.8rem;
-    width: 0.8rem;
-  }
-
-  &:hover,
-  &:focus-visible {
-    color: var(--font-color-primary);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 2px;
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.55;
-  }
-}
-
 .portfolio-item-card:hover,
 .portfolio-item-card:focus-within {
   z-index: 10;
 }
 
-.portfolio-item-card:hover .portfolio-item-card__edit-purchase-trigger,
-.portfolio-item-card:focus-within .portfolio-item-card__edit-purchase-trigger {
-  opacity: 1;
-  visibility: visible;
-}
-
 @media (hover: none) {
   .portfolio-item-card {
     z-index: 10;
-  }
-
-  .portfolio-item-card__edit-purchase-trigger {
-    opacity: 1;
-    visibility: visible;
   }
 }

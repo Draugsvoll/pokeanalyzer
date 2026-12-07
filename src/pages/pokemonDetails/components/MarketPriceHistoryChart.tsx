@@ -811,6 +811,7 @@ export function MarketPriceHistoryChart({
             <label className="poketrace-market__history-sales-toggle">
               <input
                 checked={showSalesMarkers}
+                className="app-checkbox"
                 onChange={(event) => setShowSalesMarkers(event.target.checked)}
                 type="checkbox"
               />
