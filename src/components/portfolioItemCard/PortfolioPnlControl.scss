@@ -6,7 +6,7 @@
   border-radius: var(--border-radius-control);
   box-shadow: 0 0.2rem 0.55rem rgba(0, 0, 0, 0.24);
   display: flex;
-  max-width: calc(100% - 0.9rem);
+  max-width: calc(100% - 0.45rem);
   overflow: hidden;
   pointer-events: none;
   position: absolute;
@@ -74,7 +74,7 @@
   flex: 0 1 auto;
   flex-direction: column;
   font-size: var(--font-size-caption);
-  gap: 0.15rem;
+  gap: 0.12rem;
   justify-content: center;
   line-height: 1.25;
   min-width: 0;
