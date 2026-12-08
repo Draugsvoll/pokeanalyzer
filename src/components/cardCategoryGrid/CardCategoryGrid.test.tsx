@@ -92,12 +92,12 @@ test("category filter converts matching loaded cards to grading opportunity card
     />,
   );
   const checkbox = await screen.findByRole("checkbox", {
-    name: "1 grading opportunity",
+    name: "1 Grading opportunity",
   });
   expect(checkbox.closest("header")).not.toBeNull();
   fireEvent.click(checkbox);
   expect(screen.queryByText("Eevee")).toBeNull();
-  expect(checkbox).toHaveAccessibleName("1 grading opportunity");
+  expect(checkbox).toHaveAccessibleName("1 Grading opportunity");
   expect(
     screen.getByLabelText(
       "20 times TCGPlayer Near Mint price, based on eBay PSA 10 30-day median",

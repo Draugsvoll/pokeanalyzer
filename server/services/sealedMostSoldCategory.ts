@@ -17,7 +17,7 @@ export async function findSealedPriceMovers(
     ORDER BY prices.recorded_at DESC
   `);
   const availableDates = dateResult.rows.map((row) => String(row.recorded_at));
-  let currentDate: string | null = null;
+  let currentDate: string | null;
   let previousDate: string | null = null;
 
   if (periodDays === 1) {

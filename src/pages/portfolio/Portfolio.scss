@@ -88,8 +88,25 @@
     display: flex;
     gap: var(--space-3);
 
-    &:has(> .grading-opportunity-filter) {
+    &:has(> .grading-opportunity-filter),
+    &:has(> .portfolio__pnl-filter) {
       flex-wrap: wrap;
+    }
+  }
+
+  &__pnl-filter {
+    align-items: center;
+    color: var(--font-color-primary);
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-regular);
+    min-height: var(--dropdown-trigger-height);
+    white-space: nowrap;
+
+    input {
+      height: 1rem;
     }
   }
 

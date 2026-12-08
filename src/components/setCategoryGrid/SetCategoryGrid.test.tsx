@@ -11,6 +11,16 @@ import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
 import type { PokemonCard } from "../../types/pokemon";
 import type { ReactNode } from "react";
 import { loadPokeTraceSet } from "../../services/pokeTraceSets";
+import {
+  AuthContext,
+  type AuthContextType,
+} from "../../context/authContextValue";
+import {
+  PortfolioContext,
+  portfolioReferenceKey,
+  type PortfolioContextType,
+} from "../../context/portfolioCacheContextValue";
+import type { PortfolioReference } from "../../types/portfolio";
 import { SetCategoryGrid } from "./SetCategoryGrid";
 
 vi.mock("../../services/gradingOpportunityListApi", () => ({
@@ -140,7 +150,7 @@ test("grading checkbox filters loaded cards before pagination and toggles multip
   });
   renderSetExplorer("/set?set=Base%20Set");
   const checkbox = await screen.findByRole("checkbox", {
-    name: "1 grading opportunity",
+    name: "1 Grading opportunity",
   });
   await waitFor(() =>
     expect(screen.getAllByTestId("set-card")).toHaveLength(50),
@@ -239,6 +249,108 @@ function renderSetExplorer(initialEntry = "/set") {
   }
   return result;
 }
+
+function renderSetExplorerWithPortfolio(references: PortfolioReference[]) {
+  const portfolioReferences = new Map(
+    references.map((reference) => [
+      portfolioReferenceKey(reference.type, reference.id),
+      reference,
+    ]),
+  );
+
+  return render(
+    <MemoryRouter initialEntries={["/set"]}>
+      <AuthContext.Provider
+        value={{
+          user: { uid: "test-user" } as AuthContextType["user"],
+          loading: false,
+          logout: async () => undefined,
+        }}
+      >
+        <PortfolioContext.Provider
+          value={
+            {
+              portfolioReferences,
+              portfolioReferencesError: null,
+              loadingPortfolioReferences: false,
+            } as unknown as PortfolioContextType
+          }
+        >
+          <SetCategoryGrid />
+        </PortfolioContext.Provider>
+      </AuthContext.Provider>
+    </MemoryRouter>,
+  );
+}
+
+function portfolioSingles(
+  count: number,
+  setName: string,
+): PortfolioReference[] {
+  return Array.from({ length: count }, (_, index) => ({
+    id: `portfolio-card-${index + 1}`,
+    quantity: 1,
+    setName,
+    type: "single",
+  }));
+}
+
+test("shows the set completion percentage and matching progress fill", () => {
+  renderSetExplorerWithPortfolio(portfolioSingles(6, "Base Set"));
+
+  const setCard = screen.getByRole("button", {
+    name: "Open Base Set, 6 singles in your portfolio, 6% complete",
+  });
+  const progress = setCard.querySelector(
+    ".set-category-grid__portfolio-progress",
+  );
+  const fill = setCard.querySelector(
+    ".set-category-grid__portfolio-fill",
+  ) as HTMLElement;
+
+  expect(progress).toHaveTextContent("6%");
+  expect(Number.parseFloat(fill.style.width)).toBeCloseTo((6 / 102) * 100);
+});
+
+test("keeps a visible minimum fill and displays 1% for progress below 1%", () => {
+  renderSetExplorerWithPortfolio(portfolioSingles(1, "Base Set"));
+
+  const setCard = screen.getByRole("button", {
+    name: "Open Base Set, 1 singles in your portfolio, 1% complete",
+  });
+  const fill = setCard.querySelector(
+    ".set-category-grid__portfolio-fill",
+  ) as HTMLElement;
+
+  expect(setCard).toHaveTextContent("1%");
+  expect(fill.style.width).toBe("2%");
+});
+
+test("caps the progress bar and label at 100%", () => {
+  renderSetExplorerWithPortfolio(portfolioSingles(110, "Base Set"));
+
+  const setCard = screen.getByRole("button", {
+    name: "Open Base Set, 110 singles in your portfolio, 100% complete",
+  });
+  const fill = setCard.querySelector(
+    ".set-category-grid__portfolio-fill",
+  ) as HTMLElement;
+
+  expect(setCard).toHaveTextContent("100%");
+  expect(fill.style.width).toBe("100%");
+});
+
+test("omits the progress bar when the set total is unknown", () => {
+  renderSetExplorerWithPortfolio(portfolioSingles(1, "Battle Academy"));
+
+  const setCard = screen.getByRole("button", {
+    name: "Open Battle Academy, 1 singles in your portfolio",
+  });
+
+  expect(
+    setCard.querySelector(".set-category-grid__portfolio-progress"),
+  ).toBeNull();
+});
 
 test.each(["input click", "clear button", "delete text"])(
   "clearing an opened set via %s preserves the URL only for input clicks",

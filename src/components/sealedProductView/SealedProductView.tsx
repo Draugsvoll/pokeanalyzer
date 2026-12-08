@@ -14,9 +14,13 @@ import { useAuth } from "../../context/authContextValue";
 import { usePortfolioCache } from "../../context/portfolioCacheContextValue";
 import { useSealedPortfolio } from "../../hooks/sealedPortfolio";
 import { usePurchasePriceDialog } from "../../context/purchasePriceDialogContext";
-import type { PortfolioSealedProduct } from "../../types/portfolio";
+import type {
+  PortfolioPnl,
+  PortfolioSealedProduct,
+} from "../../types/portfolio";
 import { PriceChange } from "../priceChange/PriceChange";
 import { PortfolioItemCard } from "../portfolioItemCard/PortfolioItemCard";
+import { PortfolioPnlControl } from "../portfolioItemCard/PortfolioPnlControl";
 import { ProductCard } from "../productCard/ProductCard";
 import { Badge } from "../ui/Badge";
 import {
@@ -47,6 +51,10 @@ export function SealedProductView({
   onPortfolioChanged,
   previewOnly = false,
   showSavedBorder = true,
+  portfolioPnl,
+  showPnl = false,
+  editPurchaseBusy = false,
+  onEditPurchasePrice,
   product,
 }: {
   hoverOnlySaveAction?: HoverOnlySaveAction;
@@ -54,6 +62,10 @@ export function SealedProductView({
   onPortfolioChanged?: (saved: boolean) => void;
   previewOnly?: boolean;
   showSavedBorder?: boolean;
+  portfolioPnl?: PortfolioPnl;
+  showPnl?: boolean;
+  editPurchaseBusy?: boolean;
+  onEditPurchasePrice?: () => void;
   product: PokeTraceSealedCatalogProduct;
 }) {
   const navigate = useNavigate();
@@ -149,6 +161,15 @@ export function SealedProductView({
             src={product.image}
           />
         )}
+        {!previewOnly && (portfolioPnl || onEditPurchasePrice) && (
+          <PortfolioPnlControl
+            busy={editPurchaseBusy}
+            itemName={product.name}
+            onEditPurchasePrice={onEditPurchasePrice}
+            portfolioPnl={portfolioPnl}
+            showPnl={showPnl}
+          />
+        )}
       </div>
       <div className="product-card__content">
         <h2 className="product-card__title product-card__title--two-lines">
@@ -199,6 +220,8 @@ type SealedProductPortfolioViewProps = {
   showSavedBorder?: boolean;
   onRemoved?: (productId: string) => void;
   product: PortfolioSealedProduct;
+  portfolioPnl?: PortfolioPnl;
+  showPnl?: boolean;
 };
 
 export function SealedProductPortfolioView({
@@ -207,6 +230,8 @@ export function SealedProductPortfolioView({
   showSavedBorder,
   onRemoved,
   product,
+  portfolioPnl,
+  showPnl,
 }: SealedProductPortfolioViewProps) {
   const { updateSealedPurchasePrice } = useSealedPortfolio();
   const { isItemUpdating } = usePortfolioCache();
@@ -243,13 +268,14 @@ export function SealedProductPortfolioView({
 
   return (
     <PortfolioItemCard
-      busy={isItemUpdating("sealed", product.id)}
       className="sealed-product-portfolio-view"
-      itemName={product.name}
-      onEditPurchasePrice={() => void editPurchasePrice()}
       quantity={quantity}
     >
       <SealedProductView
+        portfolioPnl={portfolioPnl}
+        showPnl={showPnl}
+        editPurchaseBusy={isItemUpdating("sealed", product.id)}
+        onEditPurchasePrice={() => void editPurchasePrice()}
         hoverOnlySaveAction={hoverOnlySaveAction}
         comparisonPeriod={comparisonPeriod}
         showSavedBorder={showSavedBorder}

@@ -114,13 +114,20 @@ vi.mock("../../components/pokemonCardView/PokemonCardView", () => ({
       </div>
     );
   },
-  PokemonCardPortfolioView: ({ card }: { card: PortfolioSingle }) => {
+  PokemonCardPortfolioView: ({
+    badge,
+    card,
+  }: {
+    badge?: React.ReactNode;
+    card: PortfolioSingle;
+  }) => {
     const { setWatched } = useWatchlist();
     const { updatePokemonQuantity, removePokemonFromPortfolio } =
       usePokemonPortfolio();
     return (
       <div>
         Portfolio card: {card.name}
+        {badge}
         <button onClick={() => void setWatched(card, true)}>
           Watch collection card
         </button>
@@ -255,11 +262,14 @@ describe("Portfolio", () => {
     mocks.auth.user = { uid: "sort-placeholder-user" };
     const low = collectionCard();
     low.pokeTrace.prices = { tcgplayer: { NEAR_MINT: { avg: 10 } } };
+    low.purchasePrice = 5;
+    const high = searchCard();
+    high.purchasePrice = 80;
     mocks.getHydratedPortfolio.mockResolvedValue({
-      items: [low, searchCard()],
+      items: [low, high],
       entries: [
         { id: low.id, type: "single", quantity: 2 },
-        { id: "base-2", type: "single", quantity: 1 },
+        { id: high.id, type: "single", quantity: 1 },
       ],
       missingItems: [],
     });
@@ -279,6 +289,8 @@ describe("Portfolio", () => {
     expect(screen.queryByRole("option", { name: "Sort by" })).toBeNull();
     expect(screen.queryByRole("option", { name: "Unsorted" })).toBeNull();
     expect(screen.queryByRole("option", { name: "Holding value" })).toBeNull();
+    expect(screen.getByRole("option", { name: "P&L: high–low" })).toBeVisible();
+    expect(screen.getByRole("option", { name: "P&L: low–high" })).toBeVisible();
     fireEvent.click(screen.getByRole("option", { name: "Price: high–low" }));
     expect(control).toHaveTextContent("Price: high–low");
     expect(
@@ -286,6 +298,16 @@ describe("Portfolio", () => {
         .getByText("Portfolio card: Blastoise")
         .compareDocumentPosition(
           screen.getByText("Portfolio card: Charizard"),
+        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    fireEvent.click(control);
+    fireEvent.click(screen.getByRole("option", { name: "P&L: low–high" }));
+    expect(control).toHaveTextContent("P&L: low–high");
+    expect(
+      screen
+        .getByText("Portfolio card: Charizard")
+        .compareDocumentPosition(
+          screen.getByText("Portfolio card: Blastoise"),
         ) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });
@@ -346,12 +368,12 @@ describe("Portfolio", () => {
     });
     renderPortfolio();
     const checkbox = await screen.findByRole("checkbox", {
-      name: "1 grading opportunity",
+      name: "1 Grading opportunity",
     });
     expect(screen.getByText("Portfolio card: Blastoise")).toBeVisible();
     fireEvent.click(checkbox);
     expect(screen.queryByText("Portfolio card: Blastoise")).toBeNull();
-    expect(screen.getByText("Watchlist card: Charizard")).toBeVisible();
+    expect(screen.getByText("Portfolio card: Charizard")).toBeVisible();
     expect(
       screen.getByLabelText(
         "20 times TCGPlayer Near Mint price, based on eBay PSA 10 30-day median",
@@ -381,14 +403,14 @@ describe("Portfolio", () => {
     });
     renderPortfolio();
     fireEvent.click(
-      await screen.findByRole("checkbox", { name: "1 grading opportunity" }),
+      await screen.findByRole("checkbox", { name: "1 Grading opportunity" }),
     );
     fireEvent.click(screen.getByRole("radio", { name: "Watchlist" }));
     expect(await screen.findByText("Watchlist card: Blastoise")).toBeVisible();
     expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("radio", { name: "Collection" }));
     expect(
-      await screen.findByRole("checkbox", { name: "1 grading opportunity" }),
+      await screen.findByRole("checkbox", { name: "1 Grading opportunity" }),
     ).not.toBeChecked();
   });
 

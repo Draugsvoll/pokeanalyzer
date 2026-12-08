@@ -14,6 +14,7 @@ export type CardCategoryGridItem = {
   card: PokemonCard;
   badge?: ReactNode;
   marketDisplay?: PokemonCardViewProps["marketDisplay"];
+  savedBorderOverride?: PokemonCardViewProps["savedBorderOverride"];
   content?: ReactNode;
 };
 
@@ -124,6 +125,7 @@ export function CardCategoryGrid({
                 card={item.card}
                 key={item.card.id}
                 marketDisplay={grading.active ? undefined : item.marketDisplay}
+                savedBorderOverride={item.savedBorderOverride}
                 badge={
                   grading.active ? (
                     <GradingOpportunityBadge

@@ -1,23 +1,16 @@
 import type { ReactNode } from "react";
-import { Pencil } from "lucide-react";
 import { Badge } from "../ui/Badge";
 import "./PortfolioItemCard.scss";
 
 type PortfolioItemCardProps = {
-  busy?: boolean;
   children: ReactNode;
   className?: string;
-  itemName: string;
-  onEditPurchasePrice?: () => void;
   quantity: number;
 };
 
 export function PortfolioItemCard({
-  busy = false,
   children,
   className,
-  itemName,
-  onEditPurchasePrice,
   quantity,
 }: PortfolioItemCardProps) {
   return (
@@ -37,25 +30,6 @@ export function PortfolioItemCard({
       )}
 
       {children}
-
-      {onEditPurchasePrice && (
-        <div className="portfolio-item-card__edit-purchase-anchor">
-          <button
-            aria-label={`Edit purchase for ${itemName}`}
-            className="portfolio-item-card__edit-purchase-trigger"
-            disabled={busy}
-            onClick={(event) => {
-              event.stopPropagation();
-              onEditPurchasePrice();
-            }}
-            onPointerDown={(event) => event.stopPropagation()}
-            type="button"
-          >
-            <Pencil aria-hidden="true" />
-            Edit purchase
-          </button>
-        </div>
-      )}
     </div>
   );
 }

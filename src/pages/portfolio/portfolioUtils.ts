@@ -3,6 +3,7 @@ import { MINIMUM_GAINER_LOSER_PRICE } from "../../../shared/pokeTracePriceChange
 import type {
   PortfolioComparisonPeriod,
   PortfolioItem,
+  PortfolioPnl,
   PortfolioSingle,
   PortfolioPriceSnapshot,
 } from "../../types/portfolio";
@@ -17,7 +18,9 @@ export type PortfolioSort =
   | "price-high"
   | "price-low"
   | "change-high"
-  | "change-low";
+  | "change-low"
+  | "pnl-high"
+  | "pnl-low";
 
 export type PortfolioFeaturedMetric = {
   item: PortfolioItem;
@@ -110,6 +113,26 @@ export function portfolioPrice(item: PortfolioItem) {
   return item.type === "single"
     ? (resolvePokeTraceCardPrice(item)?.price ?? null)
     : item.price;
+}
+
+export function portfolioPnl(item: PortfolioItem): PortfolioPnl {
+  const quantity = portfolioQuantity(item);
+  const purchasePrice =
+    typeof item.purchasePrice === "number" &&
+    Number.isFinite(item.purchasePrice) &&
+    item.purchasePrice >= 0
+      ? item.purchasePrice
+      : null;
+  const currentPrice = portfolioPrice(item);
+
+  return {
+    amount:
+      purchasePrice == null || currentPrice == null
+        ? null
+        : (currentPrice - purchasePrice) * quantity,
+    purchasePrice,
+    quantity,
+  };
 }
 
 export function portfolioComparisonPrice(
@@ -219,11 +242,17 @@ export function getVisiblePortfolioItems(
         portfolioPrice(right),
         sort === "price-high" ? "descending" : "ascending",
       );
-    } else {
+    } else if (sort === "change-high" || sort === "change-low") {
       comparison = compareNullableNumbers(
         portfolioPriceChange(left, period),
         portfolioPriceChange(right, period),
         sort === "change-high" ? "descending" : "ascending",
+      );
+    } else {
+      comparison = compareNullableNumbers(
+        portfolioPnl(left).amount,
+        portfolioPnl(right).amount,
+        sort === "pnl-high" ? "descending" : "ascending",
       );
     }
     const leftSet = left.type === "single" ? left.set?.name : left.setName;

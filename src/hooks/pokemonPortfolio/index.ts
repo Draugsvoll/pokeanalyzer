@@ -55,6 +55,7 @@ export function usePokemonPortfolio() {
           authUser.uid,
           purchasePrice,
           quantity,
+          card.set?.name,
         );
         if (
           !upsertPortfolioReference(response.entry, {

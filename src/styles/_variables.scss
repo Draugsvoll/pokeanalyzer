@@ -10,6 +10,11 @@
   --surface4: #0f131b;
   --surface5: #181f2b;
   --card-border-color: var(--border-color);
+  --portfolio-saved-border-color: color-mix(
+    in srgb,
+    var(--custom-color-blue) 65%,
+    var(--card-border-color)
+  );
   --border-color-strong: rgba(170, 190, 220, 0.16);
   --text: #f3f6fa;
   --secondary: #b8c0cc;

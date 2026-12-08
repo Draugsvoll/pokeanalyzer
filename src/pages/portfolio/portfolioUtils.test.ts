@@ -7,6 +7,7 @@ import {
   getPortfolioStats,
   getPortfolioPerformance,
   getVisiblePortfolioItems,
+  portfolioPnl,
   portfolioPriceChange,
   portfolioComparisonSnapshot,
 } from "./portfolioUtils";
@@ -60,6 +61,49 @@ describe("portfolio utilities", () => {
       pnlAmount: 50,
       pnlPercent: (50 / 210) * 100,
       missingAssets: 0,
+    });
+  });
+
+  test("calculates quantity-adjusted P&L for singles and sealed products", () => {
+    const single = card("1", "Single", 120, 2);
+    single.purchasePrice = 80;
+    const sealed: PortfolioSealedProduct = {
+      currency: "USD",
+      id: "box-1",
+      name: "Booster Box",
+      price: 90,
+      priceSnapshots: { "1d": null, "7d": null, "30d": null },
+      productFamily: "booster_box",
+      quantity: 3,
+      purchasePrice: 100,
+      setName: "Base Set",
+      type: "sealed",
+    };
+
+    expect(portfolioPnl(single)).toEqual({
+      amount: 80,
+      purchasePrice: 80,
+      quantity: 2,
+    });
+    expect(portfolioPnl(sealed)).toEqual({
+      amount: -30,
+      purchasePrice: 100,
+      quantity: 3,
+    });
+  });
+
+  test("returns unavailable P&L when market price or purchase price is missing", () => {
+    const missingPurchasePrice = card("1", "Missing cost", 100);
+    const missingMarketPrice = card("2", "Missing market", null);
+    missingMarketPrice.purchasePrice = 75;
+
+    expect(portfolioPnl(missingPurchasePrice)).toMatchObject({
+      amount: null,
+      purchasePrice: null,
+    });
+    expect(portfolioPnl(missingMarketPrice)).toMatchObject({
+      amount: null,
+      purchasePrice: 75,
     });
   });
 
@@ -183,6 +227,29 @@ describe("portfolio utilities", () => {
         "7d",
       ).map((item) => item.name),
     ).toEqual(["Up", "Down", "Unavailable"]);
+  });
+
+  test("sorts by P&L in both directions and leaves unavailable values last", () => {
+    const gain = card("1", "Gain", 120, 2);
+    gain.purchasePrice = 100;
+    const even = card("2", "Even", 40);
+    even.purchasePrice = 40;
+    const loss = card("3", "Loss", 20, 2);
+    loss.purchasePrice = 30;
+    const unavailable = card("4", "Unavailable", 100);
+
+    const items = [loss, unavailable, even, gain];
+
+    expect(
+      getVisiblePortfolioItems(items, "", "pnl-high", "7d").map(
+        (item) => item.name,
+      ),
+    ).toEqual(["Gain", "Even", "Loss", "Unavailable"]);
+    expect(
+      getVisiblePortfolioItems(items, "", "pnl-low", "7d").map(
+        (item) => item.name,
+      ),
+    ).toEqual(["Loss", "Even", "Gain", "Unavailable"]);
   });
 
   test("filters across card, set, rarity, number, and variant", () => {

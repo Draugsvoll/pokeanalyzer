@@ -61,10 +61,17 @@ export function addPortfolioItem(
   expectedUid: string,
   purchasePrice?: number,
   quantity?: number,
+  setName?: string,
 ) {
   return portfolioRequest<AddPortfolioItemResponse>("/assets", expectedUid, {
     method: "POST",
-    body: JSON.stringify({ id, type, purchasePrice, quantity }),
+    body: JSON.stringify({
+      id,
+      type,
+      purchasePrice,
+      quantity,
+      ...(setName && { setName }),
+    }),
   });
 }
 
@@ -134,6 +141,7 @@ export function addPortfolioCard(
   expectedUid: string,
   purchasePrice?: number,
   quantity?: number,
+  setName?: string,
 ) {
   return addPortfolioItem(
     "single",
@@ -141,6 +149,7 @@ export function addPortfolioCard(
     expectedUid,
     purchasePrice,
     quantity,
+    setName,
   );
 }
 

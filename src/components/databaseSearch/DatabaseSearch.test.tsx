@@ -84,7 +84,7 @@ test("grading filter uses the loaded results and their normal NM price without a
   fireEvent.click(screen.getByRole("button", { name: "Search" }));
   await screen.findByText("Matching Card");
   const checkbox = await screen.findByRole("checkbox", {
-    name: "1 grading opportunity",
+    name: "1 Grading opportunity",
   });
   fireEvent.click(checkbox);
   expect(screen.queryByText("Other Card")).toBeNull();

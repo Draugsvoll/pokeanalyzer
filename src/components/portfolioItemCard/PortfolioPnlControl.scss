@@ -1,0 +1,156 @@
+.portfolio-pnl-control {
+  align-items: stretch;
+  backdrop-filter: blur(0.45rem);
+  background: var(--bg5);
+  border: 1px solid var(--border-color-strong);
+  border-radius: var(--border-radius-control);
+  box-shadow: 0 0.2rem 0.55rem rgba(0, 0, 0, 0.24);
+  display: flex;
+  max-width: calc(100% - 0.45rem);
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  bottom: 0.45rem;
+  right: 0.45rem;
+  z-index: 4;
+}
+
+.portfolio-pnl-control--hover-only {
+  opacity: 0;
+  transition:
+    opacity var(--delay-short) ease,
+    visibility var(--delay-short) ease;
+  visibility: hidden;
+}
+
+.portfolio-pnl-control__edit {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--border-color-strong);
+  border-radius: 0;
+  color: var(--font-color-secondary);
+  cursor: pointer;
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  min-width: 2.35rem;
+  padding: 0.45rem 0.6rem;
+  pointer-events: auto;
+  transition:
+    background var(--delay-short) ease,
+    color var(--delay-short) ease;
+
+  svg {
+    height: 0.95rem;
+    width: 0.95rem;
+  }
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: color-mix(in srgb, var(--font-color-primary) 8%, transparent);
+    color: var(--font-color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--custom-color-blue);
+    outline-offset: -3px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.portfolio-pnl-control--edit-only .portfolio-pnl-control__edit {
+  border-right: 0;
+}
+
+.portfolio-pnl-control__details {
+  align-self: center;
+  color: var(--font-color-secondary);
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  font-size: var(--font-size-caption);
+  gap: 0.12rem;
+  justify-content: center;
+  line-height: 1.25;
+  min-width: 0;
+  padding: 0.5rem 1rem;
+  pointer-events: none;
+}
+
+.portfolio-pnl-control__heading {
+  align-items: baseline;
+  display: flex;
+  font-variant-numeric: tabular-nums;
+  gap: 0.5rem;
+  justify-content: space-between;
+  white-space: nowrap;
+
+  > span {
+    color: var(--font-color-primary);
+    font-size: var(--font-size-overline);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--font-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  strong {
+    color: var(--font-color-primary);
+    font-family: var(--font-family-price);
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--font-tracking-price);
+    white-space: nowrap;
+  }
+}
+
+.portfolio-pnl-control__cost {
+  align-items: center;
+  color: var(--font-color-primary);
+  display: flex;
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+  gap: 0.4rem;
+  justify-content: space-between;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portfolio-pnl-control__cost-label {
+  color: var(--font-color-secondary);
+}
+
+.portfolio-pnl-control__cost-value {
+  color: var(--font-color-secondary);
+}
+
+.portfolio-pnl-control[data-tone="positive"]
+  .portfolio-pnl-control__heading
+  strong {
+  color: var(--price-value-positive);
+}
+
+.portfolio-pnl-control[data-tone="negative"]
+  .portfolio-pnl-control__heading
+  strong {
+  color: var(--price-value-negative);
+}
+
+.portfolio-item-card:is(:hover, :focus-within)
+  .portfolio-pnl-control--hover-only {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: none) {
+  .portfolio-pnl-control--hover-only {
+    opacity: 1;
+    visibility: visible;
+  }
+}
