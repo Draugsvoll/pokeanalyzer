@@ -23,6 +23,7 @@ export type PortfolioAssetEntry = {
   type: PortfolioAssetType;
   quantity: number;
   purchasePrice?: number | null;
+  setName?: string;
 };
 
 const router = Router();
@@ -72,6 +73,12 @@ export function getAssetType(value: unknown): PortfolioAssetType {
   throw new PortfolioHttpError("Invalid portfolio asset type", 400);
 }
 
+function optionalSetName(value: unknown) {
+  if (typeof value !== "string") return undefined;
+  const setName = value.trim();
+  return setName && setName.length <= 160 ? setName : undefined;
+}
+
 function getQuantity(value: unknown) {
   if (
     typeof value !== "number" ||
@@ -100,6 +107,8 @@ export function parseAssetEntry(
     fields.id === undefined && type === "single" ? documentId : fields.id,
   );
   const purchasePrice = fields.purchasePrice;
+  const setName =
+    type === "single" ? optionalSetName(fields.setName) : undefined;
   return {
     id,
     type,
@@ -109,6 +118,7 @@ export function parseAssetEntry(
     purchasePrice >= 0
       ? { purchasePrice }
       : {}),
+    ...(setName && { setName }),
   };
 }
 
@@ -365,6 +375,7 @@ export async function addPortfolioAsset(
   dependencies: Partial<PortfolioWriteDependencies> = {},
   purchasePrice?: number,
   quantity = 1,
+  setName?: string,
 ) {
   await (dependencies.requireAsset ?? requireLocalAsset)(type, id);
   const assetDocument = (dependencies.assetDocument ?? portfolioAssetDocument)(
@@ -373,6 +384,8 @@ export async function addPortfolioAsset(
     id,
   );
   const runTransaction = dependencies.runTransaction ?? runPortfolioTransaction;
+  const normalizedSetName =
+    type === "single" ? optionalSetName(setName) : undefined;
   return runTransaction(async (transaction) => {
     const existing = await transaction.get(assetDocument);
     if (existing.exists) {
@@ -386,6 +399,7 @@ export async function addPortfolioAsset(
       type,
       quantity,
       ...(purchasePrice !== undefined ? { purchasePrice } : {}),
+      ...(normalizedSetName && { setName: normalizedSetName }),
     };
     transaction.create(assetDocument, entry);
     return { created: true, entry };
@@ -586,6 +600,8 @@ export function createPortfolioAssetHandlers(
       const purchasePrice = req.body?.purchasePrice;
       const quantity =
         req.body?.quantity === undefined ? 1 : getQuantity(req.body.quantity);
+      const setName =
+        type === "single" ? optionalSetName(req.body?.setName) : undefined;
       if (
         purchasePrice !== undefined &&
         (typeof purchasePrice !== "number" ||
@@ -604,6 +620,7 @@ export function createPortfolioAssetHandlers(
         undefined,
         purchasePrice,
         quantity,
+        setName,
       );
       res.status(result.created ? 201 : 200).json(result);
     } catch (error) {
@@ -731,9 +748,30 @@ export function createDemoPortfolioHandler(
             : [],
         ),
       );
+      const setNamesById = new Map(
+        items.flatMap((item) => {
+          if (
+            typeof item.id !== "string" ||
+            !item.set ||
+            typeof item.set !== "object" ||
+            Array.isArray(item.set)
+          ) {
+            return [];
+          }
+          const setName = (item.set as { name?: unknown }).name;
+          return typeof setName === "string" && setName.trim()
+            ? [[item.id, setName.trim()] as const]
+            : [];
+        }),
+      );
       const hydratedEntries = entries.map((entry) => {
         const purchasePrice = purchasePricesById.get(entry.id);
-        return purchasePrice == null ? entry : { ...entry, purchasePrice };
+        const setName = setNamesById.get(entry.id);
+        return {
+          ...entry,
+          ...(purchasePrice != null && { purchasePrice }),
+          ...(setName && { setName }),
+        };
       });
       res.setHeader("Cache-Control", "public, max-age=300");
       res.json({ ...portfolio, entries: hydratedEntries, items });

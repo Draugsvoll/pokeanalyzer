@@ -9,6 +9,7 @@ export type PortfolioReference = {
   type: PortfolioItemType;
   quantity: number;
   purchasePrice?: number | null;
+  setName?: string;
 };
 
 export type PortfolioSingle = PokemonCard & {

@@ -47,11 +47,7 @@
 }
 
 .product-card--saved > .product-card__surface {
-  border-color: color-mix(
-    in srgb,
-    var(--custom-color-blue) 65%,
-    var(--card-border-color)
-  );
+  border-color: var(--portfolio-saved-border-color);
 }
 
 .product-card:hover > .product-card__surface,

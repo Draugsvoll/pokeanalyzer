@@ -1,5 +1,6 @@
 import {
   useCallback,
+  useContext,
   useEffect,
   useId,
   useMemo,
@@ -33,6 +34,8 @@ import {
   savePokeTraceSetToSession,
 } from "../../services/pokeTraceSetSessionCache";
 import type { PokemonCard } from "../../types/pokemon";
+import type { PortfolioReference } from "../../types/portfolio";
+import { getDemoPortfolio } from "../../services/portfolioApi";
 import { logClientError } from "../../utils/logClientError";
 import { formatDateStamp } from "../../utils/formatDateStamp";
 import { resolvePokeTraceCardPrice } from "../../utils/pokeTracePricing";
@@ -54,6 +57,13 @@ import { PriceChangePeriodSelector } from "../priceChangePeriodSelector/PriceCha
 import { PriceChange } from "../priceChange/PriceChange";
 import { formatPriceChangeAccessibleLabel } from "../priceChange/priceChangeUtils";
 import { SelectDropdown } from "../selectDropdown/SelectDropdown";
+import { AuthContext } from "../../context/authContextValue";
+import { PortfolioContext } from "../../context/portfolioCacheContextValue";
+import { SetPortfolioOverview } from "./SetPortfolioOverview";
+import {
+  buildPortfolioSetMetrics,
+  normalizePortfolioSetName,
+} from "./portfolioSetMetrics";
 import { SetExplorerOverview } from "./SetExplorerOverview";
 import {
   getSetDirectoryMetadata,
@@ -69,6 +79,14 @@ const INVALID_SET_MESSAGE =
 const DEFAULT_CONDITION: PokeTraceRawCondition = "NEAR_MINT";
 const DEFAULT_CARD_SCOPE: SetCardScope = "unique";
 const OTHER_SET_ERA = "Other";
+const EMPTY_PORTFOLIO_SET_COUNTS: ReadonlyMap<string, number> = new Map();
+const EMPTY_PORTFOLIO_REFERENCES: ReadonlyMap<string, PortfolioReference> =
+  new Map();
+
+type DemoPortfolioState = {
+  status: "loading" | "ready" | "unavailable";
+  references: ReadonlyMap<string, PortfolioReference>;
+};
 
 type SetDirectoryChronologicalSort = "newest" | "oldest";
 type SetDirectorySort =
@@ -211,6 +229,7 @@ type SetDirectoryCardProps = {
   disabled: boolean;
   onOpen: (setName: string) => void;
   option: SetDirectoryOption;
+  portfolioSingles?: number;
 };
 
 function SetDirectoryCard({
@@ -218,6 +237,7 @@ function SetDirectoryCard({
   disabled,
   onOpen,
   option,
+  portfolioSingles,
 }: SetDirectoryCardProps) {
   const details = setDirectoryDetails(option);
   const changeDescriptionId = useId();
@@ -225,6 +245,16 @@ function SetDirectoryCard({
   const changeTitle = option.setSummary
     ? `7-day Near Mint set value change as of ${formatDateStamp(option.setSummary.asOf)}`
     : null;
+  const savedSingles = portfolioSingles ?? 0;
+  const inPortfolio = savedSingles > 0;
+  const className = [
+    "set-category-grid__set-card",
+    "ui-render-fade",
+    active && "is-active",
+    inPortfolio && "is-in-portfolio",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <button
@@ -234,8 +264,12 @@ function SetDirectoryCard({
           ? changeDescriptionId
           : undefined
       }
-      aria-label={`Open ${option.label}`}
-      className={`set-category-grid__set-card ui-render-fade${active ? " is-active" : ""}`}
+      aria-label={
+        inPortfolio
+          ? `Open ${option.label}, ${savedSingles} singles in your portfolio`
+          : `Open ${option.label}`
+      }
+      className={className}
       disabled={disabled}
       onClick={() => onOpen(option.value)}
       type="button"
@@ -249,6 +283,20 @@ function SetDirectoryCard({
           title={details.join(" · ")}
         >
           {details.join(" · ")}
+        </span>
+      )}
+      {inPortfolio && (
+        <span
+          className="set-category-grid__portfolio-count"
+          title={
+            option.cardCount == null
+              ? `${savedSingles} singles in your portfolio`
+              : `${savedSingles} singles in your portfolio out of ${option.cardCount} cards in this set`
+          }
+        >
+          {option.cardCount == null
+            ? `${savedSingles} in portfolio`
+            : `${savedSingles}/${option.cardCount}`}
         </span>
       )}
       {changePercent != null && changeTitle != null && (
@@ -278,6 +326,7 @@ type SetDirectoryGroupProps = {
   era: string;
   onOpen: (setName: string) => void;
   options: SetDirectoryOption[];
+  portfolioSinglesBySet: ReadonlyMap<string, number>;
 };
 
 function SetDirectoryGroup({
@@ -286,6 +335,7 @@ function SetDirectoryGroup({
   era,
   onOpen,
   options,
+  portfolioSinglesBySet,
 }: SetDirectoryGroupProps) {
   const revealRef = useScrollReveal<HTMLElement>();
 
@@ -309,6 +359,9 @@ function SetDirectoryGroup({
             key={option.value}
             onOpen={onOpen}
             option={option}
+            portfolioSingles={portfolioSinglesBySet.get(
+              normalizePortfolioSetName(option.value),
+            )}
           />
         ))}
       </div>
@@ -341,6 +394,62 @@ function cardMatchesFilter(card: PokemonCard, filter: string) {
 
 export function SetCategoryGrid() {
   const validationId = useId();
+  const authContext = useContext(AuthContext);
+  const authUser = authContext?.user ?? null;
+  const authLoading = authContext?.loading ?? false;
+  const authUid = authUser?.uid ?? null;
+  const portfolioCache = useContext(PortfolioContext);
+  const authenticatedPortfolioReferences =
+    portfolioCache?.portfolioReferences ?? EMPTY_PORTFOLIO_REFERENCES;
+  const portfolioReferencesError =
+    portfolioCache?.portfolioReferencesError ?? null;
+  const loadingPortfolioReferences =
+    portfolioCache?.loadingPortfolioReferences ?? false;
+  const hasAuthContext = authContext !== null;
+  const hasPortfolioContext = portfolioCache !== null;
+  const [demoPortfolioState, setDemoPortfolioState] =
+    useState<DemoPortfolioState>({
+      status: "loading",
+      references: EMPTY_PORTFOLIO_REFERENCES,
+    });
+  useEffect(() => {
+    if (authLoading || authUid || !hasAuthContext || !hasPortfolioContext) {
+      return;
+    }
+
+    const controller = new AbortController();
+    setDemoPortfolioState({
+      status: "loading",
+      references: EMPTY_PORTFOLIO_REFERENCES,
+    });
+    void getDemoPortfolio("collection", controller.signal)
+      .then(({ entries }) => {
+        if (controller.signal.aborted) return;
+        const references = new Map<string, PortfolioReference>();
+        for (const entry of entries) {
+          if (entry?.type !== "single" || typeof entry.id !== "string") {
+            continue;
+          }
+          references.set(`single:${entry.id}`, entry);
+        }
+        setDemoPortfolioState({ status: "ready", references });
+      })
+      .catch((error) => {
+        if (controller.signal.aborted) return;
+        logClientError("Failed to load demo portfolio for Set Explorer", error);
+        setDemoPortfolioState({
+          status: "unavailable",
+          references: EMPTY_PORTFOLIO_REFERENCES,
+        });
+      });
+
+    return () => controller.abort();
+  }, [authLoading, authUid, hasAuthContext, hasPortfolioContext]);
+  const portfolioReferences = authUid
+    ? authenticatedPortfolioReferences
+    : hasAuthContext && hasPortfolioContext
+      ? demoPortfolioState.references
+      : EMPTY_PORTFOLIO_REFERENCES;
   const setNameOptions = usePokeTraceSetNameOptions();
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedSetParameter = searchParams.get("set")?.trim() ?? "";
@@ -351,6 +460,10 @@ export function SetCategoryGrid() {
   const [eraFilter, setEraFilter] = useState("");
   const [directorySort, setDirectorySort] =
     useState<SetDirectorySort>("newest");
+  const [onlyPortfolioSets, setOnlyPortfolioSets] = useState(false);
+  const [failedPortfolioFeatureKey, setFailedPortfolioFeatureKey] = useState<
+    string | null
+  >(null);
   const [selectedSetName, setSelectedSetName] = useState<string | null>(null);
   const [activeSetName, setActiveSetName] = useState<string | null>(null);
   const [cards, setCards] = useState<PokemonCard[]>([]);
@@ -432,6 +545,69 @@ export function SetCategoryGrid() {
     () => setNameOptions.map(enrichSetDirectoryOption),
     [setNameOptions],
   );
+  const portfolioMetrics = useMemo(() => {
+    try {
+      return buildPortfolioSetMetrics(
+        [...portfolioReferences.values()],
+        setDirectoryOptions.map(({ value }) => value),
+      );
+    } catch (error) {
+      logClientError("Failed to map portfolio singles to sets", error);
+      return {
+        singlesCount: [...portfolioReferences.values()].filter(
+          (reference) => reference?.type === "single",
+        ).length,
+        setsCount: null,
+        countsBySet: EMPTY_PORTFOLIO_SET_COUNTS,
+        mappingAvailable: false,
+      };
+    }
+  }, [portfolioReferences, setDirectoryOptions]);
+  const portfolioFeatureResetKey = useMemo(() => {
+    const portfolioSignature = [...portfolioReferences.values()]
+      .filter(({ type }) => type === "single")
+      .map(({ id, setName }) => `${id}\u0000${setName ?? ""}`)
+      .sort()
+      .join("\u0001");
+    const directorySignature = setDirectoryOptions
+      .map(({ value }) => value)
+      .join("\u0001");
+    return [authUid ?? "guest", portfolioSignature, directorySignature].join(
+      "\u0002",
+    );
+  }, [authUid, portfolioReferences, setDirectoryOptions]);
+  const portfolioOverviewStatus = authLoading
+    ? "loading"
+    : authUid
+      ? loadingPortfolioReferences
+        ? "loading"
+        : portfolioReferencesError
+          ? "unavailable"
+          : "ready"
+      : hasAuthContext && hasPortfolioContext
+        ? demoPortfolioState.status
+        : "guest";
+  const portfolioMappingAvailable =
+    portfolioOverviewStatus === "ready" &&
+    portfolioMetrics.mappingAvailable &&
+    failedPortfolioFeatureKey !== portfolioFeatureResetKey;
+  const portfolioSinglesBySet = portfolioMappingAvailable
+    ? portfolioMetrics.countsBySet
+    : EMPTY_PORTFOLIO_SET_COUNTS;
+  const showOnlyPortfolioSets =
+    onlyPortfolioSets && portfolioMappingAvailable;
+  const handlePortfolioFeatureFailure = useCallback(() => {
+    setFailedPortfolioFeatureKey(portfolioFeatureResetKey);
+    setOnlyPortfolioSets(false);
+  }, [portfolioFeatureResetKey]);
+
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (!portfolioMappingAvailable && onlyPortfolioSets) {
+      setOnlyPortfolioSets(false);
+    }
+  }, [onlyPortfolioSets, portfolioMappingAvailable]);
+  /* eslint-enable react-hooks/set-state-in-effect */
   const activeSetReleaseYear = useMemo(
     () =>
       activeSetName == null
@@ -472,6 +648,10 @@ export function SetCategoryGrid() {
       setDirectoryOptions.filter((option) => {
         const era = option.era ?? OTHER_SET_ERA;
         return (
+          (!showOnlyPortfolioSets ||
+            portfolioSinglesBySet.has(
+              normalizePortfolioSetName(option.value),
+            )) &&
           (!normalizedSetFilter ||
             option.label
               .toLocaleLowerCase("en-US")
@@ -479,7 +659,13 @@ export function SetCategoryGrid() {
           (!eraFilter || era === eraFilter)
         );
       }),
-    [eraFilter, normalizedSetFilter, setDirectoryOptions],
+    [
+      eraFilter,
+      normalizedSetFilter,
+      portfolioSinglesBySet,
+      setDirectoryOptions,
+      showOnlyPortfolioSets,
+    ],
   );
   const groupedSetOptions = useMemo(
     () => groupSetDirectoryOptions(filteredSetOptions, directorySort),
@@ -489,13 +675,28 @@ export function SetCategoryGrid() {
     if (inputValue || eraFilter || directorySort !== "newest") return [];
     const rankings = selectWeeklyMovers(setDirectoryOptions);
     if (!rankings) return [];
+    const options = [
+      ...new Set([...rankings.gainers, ...rankings.losers]),
+    ].filter(
+      ({ value }) =>
+        !showOnlyPortfolioSets ||
+        portfolioSinglesBySet.has(normalizePortfolioSetName(value)),
+    );
+    if (options.length === 0) return [];
     return [
       {
         title: "Gainers & Losers",
-        options: [...new Set([...rankings.gainers, ...rankings.losers])],
+        options,
       },
     ];
-  }, [inputValue, eraFilter, directorySort, setDirectoryOptions]);
+  }, [
+    directorySort,
+    eraFilter,
+    inputValue,
+    portfolioSinglesBySet,
+    setDirectoryOptions,
+    showOnlyPortfolioSets,
+  ]);
 
   const openSet = useCallback(async (setName: string) => {
     requestControllerRef.current?.abort();
@@ -823,6 +1024,24 @@ export function SetCategoryGrid() {
 
       <div className="set-category-grid__discovery">
         <div className="set-category-grid__filters">
+          <SetPortfolioOverview
+            key={portfolioFeatureResetKey}
+            mappingAvailable={portfolioMappingAvailable}
+            onFailure={handlePortfolioFeatureFailure}
+            onOnlyPortfolioSetsChange={setOnlyPortfolioSets}
+            onlyPortfolioSets={showOnlyPortfolioSets}
+            setsCount={
+              portfolioOverviewStatus === "ready"
+                ? portfolioMetrics.setsCount
+                : null
+            }
+            singlesCount={
+              portfolioOverviewStatus === "ready"
+                ? portfolioMetrics.singlesCount
+                : null
+            }
+            status={portfolioOverviewStatus}
+          />
           {setPicker}
           {eraSelector}
           {directorySortSelector}
@@ -842,6 +1061,7 @@ export function SetCategoryGrid() {
                   era={title}
                   onOpen={openSetFromDirectory}
                   options={options}
+                  portfolioSinglesBySet={portfolioSinglesBySet}
                 />
               ))}
               {groupedSetOptions.map(([era, options]) => (
@@ -852,6 +1072,7 @@ export function SetCategoryGrid() {
                   key={era}
                   onOpen={openSetFromDirectory}
                   options={options}
+                  portfolioSinglesBySet={portfolioSinglesBySet}
                 />
               ))}
             </div>
