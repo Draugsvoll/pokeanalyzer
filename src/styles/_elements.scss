@@ -292,8 +292,13 @@ input[type="radio"] {
   accent-color: var(--custom-color-blue);
   cursor: pointer;
   margin: 0;
-  margin-inline-end: 0.35rem;
   width: 1rem;
+}
+
+.app-checkbox-label {
+  align-items: center;
+  column-gap: 0.2rem;
+  display: inline-flex;
 }
 
 /* Section labels (e.g. Market Snapshot, Other market sources) */

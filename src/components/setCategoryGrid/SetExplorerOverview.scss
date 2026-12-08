@@ -91,6 +91,14 @@
   }
 }
 
+@media (max-width: 80rem) {
+  .set-explorer-overview > .set-category-grid__result-controls {
+    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
 .set-explorer-overview__market-line {
   > span:first-child {
     min-width: max-content;

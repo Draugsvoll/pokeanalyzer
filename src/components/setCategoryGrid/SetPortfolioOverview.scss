@@ -11,8 +11,9 @@
   min-height: var(--dropdown-trigger-height);
   min-width: 0;
   padding: 0.75rem;
+  padding-inline: 1.15rem;
   position: absolute;
-  bottom: 0.18rem;
+  bottom: 0.27rem;
   z-index: 1;
   width: max-content;
 }
@@ -33,13 +34,13 @@
 
 .set-portfolio-overview__title {
   color: var(--font-color-primary);
-  font-size: var(--font-size-paragraph);
+  font-size: var(--font-size-paragraph-sm);
   font-weight: var(--font-weight-semibold);
   line-height: var(--font-leading-snug);
 }
 
 .set-portfolio-overview__stats {
-  color: var(--font-color-secondary);
+  color: var(--font-color-muted);
   font-size: var(--font-size-caption);
   line-height: var(--font-leading-snug);
   white-space: nowrap;
@@ -59,6 +60,10 @@
   font-weight: var(--font-weight-regular);
   white-space: nowrap;
   transform: translateY(1px);
+
+  > span {
+    transform: translateY(-1px);
+  }
 }
 
 @media (max-width: 30rem) {

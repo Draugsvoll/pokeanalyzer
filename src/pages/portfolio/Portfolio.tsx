@@ -832,7 +832,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                   />
                 )}
                 {cardPnlEnabled && (
-                  <label className="portfolio__pnl-filter">
+                  <label className="app-checkbox-label portfolio__pnl-filter">
                     <input
                       checked={showPnl}
                       className="app-checkbox"

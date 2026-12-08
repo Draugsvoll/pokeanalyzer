@@ -989,7 +989,7 @@ export function SetCategoryGrid() {
         value={cardFilter}
       />
       <div className="set-category-grid__result-control-group">
-        <label className="set-category-grid__portfolio-filter">
+        <label className="app-checkbox-label set-category-grid__portfolio-filter">
           <input
             checked={inPortfolioOnly}
             className="app-checkbox"

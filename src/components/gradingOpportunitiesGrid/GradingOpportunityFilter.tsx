@@ -12,7 +12,7 @@ export function GradingOpportunityFilter({
   if (count === 0) return null;
 
   return (
-    <label className="grading-opportunity-filter">
+    <label className="app-checkbox-label grading-opportunity-filter">
       <input
         type="checkbox"
         className="app-checkbox"

@@ -354,7 +354,7 @@ export function GradingCalculator({
             </div>
             <div className="grading-calculator__field">
               <span className="grading-calculator__field-label">
-                <label className="grading-calculator__fee-toggle">
+                <label className="app-checkbox-label grading-calculator__fee-toggle">
                   <input
                     type="checkbox"
                     className="app-checkbox"

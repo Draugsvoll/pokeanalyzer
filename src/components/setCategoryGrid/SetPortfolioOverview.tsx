@@ -26,7 +26,7 @@ type ErrorBoundaryState = {
 function formatPortfolioStats(singlesCount: number, setsCount: number | null) {
   const setCountLabel =
     setsCount == null ? "—" : setsCount.toLocaleString("en-US");
-  return `${singlesCount.toLocaleString("en-US")} singles · ${setCountLabel} sets`;
+  return `${singlesCount.toLocaleString("en-US")} cards · ${setCountLabel} sets`;
 }
 
 class SetPortfolioOverviewErrorBoundary extends Component<
@@ -92,7 +92,7 @@ function SetPortfolioOverviewContent({
         </span>
       </div>
       {status === "ready" && mappingAvailable && singlesCount != null ? (
-        <label className="set-portfolio-overview__filter">
+        <label className="app-checkbox-label set-portfolio-overview__filter">
           <input
             checked={onlyPortfolioSets}
             className="app-checkbox"

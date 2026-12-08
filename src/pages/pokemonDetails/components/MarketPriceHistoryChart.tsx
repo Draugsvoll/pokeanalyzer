@@ -808,7 +808,7 @@ export function MarketPriceHistoryChart({
             })}
           </div>
           <div className="poketrace-market__history-sales-controls">
-            <label className="poketrace-market__history-sales-toggle">
+            <label className="app-checkbox-label poketrace-market__history-sales-toggle">
               <input
                 checked={showSalesMarkers}
                 className="app-checkbox"
