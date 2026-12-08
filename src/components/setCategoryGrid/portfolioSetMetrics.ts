@@ -19,12 +19,10 @@ export function buildPortfolioSetMetrics(
   const setNames = new Set<string>();
   const countsBySet = new Map<string, number>();
   const directoryNames = new Map<string, string>(
-    directorySetNames.map(
-      (setName): [string, string] => [
-        normalizePortfolioSetName(setName),
-        setName,
-      ],
-    ),
+    directorySetNames.map((setName): [string, string] => [
+      normalizePortfolioSetName(setName),
+      setName,
+    ]),
   );
   let mappingAvailable = true;
 
@@ -49,10 +47,9 @@ export function buildPortfolioSetMetrics(
 
   return {
     singlesCount: singles.length,
-    setsCount:
-      singles.every(({ setName }) => Boolean(setName?.trim()))
-        ? setNames.size
-        : null,
+    setsCount: singles.every(({ setName }) => Boolean(setName?.trim()))
+      ? setNames.size
+      : null,
     countsBySet,
     mappingAvailable,
   };

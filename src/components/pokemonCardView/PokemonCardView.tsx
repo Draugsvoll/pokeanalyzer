@@ -38,6 +38,7 @@ export type PokemonCardViewProps = {
   readOnly?: boolean;
   previewOnly?: boolean;
   showSavedBorder?: boolean;
+  savedBorderOverride?: boolean;
   card: PokemonCardType;
   badge?: ReactNode;
   portfolioPnl?: PortfolioPnl;
@@ -82,6 +83,7 @@ export function PokemonCardView({
   readOnly = false,
   previewOnly = false,
   showSavedBorder = true,
+  savedBorderOverride,
   card,
   comparisonPeriod,
   comparisonPriceSnapshot,
@@ -176,7 +178,7 @@ export function PokemonCardView({
 
   return (
     <ProductCard
-      saved={showSavedBorder && cardIsSaved}
+      saved={showSavedBorder && (savedBorderOverride ?? cardIsSaved)}
       className={[
         "pokemon-card-view",
         previewOnly && "product-card--dialog-preview",

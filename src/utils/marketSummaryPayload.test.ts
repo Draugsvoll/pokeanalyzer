@@ -170,7 +170,9 @@ test("accepts a valid market score and rejects invalid ones", () => {
   expect(isMarketSummaryPayload({ ...minimalSummary, marketScore: "72" })).toBe(
     false,
   );
-  const { marketScore: _ignored, ...withoutMarketScore } = minimalSummary;
+  const withoutMarketScore = Object.fromEntries(
+    Object.entries(minimalSummary).filter(([key]) => key !== "marketScore"),
+  );
   expect(isMarketSummaryPayload(withoutMarketScore)).toBe(false);
 });
 

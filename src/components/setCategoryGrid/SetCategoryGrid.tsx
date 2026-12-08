@@ -58,7 +58,10 @@ import { PriceChange } from "../priceChange/PriceChange";
 import { formatPriceChangeAccessibleLabel } from "../priceChange/priceChangeUtils";
 import { SelectDropdown } from "../selectDropdown/SelectDropdown";
 import { AuthContext } from "../../context/authContextValue";
-import { PortfolioContext } from "../../context/portfolioCacheContextValue";
+import {
+  PortfolioContext,
+  portfolioReferenceKey,
+} from "../../context/portfolioCacheContextValue";
 import { SetPortfolioOverview } from "./SetPortfolioOverview";
 import {
   buildPortfolioSetMetrics,
@@ -247,6 +250,20 @@ function SetDirectoryCard({
     : null;
   const savedSingles = portfolioSingles ?? 0;
   const inPortfolio = savedSingles > 0;
+  const completionPercent =
+    option.cardCount != null &&
+    Number.isFinite(option.cardCount) &&
+    option.cardCount > 0
+      ? Math.min((savedSingles / option.cardCount) * 100, 100)
+      : null;
+  const progressWidth =
+    completionPercent == null ? null : Math.max(completionPercent, 2);
+  const progressLabel =
+    completionPercent == null
+      ? null
+      : completionPercent < 1
+        ? "1%"
+        : `${Math.round(completionPercent)}%`;
   const className = [
     "set-category-grid__set-card",
     "ui-render-fade",
@@ -266,7 +283,9 @@ function SetDirectoryCard({
       }
       aria-label={
         inPortfolio
-          ? `Open ${option.label}, ${savedSingles} singles in your portfolio`
+          ? `Open ${option.label}, ${savedSingles} singles in your portfolio${
+              progressLabel == null ? "" : `, ${progressLabel} complete`
+            }`
           : `Open ${option.label}`
       }
       className={className}
@@ -274,47 +293,51 @@ function SetDirectoryCard({
       onClick={() => onOpen(option.value)}
       type="button"
     >
-      <span className="set-category-grid__set-name" title={option.label}>
-        {option.label}
-      </span>
-      {details.length > 0 && (
-        <span
-          className="set-category-grid__set-metadata"
-          title={details.join(" · ")}
-        >
-          {details.join(" · ")}
+      <span className="set-category-grid__set-card-content">
+        <span className="set-category-grid__set-name" title={option.label}>
+          {option.label}
         </span>
-      )}
-      {inPortfolio && (
-        <span
-          className="set-category-grid__portfolio-count"
-          title={
-            option.cardCount == null
-              ? `${savedSingles} singles in your portfolio`
-              : `${savedSingles} singles in your portfolio out of ${option.cardCount} cards in this set`
-          }
-        >
-          {option.cardCount == null
-            ? `${savedSingles} in portfolio`
-            : `${savedSingles}/${option.cardCount}`}
-        </span>
-      )}
-      {changePercent != null && changeTitle != null && (
-        <>
-          <PriceChange
-            animate
-            className="set-category-grid__set-change"
-            percent={changePercent}
-            period="7d"
-            title={changeTitle}
-          />
+        {details.length > 0 && (
           <span
-            className="set-category-grid__visually-hidden"
-            id={changeDescriptionId}
+            className="set-category-grid__set-metadata"
+            title={details.join(" · ")}
           >
-            {formatPriceChangeAccessibleLabel(changePercent, changeTitle)}
+            {details.join(" · ")}
           </span>
-        </>
+        )}
+        {changePercent != null && changeTitle != null && (
+          <>
+            <PriceChange
+              animate
+              className="set-category-grid__set-change"
+              percent={changePercent}
+              period="7d"
+              title={changeTitle}
+            />
+            <span
+              className="set-category-grid__visually-hidden"
+              id={changeDescriptionId}
+            >
+              {formatPriceChangeAccessibleLabel(changePercent, changeTitle)}
+            </span>
+          </>
+        )}
+      </span>
+      {inPortfolio && completionPercent != null && progressWidth != null && (
+        <span className="set-category-grid__portfolio-progress">
+          <span
+            aria-hidden="true"
+            className="set-category-grid__portfolio-track"
+          >
+            <span
+              className="set-category-grid__portfolio-fill"
+              style={{ width: `${progressWidth}%` }}
+            />
+          </span>
+          <span className="set-category-grid__portfolio-percent">
+            {progressLabel}
+          </span>
+        </span>
       )}
     </button>
   );
@@ -418,6 +441,8 @@ export function SetCategoryGrid() {
     }
 
     const controller = new AbortController();
+    // Show the fetch state immediately, including when refreshing after sign-out.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- The overview must show loading during each portfolio fetch.
     setDemoPortfolioState({
       status: "loading",
       references: EMPTY_PORTFOLIO_REFERENCES,
@@ -475,6 +500,7 @@ export function SetCategoryGrid() {
   const [salesLeaders, setSalesLeaders] =
     useState<PokeTraceSetSalesLeaders | null>(null);
   const [cardFilter, setCardFilter] = useState("");
+  const [inPortfolioOnly, setInPortfolioOnly] = useState(false);
   const [rarity, setRarity] = useState("");
   const [sort, setSort] = useState<PokeTraceCardSort>(
     POKETRACE_DEFAULT_CARD_SORT,
@@ -512,9 +538,21 @@ export function SetCategoryGrid() {
         (card) =>
           cardMatchesFilter(card, cardFilter) &&
           (!rarity || card.rarity?.trim() === rarity) &&
+          (!inPortfolioOnly ||
+            portfolioReferences.has(
+              portfolioReferenceKey("single", card.id),
+            )) &&
           (!gradingActive || gradingMultiplier(card) !== null),
       ),
-    [cardFilter, scopedCards, rarity, gradingActive, gradingMultiplier],
+    [
+      cardFilter,
+      scopedCards,
+      rarity,
+      inPortfolioOnly,
+      portfolioReferences,
+      gradingActive,
+      gradingMultiplier,
+    ],
   );
   const sortedCards = useMemo(
     () =>
@@ -594,8 +632,7 @@ export function SetCategoryGrid() {
   const portfolioSinglesBySet = portfolioMappingAvailable
     ? portfolioMetrics.countsBySet
     : EMPTY_PORTFOLIO_SET_COUNTS;
-  const showOnlyPortfolioSets =
-    onlyPortfolioSets && portfolioMappingAvailable;
+  const showOnlyPortfolioSets = onlyPortfolioSets && portfolioMappingAvailable;
   const handlePortfolioFeatureFailure = useCallback(() => {
     setFailedPortfolioFeatureKey(portfolioFeatureResetKey);
     setOnlyPortfolioSets(false);
@@ -952,6 +989,18 @@ export function SetCategoryGrid() {
         value={cardFilter}
       />
       <div className="set-category-grid__result-control-group">
+        <label className="set-category-grid__portfolio-filter">
+          <input
+            checked={inPortfolioOnly}
+            className="app-checkbox"
+            onChange={(event) => {
+              setInPortfolioOnly(event.target.checked);
+              setVisibleCount(POKETRACE_SEARCH_PAGE_SIZE);
+            }}
+            type="checkbox"
+          />
+          <span>In portfolio</span>
+        </label>
         {gradingAvailable && (
           <GradingOpportunityFilter
             checked={gradingActive}
@@ -1030,6 +1079,7 @@ export function SetCategoryGrid() {
             onFailure={handlePortfolioFeatureFailure}
             onOnlyPortfolioSetsChange={setOnlyPortfolioSets}
             onlyPortfolioSets={showOnlyPortfolioSets}
+            portfolioTitle={authUid ? "My portfolio" : "Demo portfolio"}
             setsCount={
               portfolioOverviewStatus === "ready"
                 ? portfolioMetrics.setsCount
@@ -1042,14 +1092,19 @@ export function SetCategoryGrid() {
             }
             status={portfolioOverviewStatus}
           />
-          {setPicker}
-          {eraSelector}
-          {directorySortSelector}
+          <div className="set-category-grid__filters-controls">
+            <div className="set-category-grid__center-controls">
+              {setPicker}
+              {eraSelector}
+            </div>
+            {directorySortSelector}
+          </div>
         </div>
 
         <section
           aria-label="Browse sets"
-          className="set-category-grid__set-directory"
+          className="set-category-grid__set-directory ui-render-fade"
+          key={showOnlyPortfolioSets ? "portfolio-only" : "all-sets"}
         >
           {filteredSetOptions.length > 0 ? (
             <div className="set-category-grid__era-list">
@@ -1127,6 +1182,11 @@ export function SetCategoryGrid() {
                 POKETRACE_RAW_CONDITION_LABELS[DEFAULT_CONDITION];
               return {
                 card,
+                savedBorderOverride: authUid
+                  ? undefined
+                  : portfolioReferences.has(
+                      portfolioReferenceKey("single", card.id),
+                    ),
                 badge: gradingActive ? (
                   <GradingOpportunityBadge
                     multiplier={gradingMultiplier(card)!}

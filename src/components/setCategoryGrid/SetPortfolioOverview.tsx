@@ -5,6 +5,7 @@ import "./SetPortfolioOverview.scss";
 type PortfolioOverviewStatus = "guest" | "loading" | "unavailable" | "ready";
 
 type SetPortfolioOverviewProps = {
+  portfolioTitle: "My portfolio" | "Demo portfolio";
   status: PortfolioOverviewStatus;
   singlesCount: number | null;
   setsCount: number | null;
@@ -22,11 +23,7 @@ type ErrorBoundaryState = {
   hasError: boolean;
 };
 
-function formatPortfolioStats(
-  singlesCount: number | null,
-  setsCount: number | null,
-) {
-  if (singlesCount == null) return "Portfolio unavailable";
+function formatPortfolioStats(singlesCount: number, setsCount: number | null) {
   const setCountLabel =
     setsCount == null ? "—" : setsCount.toLocaleString("en-US");
   return `${singlesCount.toLocaleString("en-US")} singles · ${setCountLabel} sets`;
@@ -51,37 +48,13 @@ class SetPortfolioOverviewErrorBoundary extends Component<
   }
 }
 
-function PortfolioOverviewFailure({
-  singlesCount,
-  setsCount,
-  onFailure,
-}: {
-  singlesCount: number | null;
-  setsCount: number | null;
-  onFailure: () => void;
-}) {
+function PortfolioOverviewFailure({ onFailure }: { onFailure: () => void }) {
   useEffect(() => onFailure(), [onFailure]);
-
-  return (
-    <div
-      aria-label="My portfolio"
-      className="set-portfolio-overview"
-      role="group"
-    >
-      <div className="set-portfolio-overview__summary">
-        <span className="set-portfolio-overview__title">My portfolio</span>
-        <span className="set-portfolio-overview__stats">
-          {formatPortfolioStats(singlesCount, setsCount)}
-        </span>
-      </div>
-      <p className="set-portfolio-overview__message" role="status">
-        Mapping singles to sets is unavailable right now.
-      </p>
-    </div>
-  );
+  return null;
 }
 
 function SetPortfolioOverviewContent({
+  portfolioTitle,
   status,
   singlesCount,
   setsCount,
@@ -94,23 +67,31 @@ function SetPortfolioOverviewContent({
       ? "Sign in to view your portfolio"
       : status === "loading"
         ? "Loading portfolio…"
-        : status === "unavailable" || singlesCount == null
-          ? "Portfolio unavailable"
-          : formatPortfolioStats(singlesCount, setsCount);
-  const mappingIsUnavailable =
-    status === "unavailable" || (status === "ready" && !mappingAvailable);
+        : status === "ready" && mappingAvailable && singlesCount != null
+          ? formatPortfolioStats(singlesCount, setsCount)
+          : null;
+
+  if (stats == null) return null;
 
   return (
     <div
-      aria-label="My portfolio"
+      aria-label={portfolioTitle}
       className="set-portfolio-overview"
       role="group"
     >
       <div className="set-portfolio-overview__summary">
-        <span className="set-portfolio-overview__title">My portfolio</span>
-        <span className="set-portfolio-overview__stats">{stats}</span>
+        <span className="set-portfolio-overview__title">{portfolioTitle}</span>
+        <span
+          className={
+            status === "loading"
+              ? "set-portfolio-overview__stats set-portfolio-overview__stats--loading"
+              : "set-portfolio-overview__stats"
+          }
+        >
+          {stats}
+        </span>
       </div>
-      {status === "ready" && mappingAvailable ? (
+      {status === "ready" && mappingAvailable && singlesCount != null ? (
         <label className="set-portfolio-overview__filter">
           <input
             checked={onlyPortfolioSets}
@@ -120,18 +101,15 @@ function SetPortfolioOverviewContent({
             }
             type="checkbox"
           />
-          <span>Only my sets</span>
+          <span>My sets</span>
         </label>
-      ) : mappingIsUnavailable ? (
-        <p className="set-portfolio-overview__message" role="status">
-          Mapping singles to sets is unavailable right now.
-        </p>
       ) : null}
     </div>
   );
 }
 
 export function SetPortfolioOverview({
+  portfolioTitle,
   status,
   singlesCount,
   setsCount,
@@ -142,13 +120,7 @@ export function SetPortfolioOverview({
 }: SetPortfolioOverviewProps & {
   onFailure: () => void;
 }) {
-  const fallback = (
-    <PortfolioOverviewFailure
-      onFailure={onFailure}
-      setsCount={setsCount}
-      singlesCount={singlesCount}
-    />
-  );
+  const fallback = <PortfolioOverviewFailure onFailure={onFailure} />;
 
   return (
     <SetPortfolioOverviewErrorBoundary fallback={fallback}>
@@ -156,6 +128,7 @@ export function SetPortfolioOverview({
         mappingAvailable={mappingAvailable}
         onOnlyPortfolioSetsChange={onOnlyPortfolioSetsChange}
         onlyPortfolioSets={onlyPortfolioSets}
+        portfolioTitle={portfolioTitle}
         setsCount={setsCount}
         singlesCount={singlesCount}
         status={status}

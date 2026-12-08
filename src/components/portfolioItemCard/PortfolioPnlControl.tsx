@@ -35,10 +35,18 @@ export function PortfolioPnlControl({
         ? "positive"
         : "negative";
   const hasPnl = portfolioPnl !== undefined;
+  const className = [
+    "portfolio-pnl-control",
+    !hasPnl && "portfolio-pnl-control--edit-only",
+    showPnl ? "ui-render-fade" : "portfolio-pnl-control--hover-only",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div
-      className={`portfolio-pnl-control${hasPnl ? "" : " portfolio-pnl-control--edit-only"}${showPnl ? "" : " portfolio-pnl-control--hover-only"}`}
+      key={showPnl ? "pnl-visible" : "pnl-hover-only"}
+      className={className}
       data-tone={tone}
     >
       {onEditPurchasePrice && (

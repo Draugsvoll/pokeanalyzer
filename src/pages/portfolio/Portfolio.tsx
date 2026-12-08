@@ -262,6 +262,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
       : collection;
   const isWatchlist = mode === "watchlist";
   const collectionPnlEnabled = !demo && !isWatchlist;
+  const cardPnlEnabled = !isWatchlist;
   const listLabel = isWatchlist ? "Watchlist" : "Collection";
   const requestControllerRef = useRef<AbortController | null>(null);
   const initialLoadCompleteRef = useRef(false);
@@ -419,7 +420,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
       gradingMultiplier,
     ],
   );
-  const sortOptions = collectionPnlEnabled
+  const sortOptions = cardPnlEnabled
     ? [
         ...SORT_OPTIONS,
         { value: "pnl-high" as const, label: "P&L: high–low" },
@@ -830,7 +831,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                     onChange={setGradingEnabled}
                   />
                 )}
-                {collectionPnlEnabled && (
+                {cardPnlEnabled && (
                   <label className="portfolio__pnl-filter">
                     <input
                       checked={showPnl}
@@ -893,10 +894,10 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                   const hoverOnlySaveAction = isWatchlist
                     ? "watchlist"
                     : "portfolio";
-                  const cardPnl = collectionPnlEnabled
+                  const cardPnl = cardPnlEnabled
                     ? portfolioPnl(item)
                     : undefined;
-                  const showCardPnl = collectionPnlEnabled && showPnl;
+                  const showCardPnl = cardPnlEnabled && showPnl;
                   if (gradingActive && item.type === "single") {
                     const gradingBadge = (
                       <GradingOpportunityBadge
@@ -948,6 +949,8 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
                         readOnly
                         hoverOnlySaveAction={hoverOnlySaveAction}
                         comparisonPeriod={changePeriod}
+                        portfolioPnl={cardPnl}
+                        showPnl={showCardPnl}
                         comparisonPriceSnapshot={portfolioComparisonSnapshot(
                           item,
                           changePeriod,

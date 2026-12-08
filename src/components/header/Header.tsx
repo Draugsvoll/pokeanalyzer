@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./Header.scss";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Menu, Search, X } from "lucide-react";
@@ -29,7 +29,6 @@ function formatAccountName(value?: string | null) {
 
 export const Header: React.FC = () => {
   const { user } = useAuth();
-  const compactNav = useMediaQuery(COMPACT_NAV);
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -41,6 +40,20 @@ export const Header: React.FC = () => {
     open: false,
     pathname: location.pathname,
   });
+  const closeMobileNav = useCallback(
+    () => setMobileNavState({ open: false, pathname: location.pathname }),
+    [location.pathname],
+  );
+  const handleCompactNavChange = useCallback(
+    (matches: boolean) => {
+      if (matches) return;
+      setMobileNavState((current) =>
+        current.open ? { open: false, pathname: location.pathname } : current,
+      );
+    },
+    [location.pathname],
+  );
+  useMediaQuery(COMPACT_NAV, handleCompactNavChange);
   const [isScrolled, setIsScrolled] = useState(false);
   const [profileName, setProfileName] = useState<{
     uid: string;
@@ -48,15 +61,9 @@ export const Header: React.FC = () => {
   } | null>(null);
   const mobileNavOpen =
     mobileNavState.open && mobileNavState.pathname === location.pathname;
-  const closeMobileNav = () =>
-    setMobileNavState({ open: false, pathname: location.pathname });
   const { subscription } = useMembershipSubscription();
   const { creditsRemaining } = useCredits(subscription);
   const { credits: ebayCredits } = useEbayCredits();
-
-  useEffect(() => {
-    if (!compactNav && mobileNavState.open) closeMobileNav();
-  }, [compactNav, mobileNavState.open]);
 
   const savedFirstName =
     profileName?.uid === user?.uid ? (profileName?.firstName ?? "") : "";

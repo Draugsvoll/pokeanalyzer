@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { stubViewportMatchMedia } from "../../test/viewportMatchMedia";
@@ -120,6 +120,23 @@ describe("Header", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
     fireEvent.keyDown(window, { key: "Escape" });
+
+    expect(
+      screen.queryByRole("navigation", { name: "Mobile" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Open navigation" }),
+    ).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("closes the compact menu when the viewport expands", () => {
+    const viewport = stubViewportMatchMedia({ compact: true });
+    renderHeader();
+
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    expect(screen.getByRole("navigation", { name: "Mobile" })).toBeVisible();
+
+    act(() => viewport.set({ compact: false }));
 
     expect(
       screen.queryByRole("navigation", { name: "Mobile" }),
