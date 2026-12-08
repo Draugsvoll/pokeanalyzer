@@ -226,7 +226,7 @@
 
 .set-category-grid__era-group {
   display: grid;
-  gap: var(--space-3);
+  gap: 0.65rem;
   min-width: 0;
 }
 
@@ -243,7 +243,7 @@
   }
 
   span {
-    color: var(--font-color-faint);
+    color: var(--font-color-secondary);
     font-size: var(--font-size-caption);
     font-weight: var(--font-weight-medium);
   }
@@ -254,7 +254,7 @@
   background: var(--bg2);
   border: var(--border);
   border-radius: var(--border-radius-control);
-  color: var(--font-color-secondary);
+  color: var(--font-color-primary);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -264,8 +264,8 @@
   justify-content: center;
   min-height: 6rem;
   min-width: 0;
-  padding: var(--space-3);
-  padding-block: 1rem;
+  padding: 1rem;
+  padding-block: 1.25rem;
   text-align: center;
   gap: 0.12rem;
   transition:
@@ -277,7 +277,6 @@
 }
 
 .set-category-grid__set-name {
-  color: var(--font-color-secondary);
   display: -webkit-box;
   line-height: var(--font-leading-snug);
   min-width: 0;
@@ -288,7 +287,7 @@
 }
 
 .set-category-grid__set-metadata {
-  color: var(--font-color-faint);
+  color: var(--font-color-muted);
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-medium);
   line-height: var(--font-leading-snug);
@@ -310,8 +309,8 @@
 
 .set-category-grid__set-change {
   align-self: center;
-  margin-top: var(--space-1);
-  margin-bottom: -0.1rem;
+  margin-top: 0.4rem;
+  margin-bottom: -0.15rem;
 }
 
 .set-category-grid__set-card {

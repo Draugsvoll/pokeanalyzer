@@ -153,7 +153,7 @@ test("ranks by absolute price increase and uses displayed TCG Near Mint and PSA 
   database.close();
 });
 
-test("uses the lower price-increase minimum only for raw prices below $50", async (t) => {
+test("uses the same price-increase minimum for every raw price", async (t) => {
   t.mock.timers.enable({
     apis: ["Date"],
     now: new Date("2026-11-01T12:00:00Z"),
@@ -162,11 +162,19 @@ test("uses the lower price-increase minimum only for raw prices below $50", asyn
   t.after(() => database.close());
   const cases = [
     { id: "below-350", raw: 25, increase: 349.99, qualifies: false },
-    { id: "at-350", raw: 25, increase: 350, qualifies: true },
-    { id: "below-50", raw: 49.99, increase: 350, qualifies: true },
+    { id: "at-350", raw: 25, increase: 350, qualifies: false },
+    { id: "below-450-low", raw: 25, increase: 449.99, qualifies: false },
+    { id: "at-450-low", raw: 25, increase: 450, qualifies: true },
+    {
+      id: "below-450-under-50",
+      raw: 49.99,
+      increase: 449.99,
+      qualifies: false,
+    },
     { id: "at-50-below-450", raw: 50, increase: 449.99, qualifies: false },
     { id: "at-50-at-450", raw: 50, increase: 450, qualifies: true },
     { id: "above-50", raw: 100, increase: 350, qualifies: false },
+    { id: "above-50-at-450", raw: 100, increase: 450, qualifies: true },
   ];
   for (const { id, raw, increase } of cases) {
     await insertCard(

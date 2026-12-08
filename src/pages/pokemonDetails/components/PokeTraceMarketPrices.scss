@@ -736,43 +736,6 @@
     margin-top: 0.2rem;
   }
 
-  &__sales-scale {
-    align-items: flex-end;
-    color: var(--font-color-muted);
-    display: inline-flex;
-    font-size: var(--font-size-label);
-    gap: 0.22rem;
-
-    > span {
-      line-height: 0.6rem;
-      margin: 0 0.24rem;
-    }
-  }
-
-  &__sales-scale-column {
-    background: var(--history-tcgplayer);
-    display: block;
-    align-self: flex-end;
-    width: 0.25rem;
-
-    &--low {
-      height: 0.25rem;
-      opacity: 0.28;
-    }
-    &--mid {
-      height: 0.42rem;
-      opacity: 0.55;
-    }
-    &--high {
-      height: 0.6rem;
-      opacity: 0.85;
-    }
-  }
-
-  &__sales-scale--eu &__sales-scale-column {
-    background: var(--history-cardmarket);
-  }
-
   &__history-title,
   &__history-controls {
     align-items: center;
@@ -805,7 +768,13 @@
     display: inline-flex;
     font-size: 11px;
     font-weight: var(--font-weight-regular);
+    gap: 0.25rem;
     white-space: nowrap;
+
+    input {
+      accent-color: var(--custom-color-blue);
+      margin: 0;
+    }
   }
 
   &__history-tier .ui-select-dropdown__menu {
