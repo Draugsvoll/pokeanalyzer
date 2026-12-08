@@ -818,7 +818,7 @@ export function SetCategoryGrid() {
   return (
     <section className="set-category-grid ui-render-fade">
       <header className="set-category-grid__explorer">
-        <h1>Explore sets</h1>
+        <h1>Set explorer</h1>
       </header>
 
       <div className="set-category-grid__discovery">

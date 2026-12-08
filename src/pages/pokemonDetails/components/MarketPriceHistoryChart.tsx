@@ -659,7 +659,7 @@ export function MarketPriceHistoryChart({
                   return [
                     <rect
                       aria-hidden="true"
-                      className={`poketrace-market__history-sales-column poketrace-market__history-sales-column--${source}`}
+                      className={`poketrace-market__history-sales-column poketrace-market__history-sales-column--${source} ui-render-fade`}
                       fill="var(--history-source-color)"
                       height={columnHeight}
                       key={`${source}:${point.date}`}
@@ -816,16 +816,6 @@ export function MarketPriceHistoryChart({
               />
               <span>Show volume</span>
             </label>
-            <div
-              aria-label="Sales volume scale"
-              className={`poketrace-market__sales-scale${market === "EU" ? " poketrace-market__sales-scale--eu" : ""}`}
-            >
-              <span>Low</span>
-              <i className="poketrace-market__sales-scale-column poketrace-market__sales-scale-column--low" />
-              <i className="poketrace-market__sales-scale-column poketrace-market__sales-scale-column--mid" />
-              <i className="poketrace-market__sales-scale-column poketrace-market__sales-scale-column--high" />
-              <span>High</span>
-            </div>
           </div>
           {(history.stale || gradedHistory?.stale) && <span>Cached</span>}
         </div>

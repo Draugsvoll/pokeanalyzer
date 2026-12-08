@@ -231,7 +231,7 @@ function renderSetExplorer(initialEntry = "/set") {
       <HistoryNavigation />
     </MemoryRouter>,
   );
-  expect(screen.getByRole("heading", { name: "Explore sets" })).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Set explorer" })).toBeVisible();
   if (!initialEntry.includes("?set=")) {
     expect(document.querySelector(".ui-autosuggest__search-icon")).toBeNull();
     expect(document.querySelector(".ui-autosuggest__chevron")).not.toBeNull();

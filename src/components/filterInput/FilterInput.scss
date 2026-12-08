@@ -32,10 +32,6 @@
       box-shadow var(--animation-duration-fast) var(--animation-ease-standard);
     width: 100%;
 
-    &::placeholder {
-      color: var(--font-color-faint);
-    }
-
     &:hover {
       border-color: var(--dropdown-border-hover);
     }

@@ -25,8 +25,8 @@
 .app-overview-panel__layout:where(:has(> .app-overview-metric--primary)) {
   display: grid;
   grid-template-columns:
-    minmax(max-content, 1fr) max-content
-    repeat(3, minmax(17rem, 18rem));
+    minmax(max-content, 27rem) max-content
+    repeat(3, minmax(17rem, 1fr));
 }
 
 .app-overview-metric {
@@ -263,6 +263,16 @@
 }
 
 @container overview-panel (max-width: 20rem) {
+  .app-overview-metric,
+  .app-overview-metric--compact,
+  .app-overview-metric--primary,
+  .app-overview-metric--break-before,
+  .app-overview-metric--break-before ~ .app-overview-metric {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 450px) {
   .app-overview-metric,
   .app-overview-metric--compact,
   .app-overview-metric--primary,

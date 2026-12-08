@@ -273,7 +273,7 @@
   --font-color-faint-soft: #717985;
   --font-color-placeholder: color-mix(
     in srgb,
-    var(--font-color-faint) 84%,
+    var(--font-color-muted) 84%,
     transparent
   );
   --font-color-error: var(--red);
