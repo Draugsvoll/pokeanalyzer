@@ -17,8 +17,8 @@
   );
   --border-color-strong: rgba(170, 190, 220, 0.16);
   --text: #f3f6fa;
-  --secondary: #b8c0cc;
-  --muted: #8c96a6;
+  --secondary: #bcc4d0;
+  --muted: #8f99a8;
   --blue: #58aaff;
   --blue-soft: color-mix(in srgb, var(--blue) 14%, transparent);
   --ai: #a879ff;
@@ -83,6 +83,7 @@
 
   --border: 1px solid var(--border-color);
   --border-color: rgba(152, 172, 203, 0.11);
+  --app-badge-border: 1px solid rgba(255, 255, 255, 0.16);
   --border-hover: 1px solid var(--border-color-strong);
   --border-subtle: 1px solid var(--border-color);
   --border-divider: #242a33be;
@@ -186,7 +187,7 @@
 
   /* Section headings (e.g. “Search results”) + card type */
   --font-size-section-title: 22px;
-  --font-size-grid-title: 21px;
+  --font-size-grid-title: 22px;
   --font-weight-section-title: 600;
   --font-size-results-meta: 13px;
   --font-size-card-title: 17px;

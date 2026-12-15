@@ -10,7 +10,7 @@ import {
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 const MARKET_SUMMARY_CACHE_KEY = "pokelyzer:market-summary:v2";
-const MARKET_SUMMARY_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1_000;
+const MARKET_SUMMARY_CACHE_MAX_AGE_MS = 12 * 60 * 60 * 1_000;
 
 type MarketSummaryApiError = {
   error?: string;

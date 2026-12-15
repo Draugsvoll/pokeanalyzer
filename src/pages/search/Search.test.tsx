@@ -48,13 +48,16 @@ test("uses the shared search experience without replacing market sections", () =
   );
 
   expect(screen.getByText("Shared singles search")).toBeInTheDocument();
-  expect(screen.getByText("TCG high volume this week")).toBeInTheDocument();
-  expect(screen.getByText("Ebay high volume this week")).toBeInTheDocument();
-  expect(screen.getByText("Grading opportunities")).toBeInTheDocument();
   expect(
-    screen.getByText("Price gap - TCG and Cardmarket"),
-  ).toBeInTheDocument();
-  expect(screen.getByText("TCG Gainers")).toBeInTheDocument();
+    [...document.querySelectorAll("section")].map((section) => section.textContent),
+  ).toEqual([
+    "Grading opportunities",
+    "TCG high volume this week",
+    "Ebay high volume this week",
+    "TCG Losers",
+    "TCG Gainers",
+    "Price gap - TCG and Cardmarket",
+  ]);
 });
 
 test("keeps market sections visible when initialized in sealed mode", () => {

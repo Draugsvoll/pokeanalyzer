@@ -42,7 +42,7 @@ async function appliedMigrations(database: Client) {
 
 async function assertPrimaryMigrationsApplied(database: Client) {
   const migrations = await appliedMigrations(database);
-  assert.equal(migrations.length, 4);
+  assert.equal(migrations.length, 5);
   assert.deepEqual(
     migrations.map(({ name, version }) => ({ name, version })),
     [
@@ -50,6 +50,7 @@ async function assertPrimaryMigrationsApplied(database: Client) {
       { name: "remove_legacy_news_feed", version: 2 },
       { name: "add_market_summary_feed", version: 3 },
       { name: "separate_market_summary", version: 4 },
+      { name: "add_recent_auctions", version: 5 },
     ],
   );
   for (const migration of migrations) {
@@ -77,6 +78,7 @@ test("primary migrations initialize a fresh database and are idempotent", async 
         "market_summary_content",
         "news_content",
         "primary_schema_migrations",
+        "recent_auctions_content",
         "sync_locks",
       ],
     );

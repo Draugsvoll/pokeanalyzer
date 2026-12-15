@@ -1,0 +1,225 @@
+.recent-auctions {
+  display: grid;
+  gap: var(--space-5);
+  --image-height: 12rem;
+}
+
+.recent-auctions__sort {
+  flex: 0 0 auto;
+}
+
+.recent-auctions__grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+}
+
+.recent-auctions__card-motion {
+  display: flex;
+  min-width: 0;
+}
+
+.recent-auctions__grid.ui-card-grid-enter > * {
+  animation: ui-card-grid-enter 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@for $index from 2 through 10 {
+  .recent-auctions__grid.ui-card-grid-enter > :nth-child(#{$index}) {
+    animation-delay: #{($index - 1) * 35ms};
+  }
+}
+
+.recent-auctions__card {
+  align-items: stretch;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  gap: 0.25rem;
+  transform: translateY(0);
+  transition: var(--delay-short) ease;
+
+  &::before {
+    display: none;
+  }
+
+  &:hover {
+    transform: translateY(var(--hover-lift));
+  }
+}
+
+.recent-auctions__image-stage {
+  align-items: center;
+  background: var(--surface5);
+  display: flex;
+  isolation: isolate;
+  justify-content: center;
+  overflow: hidden;
+  padding-block: 0.6rem;
+  position: relative;
+  margin: 1rem 1rem 0;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-divider);
+}
+
+.recent-auctions__condition {
+  position: absolute;
+  left: 0.45rem;
+  top: 0.45rem;
+  z-index: 2;
+
+  .app-badge {
+    min-width: 0;
+  }
+
+  .app-badge:not(.app-badge--accent-neutral) {
+    background: color-mix(in srgb, var(--app-badge-accent) 5%, var(--bg2));
+  }
+}
+
+.recent-auctions__image {
+  height: auto;
+  height: var(--image-height);
+  max-width: 85%;
+  border-radius: var(--border-radius-card);
+  object-fit: contain;
+  position: relative;
+  width: auto;
+  z-index: 0;
+}
+
+.recent-auctions__image-stage[data-image-missing="true"],
+.recent-auctions__image-stage[data-image-failed="true"] {
+  background: var(--bg-pokemon-card);
+  min-height: calc(var(--image-height) + 1.3rem);
+
+  &::before {
+    background:
+      radial-gradient(
+        circle at 50% 34%,
+        color-mix(in srgb, var(--custom-color-blue) 10%, transparent),
+        transparent 48%
+      ),
+      linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--surface2) 58%, transparent),
+        color-mix(in srgb, var(--bg2) 42%, transparent)
+      );
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+  }
+}
+
+.recent-auctions__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  padding-top: 0.75rem;
+}
+
+.recent-auctions__heading {
+  border-bottom: 1px solid var(--border-divider);
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+}
+
+.recent-auctions__heading h3 {
+  color: var(--font-color-primary);
+  font-size: var(--font-size-h3);
+  letter-spacing: var(--font-tracking-tight);
+  line-height: var(--font-leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.recent-auctions__summary {
+  color: var(--font-color-secondary);
+  font-size: var(--font-size-paragraph-sm);
+  line-height: var(--font-leading-relaxed);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.recent-auctions__price-row {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+
+.recent-auctions__price-label {
+  color: var(--font-color-muted);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--font-tracking-wide);
+  text-transform: uppercase;
+  transform: translateY(-2px);
+}
+
+.recent-auctions__price {
+  color: var(--font-color-primary);
+  font-size: var(--font-size-h3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--font-tracking-tight);
+  overflow-wrap: anywhere;
+}
+
+.recent-auctions__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  margin-left: -0.25rem;
+  padding: 0;
+
+  .app-badge {
+    min-width: 0;
+  }
+
+  .app-badge--accent-neutral {
+    color: var(--font-color-secondary);
+  }
+}
+
+.recent-auctions__source {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.recent-auctions__empty {
+  background: var(--bg2);
+  border: var(--border);
+  border-radius: var(--border-radius);
+  color: var(--font-color-muted);
+  margin: 0;
+  padding: var(--space-5);
+  text-align: center;
+}
+
+@media (max-width: 46rem) {
+  .recent-auctions__content {
+    padding: var(--default-container-inner-padding);
+  }
+
+  .recent-auctions__heading h3 {
+    font-size: var(--font-size-h4);
+  }
+}
+
+@media (max-width: 40rem) {
+  .recent-auctions__sort {
+    width: 9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recent-auctions__grid.ui-card-grid-enter > * {
+    animation: none;
+  }
+}

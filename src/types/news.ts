@@ -58,3 +58,51 @@ export type NewsFeedsResponse = {
 export type MarketSummaryResponse = {
   marketSummary: MarketSummaryPayload | null;
 };
+
+export type RecentAuctionMetadata = {
+  saleDate: string | null;
+  bidCount: number | null;
+  marketplace: string | null;
+  saleType: string | null;
+  country: string | null;
+  currency?: string | null;
+};
+
+export type RecentAuction = {
+  name: string;
+  id: string;
+  setName: string;
+  variant: string;
+  title: string;
+  summary: string;
+  condition: string;
+  url: string;
+  price: number | null;
+  metadata: RecentAuctionMetadata;
+  imageUrl: string | null;
+  cardNumber?: string;
+  rarity?: string;
+  productType?: string;
+  productFamily?: string;
+};
+
+export type RecentAuctionFormatGroup = {
+  modern: RecentAuction[];
+  vintage: RecentAuction[];
+};
+
+export type RecentAuctionMarketGroup = {
+  ungraded: RecentAuctionFormatGroup;
+  graded: RecentAuctionFormatGroup;
+  sealed: RecentAuctionFormatGroup;
+};
+
+export type RecentAuctionsPayload = {
+  generatedAt: string;
+  "high-end": RecentAuctionMarketGroup;
+  regular: RecentAuctionMarketGroup;
+};
+
+export type RecentAuctionsResponse = {
+  recentAuctions: RecentAuctionsPayload | null;
+};

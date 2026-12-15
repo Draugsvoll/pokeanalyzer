@@ -1,6 +1,10 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
-import type { MarketSummaryPayload, NewsFeedsResponse } from "../../types/news";
+import type {
+  MarketSummaryPayload,
+  NewsFeedsResponse,
+  RecentAuctionsPayload,
+} from "../../types/news";
 import { NewsLane } from "./Newslane";
 
 const newsMocks = vi.hoisted(() => ({
@@ -15,8 +19,15 @@ const summaryMocks = vi.hoisted(() => ({
   readCachedMarketSummary: vi.fn(),
 }));
 
+const auctionMocks = vi.hoisted(() => ({
+  cacheRecentAuctions: vi.fn(),
+  fetchRecentAuctions: vi.fn(),
+  readCachedRecentAuctions: vi.fn(),
+}));
+
 vi.mock("../../services/newsApi", () => newsMocks);
 vi.mock("../../services/marketSummaryApi", () => summaryMocks);
+vi.mock("../../services/recentAuctionsApi", () => auctionMocks);
 
 const cachedFeeds: NewsFeedsResponse = {
   generalNews: {
@@ -48,6 +59,18 @@ const freshFeeds: NewsFeedsResponse = {
   },
 };
 
+const emptyAuctionGroup = {
+  ungraded: { modern: [], vintage: [] },
+  graded: { modern: [], vintage: [] },
+  sealed: { modern: [], vintage: [] },
+};
+
+const recentAuctions: RecentAuctionsPayload = {
+  generatedAt: "2026-12-13T00:00:00.000Z",
+  "high-end": emptyAuctionGroup,
+  regular: emptyAuctionGroup,
+};
+
 const marketSummary: MarketSummaryPayload = {
   generatedAt: "2026-09-30T12:00:00.000Z",
   marketScore: null,
@@ -72,9 +95,15 @@ beforeEach(() => {
   summaryMocks.cacheMarketSummary.mockReset();
   summaryMocks.fetchMarketSummary.mockReset().mockResolvedValue(null);
   summaryMocks.readCachedMarketSummary.mockReset().mockReturnValue(null);
+  auctionMocks.cacheRecentAuctions.mockReset();
+  auctionMocks.fetchRecentAuctions.mockReset().mockResolvedValue(null);
+  auctionMocks.readCachedRecentAuctions.mockReset().mockReturnValue({
+    recentAuctions: null,
+    isFresh: true,
+  });
 });
 
-test("uses fresh caches without refetching either resource", () => {
+test("uses fresh caches without refetching resources", () => {
   newsMocks.readCachedNewsFeeds.mockReturnValue({
     feeds: cachedFeeds,
     isFresh: true,
@@ -90,6 +119,7 @@ test("uses fresh caches without refetching either resource", () => {
   expect(screen.getByText("The market was mixed")).toBeInTheDocument();
   expect(newsMocks.fetchNewsFeeds).not.toHaveBeenCalled();
   expect(summaryMocks.fetchMarketSummary).not.toHaveBeenCalled();
+  expect(auctionMocks.fetchRecentAuctions).not.toHaveBeenCalled();
 });
 
 test("renders stale cached news while refreshing it", async () => {
@@ -175,4 +205,26 @@ test("skips market summary when the API has no stored summary", async () => {
   expect(
     screen.queryByRole("region", { name: "Weekly Market Report" }),
   ).toBeNull();
+});
+
+test("uses the product type pill switch for recent auctions", () => {
+  auctionMocks.readCachedRecentAuctions.mockReturnValue({
+    recentAuctions,
+    isFresh: true,
+  });
+
+  render(<NewsLane />);
+
+  const viewToggle = screen.getByRole("radiogroup", { name: "Product type" });
+  const singles = screen.getByRole("radio", { name: "Singles" });
+  const sealed = screen.getByRole("radio", { name: "Sealed" });
+
+  expect(viewToggle).toBeVisible();
+  expect(singles).toBeChecked();
+  expect(sealed).not.toBeChecked();
+
+  fireEvent.click(sealed);
+
+  expect(sealed).toBeChecked();
+  expect(singles).not.toBeChecked();
 });

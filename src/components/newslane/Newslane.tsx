@@ -11,13 +11,26 @@ import {
   fetchMarketSummary,
   readCachedMarketSummary,
 } from "../../services/marketSummaryApi";
+import {
+  cacheRecentAuctions,
+  fetchRecentAuctions,
+  readCachedRecentAuctions,
+} from "../../services/recentAuctionsApi";
 import type { MarketSummaryPayload, NewsFeedsResponse } from "../../types/news";
 import { logClientError } from "../../utils/logClientError";
+import { ProductTypeSwitch } from "../productTypeSwitch/ProductTypeSwitch";
+import { SelectDropdown } from "../selectDropdown/SelectDropdown";
 import { GeneralNews } from "./news/general/GeneralNews";
 import { MarketSummary } from "./news/summary/MarketSummary";
+import {
+  RECENT_AUCTIONS_SORT_OPTIONS,
+  RecentAuctions,
+  type RecentAuctionsSortOrder,
+  type RecentAuctionsView,
+} from "./news/auctions/RecentAuctions";
 import "./Newslane.scss";
 
-function formatUpdatedAt(value: string): string {
+function formatPublishedAt(value: string): string {
   const timestamp = new Date(value);
   if (Number.isNaN(timestamp.getTime())) return "";
   return new Intl.DateTimeFormat("en-US", {
@@ -27,6 +40,7 @@ function formatUpdatedAt(value: string): string {
 
 export function NewsLane() {
   const marketSummaryRevealRef = useScrollReveal<HTMLElement>();
+  const recentAuctionsRevealRef = useScrollReveal<HTMLElement>();
   const [cachedNews] = useState(() => readCachedNewsFeeds());
   const [newsFeeds, setNewsFeeds] = useState<NewsFeedsResponse | null>(() => {
     return cachedNews?.feeds ?? null;
@@ -36,6 +50,14 @@ export function NewsLane() {
     useState<MarketSummaryPayload | null>(
       () => cachedSummary?.marketSummary ?? null,
     );
+  const [cachedRecentAuctions] = useState(() => readCachedRecentAuctions());
+  const [recentAuctions, setRecentAuctions] = useState(
+    () => cachedRecentAuctions?.recentAuctions ?? null,
+  );
+  const [recentAuctionsView, setRecentAuctionsView] =
+    useState<RecentAuctionsView>("singles");
+  const [recentAuctionsSort, setRecentAuctionsSort] =
+    useState<RecentAuctionsSortOrder>("price-desc");
   useEffect(() => {
     const controller = new AbortController();
 
@@ -110,10 +132,64 @@ export function NewsLane() {
     return () => controller.abort();
   }, [cachedSummary]);
 
-  if (!newsFeeds?.generalNews && !marketSummary) return null;
+  useEffect(() => {
+    const controller = new AbortController();
 
-  const summaryUpdatedAt = marketSummary
-    ? formatUpdatedAt(marketSummary.generatedAt)
+    if (cachedRecentAuctions?.isFresh) {
+      return () => controller.abort();
+    }
+
+    async function refreshRecentAuctions() {
+      let lastError: unknown;
+
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          const report = await fetchRecentAuctions(controller.signal);
+          if (controller.signal.aborted) return;
+
+          if (report) {
+            cacheRecentAuctions(report);
+            setRecentAuctions(report);
+            return;
+          }
+
+          lastError = new Error(
+            "Recent auctions response did not contain a report",
+          );
+        } catch (error: unknown) {
+          if (isAbortError(error)) return;
+          lastError = error;
+        }
+      }
+
+      if (import.meta.env.DEV && !cachedRecentAuctions?.recentAuctions) {
+        try {
+          const { recentAuctionsExample } = await import(
+            "../../utils/recentAuctionsExample"
+          );
+          if (controller.signal.aborted) return;
+          setRecentAuctions(recentAuctionsExample);
+          return;
+        } catch (error: unknown) {
+          lastError = error;
+        }
+      }
+
+      logClientError("Failed to refresh SQL recent auctions", lastError);
+    }
+
+    void refreshRecentAuctions();
+
+    return () => controller.abort();
+  }, [cachedRecentAuctions]);
+
+  if (!newsFeeds?.generalNews && !marketSummary && !recentAuctions) return null;
+
+  const summaryPublishedAt = marketSummary
+    ? formatPublishedAt(marketSummary.generatedAt)
+    : "";
+  const recentAuctionsPublishedAt = recentAuctions
+    ? formatPublishedAt(recentAuctions.generatedAt)
     : "";
 
   return (
@@ -141,15 +217,56 @@ export function NewsLane() {
         >
           <header className="news-lane__header">
             <h3 className="news-lane__title">Weekly Market Report</h3>
-            {summaryUpdatedAt && (
+            {summaryPublishedAt && (
               <span className="news-lane__updated">
-                Updated {summaryUpdatedAt}
+                Published {summaryPublishedAt}
               </span>
             )}
           </header>
 
           <div className="news-lane__panel">
             <MarketSummary payload={marketSummary} />
+          </div>
+        </section>
+      )}
+
+      {recentAuctions && (
+        <section
+          aria-label="Recent Auctions"
+          className="news-lane__section ui-scroll-reveal ui-render-fade"
+          ref={recentAuctionsRevealRef}
+        >
+          <header className="news-lane__header news-lane__header--auctions">
+            <div className="news-lane__header-main">
+              <h3 className="news-lane__title">Recent Auctions</h3>
+              <ProductTypeSwitch
+                onChange={setRecentAuctionsView}
+                value={recentAuctionsView}
+                variant="pill"
+              />
+            </div>
+            <div className="news-lane__header-aside">
+              <SelectDropdown
+                ariaLabel="Sort auction results"
+                className="recent-auctions__sort"
+                onChange={setRecentAuctionsSort}
+                options={RECENT_AUCTIONS_SORT_OPTIONS}
+                value={recentAuctionsSort}
+              />
+              {recentAuctionsPublishedAt && (
+                <span className="news-lane__updated">
+                  Published {recentAuctionsPublishedAt}
+                </span>
+              )}
+            </div>
+          </header>
+
+          <div className="news-lane__panel">
+            <RecentAuctions
+              payload={recentAuctions}
+              sort={recentAuctionsSort}
+              view={recentAuctionsView}
+            />
           </div>
         </section>
       )}
