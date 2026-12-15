@@ -161,13 +161,15 @@ export function TcgExplorerView({
     const state =
       rows === null ? (
         <p role="status">
-          We couldn't load {panel === "sales" ? "sales" : "offers"}. You can
-          start a new search to try again.
+          We couldn't load TCG {panel === "sales" ? "sold" : "active"} results.
+          You can start a new search to try again.
         </p>
       ) : panel === "offers" && !data.offersMatched ? (
         <p>No exact product match was returned by the offer search.</p>
       ) : !sorted.length ? (
-        <p>No matching TCG {panel === "sales" ? "sales" : "listings"} found.</p>
+        <p>
+          No matching TCG {panel === "sales" ? "sold" : "active"} results found.
+        </p>
       ) : null;
     return (
       <MarketplaceResultPanel
@@ -189,7 +191,7 @@ export function TcgExplorerView({
             }));
           }
         }}
-        label={panel === "sales" ? "Sold" : "Listed"}
+        label={panel === "sales" ? "Sold" : "Active"}
         headingAction={
           panel === "offers" ? (
             <a
@@ -204,8 +206,8 @@ export function TcgExplorerView({
         }
         ariaLabel={
           panel === "sales"
-            ? "TCGplayer recent sales"
-            : "TCGplayer available offers"
+            ? "TCGplayer sold results"
+            : "TCGplayer active results"
         }
         count={
           rows === null
@@ -223,7 +225,7 @@ export function TcgExplorerView({
         }
         dual={dual}
         loading={loading}
-        loadingLabel={`Loading ${panel === "sales" ? "sold" : "listed"} TCG results`}
+        loadingLabel={`Loading ${panel === "sales" ? "sold" : "active"} TCG results`}
         state={
           state && <div className="marketplace-listings__state">{state}</div>
         }

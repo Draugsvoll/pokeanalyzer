@@ -994,14 +994,14 @@ export default function EbaySoldView({
     const visible = results.slice(0, visibleResultCounts[listingType]);
     const unavailable = Boolean(splitResponse && !splitResponse[listingType]);
     const loading = listingStates?.[listingType] === "pending";
-    const label = listingType === "sold" ? "Sold" : "Listed";
+    const label = listingType === "sold" ? "Sold" : "Active";
     const priceSummary = getPriceSummary(results, listingType);
 
     return (
       <MarketplaceResultPanel
         label={label}
         ariaLabel={
-          listingType === "sold" ? "Sold Ebay results" : "Listed Ebay results"
+          listingType === "sold" ? "Sold Ebay results" : "Active Ebay results"
         }
         count={`${results.length} ${results.length === 1 ? "result" : "results"}`}
         summary={priceSummary}
@@ -1012,8 +1012,8 @@ export default function EbaySoldView({
         state={
           !unavailable && visible.length === 0 ? (
             <p className="marketplace-listings__state">
-              No matching Ebay {listingType === "sold" ? "sales" : "listings"}{" "}
-              found.
+              No matching Ebay {listingType === "sold" ? "sold" : "active"}{" "}
+              results found.
             </p>
           ) : undefined
         }

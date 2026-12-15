@@ -112,12 +112,13 @@ function SealedTcgResults({
       panel === "sold" ? data.sales === null : data.offers === null;
     const state = missing ? (
       <p role="status">
-        We couldn't load TCGplayer {panel === "sold" ? "sales" : "listings"}.
-        You can search again to retry.
+        We couldn't load TCGplayer {panel === "sold" ? "sold" : "active"}{" "}
+        results. You can search again to retry.
       </p>
     ) : !rows.length ? (
       <p>
-        No matching TCGplayer {panel === "sold" ? "sales" : "listings"} found.
+        No matching TCGplayer {panel === "sold" ? "sold" : "active"} results
+        found.
       </p>
     ) : null;
     const summary = loading ? null : getTcgPriceSummary(rows, false);
@@ -125,11 +126,11 @@ function SealedTcgResults({
     return (
       <MarketplaceResultPanel
         key={panel}
-        label={panel === "sold" ? "Sold" : "Listed"}
+        label={panel === "sold" ? "Sold" : "Active"}
         ariaLabel={
           panel === "sold"
-            ? "TCGplayer sealed product sales"
-            : "TCGplayer sealed product listings"
+            ? "TCGplayer sealed product sold results"
+            : "TCGplayer sealed product active results"
         }
         count={
           loading
@@ -147,7 +148,7 @@ function SealedTcgResults({
         }
         dual={dual}
         loading={loading}
-        loadingLabel={`Loading TCGplayer ${panel === "sold" ? "sales" : "listings"}`}
+        loadingLabel={`Loading TCGplayer ${panel === "sold" ? "sold" : "active"} results`}
         state={
           state && <div className="marketplace-listings__state">{state}</div>
         }
@@ -489,18 +490,18 @@ const SealedTcgSectionForAccount = memo(function SealedTcgSectionForAccount({
 
   return (
     <section
-      aria-label="Sealed TCGplayer sales and listings"
+      aria-label="Sealed TCGplayer sold and active results"
       className="tcg-explorer sealed-tcg-explorer"
     >
       {(!hasResults || headerError) && (
         <CardFeatureHeader
           card={{ name: productName, set: { name: setName } }}
           color="orange"
-          label="Sales & listings"
+          label="Sold & active"
           actionLabel={noCredits ? "Add credits" : "1 Market credit"}
           actionLoading={loading && !headerError}
-          actionLoadingLabel="Loading TCGplayer sealed sales and listings..."
-          actionLoadingMessage="Loading TCGplayer sealed sales and listings..."
+          actionLoadingLabel="Loading TCGplayer sealed sold and active results..."
+          actionLoadingMessage="Loading TCGplayer sealed sold and active results..."
           actionDisabled={
             loading ||
             rateLimited ||

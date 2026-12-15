@@ -176,7 +176,7 @@ vi.mock("./components/CardFeatureHeader", async (importOriginal) => {
     CardFeatureHeader: (
       props: Parameters<typeof actual.CardFeatureHeader>[0],
     ) => {
-      if (props.label === "Sales & listings")
+      if (props.label === "Sold & active")
         return <actual.CardFeatureHeader {...props} />;
       const {
         actionLabel,
@@ -1180,7 +1180,9 @@ test("opens the Ebay tab in the shared feature layout without an automatic reque
     level: 1,
   });
   const primary = title.closest(".details-page__primary")!;
-  const ebay = screen.getByRole("region", { name: "Ebay sales and listings" });
+  const ebay = screen.getByRole("region", {
+    name: "Ebay sold and active results",
+  });
   const ai = screen.getByRole("region", { name: "Card insights" });
   const calculator = document.querySelector("section.grading-calculator")!;
   expect(primary.nextElementSibling).toBe(calculator);
@@ -1255,7 +1257,7 @@ test("runs Ebay and AI simultaneously and updates only their respective credits"
   expect(mocks.askGrok).toHaveBeenCalledTimes(1);
   fireEvent.click(screen.getByRole("button", { name: "Available on Ebay" }));
   expect(
-    screen.getByRole("button", { name: "Loading listings and sales..." }),
+    screen.getByRole("button", { name: "Loading sold and active results..." }),
   ).toBeDisabled();
   const ebayTab = screen.getByRole("button", { name: "Available on Ebay" });
   expect(ebayTab).toBeEnabled();
@@ -1289,7 +1291,7 @@ test("runs Ebay and AI simultaneously and updates only their respective credits"
   ).toBeDisabled();
   fireEvent.click(screen.getByRole("button", { name: "Available on Ebay" }));
   const ebaySection = screen.getByRole("region", {
-    name: "Ebay sales and listings",
+    name: "Ebay sold and active results",
   });
   expect(within(ebaySection).getByTestId("ebay-response")).toBeVisible();
   expect(

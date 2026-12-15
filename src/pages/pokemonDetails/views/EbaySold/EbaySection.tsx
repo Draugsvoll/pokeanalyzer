@@ -23,7 +23,7 @@ import "./EbaySection.scss";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 const EBAY_REQUEST_ERROR =
-  "We couldn't load Ebay sales and listings. Please try again.";
+  "We couldn't load Ebay sold and active results. Please try again.";
 const LISTING_STATUS_LABELS = {
   pending: "loading",
   success: "ready",
@@ -155,7 +155,10 @@ const EbaySectionForAccount = memo(function EbaySectionForAccount({
   const activeFailed = isDemo
     ? hasResponse && !hasActiveResponse
     : listingStates.active === "error";
-  const failedSides = [soldFailed && "sales", activeFailed && "listings"]
+  const failedSides = [
+    soldFailed && "sold results",
+    activeFailed && "active results",
+  ]
     .filter(Boolean)
     .join(" and ");
   const responseError = failedSides
@@ -332,12 +335,12 @@ const EbaySectionForAccount = memo(function EbaySectionForAccount({
   return (
     <section
       ref={sectionRef}
-      aria-label="Ebay sales and listings"
+      aria-label="Ebay sold and active results"
       className="ebay-section"
     >
       <p className="ebay-section__announcement" aria-live="polite">
         {!isDemo && hasUsableResponse
-          ? `Sold: ${LISTING_STATUS_LABELS[listingStates.sold]}. Listed: ${LISTING_STATUS_LABELS[listingStates.active]}.`
+          ? `Sold: ${LISTING_STATUS_LABELS[listingStates.sold]}. Active: ${LISTING_STATUS_LABELS[listingStates.active]}.`
           : ""}
       </p>
       {(!hasUsableResponse || headerError) && (
@@ -348,12 +351,12 @@ const EbaySectionForAccount = memo(function EbaySectionForAccount({
             set: { name: setName },
           }}
           color="teal"
-          label="Sales & listings"
+          label="Sold & active"
           hideIdentity={hasUsableResponse}
           actionLabel={noCredits ? "Add credits" : "1 Market credit"}
           actionLoading={loadingMode === mode && !headerError}
-          actionLoadingLabel="Loading listings and sales..."
-          actionLoadingMessage="Loading listings and sales..."
+          actionLoadingLabel="Loading sold and active results..."
+          actionLoadingMessage="Loading sold and active results..."
           errorMessage={headerError}
           actionDisabled={
             loading ||

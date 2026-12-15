@@ -9,7 +9,7 @@ import {
 } from "react";
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import { SegmentedRadioGroup } from "../ui/SegmentedRadioGroup";
-import { RadioButtonGroup } from "../radioButtonGroup/RadioButtonGroup";
+import { SelectDropdown } from "../selectDropdown/SelectDropdown";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import "./MarketplaceListings.scss";
 import {
@@ -86,7 +86,7 @@ export function MarketplaceListings({
       }
     >
       <span className="feature-analysis-eyebrow marketplace-listings__eyebrow">
-        Sales &amp; listings
+        Sold &amp; active
       </span>
       <div className="marketplace-listings__surface">
         <div className="marketplace-listings__toggles">
@@ -112,7 +112,7 @@ export function MarketplaceListings({
                 },
                 {
                   value: "active",
-                  label: "Listed",
+                  label: "Active",
                   loading: sideStates?.active === "pending",
                   disabled: sideStates && sideStates.active !== "success",
                 },
@@ -146,13 +146,14 @@ export function MarketplaceListings({
             <div className="marketplace-listings__view-controls">
               {clearFilters}
               <div className="marketplace-listings__sorting">
-                <RadioButtonGroup
+                <SelectDropdown<Sort>
                   ariaLabel={`Sort ${source} listings`}
+                  className="marketplace-listings__sort-dropdown"
                   value={sort}
                   onChange={onSortChange}
                   options={[
-                    { value: "price-desc", label: "Price ↓" },
-                    { value: "price-asc", label: "Price ↑" },
+                    { value: "price-desc", label: "Price: high–low" },
+                    { value: "price-asc", label: "Price: low–high" },
                     {
                       value: "date-desc",
                       label: "Newest",

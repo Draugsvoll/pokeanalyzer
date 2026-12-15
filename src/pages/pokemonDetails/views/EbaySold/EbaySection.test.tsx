@@ -147,15 +147,15 @@ test.each(["sold", "active"] as const)(
       await screen.findByRole("heading", { name: "Pikachu First Result" }),
     ).toBeVisible();
     expect(
-      screen.getByText("Sales & listings", {
+      screen.getByText("Sold & active", {
         selector: ".marketplace-listings__eyebrow",
       }),
     ).toBeVisible();
     const firstTab = screen.getByRole("radio", {
-      name: first === "sold" ? "Sold" : "Listed",
+      name: first === "sold" ? "Sold" : "Active",
     });
     const secondTab = screen.getByRole("radio", {
-      name: second === "sold" ? "Sold" : "Listed",
+      name: second === "sold" ? "Sold" : "Active",
     });
     expect(firstTab).toBeChecked();
     expect(secondTab).toBeDisabled();
@@ -169,7 +169,7 @@ test.each(["sold", "active"] as const)(
       secondTab
         .closest("label")
         ?.querySelector(".segmented-radio-group__label--loading"),
-    ).toHaveTextContent(second === "sold" ? "Sold" : "Listed");
+    ).toHaveTextContent(second === "sold" ? "Sold" : "Active");
     expect(
       secondTab.closest("label")?.querySelector(".app-loading-spinner"),
     ).not.toBeNull();
@@ -218,7 +218,7 @@ test("restores the header on a late failure while keeping the first result", asy
   });
   expect(
     screen
-      .getByText("Sales & listings", {
+      .getByText("Sold & active", {
         selector: ".card-feature-header__label",
       })
       .closest("header"),
@@ -260,7 +260,7 @@ test.each(["disconnect", "timeout"])(
     expect(
       screen.getByRole("heading", { name: "Pikachu Available" }),
     ).toBeVisible();
-    expect(screen.getByRole("radio", { name: "Listed" })).not.toHaveAttribute(
+    expect(screen.getByRole("radio", { name: "Active" })).not.toHaveAttribute(
       "aria-busy",
     );
     expect(mocks.refreshCredits).toHaveBeenCalledTimes(1);
@@ -277,7 +277,7 @@ test("keeps retry disabled after an early failure until the other side finishes"
     stream.send({ type: "failure", side: "sold", message: "Unavailable" });
   });
   expect(await screen.findByRole("alert")).toHaveTextContent(
-    "couldn't load Ebay sales.",
+    "couldn't load Ebay sold results.",
   );
   expect(
     screen.getByRole("button", { name: "1 Market credit" }),
@@ -289,9 +289,11 @@ test("keeps retry disabled after an early failure until the other side finishes"
     stream.send({ type: "complete", credits });
     stream.close();
   });
-  expect(screen.getByRole("radio", { name: "Listed" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "Active" })).toBeChecked();
   expect(screen.getByRole("button", { name: "1 Market credit" })).toBeEnabled();
-  expect(screen.getByText("No matching Ebay listings found.")).toBeVisible();
+  expect(
+    screen.getByText("No matching Ebay active results found."),
+  ).toBeVisible();
 });
 
 test("keeps only the header when both streamed sides fail and refreshes the refunded balance", async () => {
@@ -307,17 +309,17 @@ test("keeps only the header when both streamed sides fail and refreshes the refu
     stream.close();
   });
   expect(await screen.findByRole("alert")).toHaveTextContent(
-    "couldn't load Ebay sales and listings.",
+    "couldn't load Ebay sold and active results.",
   );
   expect(
     screen
-      .getByText("Sales & listings", {
+      .getByText("Sold & active", {
         selector: ".card-feature-header__label",
       })
       .closest("header"),
   ).toContainElement(screen.getByRole("alert"));
   expect(
-    screen.queryByRole("radiogroup", { name: "Sort Ebay listings" }),
+    screen.queryByRole("button", { name: "Sort Ebay listings" }),
   ).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "1 Market credit" })).toBeEnabled();
   expect(mocks.refreshCredits).toHaveBeenCalledTimes(1);
@@ -361,7 +363,7 @@ test.each(["card", "logout", "account"])(
     });
     expect(mocks.updateCredits).not.toHaveBeenCalled();
     expect(
-      screen.queryByRole("radiogroup", { name: "Sort Ebay listings" }),
+      screen.queryByRole("button", { name: "Sort Ebay listings" }),
     ).not.toBeInTheDocument();
     expect(mocks.refreshCredits).not.toHaveBeenCalled();
   },
@@ -381,7 +383,7 @@ beforeEach(() => {
 
 test("replaces the intro with results after an explicit search and does not refetch on rerenders", async () => {
   const { rerender } = render(view());
-  const heading = screen.getByText("Sales & listings", {
+  const heading = screen.getByText("Sold & active", {
     selector: ".card-feature-header__label",
   });
   expect(heading).toBeVisible();
@@ -398,7 +400,7 @@ test("replaces the intro with results after an explicit search and does not refe
     screen.queryByRole("radio", { name: "Sold" }),
     screen.queryByRole("radio", { name: /^Grade 10 [(]/ }),
     screen.queryByRole("searchbox", { name: "Include keywords" }),
-    screen.queryByRole("radiogroup", { name: "Sort Ebay listings" }),
+    screen.queryByRole("button", { name: "Sort Ebay listings" }),
   ]) {
     expect(control).not.toBeInTheDocument();
   }
@@ -412,7 +414,7 @@ test("replaces the intro with results after an explicit search and does not refe
   ).toBeVisible();
   expect(mocks.updateCredits).toHaveBeenCalledTimes(1);
   expect(
-    screen.getByRole("radiogroup", { name: "Sort Ebay listings" }),
+    screen.getByRole("button", { name: "Sort Ebay listings" }),
   ).toBeVisible();
   expect(
     screen.queryByText("Ebay completed sales & active listings"),
@@ -434,7 +436,7 @@ test("replaces the intro with results after an explicit search and does not refe
   expect(mocks.updateCredits).not.toHaveBeenCalled();
   expect(screen.getByRole("heading", { name: "Pikachu Psa 10" })).toBeVisible();
   expect(
-    screen.getByRole("radiogroup", { name: "Sort Ebay listings" }),
+    screen.getByRole("button", { name: "Sort Ebay listings" }),
   ).toBeVisible();
 });
 
@@ -451,13 +453,13 @@ test("keeps the intro while loading, prevents duplicate requests, and leaves res
   fireEvent.click(action);
   expect(mocks.authenticatedFetch).toHaveBeenCalledTimes(1);
   expect(
-    screen.getByText("Sales & listings", {
+    screen.getByText("Sold & active", {
       selector: ".card-feature-header__label",
     }),
   ).toBeVisible();
   expect(screen.queryByText("10 Market credits")).not.toBeInTheDocument();
   const pendingAction = screen.getByRole("button", {
-    name: "Loading listings and sales...",
+    name: "Loading sold and active results...",
   });
   expect(pendingAction).toBeDisabled();
   expect(pendingAction).toHaveAttribute("aria-busy", "true");
@@ -473,7 +475,7 @@ test("keeps the intro while loading, prevents duplicate requests, and leaves res
     "true",
   );
   expect(
-    screen.queryByRole("radio", { name: "Listed" }),
+    screen.queryByRole("radio", { name: "Active" }),
   ).not.toBeInTheDocument();
   expect(
     screen.queryByRole("radio", { name: /^Grade 10 [(]/ }),
@@ -482,17 +484,19 @@ test("keeps the intro while loading, prevents duplicate requests, and leaves res
     screen.queryByRole("searchbox", { name: "Include keywords" }),
   ).not.toBeInTheDocument();
   expect(
-    screen.queryByRole("radiogroup", { name: "Sort Ebay listings" }),
+    screen.queryByRole("button", { name: "Sort Ebay listings" }),
   ).not.toBeInTheDocument();
   expect(screen.queryByText(/No matching Ebay/)).not.toBeInTheDocument();
   await act(async () => {
     resolve(successResponse());
   });
   expect(
-    screen.getByRole("radiogroup", { name: "Sort Ebay listings" }),
+    screen.getByRole("button", { name: "Sort Ebay listings" }),
   ).toBeVisible();
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
-  expect(screen.getByText("No matching Ebay listings found.")).toBeVisible();
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
+  expect(
+    screen.getByText("No matching Ebay active results found."),
+  ).toBeVisible();
   fireEvent.click(screen.getByRole("radio", { name: "Sold" }));
   expect(screen.getByRole("heading", { name: "Pikachu Psa 10" })).toBeVisible();
   expect(mocks.authenticatedFetch).toHaveBeenCalledTimes(1);
@@ -506,15 +510,15 @@ test("shows no-matches only after an empty successful search and removes the CTA
   expect(screen.queryByText(/No matching Ebay/)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "1 Market credit" }));
   expect(
-    await screen.findByText("No matching Ebay sales found."),
+    await screen.findByText("No matching Ebay sold results found."),
   ).toBeVisible();
   expect(
     screen.queryByRole("button", { name: "1 Market credit" }),
   ).not.toBeInTheDocument();
   expect(
-    screen.getByRole("radiogroup", { name: "Sort Ebay listings" }),
+    screen.getByRole("button", { name: "Sort Ebay listings" }),
   ).toBeVisible();
-  expect(screen.getByRole("radio", { name: "Listed" })).toBeEnabled();
+  expect(screen.getByRole("radio", { name: "Active" })).toBeEnabled();
   expect(mocks.authenticatedFetch).toHaveBeenCalledTimes(1);
 });
 
@@ -533,7 +537,7 @@ test("keeps results visible without credit prompts after spending the final cred
   rerender(view());
 
   expect(
-    screen.getByRole("radiogroup", { name: "Sort Ebay listings" }),
+    screen.getByRole("button", { name: "Sort Ebay listings" }),
   ).toBeVisible();
   expect(screen.queryByText("0 Market credits")).not.toBeInTheDocument();
   expect(screen.queryByText(/No Market credits left/)).not.toBeInTheDocument();
@@ -542,7 +546,7 @@ test("keeps results visible without credit prompts after spending the final cred
       name: /1 Market credit|Add credits|Refresh Market credits/,
     }),
   ).not.toBeInTheDocument();
-  expect(screen.getByRole("radio", { name: "Listed" })).toBeEnabled();
+  expect(screen.getByRole("radio", { name: "Active" })).toBeEnabled();
   expect(screen.getByRole("heading", { name: "Pikachu Psa 10" })).toBeVisible();
 });
 
@@ -570,20 +574,20 @@ test.each(["sold", "active"] as const)(
     );
     render(view());
     fireEvent.click(screen.getByRole("button", { name: "1 Market credit" }));
-    await screen.findByRole("radiogroup", { name: "Sort Ebay listings" });
+    await screen.findByRole("button", { name: "Sort Ebay listings" });
     expect(
-      screen.getByText("Sales & listings", {
+      screen.getByText("Sold & active", {
         selector: ".card-feature-header__label",
       }),
     ).toBeVisible();
     const header = screen
-      .getByText("Sales & listings", {
+      .getByText("Sold & active", {
         selector: ".card-feature-header__label",
       })
       .closest("header");
     expect(header).toContainElement(screen.getByRole("alert"));
     expect(screen.getByRole("alert")).toHaveTextContent(
-      `We couldn't load Ebay ${failedSide === "sold" ? "sales" : "listings"}. Please try again.`,
+      `We couldn't load Ebay ${failedSide === "sold" ? "sold results" : "active results"}. Please try again.`,
     );
     expect(screen.getAllByRole("alert")).toHaveLength(1);
     expect(
@@ -591,7 +595,7 @@ test.each(["sold", "active"] as const)(
     ).toBeEnabled();
     fireEvent.click(
       screen.getByRole("radio", {
-        name: availableSide === "sold" ? "Sold" : "Listed",
+        name: availableSide === "sold" ? "Sold" : "Active",
       }),
     );
     expect(
@@ -613,7 +617,7 @@ test.each(["sold", "active"] as const)(
     fireEvent.click(screen.getByRole("button", { name: "1 Market credit" }));
     await waitFor(() =>
       expect(
-        screen.getByText("Sales & listings", {
+        screen.getByText("Sold & active", {
           selector: ".card-feature-header__label",
         }),
       ).toBeVisible(),
@@ -640,11 +644,11 @@ test("keeps a single error inside the header when both Ebay responses are missin
   fireEvent.click(screen.getByRole("button", { name: "1 Market credit" }));
   const alert = await screen.findByRole("alert");
   expect(alert).toHaveTextContent(
-    "We couldn't load Ebay sales and listings. Please try again.",
+    "We couldn't load Ebay sold results and active results. Please try again.",
   );
   expect(
     screen
-      .getByText("Sales & listings", {
+      .getByText("Sold & active", {
         selector: ".card-feature-header__label",
       })
       .closest("header"),
@@ -693,11 +697,11 @@ test.each([409, 502])(
     expect(await screen.findByRole("alert")).toHaveTextContent(
       status === 409
         ? "You don't have enough Market credits for this search."
-        : "We couldn't load Ebay sales and listings. Please try again.",
+        : "We couldn't load Ebay sold and active results. Please try again.",
     );
     expect(
       screen
-        .getByText("Sales & listings", {
+        .getByText("Sold & active", {
           selector: ".card-feature-header__label",
         })
         .closest("header"),
@@ -711,7 +715,7 @@ test.each([409, 502])(
       screen.queryByRole("searchbox", { name: "Include keywords" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByText("Sales & listings", {
+      screen.getByText("Sold & active", {
         selector: ".card-feature-header__label",
       }),
     ).toBeVisible();
@@ -726,7 +730,7 @@ test.each([409, 502])(
     ).toBeVisible();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("radiogroup", { name: "Sort Ebay listings" }),
+      screen.getByRole("button", { name: "Sort Ebay listings" }),
     ).toBeVisible();
     await waitFor(() => expect(mocks.updateCredits).toHaveBeenCalledTimes(1));
     expect(mocks.authenticatedFetch).toHaveBeenCalledTimes(2);
@@ -800,7 +804,7 @@ test("shows independent demo results without fetching or spending credits", () =
   );
   expect(screen.queryByText("Demo results")).not.toBeInTheDocument();
   expect(
-    screen.getByRole("radiogroup", { name: "Sort Ebay listings" }),
+    screen.getByRole("button", { name: "Sort Ebay listings" }),
   ).toBeVisible();
   expect(
     screen.queryByText("Ebay completed sales & active listings"),
@@ -810,7 +814,9 @@ test("shows independent demo results without fetching or spending credits", () =
       name: /1 Market credit|Hide results|Show results/,
     }),
   ).not.toBeInTheDocument();
-  expect(screen.getByText("No matching Ebay sales found.")).toBeVisible();
+  expect(
+    screen.getByText("No matching Ebay sold results found."),
+  ).toBeVisible();
   expect(mocks.authenticatedFetch).not.toHaveBeenCalled();
   expect(mocks.updateCredits).not.toHaveBeenCalled();
 });
@@ -961,14 +967,16 @@ test("successful empty raw results hide the fetch button and remain available on
   render(view());
   fireEvent.click(screen.getByRole("radio", { name: "Raw" }));
   fireEvent.click(screen.getByRole("button", { name: "1 Market credit" }));
-  await screen.findByText("No matching Ebay sales found.");
+  await screen.findByText("No matching Ebay sold results found.");
   expect(
     screen.queryByRole("button", { name: "1 Market credit" }),
   ).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("radio", { name: "Graded" }));
   expect(screen.getByRole("button", { name: "1 Market credit" })).toBeVisible();
   fireEvent.click(screen.getByRole("radio", { name: "Raw" }));
-  expect(screen.getByText("No matching Ebay sales found.")).toBeVisible();
+  expect(
+    screen.getByText("No matching Ebay sold results found."),
+  ).toBeVisible();
   expect(mocks.authenticatedFetch).toHaveBeenCalledTimes(1);
 });
 

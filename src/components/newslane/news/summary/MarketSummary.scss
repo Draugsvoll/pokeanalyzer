@@ -99,7 +99,7 @@
 .market-summary__entry-heading .app-badge {
   min-width: 4.5rem;
   margin-bottom: -0.15rem;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .market-summary .news-card__body {
@@ -137,7 +137,7 @@
 .market-summary__entry-content {
   display: grid;
   flex: 1;
-  gap: var(--space-2);
+  gap: 0.4rem;
   min-width: 0;
 }
 
