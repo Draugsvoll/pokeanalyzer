@@ -115,6 +115,11 @@
   gap: 0.4rem;
   margin-top: 0.2rem;
   margin-left: -0.2rem;
+
+  .app-badge--accent-neutral {
+    font-weight: var(--font-weight-regular);
+    color: var(--font-color-secondary);
+  }
 }
 
 .product-card__price-row {

@@ -91,7 +91,7 @@
 
   &__settings {
     padding: var(--default-container-padding);
-    padding-top: 1.25rem;
+    padding-block: 1.25rem;
     margin-inline: auto;
     width: 100%;
     background: var(--bg2);
@@ -207,6 +207,7 @@
     &--raw {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       margin-bottom: 0.55rem;
+      margin-top: -0.2rem;
     }
 
     .grading-calculator__field {
@@ -478,6 +479,11 @@
       visibility: hidden;
     }
 
+    > .grading-calculator__compare-roi--missing-raw {
+      color: var(--font-color-error);
+      visibility: visible;
+    }
+
     > .grading-calculator__compare-roi.grading-calculator__value--up {
       color: var(--green);
     }
@@ -697,6 +703,12 @@
   &__grade--empty &__cost > span,
   &__grade--empty &__cost strong {
     color: var(--font-color-faint);
+  }
+
+  &__summary--disabled
+    &__compare-gain
+    > .grading-calculator__compare-roi--missing-raw {
+    color: var(--font-color-error);
   }
 
   &__chance--empty &__chance-label {

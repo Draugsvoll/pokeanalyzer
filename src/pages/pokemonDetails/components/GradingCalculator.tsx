@@ -194,6 +194,7 @@ export function GradingCalculator({
   const allGradePricesEmpty = GRADES.every(
     (grade) => fields[grade].expectedPrice.trim() === "",
   );
+  const missingRawValue = rawPrice == null;
   const chanceLocked = new Set(lockedGrades);
   GRADES.forEach((grade) => {
     if (grades[grade].expectedPrice == null) chanceLocked.add(grade);
@@ -452,15 +453,21 @@ export function GradingCalculator({
             </strong>
             <span
               aria-label="Grade & sell vs. selling raw ROI"
-              className={`grading-calculator__compare-roi ${
-                gradedVsRawRoi == null
-                  ? "grading-calculator__compare-roi--empty"
-                  : toneClass(gradedVsRawRoi)
-              }`.trim()}
+              className={[
+                "grading-calculator__compare-roi",
+                missingRawValue
+                  ? "grading-calculator__compare-roi--missing-raw ui-render-fade"
+                  : gradedVsRawRoi == null
+                    ? "grading-calculator__compare-roi--empty"
+                    : toneClass(gradedVsRawRoi),
+              ].join(" ")}
+              key={missingRawValue ? "missing-raw" : "roi-result"}
             >
-              {gradedVsRawRoi == null
-                ? "—"
-                : formatSignedPercent(gradedVsRawRoi)}
+              {missingRawValue
+                ? "Insert raw price"
+                : gradedVsRawRoi == null
+                  ? "—"
+                  : formatSignedPercent(gradedVsRawRoi)}
             </span>
             <span>
               {allGradePricesEmpty ? (

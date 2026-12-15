@@ -52,7 +52,7 @@
   align-items: flex-start;
   height: 100%;
   padding: 1.25rem var(--space-7);
-  padding-bottom: 1.5rem;
+  padding-bottom: 1.75rem;
 
   .news-card__content {
     align-self: flex-start;
@@ -99,6 +99,7 @@
 .market-summary__entry-heading .app-badge {
   min-width: 4.5rem;
   margin-bottom: -0.15rem;
+  transform: translateY(-2px);
 }
 
 .market-summary .news-card__body {
@@ -119,7 +120,7 @@
 
 .market-summary__entries {
   display: grid;
-  gap: 2.35rem;
+  gap: 2.5rem;
 }
 
 .market-summary__entries .market-summary__entry {

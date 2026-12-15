@@ -953,7 +953,7 @@ input[type="radio"] {
   -webkit-appearance: none;
   appearance: none;
   background: var(--surface4);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: var(--app-badge-border);
   border-radius: var(--border-radius-pill);
   box-sizing: border-box;
   color: var(--font-color-muted);

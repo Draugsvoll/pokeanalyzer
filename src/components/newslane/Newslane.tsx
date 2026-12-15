@@ -17,7 +17,7 @@ import { GeneralNews } from "./news/general/GeneralNews";
 import { MarketSummary } from "./news/summary/MarketSummary";
 import "./Newslane.scss";
 
-function formatUpdatedAt(value: string): string {
+function formatPublishedAt(value: string): string {
   const timestamp = new Date(value);
   if (Number.isNaN(timestamp.getTime())) return "";
   return new Intl.DateTimeFormat("en-US", {
@@ -112,8 +112,8 @@ export function NewsLane() {
 
   if (!newsFeeds?.generalNews && !marketSummary) return null;
 
-  const summaryUpdatedAt = marketSummary
-    ? formatUpdatedAt(marketSummary.generatedAt)
+  const summaryPublishedAt = marketSummary
+    ? formatPublishedAt(marketSummary.generatedAt)
     : "";
 
   return (
@@ -141,9 +141,9 @@ export function NewsLane() {
         >
           <header className="news-lane__header">
             <h3 className="news-lane__title">Weekly Market Report</h3>
-            {summaryUpdatedAt && (
+            {summaryPublishedAt && (
               <span className="news-lane__updated">
-                Updated {summaryUpdatedAt}
+                Published {summaryPublishedAt}
               </span>
             )}
           </header>

@@ -57,7 +57,6 @@ export default function Search({
       {productType === "singles" ? (
         <>
           <GradingOpportunitiesGrid minimized title="Grading opportunities" />
-          <PriceGapGrid minimized title="Price gap - TCG and Cardmarket" />
           <MostSoldGrid minimized title="TCG high volume this week" />
           <MostSoldGrid
             minimized
@@ -80,6 +79,7 @@ export default function Search({
             subtitle=""
             title="TCG Gainers"
           />
+          <PriceGapGrid minimized title="Price gap - TCG and Cardmarket" />
         </>
       ) : (
         <>

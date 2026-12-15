@@ -89,6 +89,11 @@
   justify-content: space-between;
   min-width: 0;
   padding-bottom: 0.7rem;
+
+  .app-badge--accent-neutral {
+    font-weight: var(--font-weight-regular);
+    color: var(--font-color-secondary);
+  }
 }
 
 .details-page__title-row {

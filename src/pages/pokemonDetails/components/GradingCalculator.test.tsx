@@ -17,6 +17,36 @@ test("numeric fields accept decimals and reject nonnumeric values", () => {
   }
 });
 
+test("asks for a raw value in the expected gain ROI slot while raw is empty", () => {
+  render(<GradingCalculator />);
+  const getRoi = () =>
+    screen.getByLabelText("Grade & sell vs. selling raw ROI");
+  expect(getRoi()).toHaveTextContent("Insert raw price");
+  expect(getRoi()).toHaveClass("grading-calculator__compare-roi--missing-raw");
+  expect(getRoi()).not.toHaveClass("grading-calculator__compare-roi--empty");
+
+  fireEvent.change(screen.getByLabelText("Raw market value"), {
+    target: { value: "100" },
+  });
+  expect(getRoi()).toHaveTextContent("—");
+  expect(getRoi()).toHaveClass("grading-calculator__compare-roi--empty");
+  expect(screen.queryByText("Insert raw price")).not.toBeInTheDocument();
+
+  fireEvent.change(screen.getAllByLabelText("PSA 10 Sell price")[0], {
+    target: { value: "1000" },
+  });
+  fireEvent.change(screen.getByLabelText("Raw market value"), {
+    target: { value: "" },
+  });
+  expect(getRoi()).toHaveTextContent("Insert raw price");
+
+  fireEvent.change(screen.getByLabelText("Raw market value"), {
+    target: { value: "100" },
+  });
+  expect(getRoi()).toHaveTextContent("+791.6%");
+  expect(screen.queryByText("Insert raw price")).not.toBeInTheDocument();
+});
+
 test.each([7, 8, 9, 10])(
   "shows the estimate prompt in the comparison label only while all PSA inputs are empty (PSA %s)",
   (grade) => {
