@@ -14,7 +14,7 @@
   &__surface {
     container: marketplace-controls / inline-size;
     display: grid;
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
   }
 
   &__state {
@@ -305,6 +305,10 @@
   &__sorting {
     flex-shrink: 0;
     justify-content: end;
+
+    .ui-select-dropdown:has(.is-open) {
+      z-index: calc(var(--dropdown-z-index) + 2);
+    }
   }
 
   &__view-controls {
@@ -315,13 +319,8 @@
     gap: var(--space-3);
     margin-left: auto;
 
-    .ui-select-dropdown__toggle,
-    .radio-button-group__option {
+    .ui-select-dropdown__toggle {
       font-weight: var(--font-weight-medium);
-    }
-
-    .radio-button-group__option {
-      min-width: 3.5rem;
     }
   }
 
@@ -583,7 +582,7 @@
     overflow: visible;
     background: var(--bg2);
     padding: 0.6rem;
-    padding-block: 0.65rem;
+    padding-block: 0.75rem;
     padding-left: 0.45rem;
     position: relative;
     text-align: left;
@@ -706,6 +705,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
     padding: var(--space-3);
     background: var(--bg2);
     border: 1px solid var(--border-divider);
@@ -714,8 +714,8 @@
     overflow: hidden;
 
     img {
-      max-width: 100%;
-      max-height: 100%;
+      max-width: min(372px, calc(100vw - 48px));
+      max-height: min(504px, calc(100vh - 48px));
       width: auto;
       height: auto;
       object-fit: contain;
@@ -917,7 +917,7 @@
     }
 
     &__sorting,
-    &__sorting .radio-button-group {
+    &__sorting .ui-select-dropdown {
       width: 100%;
     }
 

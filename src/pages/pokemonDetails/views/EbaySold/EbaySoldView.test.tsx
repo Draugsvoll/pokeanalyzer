@@ -186,7 +186,7 @@ test("keyword filters change results without changing grade or company options, 
   ).toHaveTextContent(/^CGC$/);
 });
 
-test("grade counts follow Sold/Listed in Single view and combine both in Dual view independently of keywords", async () => {
+test("grade counts follow Sold/Active in Single view and combine both in Dual view independently of keywords", async () => {
   const restoreMatchMedia = stubDualViewMatchMedia();
   try {
     render(
@@ -204,7 +204,7 @@ test("grade counts follow Sold/Listed in Single view and combine both in Dual vi
     expect(
       screen.queryByRole("option", { name: /^Grade 10/ }),
     ).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Active" }));
     expect(gradeOption({ name: "Grade 10 (1)" })).toBeVisible();
     fireEvent.click(
       within(
@@ -256,7 +256,7 @@ test("renders controls before optional intro content without a premature empty-r
     </EbaySoldView>,
   );
   const intro = screen.getByRole("button", { name: "Search this card" });
-  const sort = screen.getByRole("radiogroup", { name: "Sort Ebay listings" });
+  const sort = screen.getByRole("button", { name: "Sort Ebay listings" });
   expect(sort.compareDocumentPosition(intro)).toBe(
     Node.DOCUMENT_POSITION_FOLLOWING,
   );
@@ -271,10 +271,12 @@ test("renders controls before optional intro content without a premature empty-r
   expect(screen.queryByRole("article")).not.toBeInTheDocument();
   expect(screen.queryByRole("status")).not.toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
   rerender(<EbaySoldView response={{ sold: [], active: [] }} />);
-  expect(screen.getByRole("radio", { name: "Listed" })).toBeChecked();
-  expect(screen.getByText("No matching Ebay listings found.")).toBeVisible();
+  expect(screen.getByRole("radio", { name: "Active" })).toBeChecked();
+  expect(
+    screen.getByText("No matching Ebay active results found."),
+  ).toBeVisible();
   expect(
     screen.queryByRole("button", { name: "Search this card" }),
   ).not.toBeInTheDocument();
@@ -381,7 +383,7 @@ test("shows a bid count when the listing has one", () => {
   expect(screen.getByText("14 bids")).toBeVisible();
   expect(screen.queryByText("1 bid")).not.toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
   expect(screen.getByText("1 bid")).toBeVisible();
 });
 
@@ -459,7 +461,7 @@ test("omits shipping metadata from sold results", () => {
   expect(screen.queryByText("Free Shipping")).not.toBeInTheDocument();
 });
 
-test("shows sold and listed results together in the wide advanced view", () => {
+test("shows sold and active results together in the wide advanced view", () => {
   const restoreMatchMedia = stubDualViewMatchMedia();
   try {
     render(
@@ -480,7 +482,7 @@ test("shows sold and listed results together in the wide advanced view", () => {
       screen.getByRole("heading", { name: "Sold · 1 result" }),
     ).toBeVisible();
     expect(
-      screen.getByRole("heading", { name: "Listed · 1 result" }),
+      screen.getByRole("heading", { name: "Active · 1 result" }),
     ).toBeVisible();
     expect(screen.getByRole("link", { name: "View sale" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Buy" })).toBeVisible();
@@ -516,16 +518,16 @@ test("keeps a pending dual-view panel visible with a loading spinner", () => {
       ).getByRole("radio", { name: "Both" }),
     );
 
-    expect(screen.getByRole("heading", { name: "Listed" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Active" })).toBeVisible();
     expect(
-      screen.queryByRole("heading", { name: /Listed · .* results/ }),
+      screen.queryByRole("heading", { name: /Active · .* results/ }),
     ).not.toBeInTheDocument();
     const loading = screen.getByRole("status", {
-      name: "Loading listed Ebay results",
+      name: "Loading active Ebay results",
     });
     expect(loading.querySelector(".app-loading-spinner")).toBeInTheDocument();
     expect(
-      screen.queryByText("No matching Ebay listings found."),
+      screen.queryByText("No matching Ebay active results found."),
     ).not.toBeInTheDocument();
 
     rerender(
@@ -535,9 +537,11 @@ test("keeps a pending dual-view panel visible with a loading spinner", () => {
       />,
     );
     expect(
-      screen.getByRole("heading", { name: "Listed · 0 results" }),
+      screen.getByRole("heading", { name: "Active · 0 results" }),
     ).toBeVisible();
-    expect(screen.getByText("No matching Ebay listings found.")).toBeVisible();
+    expect(
+      screen.getByText("No matching Ebay active results found."),
+    ).toBeVisible();
   } finally {
     restoreMatchMedia();
   }
@@ -576,7 +580,7 @@ test("expands and collapses an overflowing listing title", () => {
   }
 });
 
-test("preserves sold/listed and text filtering behavior", async () => {
+test("preserves sold/active and text filtering behavior", async () => {
   render(
     <EbaySoldView
       response={{
@@ -587,9 +591,9 @@ test("preserves sold/listed and text filtering behavior", async () => {
   );
   expect(screen.getAllByRole("link", { name: "View sale" })).toHaveLength(2);
   expect(screen.getByRole("status")).toHaveTextContent("Sold · 2 results");
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
   expect(screen.getAllByRole("link", { name: "Buy" })).toHaveLength(1);
-  expect(screen.getByRole("status")).toHaveTextContent("Listed · 1 result");
+  expect(screen.getByRole("status")).toHaveTextContent("Active · 1 result");
   fireEvent.click(screen.getByRole("radio", { name: "Sold" }));
   fireEvent.change(
     screen.getByRole("searchbox", { name: "Include keywords" }),
@@ -1478,7 +1482,7 @@ test("Grade 6 replaces Raw and includes whole and half grades without matching c
 test("retains available results when the other provider request failed", () => {
   render(<EbaySoldView response={{ sold: [listing(1)], active: null }} />);
   expect(screen.getByRole("link", { name: "View sale" })).toBeVisible();
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
   expect(
     screen.queryByText(/load these Ebay listings/),
   ).not.toBeInTheDocument();
@@ -1577,7 +1581,7 @@ test("marks included keyword phrases in the listing title", async () => {
   expect(screen.getAllByText("Psa 10", { selector: "mark" })).toHaveLength(1);
 });
 
-test("combines exclusion with text and grade filters across sold and listed results", async () => {
+test("combines exclusion with text and grade filters across sold and active results", async () => {
   const items = [
     { ...listing(1), title: "Pikachu PSA 10 stamped" },
     { ...listing(2), title: "Pikachu PSA 10 regular" },
@@ -1611,13 +1615,13 @@ test("combines exclusion with text and grade filters across sold and listed resu
   expect(
     screen.getByRole("heading", { name: "Pikachu Psa 10 Regular" }),
   ).toBeVisible();
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
   expect(screen.getAllByRole("link", { name: "Buy" })).toHaveLength(1);
   fireEvent.click(
     screen.getByRole("button", { name: "Clear excluded keywords" }),
   );
   await waitFor(() =>
-    expect(screen.getByRole("status")).toHaveTextContent("Listed · 2 results"),
+    expect(screen.getByRole("status")).toHaveTextContent("Active · 2 results"),
   );
 });
 

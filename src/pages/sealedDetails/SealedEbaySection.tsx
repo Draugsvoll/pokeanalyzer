@@ -272,21 +272,21 @@ const SealedEbayResults = memo(function SealedEbayResults({
     const state =
       source === null ? (
         <p role="status">
-          We couldn't load {isActive ? "eBay listings" : "eBay sales"}. You can
+          We couldn't load eBay {isActive ? "active" : "sold"} results. You can
           search again to retry.
         </p>
       ) : !rows.length ? (
-        <p>No matching sealed {isActive ? "listings" : "sales"} found.</p>
+        <p>No matching sealed {isActive ? "active" : "sold"} results found.</p>
       ) : null;
 
     return (
       <MarketplaceResultPanel
         key={panel}
-        label={isActive ? "Listed" : "Sold"}
+        label={isActive ? "Active" : "Sold"}
         ariaLabel={
           isActive
-            ? "eBay sealed product listings"
-            : "eBay sealed product sales"
+            ? "eBay sealed product active results"
+            : "eBay sealed product sold results"
         }
         count={
           loading
@@ -296,7 +296,7 @@ const SealedEbayResults = memo(function SealedEbayResults({
         summary={loading ? null : summary}
         dual={dual}
         loading={loading}
-        loadingLabel={`Loading eBay ${isActive ? "listings" : "sales"}`}
+        loadingLabel={`Loading eBay ${isActive ? "active" : "sold"} results`}
         state={
           state && <div className="marketplace-listings__state">{state}</div>
         }
@@ -675,25 +675,25 @@ const SealedEbaySectionForAccount = memo(function SealedEbaySectionForAccount({
 
   return (
     <section
-      aria-label="Sealed eBay sales and listings"
+      aria-label="Sealed eBay sold and active results"
       className="ebay-section"
     >
       <p className="ebay-section__announcement" aria-live="polite">
         {hasResults
-          ? `Sold: ${RATE_LIMITED_LABELS[selected.listingStates.sold]}. Listed: ${RATE_LIMITED_LABELS[selected.listingStates.active]}.`
+          ? `Sold: ${RATE_LIMITED_LABELS[selected.listingStates.sold]}. Active: ${RATE_LIMITED_LABELS[selected.listingStates.active]}.`
           : ""}
       </p>
       {(!hasResults || headerError) && (
         <CardFeatureHeader
           card={{ name: productName, set: { name: setName } }}
           color="teal"
-          label="Sales & listings"
+          label="Sold & active"
           hideIdentity={hasResults}
           controls={!hasResults && user ? modeControl : undefined}
           actionLabel={noCredits ? "Add credits" : "1 Market credit"}
           actionLoading={loadingMode === mode && !headerError}
-          actionLoadingLabel="Loading sealed eBay sales and listings..."
-          actionLoadingMessage="Loading sealed eBay sales and listings..."
+          actionLoadingLabel="Loading sealed eBay sold and active results..."
+          actionLoadingMessage="Loading sealed eBay sold and active results..."
           actionDisabled={
             loadingMode !== null ||
             rateLimited ||

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 export function EbayImagePreview({
@@ -11,6 +11,7 @@ export function EbayImagePreview({
   title: string;
 }) {
   const anchor = useRef<HTMLButtonElement>(null);
+  const preview = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [imageState, setImageState] = useState<"loading" | "loaded" | "error">(
@@ -19,8 +20,8 @@ export function EbayImagePreview({
   const [position, setPosition] = useState<{
     left: number;
     top: number;
-    width: number;
-    height: number;
+    maxWidth: number;
+    maxHeight: number;
   } | null>(null);
 
   function cancelClose() {
@@ -53,17 +54,20 @@ export function EbayImagePreview({
     if (!rect) return;
     if (!position) setImageState("loading");
     const gap = 12;
-    const width = Math.min(396, window.innerWidth - gap * 2);
-    const height = Math.min(528, window.innerHeight - gap * 2);
+    const maxWidth = Math.min(396, window.innerWidth - gap * 2);
+    const maxHeight = Math.min(528, window.innerHeight - gap * 2);
     const left =
-      rect.right + gap + width <= window.innerWidth - gap
+      rect.right + gap + maxWidth <= window.innerWidth - gap
         ? rect.right + gap
-        : rect.left - gap - width;
+        : rect.left - gap - maxWidth;
     setPosition({
-      left: Math.max(gap, Math.min(left, window.innerWidth - width - gap)),
-      top: Math.max(gap, Math.min(rect.top, window.innerHeight - height - gap)),
-      width,
-      height,
+      left: Math.max(gap, Math.min(left, window.innerWidth - maxWidth - gap)),
+      top: Math.max(
+        gap,
+        Math.min(rect.top, window.innerHeight - maxHeight - gap),
+      ),
+      maxWidth,
+      maxHeight,
     });
   }
 
@@ -75,6 +79,34 @@ export function EbayImagePreview({
       open();
     }, 250);
   }
+
+  useLayoutEffect(() => {
+    if (!position) return;
+    const anchorRect = anchor.current?.getBoundingClientRect();
+    const previewRect = preview.current?.getBoundingClientRect();
+    if (!anchorRect || !previewRect) return;
+
+    const gap = 12;
+    const right = anchorRect.right + gap;
+    const left = anchorRect.left - gap - previewRect.width;
+    const preferredLeft =
+      right + previewRect.width <= window.innerWidth - gap ? right : left;
+    const nextLeft = Math.max(
+      gap,
+      Math.min(preferredLeft, window.innerWidth - previewRect.width - gap),
+    );
+    const nextTop = Math.max(
+      gap,
+      Math.min(anchorRect.top, window.innerHeight - previewRect.height - gap),
+    );
+
+    setPosition((current) => {
+      if (!current || (current.left === nextLeft && current.top === nextTop)) {
+        return current;
+      }
+      return { ...current, left: nextLeft, top: nextTop };
+    });
+  }, [imageState, position]);
 
   useEffect(
     () => () => {
@@ -124,6 +156,7 @@ export function EbayImagePreview({
       {position &&
         createPortal(
           <div
+            ref={preview}
             className="marketplace-listings__image-preview"
             style={position}
             onMouseEnter={cancelClose}

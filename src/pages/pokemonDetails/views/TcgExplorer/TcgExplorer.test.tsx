@@ -121,9 +121,7 @@ test.each(["sold", "active"] as const)(
     );
     const panel = screen.getByRole("region", {
       name:
-        side === "sold"
-          ? "TCGplayer recent sales"
-          : "TCGplayer available offers",
+        side === "sold" ? "TCGplayer sold results" : "TCGplayer active results",
     });
     const results = panel.querySelector(".marketplace-listings__results")!;
     Object.defineProperties(results, {
@@ -138,7 +136,8 @@ test.each(["sold", "active"] as const)(
     expect(within(panel).getAllByRole("article")).toHaveLength(31);
     fireEvent.scroll(results, { target: { scrollTop: 500 } });
     expect(within(panel).getAllByRole("article")).toHaveLength(31);
-    fireEvent.click(screen.getByRole("radio", { name: "Price ↑" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sort TCG listings" }));
+    fireEvent.click(screen.getByRole("option", { name: "Price: low–high" }));
     expect(within(panel).getAllByRole("article")).toHaveLength(25);
     fireEvent.scroll(results, { target: { scrollTop: 500 } });
     expect(within(panel).getAllByRole("article")).toHaveLength(31);
@@ -183,7 +182,7 @@ test("opening does not spend credits; search submits English and all conditions 
 test("single and dual modes are local controls and prices exclude shipping", () => {
   render(<TcgExplorerView data={snapshot} />);
   expect(
-    screen.queryByRole("region", { name: "TCGplayer available offers" }),
+    screen.queryByRole("region", { name: "TCGplayer active results" }),
   ).not.toBeInTheDocument();
   fireEvent.click(
     within(
@@ -191,7 +190,7 @@ test("single and dual modes are local controls and prices exclude shipping", () 
     ).getByRole("radio", { name: "Both" }),
   );
   expect(
-    screen.getByRole("region", { name: "TCGplayer available offers" }),
+    screen.getByRole("region", { name: "TCGplayer active results" }),
   ).toBeInTheDocument();
   expect(
     screen.queryByRole("checkbox", { name: "Include shipping" }),
@@ -224,7 +223,7 @@ test("shows shipping metadata on TCG listings, not on sales", () => {
   );
 
   const salesPanel = screen.getByRole("region", {
-    name: "TCGplayer recent sales",
+    name: "TCGplayer sold results",
   });
   expect(
     within(salesPanel).queryByText("$2.00 Shipping"),
@@ -238,7 +237,7 @@ test("shows shipping metadata on TCG listings, not on sales", () => {
 
   expect(
     within(
-      screen.getByRole("region", { name: "TCGplayer available offers" }),
+      screen.getByRole("region", { name: "TCGplayer active results" }),
     ).getByText("$3.00 Shipping"),
   ).toBeVisible();
 });
@@ -276,7 +275,7 @@ test("renders available sales and listing images with the shared preview", () =>
   });
   expect(salePreview.querySelector("img")).toHaveAttribute("src", saleImage);
 
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
   const listingPreview = screen.getByRole("button", {
     name: "Enlarge image: Shop",
   });
@@ -290,19 +289,23 @@ test("failed and unmatched offer panels do not claim there are no market listing
   const { rerender } = render(
     <TcgExplorerView data={{ ...snapshot, offers: null }} />,
   );
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
-  expect(screen.getByText(/couldn't load offers/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
+  expect(
+    screen.getByText(/couldn't load TCG active results/),
+  ).toBeInTheDocument();
   rerender(<TcgExplorerView data={{ ...snapshot, offersMatched: false }} />);
   expect(screen.getByText(/No exact product match/)).toBeInTheDocument();
 });
-test("empty sales and listed panels use the same no-matching copy pattern as Ebay", () => {
+test("empty sold and active panels use the same no-matching copy pattern as Ebay", () => {
   const { rerender } = render(
     <TcgExplorerView data={{ ...snapshot, sales: [] }} />,
   );
-  expect(screen.getByText("No matching TCG sales found.")).toBeVisible();
+  expect(screen.getByText("No matching TCG sold results found.")).toBeVisible();
   rerender(<TcgExplorerView data={{ ...snapshot, offers: [] }} />);
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
-  expect(screen.getByText("No matching TCG listings found.")).toBeVisible();
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
+  expect(
+    screen.getByText("No matching TCG active results found."),
+  ).toBeVisible();
 });
 test("a failed search shows the generic message", async () => {
   mocks.fetch.mockResolvedValueOnce(
@@ -350,7 +353,7 @@ test("changing cards cancels old work and prevents stale results", async () => {
   expect(signal.aborted).toBe(true);
   await act(async () => finish(success()));
   expect(
-    screen.queryByRole("region", { name: "TCGplayer recent sales" }),
+    screen.queryByRole("region", { name: "TCGplayer sold results" }),
   ).not.toBeInTheDocument();
   expect(mocks.update).not.toHaveBeenCalled();
 });
@@ -367,7 +370,8 @@ test("sorting sales by date keeps null dates last", () => {
       }}
     />,
   );
-  fireEvent.click(screen.getByRole("radio", { name: "Newest" }));
+  fireEvent.click(screen.getByRole("button", { name: "Sort TCG listings" }));
+  fireEvent.click(screen.getByRole("option", { name: "Newest" }));
   const rows = screen.getAllByRole("article");
   expect(rows[0]).toHaveTextContent("$20.00");
   expect(rows[2]).toHaveTextContent("Date unavailable");
@@ -381,15 +385,18 @@ test("summaries use returned rows and shipping without multiplying quantities", 
 
 test("shared controls disable date sorting for offers and expand both panels locally", () => {
   render(<TcgExplorerView data={snapshot} />);
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
-  expect(screen.getByRole("radio", { name: "Newest" })).toBeDisabled();
-  expect(screen.getByRole("radio", { name: "Oldest" })).toBeDisabled();
-  fireEvent.click(
-    within(
-      screen.getByRole("radiogroup", { name: "TCG listing type" }),
-    ).getByRole("radio", { name: "Both" }),
-  );
-  expect(screen.getByRole("radio", { name: "Newest" })).toBeEnabled();
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
+  fireEvent.click(screen.getByRole("button", { name: "Sort TCG listings" }));
+  expect(screen.getByRole("option", { name: "Newest" })).toBeDisabled();
+  expect(screen.getByRole("option", { name: "Oldest" })).toBeDisabled();
+  const bothOption = within(
+    screen.getByRole("radiogroup", { name: "TCG listing type" }),
+  ).getByRole("radio", { name: "Both" });
+  fireEvent.pointerDown(bothOption);
+  fireEvent.click(bothOption);
+  fireEvent.click(screen.getByRole("button", { name: "Sort TCG listings" }));
+  expect(screen.getByRole("option", { name: "Newest" })).toBeEnabled();
+  fireEvent.keyDown(document, { key: "Escape" });
   fireEvent.click(screen.getByRole("button", { name: "Expand all listings" }));
   for (const row of screen.getAllByRole("article")) {
     expect(row).toHaveClass("marketplace-listings__result--expanded");
@@ -431,7 +438,7 @@ test("Compsniper seller metadata and sample limits are rendered", () => {
     />,
   );
   expect(screen.queryByText(/Up to 250 recent sales/)).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
   expect(
     screen.queryByText(/First page of up to 50 listings/),
   ).not.toBeInTheDocument();
@@ -458,7 +465,7 @@ test("condition dropdown filters all variants locally and updates the summary", 
       }}
     />,
   );
-  fireEvent.click(screen.getByRole("radio", { name: "Listed" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Active" }));
   expect(screen.getByRole("link", { name: "View on TCG" })).toHaveAttribute(
     "href",
     `https://www.tcgplayer.com/product/${snapshot.productId}`,
@@ -509,7 +516,7 @@ test("first streamed side appears immediately, hides header, and keeps the other
     data: { ...snapshot, sales: null },
   });
   expect(
-    screen.getByRole("region", { name: "TCGplayer available offers" }),
+    screen.getByRole("region", { name: "TCGplayer active results" }),
   ).toBeVisible();
   expect(
     screen.queryByRole("button", { name: /1 Market credit/ }),
@@ -560,8 +567,10 @@ test("a failed second side preserves results and restores the retry header", asy
   expect(
     screen.getByRole("button", { name: /1 Market credit/ }),
   ).toBeInTheDocument();
-  expect(screen.getByText(/couldn't load TCG listings/)).toBeInTheDocument();
-  expect(screen.getByRole("radio", { name: "Listed" })).toBeDisabled();
+  expect(
+    screen.getByText(/couldn't load TCG active results/),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("radio", { name: "Active" })).toBeDisabled();
 });
 
 test("demo renders saved TCG data without a search, credits, or an unavailable header", () => {
@@ -659,15 +668,17 @@ test("keeps item expansion attached to the original row after sorting and filter
     const results = container.querySelector<HTMLDivElement>(
       ".marketplace-listings__results",
     )!;
+    const selectSort = (label: string) => {
+      fireEvent.click(
+        screen.getByRole("button", { name: "Sort TCG listings" }),
+      );
+      fireEvent.click(screen.getByRole("option", { name: label }));
+    };
     results.scrollTop = 300;
     fireEvent.click(
       within(expandedRow).getByRole("button", { name: "Expand listing title" }),
     );
-    fireEvent.click(
-      within(
-        screen.getByRole("radiogroup", { name: "Sort TCG listings" }),
-      ).getAllByRole("radio")[1],
-    );
+    selectSort("Price: low–high");
     expect(results.scrollTop).toBe(0);
     expect(rows()[1]).toBe(expandedRow);
     expect(expandedRow).toHaveClass("marketplace-listings__result--expanded");
@@ -677,11 +688,7 @@ test("keeps item expansion attached to the original row after sorting and filter
     );
     fireEvent.click(screen.getByRole("option", { name: /Near Mint/ }));
     expect(results.scrollTop).toBe(0);
-    fireEvent.click(
-      within(
-        screen.getByRole("radiogroup", { name: "Sort TCG listings" }),
-      ).getAllByRole("radio")[0],
-    );
+    selectSort("Price: high–low");
     expect(rows()[0]).toBe(expandedRow);
     expect(expandedRow).toHaveClass("marketplace-listings__result--expanded");
     expect(rows()[1]).not.toHaveClass("marketplace-listings__result--expanded");
@@ -691,32 +698,32 @@ test("keeps item expansion attached to the original row after sorting and filter
   }
 });
 
-test("keeps the TCG link in the Listed panel header in single and dual views", () => {
+test("keeps the TCG link in the Active panel header in single and dual views", () => {
   render(<TcgExplorerView data={snapshot} initialSide="active" />);
-  const assertListedLink = () => {
+  const assertActiveLink = () => {
     const panel = screen.getByRole("region", {
-      name: "TCGplayer available offers",
+      name: "TCGplayer active results",
     });
     const link = within(panel).getByRole("link", {
       name: "View on TCG",
     });
     expect(link.closest("header")).toContainElement(
-      within(panel).getByRole("heading", { name: /Listed.*0 results/ }),
+      within(panel).getByRole("heading", { name: /Active.*0 results/ }),
     );
     expect(screen.getAllByRole("link", { name: "View on TCG" })).toHaveLength(
       1,
     );
   };
-  assertListedLink();
+  assertActiveLink();
   fireEvent.click(
     within(
       screen.getByRole("radiogroup", { name: "TCG listing type" }),
     ).getByRole("radio", { name: "Both" }),
   );
-  assertListedLink();
+  assertActiveLink();
   expect(
     within(
-      screen.getByRole("region", { name: "TCGplayer recent sales" }),
+      screen.getByRole("region", { name: "TCGplayer sold results" }),
     ).queryByRole("link", { name: "View on TCG" }),
   ).not.toBeInTheDocument();
 });

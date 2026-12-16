@@ -19,17 +19,18 @@ test("numeric fields accept decimals and reject nonnumeric values", () => {
 
 test("asks for a raw value in the expected gain ROI slot while raw is empty", () => {
   render(<GradingCalculator />);
-  const roi = screen.getByLabelText("Grade & sell vs. selling raw ROI");
-  expect(roi).toHaveTextContent("Insert raw value");
-  expect(roi).toHaveClass("grading-calculator__compare-roi--missing-raw");
-  expect(roi).not.toHaveClass("grading-calculator__compare-roi--empty");
+  const getRoi = () =>
+    screen.getByLabelText("Grade & sell vs. selling raw ROI");
+  expect(getRoi()).toHaveTextContent("Insert raw price");
+  expect(getRoi()).toHaveClass("grading-calculator__compare-roi--missing-raw");
+  expect(getRoi()).not.toHaveClass("grading-calculator__compare-roi--empty");
 
   fireEvent.change(screen.getByLabelText("Raw market value"), {
     target: { value: "100" },
   });
-  expect(roi).toHaveTextContent("—");
-  expect(roi).toHaveClass("grading-calculator__compare-roi--empty");
-  expect(screen.queryByText("Insert raw value")).not.toBeInTheDocument();
+  expect(getRoi()).toHaveTextContent("—");
+  expect(getRoi()).toHaveClass("grading-calculator__compare-roi--empty");
+  expect(screen.queryByText("Insert raw price")).not.toBeInTheDocument();
 
   fireEvent.change(screen.getAllByLabelText("PSA 10 Sell price")[0], {
     target: { value: "1000" },
@@ -37,13 +38,13 @@ test("asks for a raw value in the expected gain ROI slot while raw is empty", ()
   fireEvent.change(screen.getByLabelText("Raw market value"), {
     target: { value: "" },
   });
-  expect(roi).toHaveTextContent("Insert raw value");
+  expect(getRoi()).toHaveTextContent("Insert raw price");
 
   fireEvent.change(screen.getByLabelText("Raw market value"), {
     target: { value: "100" },
   });
-  expect(roi).toHaveTextContent("+791.6%");
-  expect(screen.queryByText("Insert raw value")).not.toBeInTheDocument();
+  expect(getRoi()).toHaveTextContent("+791.6%");
+  expect(screen.queryByText("Insert raw price")).not.toBeInTheDocument();
 });
 
 test.each([7, 8, 9, 10])(

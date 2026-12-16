@@ -97,8 +97,8 @@ const TcgExplorerForAccount = memo(function TcgExplorerForAccount({
     displayedData !== null &&
     (displayedData.sales !== null || displayedData.offers !== null);
   const failedSides = [
-    hasResults && displayedStates.sold === "error" && "sales",
-    hasResults && displayedStates.active === "error" && "listings",
+    hasResults && displayedStates.sold === "error" && "sold results",
+    hasResults && displayedStates.active === "error" && "active results",
   ]
     .filter(Boolean)
     .join(" and ");
@@ -250,11 +250,11 @@ const TcgExplorerForAccount = memo(function TcgExplorerForAccount({
         <CardFeatureHeader
           card={{ name: cardName, number: cardNumber, set: { name: setName } }}
           color="orange"
-          label="Sales & listings"
+          label="Sold & active"
           actionLabel={noCredits ? "Add credits" : "1 Market credit"}
           actionLoading={loading && !headerError}
-          actionLoadingLabel="Loading listings and sales..."
-          actionLoadingMessage="Loading listings and sales..."
+          actionLoadingLabel="Loading sold and active results..."
+          actionLoadingMessage="Loading sold and active results..."
           actionDisabled={
             loading ||
             rateLimited ||

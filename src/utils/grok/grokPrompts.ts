@@ -908,7 +908,10 @@ Respond in the JSON format provided below. Your entire response must only be a v
 `.trim();
 
 export const marketSummaryInput: string = `
-Write a Pokemon market summary for the past 7 days. The purpose is to objectively, neutrally and honestly report your findings.
+Summarize the Pokémon collectibles market and its performance over the past 7 days, as of today's date.
+The purpose is to give a collector a nice summary and overview of the Pokémon collectibles market with a useful level
+of depth.
+
 `.trim();
 
 export const marketSummaryInstructions: string = `
@@ -918,7 +921,7 @@ If you don't have the needed data to supply a field in the schema, simply return
 
 {
 "market_score": "Must be an Integer 1-100. The score reflects how healthy and functional the pokemon markets have been for this period.",
-"market_score_explanation": ["Justify the reasons why you gave it this exact score. It should be clear why it didn't score higher, and also why not lower. This is an array so you can turn it into paragraphs if the text is lengthy (minimum 2 entries). Keep it clear and concise without losing depth. 40-75 words."],
+"market_score_explanation": ["Justify why it deserved this score. I need to know what pulled the score up, and what held it back. This is an array so you can turn it into paragraphs if the text is lengthy (minimum 2 entries). Keep it clear and concise without losing depth. 40-75 words."],
 "market_tone": {
 "label": "positive | neutral | negative | mixed",
 "headline":"A headline version of what the markets have been doing. Max 20 words."
@@ -927,13 +930,13 @@ If you don't have the needed data to supply a field in the schema, simply return
 {
 "title": "",
 "label":"positive | neutral | negative | mixed",
-"theme": "Describe the key themes and changes for what's been happening the past 7 days. 1 entry in this array per theme/change. If there are many things to mention, limit the array to top 4 important to know."
+"theme": "Describe the key themes and changes for what's been happening the past 7 days. 1 entry in this array per theme/change. Limit the array to the top 4 most important for collectors."
 }
 ],
 "market_drivers": [
 {
 "title": "",
-"description": "1 entry in array per market driver, limit the array to top 4 most important ones. Focus on sets/categories/general rather than individual cards."
+"description": "1 entry in array per market driver, limit the array to the top 4 most important. Focus on sets/categories/general/trends rather than individual cards."
 }
 ],
 "segment_summary": [
@@ -958,7 +961,7 @@ If you don't have the needed data to supply a field in the schema, simply return
 ],
 "collector_outlook": {
 "label": "negative | neutral-negative | neutral | neutral-positive | positive",
-"outlook": ["Clarify the reasoning behind the label you chose. Do not mention the label, I just want the reasoning. Account for different markets and segments when relevant. This is an array so you can turn it into paragraphs if the text is lengthy (minimum 2 entries)"]
+"outlook": ["Justify why it deserved the label you chose. Do not mention the label itself. Account for different markets and segments when relevant. This is an array so you can turn it into paragraphs if the text is lengthy (minimum 2 entries)"]
 },
 "what_to_watch":[{
 "title":"",
@@ -981,23 +984,25 @@ try to rather fully explain it in max 2-3 fields instead of most or all of them.
 
 # OUTPUT RULES
 
-- Do not write like it's market commentary. Always use neutral language with a neutral tone.
-- Avoid hedging language, your job is to report factual and trustworthy findings as they are.
+- Use neutral language with a neutral tone.
+- Avoid hedging language, report things as they are.
 - Preferably you don't use contrast language, such as "Prices are softening rather than collapsing". Simply describe things as they are.
 - Avoid using financial jargon, phrases or slogans.
-- Only use reputable and authoritative sources.
+- Use reputable and authoritative sources that collectors know and trust.
 - Never invent any facts, numbers or data. Always be honest and objective. If there's lacking data/evidence then mention that.
 - Don't try to add content for the purpose of filling up space. Either it's valueable to add, or you skip it.
-- The language should be collector friendly, not necessarily investors.
-- Don't shorten or truncate text. Explain things while keeping it concise, clear and specific.
-- Only add things that are relevant and valueable to collectors.
-- Each field should be sufficiently backed by evidence and explanation, or justification of claims without overdoing it.
-- Claims and statements must be sufficiently justified through citing sources or using clear reasoning. Especially in the fields "market_drivers" and "what_to_watch" it should be clear how the conclusions were made.
-- If a statement is vague, either clarify reasoning or refer to trusted sources.
-- Speak in natural sentences, preferably avoid semicolons.
-- Focus mostly on generalities like sets, segments and trends rather than individual cards, but 1-2 specific card examples is fine per field.
-- Avoid giving advice or forecasts, simply state your findings and what they reasonably and typically mean.
-- If something is uncertain, be honest about that.
+- Content should be relevant and valueable to collectors.
+- Explain things concisely without sacrificing depth or valueable details.
+- Claims and statements must be justified through citing sources and/or evidence. Especially in the fields "market_drivers" and "what_to_watch" it should be clear how the conclusions were made.
+- If a statement is vague refer to evidence and sources.
+- Preferably avoid the use of semicolons in sentences.
+- Focus mostly on generalities like sets, segments and trends rather than individual cards, but 1-2 specific card examples is allowed per field.
+- Avoid giving advice or forecasts, simply state your findings and what they typically mean.
+- If you are uncertain about something, be honest about that.
+- Use the % symbol when expressing percentages. Don't spell out "percent" or "percentage" when referring to a numerical percentage.
+- the fields "market_score_explanation" and "description" should refer to sources. I need to be aware of where the information and data is coming from.
+- In the fields "key_themes_and_changes" and "what_to_watch", don't add things just to populate the array. It's ok if there's only 1-2 items in the array, we want what collectors care to read about.
+- Use a reasonable number of different sources, so you don't end up referring to only 1 single source all of the time in your output.
 
 # FINAL CHECK
 

@@ -121,7 +121,7 @@ test("miscellaneous sealed eBay results require Pokemon in each title", async ()
   fireEvent.click(screen.getByRole("button", { name: "1 Market credit" }));
 
   const salesPanel = await screen.findByRole("region", {
-    name: "eBay sealed product sales",
+    name: "eBay sealed product sold results",
   });
   expect(
     within(salesPanel).getByText("Pok\u00e9mon TCG Valentine Box"),
@@ -136,7 +136,7 @@ test("miscellaneous sealed eBay results require Pokemon in each title", async ()
     ).getByRole("radio", { name: "Both" }),
   );
   const listingsPanel = screen.getByRole("region", {
-    name: "eBay sealed product listings",
+    name: "eBay sealed product active results",
   });
   expect(
     within(listingsPanel).getByText("Pokemon TCG Valentine Box listing"),
@@ -202,7 +202,7 @@ test("sealed eBay shows shipping on listings but not on sales in Both view", asy
   fireEvent.click(screen.getByRole("button", { name: "1 Market credit" }));
 
   const salesPanel = await screen.findByRole("region", {
-    name: "eBay sealed product sales",
+    name: "eBay sealed product sold results",
   });
   fireEvent.click(
     within(
@@ -211,7 +211,7 @@ test("sealed eBay shows shipping on listings but not on sales in Both view", asy
   );
 
   const listingsPanel = screen.getByRole("region", {
-    name: "eBay sealed product listings",
+    name: "eBay sealed product active results",
   });
   expect(
     within(salesPanel).queryByText("$5.70 Shipping"),
@@ -290,7 +290,7 @@ test("sealed TCG shows shipping on listings but not on sales in Both view", asyn
   fireEvent.click(screen.getByRole("button", { name: "1 Market credit" }));
 
   const salesPanel = await screen.findByRole("region", {
-    name: "TCGplayer sealed product sales",
+    name: "TCGplayer sealed product sold results",
   });
   fireEvent.click(
     within(
@@ -304,7 +304,7 @@ test("sealed TCG shows shipping on listings but not on sales in Both view", asyn
   expect(
     within(
       screen.getByRole("region", {
-        name: "TCGplayer sealed product listings",
+        name: "TCGplayer sealed product active results",
       }),
     ).getByText("$3.00 Shipping"),
   ).toBeVisible();
@@ -372,7 +372,7 @@ test("sealed TCG hides Unopened metadata and renders available row images", asyn
   fireEvent.click(screen.getByRole("button", { name: "1 Market credit" }));
 
   const salesPanel = await screen.findByRole("region", {
-    name: "TCGplayer sealed product sales",
+    name: "TCGplayer sealed product sold results",
   });
   expect(within(salesPanel).queryByText("Unopened")).not.toBeInTheDocument();
   expect(within(salesPanel).getByText("Near Mint")).toBeVisible();
@@ -386,7 +386,7 @@ test("sealed TCG hides Unopened metadata and renders available row images", asyn
     ).getByRole("radio", { name: "Both" }),
   );
   const listingsPanel = screen.getByRole("region", {
-    name: "TCGplayer sealed product listings",
+    name: "TCGplayer sealed product active results",
   });
   expect(within(listingsPanel).queryByText("Unopened")).not.toBeInTheDocument();
   expect(

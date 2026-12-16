@@ -7,6 +7,7 @@ export type SelectDropdownOption<T extends string> = {
   label: string;
   secondaryLabel?: string;
   count?: number;
+  disabled?: boolean;
 };
 
 type SelectDropdownProps<T extends string> = {
@@ -116,6 +117,7 @@ export function SelectDropdown<T extends string>({
             <button
               type="button"
               role="option"
+              disabled={option.disabled}
               aria-selected={value === option.value}
               className={`ui-select-dropdown__option${
                 value === option.value ? " is-selected" : ""
