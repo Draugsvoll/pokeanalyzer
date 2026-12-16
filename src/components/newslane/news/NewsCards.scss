@@ -96,6 +96,20 @@
   margin-top: var(--space-3);
 }
 
+.general-news .news-card {
+  align-items: stretch;
+}
+
+.general-news .news-card__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.general-news .news-card__source {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
 .news-card__list {
   display: grid;
   gap: var(--space-1);

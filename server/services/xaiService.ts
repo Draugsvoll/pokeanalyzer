@@ -279,9 +279,9 @@ async function deleteGrokFile(fileId: string, apiKey: string): Promise<void> {
       throw new Error(`xAI file deletion returned ${response.status}`);
     }
     if (response.ok) {
-      const result = (await response.json().catch(() => null)) as
-        | { deleted?: unknown }
-        | null;
+      const result = (await response.json().catch(() => null)) as {
+        deleted?: unknown;
+      } | null;
       if (result?.deleted !== true) {
         throw new Error("xAI file deletion was not confirmed");
       }
@@ -475,7 +475,7 @@ function getResponseText(data: GrokResponse) {
   return "";
 }
 
-function getGrokErrorDetail(data: GrokResponse) {
+function getGrokErrorDetail(data: Pick<GrokResponse, "error">) {
   if (typeof data.error === "string") return data.error;
 
   return [data.error?.code, data.error?.message].filter(Boolean).join(": ");

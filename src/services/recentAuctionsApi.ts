@@ -6,7 +6,7 @@ import type {
 import { isRecentAuctionsPayload } from "../utils/recentAuctionsPayload";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
-const RECENT_AUCTIONS_CACHE_KEY = "pokelyzer:recent-auctions:v2";
+const RECENT_AUCTIONS_CACHE_KEY = "pokelyzer:recent-auctions:v3";
 const RECENT_AUCTIONS_CACHE_MAX_AGE_MS = 12 * 60 * 60 * 1_000;
 
 type RecentAuctionsApiError = {
@@ -33,7 +33,8 @@ export function readCachedRecentAuctions(): CachedRecentAuctions | null {
     return {
       recentAuctions: parsed.recentAuctions,
       isFresh:
-        cachedAt > 0 && Date.now() - cachedAt < RECENT_AUCTIONS_CACHE_MAX_AGE_MS,
+        cachedAt > 0 &&
+        Date.now() - cachedAt < RECENT_AUCTIONS_CACHE_MAX_AGE_MS,
     };
   } catch {
     return null;

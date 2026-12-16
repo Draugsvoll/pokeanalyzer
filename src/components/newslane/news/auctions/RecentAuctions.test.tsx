@@ -1,101 +1,88 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
-import type { RecentAuction, RecentAuctionsPayload } from "../../../../types/news";
+import type {
+  RecentAuction,
+  RecentAuctionsPayload,
+} from "../../../../types/news";
 import { RecentAuctions } from "./RecentAuctions";
 
 function auction(
   title: string,
-  price: number | null,
-  saleDate: string | null,
+  price: number,
+  saleDate: string,
   condition = "NM",
   bidCount: number | null = null,
+  productType: "single" | "sealed" = "single",
 ): RecentAuction {
   return {
-    name: title,
-    id: title,
-    setName: "Base Set",
-    variant: "Holofoil",
     title,
-    summary: "",
-    condition,
-    url: "",
     price,
-    metadata: {
-      saleDate,
-      bidCount,
-      marketplace: "eBay",
-      saleType: "auction",
-      country: null,
-    },
-    imageUrl: null,
-    cardNumber: "1",
-    rarity: "Rare",
+    summary: "A notable completed sale.",
+    url: "https://example.com/sales/" + encodeURIComponent(title),
+    saleDate,
+    country: null,
+    condition,
+    saleType: "auction",
+    bidCount,
+    marketplace: "eBay",
+    productType,
   };
 }
 
 function payload(auctions: RecentAuction[]): RecentAuctionsPayload {
-  const empty = { modern: [] as RecentAuction[], vintage: [] as RecentAuction[] };
-  const market = {
-    ungraded: { ...empty, modern: auctions },
-    graded: empty,
-    sealed: empty,
-  };
-
   return {
     generatedAt: "2026-12-13T00:00:00.000Z",
-    "high-end": market,
-    regular: {
-      ungraded: empty,
-      graded: empty,
-      sealed: empty,
-    },
+    sales: auctions,
   };
 }
 
 function titles() {
-  return screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent);
+  return screen
+    .getAllByRole("heading", { level: 2 })
+    .map((heading) => heading.textContent);
 }
 
-test("sorts by price and keeps missing prices last", () => {
+test("sorts sales by price in either direction", () => {
   const auctions = payload([
     auction("Cheap", 10, "2026-01-01"),
-    auction("No price", null, "2026-06-01"),
     auction("Expensive", 100, "2026-03-01"),
+    auction("Mid-price", 50, "2026-02-01"),
   ]);
 
   const { rerender } = render(
     <RecentAuctions payload={auctions} sort="price-desc" view="singles" />,
   );
-  expect(titles()).toEqual(["Expensive", "Cheap", "No price"]);
+  expect(titles()).toEqual(["Expensive", "Mid-price", "Cheap"]);
 
-  rerender(<RecentAuctions payload={auctions} sort="price-asc" view="singles" />);
-  expect(titles()).toEqual(["Cheap", "Expensive", "No price"]);
+  rerender(
+    <RecentAuctions payload={auctions} sort="price-asc" view="singles" />,
+  );
+  expect(titles()).toEqual(["Cheap", "Mid-price", "Expensive"]);
 });
 
-test("sorts by sale date and keeps missing dates last", () => {
+test("sorts sales by date in either direction", () => {
   const auctions = payload([
     auction("Old", 10, "2024-01-01"),
-    auction("No date", 50, null),
     auction("New", 20, "2026-06-01"),
-    auction("Bad date", 30, "not-a-date"),
+    auction("Middle", 30, "2025-06-01"),
   ]);
 
   const { rerender } = render(
     <RecentAuctions payload={auctions} sort="date-desc" view="singles" />,
   );
-  expect(titles()).toEqual(["New", "Old", "No date", "Bad date"]);
+  expect(titles()).toEqual(["New", "Middle", "Old"]);
 
-  rerender(<RecentAuctions payload={auctions} sort="date-asc" view="singles" />);
-  expect(titles()).toEqual(["Old", "New", "No date", "Bad date"]);
+  rerender(
+    <RecentAuctions payload={auctions} sort="date-asc" view="singles" />,
+  );
+  expect(titles()).toEqual(["Old", "Middle", "New"]);
 });
 
-test("places a colored condition badge on the image", () => {
+test("uses the app blue accent for all condition badges", () => {
+  const gem = auction("Gem", 100, "2026-06-01", "PSA 10");
   render(
     <RecentAuctions
-      payload={payload([
-        auction("Gem", 100, "2026-06-01", "PSA 10"),
-        auction("Raw", 20, "2026-06-01", "Near Mint"),
-      ])}
+      payload={payload([gem, auction("Raw", 20, "2026-06-01", "Near Mint")])}
       sort="price-desc"
       view="singles"
     />,
@@ -103,24 +90,29 @@ test("places a colored condition badge on the image", () => {
 
   const gemBadge = screen.getByText("PSA 10").closest(".app-badge");
   const rawBadge = screen.getByText("Near Mint").closest(".app-badge");
-
-  expect(gemBadge).toHaveClass("app-badge--accent-pink");
+  expect(gemBadge).toHaveClass("app-badge--accent-blue");
   expect(rawBadge).toHaveClass("app-badge--accent-blue");
+  expect(screen.getByText("$100")).toBeVisible();
+  expect(screen.getAllByText("Sold price")).toHaveLength(2);
   expect(
-    screen.getByText("PSA 10").closest(".recent-auctions__image-stage"),
+    screen.getByText("PSA 10").closest(".news-card__heading"),
   ).not.toBeNull();
-  expect(screen.queryByRole("listitem", { name: "PSA 10" })).toBeNull();
   expect(screen.queryByText("Image unavailable")).toBeNull();
 });
 
-test("renders bid count facts and skips zero or null counts", () => {
+test("renders sale facts and skips unavailable optional facts", () => {
   render(
     <RecentAuctions
       payload={payload([
-        auction("Many bids", 100, "2026-06-01", "NM", 12),
-        auction("One bid", 80, "2026-06-01", "NM", 1),
-        auction("Zero bids", 60, "2026-06-01", "NM", 0),
-        auction("No bids", 40, "2026-06-01", "NM", null),
+        {
+          ...auction("Many bids", 100, "2026-06-01", "PSA 9", 12),
+          country: "United States",
+        },
+        {
+          ...auction("Fixed price", 80, "2026-06-02"),
+          saleType: "fixed_price",
+        },
+        auction("No optional facts", 60, "2026-06-03", "Near Mint"),
       ])}
       sort="price-desc"
       view="singles"
@@ -128,6 +120,9 @@ test("renders bid count facts and skips zero or null counts", () => {
   );
 
   expect(screen.getByText("12 bids")).toBeVisible();
-  expect(screen.getByText("1 bid")).toBeVisible();
-  expect(screen.queryByText("0 bids")).toBeNull();
+  expect(screen.getByText("United States")).toBeVisible();
+  expect(screen.getAllByText("eBay")).toHaveLength(3);
+  expect(screen.queryByText("Auction")).toBeNull();
+  expect(screen.queryByText("Fixed Price")).toBeNull();
+  expect(screen.getByText("Jun 1, 2026")).toBeVisible();
 });

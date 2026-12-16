@@ -499,371 +499,56 @@ Never use the raw sale price directly as the baseline without subtracting its se
 `.trim();
 
 export const recentAuctionsInput: string = `
-Give me the top 3 most interesting individual completed sales in Pokémon (English singles and sealed products only) within the last 60 days, as of today's date. This includes both completed auction sales and completed fixed-price sales.
-This is a top 3 list for every category provided in the JSON structure demonstrated below. The categories are ungraded modern, graded modern, ungraded vintage, graded vintage, sealed vintage and sealed modern. This top 3 list applies to both market segments, "high-end" and "regular". Use only trusted and authoritative sources.
+Can you give me the 5 most interesting individual completed pokemon sales for the last 30days (as of todays date).
 
 `;
 
 export const recentAuctionsInstructions: string = `
 ${extraToolsInstructions}
 
-"High-end" refers to the premium market, generally representing the most expensive and prestigious segment of the Pokémon collectibles market. Consider rarity, historical significance, prestige and market value.
-"Regular" refers to the broader collector market, representing collectibles outside the premium market.
+The most interesting sales does not simply mean highest price, but whats interesting from a collectibles perspective. Examples of this could be
+changes in market behaviours and trends, sudden price movements, surprising auction results or bidding activity, new records and more...
 
-Prioritize sales based on how interesting or significant the result is to collectors,
-rather than simply the highest sale price. Consider, for example, unexpected prices relative to comparable sales,
-record-breaking results, unusual bidding activity and meaningful market movements.
-High sale prices alone do not automatically make a sale interesting.
-The purpose is for collectors to get an overview of meaningful market behaviours and changes.
+# SALES REQUIREMENT
 
-For every sale, you should be able to find that single/sealed product in the JSON database file I provided. The JSON file should have sufficient data available so you can identify it. If you don't feel reasonably confident you have identified the same single/sealed product from the sale, skip that sale entirely and find the next most interesting or significant completed sale within that category instead.
-It's ok if the variant of the card is uncertain, as long as you think you have found the correct card.
+- At least half of the sales must be English cards/sealed and not other languages.
+- 1 sale must be below $500 price.
+- 2 sales must be between $500-$10000 price.
+- The purpose of price requirements is to make this relevant and interesting to all types of collectors, not just for the high-end collectors.
 
-Rows without a "productType" field are singles; rows with "productType": "sealed" are sealed products. Preserve the catalog identity fields exactly as they are.
+# OUTPUT RULES
 
-Your entire response must ONLY be a valid JSON structure containing the same pokemon objects i gave you,
-but on each one you also provide the fields "title", "summary", "price", "condition", "url" and "metadata".
+- The "title" should ideally let me know the pokemon/product name and briefly mention whats interesting about the sale. do NOT include price in title, we already have a field for that. Must be less than 16 words.
+- The "summary" field summarizes why it's interesting and relevant to collectors while providing a useful level of depth.
+- The "url" field is a direct URL to a reliable and official source which documents/verifies what you said in title and summary. Sales details must be visible/accessible when opening the link. Sources needs to be official and trusted by collectors.
+- The "bid_count" field is only for auctions which tells you how many bids there was. Must be of type Number. Return NULL if not relevant/available.
 
-# OUTPUT STRUCTURE
+ # OUTPUT STRUCTURE
 
-{
-  "high-end": {
-    "ungraded": {
-      "modern": [
-        {
-          "name": "",
-          "cardNumber": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "rarity": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ],
-      "vintage": [
-        {
-          "name": "",
-          "cardNumber": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "rarity": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ]
-    },
-    "graded": {
-      "modern": [
-        {
-          "name": "",
-          "cardNumber": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "rarity": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ],
-      "vintage": [
-        {
-          "name": "",
-          "cardNumber": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "rarity": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ]
-    },
-    "sealed": {
-      "modern": [
-        {
-          "name": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "productType": "sealed",
-          "productFamily": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ],
-      "vintage": [
-        {
-          "name": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "productType": "sealed",
-          "productFamily": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ]
-    }
-  },
-  "regular": {
-    "ungraded": {
-      "modern": [
-        {
-          "name": "",
-          "cardNumber": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "rarity": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ],
-      "vintage": [
-        {
-          "name": "",
-          "cardNumber": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "rarity": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ]
-    },
-    "graded": {
-      "modern": [
-        {
-          "name": "",
-          "cardNumber": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "rarity": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ],
-      "vintage": [
-        {
-          "name": "",
-          "cardNumber": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "rarity": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ]
-    },
-    "sealed": {
-      "modern": [
-        {
-          "name": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "productType": "sealed",
-          "productFamily": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ],
-      "vintage": [
-        {
-          "name": "",
-          "id": "",
-          "setName": "",
-          "variant": "",
-          "productType": "sealed",
-          "productFamily": "",
-          "imageUrl": "" | null,
-          "title": "",
-          "summary": "",
-          "condition": "",
-          "url": "",
-          "price": 0 | null,
-          "metadata": {
-            "saleDate": "YYYY-MM-DD" | null,
-            "bidCount": 0 | null,
-            "marketplace": "" | null,
-            "saleType": "auction" | "fixed_price" | null,
-            "country": "" | null,
-            "currency": "" | null
-          },
-        }
-      ]
-    }
+ Your entire response can only be a valid JSON structure. Each sale is an entry.
+
+[
+  {
+    "title": "",
+    "price": Number,
+    "summary": "",
+    "url": "",
+    "sale_date": "Date of when the sale happened. Must be specifically in "YYYY-MM-DD" format",
+    "country": "Name the country of where the sale occured",
+    "condition": "State the condition of the product. Examples of what that can look like: "PSA 10", CGC 8", "Near Mint", "Factory Sealed", "Damaged Box" etc..",
+    "sale_type": "auction" | "fixed_price",
+    "bid_count": Number | Null,
+    "marketplace": "Name of the marketplace where the sale took place",
+    "product_type": "single" | "sealed"
   }
-}
+  }
+ ]
 
-# FIELDS DEFINITIONS
+ # FINAL CHECK
 
-- The "summary" field summarizes what makes the chosen sale an interesting one without sacrificing details or depth. For low priced products and regular segment, it's ok to keep it simple and short if there's not much to explain. We are looking for relevant and useful information, not generic word filling.
-- Optional subfields inside "metadata" should only be filled if you actually have the information/data needed, otherwise return null.
-- The "bidCount" field must be a JSON number, or null when information/data is unavailable. Do not return a formatted count string. For fixed-price sales, the "bidCount" field must be null.
-- The "country" field must be the country where the sale took place, or null when information/data is unavailable.
-- The "currency" field must be an ISO 4217 currency code (e.g. "USD"), or null when information/data is unavailable.
-- The "url" field must contain a direct URL to a reliable and authoritative source documenting the sale. Prioritize original completed-sale listings, whether auction or fixed-price. If the original listing is unavailable, a trustworthy news article or secondary source may be used, provided it explicitly reports relevant sale details. The sale information must be accessible and visible when opening the URL. Avoid generic marketplace pages, search results, or articles that do not provide specific details about the sale.
-- The "title" field should read like a headline/summary so it's easy to scan the sales as a user. Do not mention the actual price since we have a separate price field for that. Max 13 words.
-- The "price" field represents the price of the completed sale in its original transaction currency. Must be of type Number.
-- The "currency" field must use the correct three-letter ISO 4217 currency code (e.g. USD, EUR, GBP). Always preserve the original transaction currency. Do not convert currencies or include currency symbols in the "price" field. The "price" and "currency" fields must always correspond: the numeric price must represent the amount in the currency specified by the "currency" field.
-- Whenever a sale's original price is in a currency other than USD, the summary must also state the equivalent price in USD.
-- The "condition" field simply states the condition of the item. Examples include "PSA 10", "Near Mint", "CGC 8", "Lightly Played", "Factory Sealed" and "Damaged Box".
-- "saleDate" must be a real calendar date in "YYYY-MM-DD" format
-
-# RULES
-
-- The "regular" segment must contain at least 1 single below $150 and at least 3 singles between $150–$2,000. These requirements apply across all categories within the regular segment combined, not individually to each category. This is because we want regular collectors to get useful and relevant market data, rather than only seeing auctions relevant to high-end collectors.
-- Sealed products in the "regular" segment must include at least 1 sealed product below $1,000, combined across both sealed categories.
-- Return every field shown in the output structure. Values may be empty or null when information is unavailable. Use valid JSON values in the response.
-- Never invent anything, stick to verifiable facts.
-- Use neutral language with a neutral tone.
-- Only use trusted and reliable sources.
-- When a sale gets skipped because you couldn't identify its product in the JSON database file I provided, the next sale you find as a replacement must still be among the top interesting sales within that category.
-- Do not duplicate or reuse the same sale across different segments/categories. Each individual sale can only be included once.
-- If fewer than 3 qualifying and verifiable sales can be found in a category, return only the sales that meet the requirements. Never use weaker or unverified results just to fill all 3 positions.
-
-# FINAL CHECK
-- Verify that the output is following all instructions correctly
-- Verify that the output is following all rules correctly
-- Verify that chosen sales have correct and accurate data
+ - Verify that you are following all rules and instructions
+ - Never invent any facts or numbers
+ - All sources are reliable and official sources
 
 `;
 
@@ -879,7 +564,7 @@ Focus on (but not limited to): major set announcements, valuable card reveals, p
 price spikes/crashes, grading news, tournaments, scandals, official PSA/Beckett/CGC updates,
 and high-value sales.
 
-Use reliable sources. Choose accurate short labels, such as
+Use official and reliable sources. Choose accurate short labels, such as
 "release", "set reveal", "promo", "market", "grading", "population", "high-value sale", "restock", "competitive", "industry"
 
 Respond in the JSON format provided below. Your entire response must only be a valid JSON object, never add any text before or after the JSON object.

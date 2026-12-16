@@ -1,33 +1,62 @@
-import type { RecentAuctionsPayload } from "../types/news";
+import type {
+  RecentAuction,
+  RecentAuctionsPayload,
+  RecentAuctionProductType,
+  RecentAuctionSaleType,
+} from "../types/news";
 
 type UnknownRecord = Record<string, unknown>;
 
-const FORMATS = ["ungraded", "graded", "sealed"] as const;
-const ERAS = ["modern", "vintage"] as const;
-const COMMON_FIELDS = [
-  "name",
-  "id",
-  "setName",
-  "variant",
+type RawRecentAuction = {
+  title: string;
+  price: number;
+  summary: string;
+  url: string;
+  sale_date: string;
+  country?: string | null;
+  condition: string;
+  sale_type: RecentAuctionSaleType;
+  bid_count?: number | null;
+  marketplace: string;
+  product_type: RecentAuctionProductType;
+};
+
+const REQUIRED_RESPONSE_FIELDS = [
   "title",
-  "summary",
-  "condition",
-  "url",
   "price",
-  "metadata",
-  "imageUrl",
-] as const;
-const METADATA_FIELDS = [
-  "saleDate",
+  "summary",
+  "url",
+  "sale_date",
+  "condition",
+  "sale_type",
   "marketplace",
-  "saleType",
+  "product_type",
 ] as const;
+
+const REQUIRED_STORED_FIELDS = [
+  "title",
+  "price",
+  "summary",
+  "url",
+  "saleDate",
+  "country",
+  "condition",
+  "saleType",
+  "bidCount",
+  "marketplace",
+  "productType",
+] as const;
+
+const MIN_RECENT_AUCTION_SALES = 5;
 
 function isRecord(value: unknown): value is UnknownRecord {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function hasFields(value: unknown, fields: readonly string[]): value is UnknownRecord {
+function hasFields(
+  value: unknown,
+  fields: readonly string[],
+): value is UnknownRecord {
   return (
     isRecord(value) &&
     fields.every((field) => Object.prototype.hasOwnProperty.call(value, field))
@@ -52,67 +81,109 @@ function isValidSaleDate(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
   }
-  const timestamp = Date.parse(`${value}T00:00:00.000Z`);
+  const timestamp = Date.parse(value + "T00:00:00.000Z");
   return (
     Number.isFinite(timestamp) &&
     new Date(timestamp).toISOString().slice(0, 10) === value
   );
 }
 
-export function hasValidRecentAuctionRequiredFields(value: unknown): boolean {
-  if (!isRecord(value) || !isRecord(value.metadata)) return false;
+function isValidBidCount(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0;
+}
+
+function isOptionalCountry(value: unknown): value is string | null | undefined {
+  return value === undefined || value === null || isNonEmptyString(value);
+}
+
+function isOptionalBidCount(
+  value: unknown,
+): value is number | null | undefined {
+  return value === undefined || value === null || isValidBidCount(value);
+}
+
+export function hasValidRecentAuctionRequiredFields(
+  value: unknown,
+): value is RawRecentAuction {
   return (
-    isNonEmptyString(value.name) &&
-    isNonEmptyString(value.id) &&
-    isHttpUrl(value.imageUrl) &&
+    hasFields(value, REQUIRED_RESPONSE_FIELDS) &&
     isNonEmptyString(value.title) &&
-    isNonEmptyString(value.summary) &&
-    isNonEmptyString(value.condition) &&
-    isHttpUrl(value.url) &&
     typeof value.price === "number" &&
     Number.isFinite(value.price) &&
     value.price > 0 &&
-    isValidSaleDate(value.metadata.saleDate) &&
-    isNonEmptyString(value.metadata.marketplace)
+    isNonEmptyString(value.summary) &&
+    isHttpUrl(value.url) &&
+    isValidSaleDate(value.sale_date) &&
+    isOptionalCountry(value.country) &&
+    isNonEmptyString(value.condition) &&
+    (value.sale_type === "auction" || value.sale_type === "fixed_price") &&
+    isOptionalBidCount(value.bid_count) &&
+    isNonEmptyString(value.marketplace) &&
+    (value.product_type === "single" || value.product_type === "sealed")
   );
 }
 
-function isAuction(value: unknown, sealed: boolean): boolean {
-  if (
-    !hasFields(value, [
-      ...COMMON_FIELDS,
-      ...(sealed ? ["productType", "productFamily"] : ["cardNumber", "rarity"]),
-    ]) ||
-    !hasFields(value.metadata, METADATA_FIELDS)
-  ) {
-    return false;
+function isRecentAuction(value: unknown): value is RecentAuction {
+  return (
+    hasFields(value, REQUIRED_STORED_FIELDS) &&
+    isNonEmptyString(value.title) &&
+    typeof value.price === "number" &&
+    Number.isFinite(value.price) &&
+    value.price > 0 &&
+    isNonEmptyString(value.summary) &&
+    isHttpUrl(value.url) &&
+    isValidSaleDate(value.saleDate) &&
+    (value.country === null || isNonEmptyString(value.country)) &&
+    isNonEmptyString(value.condition) &&
+    (value.saleType === "auction" || value.saleType === "fixed_price") &&
+    (value.bidCount === null || isValidBidCount(value.bidCount)) &&
+    isNonEmptyString(value.marketplace) &&
+    (value.productType === "single" || value.productType === "sealed")
+  );
+}
+
+export function parseRecentAuctionResponseItems(
+  value: unknown,
+): RecentAuction[] {
+  if (!Array.isArray(value)) {
+    throw new Error("Recent auctions response must be an array");
   }
-  return hasValidRecentAuctionRequiredFields(value);
-}
+  if (value.length < MIN_RECENT_AUCTION_SALES) {
+    throw new Error(
+      `Recent auctions response must contain at least ${MIN_RECENT_AUCTION_SALES} sales`,
+    );
+  }
 
-function isFormatGroup(value: unknown, sealed: boolean): boolean {
-  if (!isRecord(value)) return false;
-  return ERAS.every(
-    (era) =>
-      Array.isArray(value[era]) &&
-      (value[era] as unknown[]).every((entry) => isAuction(entry, sealed)),
-  );
-}
+  return value.map((entry, index) => {
+    if (!hasValidRecentAuctionRequiredFields(entry)) {
+      throw new Error("Sale " + (index + 1) + " has missing or invalid fields");
+    }
 
-function isMarketGroup(value: unknown): boolean {
-  if (!isRecord(value)) return false;
-  return FORMATS.every((format) =>
-    isFormatGroup(value[format], format === "sealed"),
-  );
+    return {
+      title: entry.title.trim(),
+      price: entry.price,
+      summary: entry.summary.trim(),
+      url: entry.url.trim(),
+      saleDate: entry.sale_date,
+      country: entry.country?.trim() || null,
+      condition: entry.condition.trim(),
+      saleType: entry.sale_type,
+      bidCount: entry.bid_count ?? null,
+      marketplace: entry.marketplace.trim(),
+      productType: entry.product_type,
+    };
+  });
 }
 
 export function isRecentAuctionsPayload(
   value: unknown,
 ): value is RecentAuctionsPayload {
   return (
-    hasFields(value, ["generatedAt", "high-end", "regular"]) &&
+    hasFields(value, ["generatedAt", "sales"]) &&
     typeof value.generatedAt === "string" &&
-    isMarketGroup(value["high-end"]) &&
-    isMarketGroup(value.regular)
+    Number.isFinite(Date.parse(value.generatedAt)) &&
+    Array.isArray(value.sales) &&
+    value.sales.length >= MIN_RECENT_AUCTION_SALES &&
+    value.sales.every(isRecentAuction)
   );
 }

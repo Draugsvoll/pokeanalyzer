@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Component, useEffect, useState, type ReactNode } from "react";
 import { isAbortError } from "../../hooks/useAbortableRequest";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import {
@@ -24,11 +24,40 @@ import { GeneralNews } from "./news/general/GeneralNews";
 import { MarketSummary } from "./news/summary/MarketSummary";
 import {
   RECENT_AUCTIONS_SORT_OPTIONS,
-  RecentAuctions,
   type RecentAuctionsSortOrder,
+} from "./news/auctions/recentAuctionsSortOptions";
+import {
+  RecentAuctions,
   type RecentAuctionsView,
 } from "./news/auctions/RecentAuctions";
 import "./Newslane.scss";
+
+type RecentAuctionsErrorBoundaryProps = {
+  children: ReactNode;
+};
+
+type RecentAuctionsErrorBoundaryState = {
+  hasError: boolean;
+};
+
+class RecentAuctionsErrorBoundary extends Component<
+  RecentAuctionsErrorBoundaryProps,
+  RecentAuctionsErrorBoundaryState
+> {
+  override state: RecentAuctionsErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): RecentAuctionsErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  override componentDidCatch(error: Error) {
+    logClientError("Failed to render recent auctions", error);
+  }
+
+  override render() {
+    return this.state.hasError ? null : this.props.children;
+  }
+}
 
 function formatPublishedAt(value: string): string {
   const timestamp = new Date(value);
@@ -162,19 +191,6 @@ export function NewsLane() {
         }
       }
 
-      if (import.meta.env.DEV && !cachedRecentAuctions?.recentAuctions) {
-        try {
-          const { recentAuctionsExample } = await import(
-            "../../utils/recentAuctionsExample"
-          );
-          if (controller.signal.aborted) return;
-          setRecentAuctions(recentAuctionsExample);
-          return;
-        } catch (error: unknown) {
-          lastError = error;
-        }
-      }
-
       logClientError("Failed to refresh SQL recent auctions", lastError);
     }
 
@@ -231,44 +247,46 @@ export function NewsLane() {
       )}
 
       {recentAuctions && (
-        <section
-          aria-label="Recent Auctions"
-          className="news-lane__section ui-scroll-reveal ui-render-fade"
-          ref={recentAuctionsRevealRef}
-        >
-          <header className="news-lane__header news-lane__header--auctions">
-            <div className="news-lane__header-main">
-              <h3 className="news-lane__title">Recent Auctions</h3>
-              <ProductTypeSwitch
-                onChange={setRecentAuctionsView}
-                value={recentAuctionsView}
-                variant="pill"
-              />
-            </div>
-            <div className="news-lane__header-aside">
-              <SelectDropdown
-                ariaLabel="Sort auction results"
-                className="recent-auctions__sort"
-                onChange={setRecentAuctionsSort}
-                options={RECENT_AUCTIONS_SORT_OPTIONS}
-                value={recentAuctionsSort}
-              />
-              {recentAuctionsPublishedAt && (
-                <span className="news-lane__updated">
-                  Published {recentAuctionsPublishedAt}
-                </span>
-              )}
-            </div>
-          </header>
+        <RecentAuctionsErrorBoundary>
+          <section
+            aria-label="Notable Sales"
+            className="news-lane__section ui-scroll-reveal ui-render-fade"
+            ref={recentAuctionsRevealRef}
+          >
+            <header className="news-lane__header news-lane__header--auctions">
+              <div className="news-lane__header-main">
+                <h3 className="news-lane__title">Notable Sales</h3>
+                <ProductTypeSwitch
+                  onChange={setRecentAuctionsView}
+                  value={recentAuctionsView}
+                  variant="pill"
+                />
+              </div>
+              <div className="news-lane__header-aside">
+                <SelectDropdown
+                  ariaLabel="Sort auction results"
+                  className="recent-auctions__sort"
+                  onChange={setRecentAuctionsSort}
+                  options={RECENT_AUCTIONS_SORT_OPTIONS}
+                  value={recentAuctionsSort}
+                />
+                {recentAuctionsPublishedAt && (
+                  <span className="news-lane__updated">
+                    Updated {recentAuctionsPublishedAt}
+                  </span>
+                )}
+              </div>
+            </header>
 
-          <div className="news-lane__panel">
-            <RecentAuctions
-              payload={recentAuctions}
-              sort={recentAuctionsSort}
-              view={recentAuctionsView}
-            />
-          </div>
-        </section>
+            <div className="news-lane__panel">
+              <RecentAuctions
+                payload={recentAuctions}
+                sort={recentAuctionsSort}
+                view={recentAuctionsView}
+              />
+            </div>
+          </section>
+        </RecentAuctionsErrorBoundary>
       )}
     </div>
   );

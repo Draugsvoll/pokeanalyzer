@@ -46,7 +46,6 @@ import {
   parseRecentAuctionsResponse,
   RECENT_AUCTIONS_GROK_OPTIONS,
 } from "./recentAuctionsGeneration.js";
-import type { PokemonProductExport } from "./pokemonProductExport.js";
 import {
   runNewsGenerationWorkflow,
   type NewsGenerationResult,
@@ -271,7 +270,9 @@ async function main(): Promise<void> {
     recentAuctionsOnly,
   } = validateArguments(process.argv.slice(2));
   await ensureScriptLockTable();
-  await assertNewsContentSchemaCompatible();
+  if (!marketSummaryOnly && !recentAuctionsOnly) {
+    await assertNewsContentSchemaCompatible();
+  }
 
   const lock: ScriptLock = {
     name: SCHEDULED_MAINTENANCE_LOCK_NAME,
@@ -294,11 +295,11 @@ async function main(): Promise<void> {
       recentAuctionsOnly ||
       (!forceMarketSummary && (await shouldSkipMarketSummary()));
     const skipRecentAuctions =
-      marketSummaryOnly ||
-      (!forceRecentAuctions && (await shouldSkipRecentAuctions()));
+      recentAuctionsOnly &&
+      !forceRecentAuctions &&
+      (await shouldSkipRecentAuctions());
     if (marketSummaryOnly) {
       console.log("Latest news skipped; --market-summary-only");
-      console.log("Recent auctions skipped; --market-summary-only");
     }
     if (recentAuctionsOnly) {
       console.log("Latest news skipped; --recent-auctions-only");
@@ -313,7 +314,7 @@ async function main(): Promise<void> {
         );
       }
     }
-    if (!marketSummaryOnly) {
+    if (recentAuctionsOnly) {
       if (forceRecentAuctions) {
         console.log("Recent auctions refresh forced; freshness check skipped");
       } else if (skipRecentAuctions) {
@@ -386,69 +387,39 @@ async function main(): Promise<void> {
           return error;
         },
       },
-      {
-        name: "recent auctions",
-        skip: skipRecentAuctions,
-        generate: async () => {
-          await assertRecentAuctionsSchemaCompatible();
-          let catalog: PokemonProductExport;
-          try {
-            const productExport = await import("./pokemonProductExport.js");
-            try {
-              catalog = await productExport.createPokemonProductExport();
-            } finally {
-              productExport.closePokemonProductExportDatabase();
-            }
-          } catch (error) {
-            const normalizedError =
-              error instanceof Error ? error : new Error(String(error));
-            console.error(
-              "NEWS ERROR [recent_auctions catalog export]",
-              normalizedError.message,
-            );
-            await renewNewsLock(lock);
-            return { ok: false, error: normalizedError };
+      recentAuctionsOnly
+        ? {
+            name: "recent auctions",
+            skip: skipRecentAuctions,
+            generate: async () => {
+              await assertRecentAuctionsSchemaCompatible();
+              await renewNewsLock(lock);
+              const generatedAt = new Date().toISOString();
+              const input = `${recentAuctionsInput}\nToday's date is ${generatedAt.slice(0, 10)}.`;
+              const result = await runGeneration(
+                "recent_auctions",
+                input,
+                recentAuctionsInstructions,
+                (responseText) =>
+                  parseRecentAuctionsResponse(responseText, generatedAt),
+                (payload) => `${payload.sales.length} sales`,
+                RECENT_AUCTIONS_GROK_OPTIONS,
+              );
+              await renewNewsLock(lock);
+              return result;
+            },
+            save: async (payload) => {
+              const error = await saveGeneration(
+                "recent_auctions",
+                payload,
+                dryRun,
+                saveRecentAuctions,
+              );
+              await renewNewsLock(lock);
+              return error;
+            },
           }
-          await renewNewsLock(lock);
-          const generatedAt = new Date().toISOString();
-          const exportAttachment: GrokFileAttachment = {
-            filename: "pokemon-singles-export.json",
-            content: new TextEncoder().encode(catalog.json),
-            mimeType: "application/json",
-          };
-          const input = `${recentAuctionsInput}\nToday's date is ${generatedAt.slice(0, 10)}.`;
-          const result = await runGeneration(
-            "recent_auctions",
-            input,
-            recentAuctionsInstructions,
-            (responseText) =>
-              parseRecentAuctionsResponse(responseText, generatedAt),
-            (payload) =>
-              `${[
-                ...Object.values(payload["high-end"]),
-                ...Object.values(payload.regular),
-              ].reduce(
-                (count, group) =>
-                  count + group.modern.length + group.vintage.length,
-                0,
-              )} sales`,
-            RECENT_AUCTIONS_GROK_OPTIONS,
-            exportAttachment,
-          );
-          await renewNewsLock(lock);
-          return result;
-        },
-        save: async (payload) => {
-          const error = await saveGeneration(
-            "recent_auctions",
-            payload,
-            dryRun,
-            saveRecentAuctions,
-          );
-          await renewNewsLock(lock);
-          return error;
-        },
-      },
+        : undefined,
     );
 
     for (const failure of failures) {
@@ -466,11 +437,12 @@ async function main(): Promise<void> {
       );
     }
 
-    const newsStatus = marketSummaryOnly || recentAuctionsOnly
-      ? "latest news was skipped"
-      : dryRun
-        ? "latest news passed"
-        : "latest news was updated";
+    const newsStatus =
+      marketSummaryOnly || recentAuctionsOnly
+        ? "latest news was skipped"
+        : dryRun
+          ? "latest news passed"
+          : "latest news was updated";
     const marketStatus = skipMarketSummary
       ? dryRun
         ? "market summary was skipped"
@@ -478,17 +450,21 @@ async function main(): Promise<void> {
       : dryRun
         ? "market summary passed"
         : "market summary was updated";
-    const recentAuctionsStatus = skipRecentAuctions
-      ? dryRun
-        ? "recent auctions were skipped"
-        : "recent auctions were kept"
-      : dryRun
-        ? "recent auctions passed"
-        : "recent auctions were updated";
+    const statuses = [newsStatus, marketStatus];
+    if (recentAuctionsOnly) {
+      const recentAuctionsStatus = skipRecentAuctions
+        ? dryRun
+          ? "recent auctions were skipped"
+          : "recent auctions were kept"
+        : dryRun
+          ? "recent auctions passed"
+          : "recent auctions were updated";
+      statuses.push(recentAuctionsStatus);
+    }
     console.log(
       dryRun
-        ? `Dry run complete; ${newsStatus}, ${marketStatus}, and ${recentAuctionsStatus}; no database rows changed`
-        : `News generation finished successfully; ${newsStatus}, ${marketStatus}, and ${recentAuctionsStatus}`,
+        ? `Dry run complete; ${statuses.join(", ")}; no database rows changed`
+        : `${recentAuctionsOnly ? "Recent auctions generation" : "News generation"} finished successfully; ${statuses.join(", ")}`,
     );
   } finally {
     const released = await releaseScriptLock(lock);

@@ -59,16 +59,9 @@ const freshFeeds: NewsFeedsResponse = {
   },
 };
 
-const emptyAuctionGroup = {
-  ungraded: { modern: [], vintage: [] },
-  graded: { modern: [], vintage: [] },
-  sealed: { modern: [], vintage: [] },
-};
-
 const recentAuctions: RecentAuctionsPayload = {
   generatedAt: "2026-12-13T00:00:00.000Z",
-  "high-end": emptyAuctionGroup,
-  regular: emptyAuctionGroup,
+  sales: [],
 };
 
 const marketSummary: MarketSummaryPayload = {

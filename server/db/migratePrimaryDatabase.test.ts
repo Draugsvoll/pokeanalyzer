@@ -224,8 +224,7 @@ test("primary migrations reject a non-contiguous migration history", async () =>
   try {
     await migratePrimaryDatabase(database);
     await database.execute(`
-      UPDATE primary_schema_migrations
-      SET version = 5
+      DELETE FROM primary_schema_migrations
       WHERE version = 1
     `);
 
