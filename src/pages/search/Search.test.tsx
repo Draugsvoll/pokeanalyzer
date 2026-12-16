@@ -49,7 +49,9 @@ test("uses the shared search experience without replacing market sections", () =
 
   expect(screen.getByText("Shared singles search")).toBeInTheDocument();
   expect(
-    [...document.querySelectorAll("section")].map((section) => section.textContent),
+    [...document.querySelectorAll("section")].map(
+      (section) => section.textContent,
+    ),
   ).toEqual([
     "Grading opportunities",
     "TCG high volume this week",

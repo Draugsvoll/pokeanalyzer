@@ -23,6 +23,7 @@ const initialSchema = loadMigration("001_initial_schema.sql");
 const removeLegacyNewsFeed = loadMigration("002_remove_legacy_news_feed.sql");
 const addMarketSummaryFeed = loadMigration("003_add_market_summary_feed.sql");
 const separateMarketSummary = loadMigration("004_separate_market_summary.sql");
+const addRecentAuctions = loadMigration("005_add_recent_auctions.sql");
 
 /**
  * Applied migrations are immutable. Add the next numbered migration instead
@@ -52,5 +53,11 @@ export const PRIMARY_DATABASE_MIGRATIONS = [
     name: "separate_market_summary",
     sql: separateMarketSummary.sql,
     version: 4,
+  },
+  {
+    checksum: addRecentAuctions.checksum,
+    name: "add_recent_auctions",
+    sql: addRecentAuctions.sql,
+    version: 5,
   },
 ] as const satisfies readonly PrimaryDatabaseMigration[];

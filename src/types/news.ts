@@ -58,3 +58,30 @@ export type NewsFeedsResponse = {
 export type MarketSummaryResponse = {
   marketSummary: MarketSummaryPayload | null;
 };
+
+export type RecentAuctionSaleType = "auction" | "fixed_price";
+
+export type RecentAuctionProductType = "single" | "sealed";
+
+export type RecentAuction = {
+  title: string;
+  price: number;
+  summary: string;
+  url: string;
+  saleDate: string;
+  country: string | null;
+  condition: string;
+  saleType: RecentAuctionSaleType;
+  bidCount: number | null;
+  marketplace: string;
+  productType: RecentAuctionProductType;
+};
+
+export type RecentAuctionsPayload = {
+  generatedAt: string;
+  sales: RecentAuction[];
+};
+
+export type RecentAuctionsResponse = {
+  recentAuctions: RecentAuctionsPayload | null;
+};

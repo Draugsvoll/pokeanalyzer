@@ -29,6 +29,10 @@
     margin-top: var(--space-9);
   }
 
+  &__features + .news-lane {
+    margin-top: var(--space-9);
+  }
+
   .explore-page {
     padding-bottom: 0;
   }

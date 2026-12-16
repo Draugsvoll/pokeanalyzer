@@ -498,6 +498,60 @@ Never use the raw sale price directly as the baseline without subtracting its se
 
 `.trim();
 
+export const recentAuctionsInput: string = `
+Can you give me the 5 most interesting individual completed pokemon sales for the last 30days (as of todays date).
+
+`;
+
+export const recentAuctionsInstructions: string = `
+${extraToolsInstructions}
+
+The most interesting sales does not simply mean highest price, but whats interesting from a collectibles perspective. Examples of this could be
+changes in market behaviours and trends, sudden price movements, surprising auction results or bidding activity, new records and more...
+
+# SALES REQUIREMENT
+
+- At least half of the sales must be English cards/sealed and not other languages.
+- 1 sale must be below $500 price.
+- 2 sales must be between $500-$10000 price.
+- The purpose of price requirements is to make this relevant and interesting to all types of collectors, not just for the high-end collectors.
+
+# OUTPUT RULES
+
+- The "title" should ideally let me know the pokemon/product name and briefly mention whats interesting about the sale. do NOT include price in title, we already have a field for that. Must be less than 16 words.
+- The "summary" field summarizes why it's interesting and relevant to collectors while providing a useful level of depth.
+- The "url" field is a direct URL to a reliable and official source which documents/verifies what you said in title and summary. Sales details must be visible/accessible when opening the link. Sources needs to be official and trusted by collectors.
+- The "bid_count" field is only for auctions which tells you how many bids there was. Must be of type Number. Return NULL if not relevant/available.
+
+ # OUTPUT STRUCTURE
+
+ Your entire response can only be a valid JSON structure. Each sale is an entry.
+
+[
+  {
+    "title": "",
+    "price": Number,
+    "summary": "",
+    "url": "",
+    "sale_date": "Date of when the sale happened. Must be specifically in "YYYY-MM-DD" format",
+    "country": "Name the country of where the sale occured",
+    "condition": "State the condition of the product. Examples of what that can look like: "PSA 10", CGC 8", "Near Mint", "Factory Sealed", "Damaged Box" etc..",
+    "sale_type": "auction" | "fixed_price",
+    "bid_count": Number | Null,
+    "marketplace": "Name of the marketplace where the sale took place",
+    "product_type": "single" | "sealed"
+  }
+  }
+ ]
+
+ # FINAL CHECK
+
+ - Verify that you are following all rules and instructions
+ - Never invent any facts or numbers
+ - All sources are reliable and official sources
+
+`;
+
 export const generalNewsInput: string = `
 You are a researcher for Pokemon TCG collectors and investors. Your job is to collect the most important and valueable news.
 `.trim();
@@ -510,7 +564,7 @@ Focus on (but not limited to): major set announcements, valuable card reveals, p
 price spikes/crashes, grading news, tournaments, scandals, official PSA/Beckett/CGC updates,
 and high-value sales.
 
-Use reliable sources. Choose accurate short labels, such as
+Use official and reliable sources. Choose accurate short labels, such as
 "release", "set reveal", "promo", "market", "grading", "population", "high-value sale", "restock", "competitive", "industry"
 
 Respond in the JSON format provided below. Your entire response must only be a valid JSON object, never add any text before or after the JSON object.

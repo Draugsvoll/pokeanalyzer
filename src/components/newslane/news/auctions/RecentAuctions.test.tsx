@@ -1,0 +1,128 @@
+import { render, screen } from "@testing-library/react";
+import { expect, test } from "vitest";
+import type {
+  RecentAuction,
+  RecentAuctionsPayload,
+} from "../../../../types/news";
+import { RecentAuctions } from "./RecentAuctions";
+
+function auction(
+  title: string,
+  price: number,
+  saleDate: string,
+  condition = "NM",
+  bidCount: number | null = null,
+  productType: "single" | "sealed" = "single",
+): RecentAuction {
+  return {
+    title,
+    price,
+    summary: "A notable completed sale.",
+    url: "https://example.com/sales/" + encodeURIComponent(title),
+    saleDate,
+    country: null,
+    condition,
+    saleType: "auction",
+    bidCount,
+    marketplace: "eBay",
+    productType,
+  };
+}
+
+function payload(auctions: RecentAuction[]): RecentAuctionsPayload {
+  return {
+    generatedAt: "2026-12-13T00:00:00.000Z",
+    sales: auctions,
+  };
+}
+
+function titles() {
+  return screen
+    .getAllByRole("heading", { level: 2 })
+    .map((heading) => heading.textContent);
+}
+
+test("sorts sales by price in either direction", () => {
+  const auctions = payload([
+    auction("Cheap", 10, "2026-01-01"),
+    auction("Expensive", 100, "2026-03-01"),
+    auction("Mid-price", 50, "2026-02-01"),
+  ]);
+
+  const { rerender } = render(
+    <RecentAuctions payload={auctions} sort="price-desc" view="singles" />,
+  );
+  expect(titles()).toEqual(["Expensive", "Mid-price", "Cheap"]);
+
+  rerender(
+    <RecentAuctions payload={auctions} sort="price-asc" view="singles" />,
+  );
+  expect(titles()).toEqual(["Cheap", "Mid-price", "Expensive"]);
+});
+
+test("sorts sales by date in either direction", () => {
+  const auctions = payload([
+    auction("Old", 10, "2024-01-01"),
+    auction("New", 20, "2026-06-01"),
+    auction("Middle", 30, "2025-06-01"),
+  ]);
+
+  const { rerender } = render(
+    <RecentAuctions payload={auctions} sort="date-desc" view="singles" />,
+  );
+  expect(titles()).toEqual(["New", "Middle", "Old"]);
+
+  rerender(
+    <RecentAuctions payload={auctions} sort="date-asc" view="singles" />,
+  );
+  expect(titles()).toEqual(["Old", "Middle", "New"]);
+});
+
+test("uses the app blue accent for all condition badges", () => {
+  const gem = auction("Gem", 100, "2026-06-01", "PSA 10");
+  render(
+    <RecentAuctions
+      payload={payload([gem, auction("Raw", 20, "2026-06-01", "Near Mint")])}
+      sort="price-desc"
+      view="singles"
+    />,
+  );
+
+  const gemBadge = screen.getByText("PSA 10").closest(".app-badge");
+  const rawBadge = screen.getByText("Near Mint").closest(".app-badge");
+  expect(gemBadge).toHaveClass("app-badge--accent-blue");
+  expect(rawBadge).toHaveClass("app-badge--accent-blue");
+  expect(screen.getByText("$100")).toBeVisible();
+  expect(screen.getAllByText("Sold price")).toHaveLength(2);
+  expect(
+    screen.getByText("PSA 10").closest(".news-card__heading"),
+  ).not.toBeNull();
+  expect(screen.queryByText("Image unavailable")).toBeNull();
+});
+
+test("renders sale facts and skips unavailable optional facts", () => {
+  render(
+    <RecentAuctions
+      payload={payload([
+        {
+          ...auction("Many bids", 100, "2026-06-01", "PSA 9", 12),
+          country: "United States",
+        },
+        {
+          ...auction("Fixed price", 80, "2026-06-02"),
+          saleType: "fixed_price",
+        },
+        auction("No optional facts", 60, "2026-06-03", "Near Mint"),
+      ])}
+      sort="price-desc"
+      view="singles"
+    />,
+  );
+
+  expect(screen.getByText("12 bids")).toBeVisible();
+  expect(screen.getByText("United States")).toBeVisible();
+  expect(screen.getAllByText("eBay")).toHaveLength(3);
+  expect(screen.queryByText("Auction")).toBeNull();
+  expect(screen.queryByText("Fixed Price")).toBeNull();
+  expect(screen.getByText("Jun 1, 2026")).toBeVisible();
+});

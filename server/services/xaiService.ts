@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 const XAI_RESPONSES_URL = "https://api.x.ai/v1/responses";
 type GrokModel = "grok-4.3" | "grok-4.5" | "grok-4.6" | "grok-4.7";
 type GrokReasoningEffort = "low" | "medium" | "high" | "xhigh";
@@ -7,6 +9,7 @@ const DEFAULT_REASONING_EFFORT: GrokReasoningEffort = "medium";
 const DEFAULT_INSTRUCTIONS = "Answer clearly";
 
 type GrokResponse = {
+  id?: string;
   output_text?: string;
   output?: Array<{
     content?: Array<{
@@ -27,15 +30,25 @@ export type GrokChatOptions = {
   instructions?: string;
   model?: GrokModel;
   reasoningEffort?: GrokReasoningEffort;
+  timeoutMs?: number;
   useCodeInterpreter?: boolean;
+  store?: boolean;
   signal?: AbortSignal;
+};
+
+export type GrokFileAttachment = {
+  content: Uint8Array;
+  filename: string;
+  mimeType?: string;
 };
 
 type NormalizedGrokChatOptions = {
   instructions: string;
   model: GrokModel;
   reasoningEffort: GrokReasoningEffort;
+  timeoutMs: number;
   useCodeInterpreter: boolean;
+  store: boolean;
   signal?: AbortSignal;
 };
 
@@ -56,6 +69,7 @@ type GrokRequestPayload = {
   input: GrokInputMessage[];
   tools: GrokTool[];
   text: GrokResponseFormat;
+  store?: boolean;
 };
 
 export class GrokApiError extends Error {
@@ -108,6 +122,47 @@ export async function chatWithRawResponse(
   );
 }
 
+export async function chatWithFile(
+  text: string,
+  attachment: GrokFileAttachment,
+  options: GrokChatOptions = {},
+) {
+  const result = await chatWithFileWithRawResponse(text, attachment, options);
+  return result.text;
+}
+
+export async function chatWithFileWithRawResponse(
+  text: string,
+  attachment: GrokFileAttachment,
+  options: GrokChatOptions = {},
+) {
+  const apiKey = getXaiApiKey();
+  options.signal?.throwIfAborted();
+  const uploadedFileId = await uploadGrokFile(
+    attachment,
+    apiKey,
+    options.signal,
+  );
+
+  try {
+    return await requestGrokResponseWithRaw(
+      [
+        {
+          role: "user",
+          content: [
+            { type: "input_text", text },
+            // xAI automatically enables attachment search for input_file items.
+            { type: "input_file", file_id: uploadedFileId },
+          ],
+        },
+      ],
+      options,
+    );
+  } finally {
+    await deleteGrokFile(uploadedFileId, apiKey);
+  }
+}
+
 type GrokInputMessage = {
   role: "system" | "user";
   content:
@@ -115,6 +170,7 @@ type GrokInputMessage = {
     | Array<
         | { type: "input_text"; text: string }
         | { type: "input_image"; image_url: string }
+        | { type: "input_file"; file_id: string }
       >;
 };
 
@@ -123,6 +179,119 @@ export async function multimodalChat(
   signal?: AbortSignal,
 ) {
   return requestGrokResponse(input, { signal });
+}
+
+const XAI_FILES_URL = "https://api.x.ai/v1/files";
+const GROK_FILE_EXPIRY_SECONDS = 60 * 60;
+
+type GrokFileResponse = {
+  id?: unknown;
+  error?: { code?: string; message?: string } | string;
+};
+
+async function uploadGrokFile(
+  attachment: GrokFileAttachment,
+  apiKey: string,
+  signal?: AbortSignal,
+): Promise<string> {
+  const clientRequestId = randomUUID();
+  const startedAt = Date.now();
+  const form = new FormData();
+  form.append("expires_after", String(GROK_FILE_EXPIRY_SECONDS));
+  form.append("purpose", "assistants");
+  const bytes = new Uint8Array(attachment.content.byteLength);
+  bytes.set(attachment.content);
+  form.append(
+    "file",
+    new Blob([bytes.buffer], {
+      type: attachment.mimeType ?? "application/json",
+    }),
+    attachment.filename,
+  );
+
+  console.info("xAI file upload started", {
+    clientRequestId,
+    filename: attachment.filename,
+    bytes: attachment.content.byteLength,
+  });
+
+  let response: Response;
+  try {
+    response = await fetch(XAI_FILES_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "x-client-request-id": clientRequestId,
+      },
+      body: form,
+      signal: signal
+        ? AbortSignal.any([signal, AbortSignal.timeout(60_000)])
+        : AbortSignal.timeout(60_000),
+    });
+  } catch (error) {
+    console.error("xAI file upload failed before response headers", {
+      clientRequestId,
+      reachedXai: "unknown",
+      durationMs: Date.now() - startedAt,
+      error: getRequestErrorDetails(error),
+    });
+    throw error;
+  }
+
+  const responseDetails = getXaiResponseDetails(response);
+  console.info("xAI file upload response received", {
+    clientRequestId,
+    ...responseDetails,
+    durationToHeadersMs: Date.now() - startedAt,
+  });
+
+  const data = (await response.json().catch(() => ({}))) as GrokFileResponse;
+  console.info("xAI file upload finished", {
+    clientRequestId,
+    ...responseDetails,
+    durationMs: Date.now() - startedAt,
+    fileId: typeof data.id === "string" ? data.id : null,
+  });
+  if (!response.ok) {
+    const detail = getGrokErrorDetail(data);
+    throw new GrokApiError(
+      `AI file upload failed${detail ? ` (${detail})` : ""}`,
+      response.status,
+    );
+  }
+  if (typeof data.id !== "string" || !data.id) {
+    throw new GrokApiError("AI file upload returned no file ID", 502);
+  }
+  return data.id;
+}
+
+async function deleteGrokFile(fileId: string, apiKey: string): Promise<void> {
+  try {
+    const response = await fetch(
+      `${XAI_FILES_URL}/${encodeURIComponent(fileId)}`,
+      {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${apiKey}` },
+        signal: AbortSignal.timeout(15_000),
+      },
+    );
+    if (!response.ok && response.status !== 404) {
+      throw new Error(`xAI file deletion returned ${response.status}`);
+    }
+    if (response.ok) {
+      const result = (await response.json().catch(() => null)) as {
+        deleted?: unknown;
+      } | null;
+      if (result?.deleted !== true) {
+        throw new Error("xAI file deletion was not confirmed");
+      }
+    }
+  } catch (error) {
+    console.warn(
+      "AI attachment cleanup failed; the file will expire automatically",
+      error instanceof Error ? error.message : String(error),
+    );
+  }
 }
 
 async function requestGrokResponse(
@@ -148,23 +317,70 @@ async function requestGrokResponseOnce(
   apiKey: string,
   options: NormalizedGrokChatOptions,
 ) {
+  const clientRequestId = randomUUID();
+  const startedAt = Date.now();
   const requestSignal = options.signal
-    ? AbortSignal.any([options.signal, AbortSignal.timeout(300_000)])
-    : AbortSignal.timeout(300_000);
+    ? AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs)])
+    : AbortSignal.timeout(options.timeoutMs);
   const payload = buildGrokRequestPayload(input, options);
   logGrokRequestDebug(payload);
 
-  const response = await fetch(XAI_RESPONSES_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-    signal: requestSignal,
+  console.info("xAI response request started", {
+    clientRequestId,
+    model: options.model,
+    reasoningEffort: options.reasoningEffort,
+    timeoutMs: options.timeoutMs,
+    tools: payload.tools.map((tool) => tool.type),
   });
 
-  const data = (await response.json()) as GrokResponse;
+  let response: Response;
+  try {
+    response = await fetch(XAI_RESPONSES_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        "x-client-request-id": clientRequestId,
+      },
+      body: JSON.stringify(payload),
+      signal: requestSignal,
+    });
+  } catch (error) {
+    console.error("xAI response request failed before response headers", {
+      clientRequestId,
+      reachedXai: "unknown",
+      durationMs: Date.now() - startedAt,
+      error: getRequestErrorDetails(error),
+    });
+    throw error;
+  }
+
+  const responseDetails = getXaiResponseDetails(response);
+  console.info("xAI response headers received", {
+    clientRequestId,
+    ...responseDetails,
+    durationToHeadersMs: Date.now() - startedAt,
+  });
+
+  let data: GrokResponse;
+  try {
+    data = (await response.json()) as GrokResponse;
+  } catch (error) {
+    console.error("xAI response body could not be read as JSON", {
+      clientRequestId,
+      ...responseDetails,
+      durationMs: Date.now() - startedAt,
+      error: getRequestErrorDetails(error),
+    });
+    throw error;
+  }
+
+  console.info("xAI response body received", {
+    clientRequestId,
+    ...responseDetails,
+    durationMs: Date.now() - startedAt,
+    responseId: typeof data.id === "string" ? data.id : null,
+  });
 
   if (!response.ok) {
     const detail = getGrokErrorDetail(data);
@@ -200,7 +416,9 @@ function normalizeGrokChatOptions(
     instructions: options.instructions ?? DEFAULT_INSTRUCTIONS,
     model: options.model ?? DEFAULT_GROK_MODEL,
     reasoningEffort: options.reasoningEffort ?? DEFAULT_REASONING_EFFORT,
+    timeoutMs: options.timeoutMs ?? 300_000,
     useCodeInterpreter: options.useCodeInterpreter ?? false,
+    store: options.store ?? true,
     signal: options.signal,
   };
 }
@@ -227,6 +445,7 @@ function buildGrokRequestPayload(
         type: "json_object",
       },
     },
+    ...(options.store ? {} : { store: false }),
   };
 }
 
@@ -256,10 +475,29 @@ function getResponseText(data: GrokResponse) {
   return "";
 }
 
-function getGrokErrorDetail(data: GrokResponse) {
+function getGrokErrorDetail(data: Pick<GrokResponse, "error">) {
   if (typeof data.error === "string") return data.error;
 
   return [data.error?.code, data.error?.message].filter(Boolean).join(": ");
+}
+
+function getXaiResponseDetails(response: Response) {
+  return {
+    status: response.status,
+    reachedXai: true,
+    serverRequestId:
+      response.headers.get("x-request-id") ??
+      response.headers.get("request-id") ??
+      response.headers.get("x-spacexsi-request-id") ??
+      response.headers.get("x-xai-request-id"),
+  };
+}
+
+function getRequestErrorDetails(error: unknown) {
+  if (error instanceof Error) {
+    return { name: error.name, message: error.message };
+  }
+  return { message: String(error) };
 }
 
 function logGrokRequestDebug(payload: GrokRequestPayload) {
