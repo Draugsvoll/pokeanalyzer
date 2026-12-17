@@ -58,7 +58,7 @@ test("uses the shared search experience without replacing market sections", () =
     "Ebay high volume this week",
     "TCG Losers",
     "TCG Gainers",
-    "Price gap - TCG and Cardmarket",
+    "Price gaps - TCG and Cardmarket",
   ]);
 });
 
@@ -74,7 +74,7 @@ test("keeps market sections visible when initialized in sealed mode", () => {
   expect(screen.getByText("Ebay high volume this week")).toBeInTheDocument();
   expect(screen.queryByText("Grading opportunities")).not.toBeInTheDocument();
   expect(
-    screen.queryByText("Price gap - TCG and Cardmarket"),
+    screen.queryByText("Price gaps - TCG and Cardmarket"),
   ).not.toBeInTheDocument();
   expect(screen.getByText("TCG Losers")).toBeInTheDocument();
   expect(screen.getByText("TCG Gainers")).toBeInTheDocument();

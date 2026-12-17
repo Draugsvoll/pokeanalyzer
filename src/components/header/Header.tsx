@@ -75,7 +75,7 @@ export const Header: React.FC = () => {
     formatAccountName(user?.email?.split("@")[0]) ||
     "Account";
   const cardsRouteActive =
-    location.pathname === "/search" ||
+    location.pathname === "/explore" ||
     location.pathname.startsWith("/card/") ||
     location.pathname === "/sealed" ||
     location.pathname.startsWith("/sealed/");
@@ -258,12 +258,20 @@ export const Header: React.FC = () => {
           >
             Home
           </NavLink>
+          <NavLink
+            to="/market"
+            className={({ isActive }) =>
+              `nav-links__item${isActive ? " nav-links__item--active" : ""}`
+            }
+          >
+            Market
+          </NavLink>
           <Link
-            to="/search"
+            to="/explore"
             aria-current={cardsRouteActive ? "page" : undefined}
             className={`nav-links__item${cardsRouteActive ? " nav-links__item--active" : ""}`}
           >
-            Browse
+            Explore
           </Link>
           <NavLink
             to="/set"
@@ -372,13 +380,16 @@ export const Header: React.FC = () => {
               <NavLink to="/" end onClick={closeMobileNav}>
                 Home
               </NavLink>
+              <NavLink to="/market" onClick={closeMobileNav}>
+                Market
+              </NavLink>
               <Link
                 aria-current={cardsRouteActive ? "page" : undefined}
                 className={cardsRouteActive ? "active" : undefined}
                 onClick={closeMobileNav}
-                to="/search"
+                to="/explore"
               >
-                Browse
+                Explore
               </Link>
               <NavLink to="/set" onClick={closeMobileNav}>
                 Explore sets

@@ -17,6 +17,7 @@ type NewsContentRow = {
   [key: string]: unknown;
   feed: unknown;
   payload_json: unknown;
+  updated_at?: unknown;
 };
 
 type TableInfoRow = {
@@ -80,6 +81,7 @@ export async function saveNewsFeed(
 
 export function parseStoredNewsRows(rows: NewsContentRow[]): NewsFeedsResponse {
   let generalNews: GeneralNewsPayload | null = null;
+  let updatedAt: string | null = null;
   const seenFeeds = new Set<string>();
 
   for (const row of rows) {
@@ -95,18 +97,30 @@ export function parseStoredNewsRows(rows: NewsContentRow[]): NewsFeedsResponse {
 
     if (feed === NEWS_FEEDS.generalNews) {
       generalNews = parseGeneralNewsResponse(row.payload_json);
+      if (typeof row.updated_at === "string" && row.updated_at.trim()) {
+        const timestamp = row.updated_at.includes("T")
+          ? row.updated_at
+          : `${row.updated_at.replace(" ", "T")}Z`;
+        const parsedUpdatedAt = new Date(timestamp);
+        if (!Number.isNaN(parsedUpdatedAt.getTime())) {
+          updatedAt = parsedUpdatedAt.toISOString();
+        }
+      }
     } else {
       throw new Error(`Unknown stored news feed: ${feed}`);
     }
   }
 
-  return { generalNews };
+  return {
+    generalNews,
+    ...(updatedAt ? { updatedAt } : {}),
+  };
 }
 
 export async function getNewsFeeds(): Promise<NewsFeedsResponse> {
   const rows = await dbAll<NewsContentRow>(
     `
-      SELECT feed, payload_json
+      SELECT feed, payload_json, updated_at
       FROM news_content
       WHERE feed = ?
     `,

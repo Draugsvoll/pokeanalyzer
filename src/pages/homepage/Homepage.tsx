@@ -71,7 +71,7 @@ export default function Homepage() {
           title="TCG Gainers"
         />
       )}
-      <NewsLane />
+      <NewsLane sections="auctions" />
     </div>
   );
 }

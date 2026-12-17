@@ -67,19 +67,31 @@ function formatPublishedAt(value: string): string {
   }).format(timestamp);
 }
 
-export function NewsLane() {
+export function NewsLane({
+  sections = "all",
+}: {
+  sections?: "all" | "market" | "auctions";
+}) {
+  const showMarketSections = sections !== "auctions";
+  const showAuctionSection = sections !== "market";
   const marketSummaryRevealRef = useScrollReveal<HTMLElement>();
   const recentAuctionsRevealRef = useScrollReveal<HTMLElement>();
-  const [cachedNews] = useState(() => readCachedNewsFeeds());
+  const [cachedNews] = useState(() =>
+    showMarketSections ? readCachedNewsFeeds() : null,
+  );
   const [newsFeeds, setNewsFeeds] = useState<NewsFeedsResponse | null>(() => {
     return cachedNews?.feeds ?? null;
   });
-  const [cachedSummary] = useState(() => readCachedMarketSummary());
+  const [cachedSummary] = useState(() =>
+    showMarketSections ? readCachedMarketSummary() : null,
+  );
   const [marketSummary, setMarketSummary] =
     useState<MarketSummaryPayload | null>(
       () => cachedSummary?.marketSummary ?? null,
     );
-  const [cachedRecentAuctions] = useState(() => readCachedRecentAuctions());
+  const [cachedRecentAuctions] = useState(() =>
+    showAuctionSection ? readCachedRecentAuctions() : null,
+  );
   const [recentAuctions, setRecentAuctions] = useState(
     () => cachedRecentAuctions?.recentAuctions ?? null,
   );
@@ -90,7 +102,7 @@ export function NewsLane() {
   useEffect(() => {
     const controller = new AbortController();
 
-    if (cachedNews?.isFresh) {
+    if (!showMarketSections || cachedNews?.isFresh) {
       return () => controller.abort();
     }
 
@@ -121,12 +133,12 @@ export function NewsLane() {
     void refreshNews();
 
     return () => controller.abort();
-  }, [cachedNews]);
+  }, [cachedNews, showMarketSections]);
 
   useEffect(() => {
     const controller = new AbortController();
 
-    if (cachedSummary?.isFresh) {
+    if (!showMarketSections || cachedSummary?.isFresh) {
       return () => controller.abort();
     }
 
@@ -159,12 +171,12 @@ export function NewsLane() {
     void refreshMarketSummary();
 
     return () => controller.abort();
-  }, [cachedSummary]);
+  }, [cachedSummary, showMarketSections]);
 
   useEffect(() => {
     const controller = new AbortController();
 
-    if (cachedRecentAuctions?.isFresh) {
+    if (!showAuctionSection || cachedRecentAuctions?.isFresh) {
       return () => controller.abort();
     }
 
@@ -197,12 +209,21 @@ export function NewsLane() {
     void refreshRecentAuctions();
 
     return () => controller.abort();
-  }, [cachedRecentAuctions]);
+  }, [cachedRecentAuctions, showAuctionSection]);
 
-  if (!newsFeeds?.generalNews && !marketSummary && !recentAuctions) return null;
+  if (
+    (!showMarketSections || !newsFeeds?.generalNews) &&
+    (!showMarketSections || !marketSummary) &&
+    (!showAuctionSection || !recentAuctions)
+  ) {
+    return null;
+  }
 
   const summaryPublishedAt = marketSummary
     ? formatPublishedAt(marketSummary.generatedAt)
+    : "";
+  const newsUpdatedAt = newsFeeds?.updatedAt
+    ? formatPublishedAt(newsFeeds.updatedAt)
     : "";
   const recentAuctionsPublishedAt = recentAuctions
     ? formatPublishedAt(recentAuctions.generatedAt)
@@ -210,13 +231,18 @@ export function NewsLane() {
 
   return (
     <div className="news-lane" aria-label="News">
-      {newsFeeds?.generalNews && (
+      {showMarketSections && newsFeeds?.generalNews && (
         <section
-          aria-label="Weekly News"
+          aria-label="Weekly Market Brief"
           className="news-lane__section ui-render-fade"
         >
           <header className="news-lane__header">
-            <h3 className="news-lane__title">Weekly News</h3>
+            <h3 className="news-lane__title">Weekly Market Brief</h3>
+            {newsUpdatedAt && (
+              <span className="news-lane__updated">
+                Updated {newsUpdatedAt}
+              </span>
+            )}
           </header>
 
           <div className="news-lane__panel">
@@ -225,7 +251,7 @@ export function NewsLane() {
         </section>
       )}
 
-      {marketSummary && (
+      {showMarketSections && marketSummary && (
         <section
           aria-label="Weekly Market Report"
           className="news-lane__section ui-scroll-reveal ui-render-fade"
@@ -246,7 +272,7 @@ export function NewsLane() {
         </section>
       )}
 
-      {recentAuctions && (
+      {showAuctionSection && recentAuctions && (
         <RecentAuctionsErrorBoundary>
           <section
             aria-label="Notable Sales"

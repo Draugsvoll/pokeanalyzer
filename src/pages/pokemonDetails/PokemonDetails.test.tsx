@@ -381,7 +381,7 @@ test("shows links to the card directory and current set in the breadcrumb", asyn
   );
   expect(
     within(breadcrumb).getByRole("link", { name: "Cards" }),
-  ).toHaveAttribute("href", "/search");
+  ).toHaveAttribute("href", "/explore");
   expect(
     await within(breadcrumb).findByRole("link", { name: "Base Set" }),
   ).toHaveAttribute("href", "/set?set=Base%20Set");
@@ -1164,7 +1164,7 @@ test.each(["card-a", "demo"])(
     );
     expect(await screen.findByRole("heading", { name: "Oops" })).toBeVisible();
     expect(screen.queryByText("Wrong card")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Try again" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Home" })).toBeEnabled();
   },
 );
 

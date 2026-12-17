@@ -234,7 +234,7 @@ test("reports product mode changes resolved from browser history", async () => {
 
   render(
     <MemoryRouter
-      initialEntries={["/search?mode=sealed", "/search?mode=singles"]}
+      initialEntries={["/explore?mode=sealed", "/explore?mode=singles"]}
       initialIndex={1}
     >
       <DatabaseSearch onProductTypeChange={onProductTypeChange} />
@@ -257,7 +257,7 @@ test("clears URL criteria instead of carrying fields between product modes", asy
   render(
     <MemoryRouter
       initialEntries={[
-        "/search?mode=singles&set=Base+Set&type=booster_box&condition=NEAR_MINT",
+        "/explore?mode=singles&set=Base+Set&type=booster_box&condition=NEAR_MINT",
       ]}
     >
       <DatabaseSearch />
@@ -395,7 +395,7 @@ test("removes cleared Singles filters from the URL", async () => {
   render(
     <MemoryRouter
       initialEntries={[
-        "/search?mode=singles&name=Pikachu&min=10&max=50&rarity=Holo+Rare&condition=LIGHTLY_PLAYED",
+        "/explore?mode=singles&name=Pikachu&min=10&max=50&rarity=Holo+Rare&condition=LIGHTLY_PLAYED",
       ]}
     >
       <DatabaseSearch />

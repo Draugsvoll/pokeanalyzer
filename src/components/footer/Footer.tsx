@@ -4,7 +4,7 @@ import { SITE_NAME } from "../../config/site";
 import "./Footer.scss";
 
 const productLinks = [
-  { label: "Explore cards", to: "/search" },
+  { label: "Explore cards", to: "/explore" },
   { label: "Explore sets", to: "/set" },
   { label: "Portfolio", to: "/portfolio" },
   { label: "Account", to: "/profile" },

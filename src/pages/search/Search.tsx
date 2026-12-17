@@ -10,13 +10,18 @@ import {
   mostSoldEbayCards,
   sealedTcgMovers,
 } from "../../services/marketCategoriesApi";
-import type { ProductType } from "../../components/productTypeSwitch/ProductTypeSwitch";
+import {
+  ProductTypeSwitch,
+  type ProductType,
+} from "../../components/productTypeSwitch/ProductTypeSwitch";
 import "./Search.scss";
 
 export default function Search({
   initialProductType = "singles",
+  showSearchSection = true,
 }: {
   initialProductType?: ProductType;
+  showSearchSection?: boolean;
 }) {
   const [productType, setProductType] =
     useState<ProductType>(initialProductType);
@@ -50,10 +55,22 @@ export default function Search({
   );
   return (
     <div className="search-page">
-      <DatabaseSearch
-        initialProductType={initialProductType}
-        onProductTypeChange={setProductType}
-      />
+      {showSearchSection ? (
+        <DatabaseSearch
+          initialProductType={initialProductType}
+          onProductTypeChange={setProductType}
+        />
+      ) : (
+        <header className="search-page__explore-header">
+          <h1>Explore Pokémon cards</h1>
+          <ProductTypeSwitch
+            onChange={setProductType}
+            size="small"
+            value={productType}
+            variant="pill"
+          />
+        </header>
+      )}
       {productType === "singles" ? (
         <>
           <GradingOpportunitiesGrid minimized title="Grading opportunities" />
@@ -79,7 +96,7 @@ export default function Search({
             subtitle=""
             title="TCG Gainers"
           />
-          <PriceGapGrid minimized title="Price gap - TCG and Cardmarket" />
+          <PriceGapGrid minimized title="Price gaps - TCG and Cardmarket" />
         </>
       ) : (
         <>

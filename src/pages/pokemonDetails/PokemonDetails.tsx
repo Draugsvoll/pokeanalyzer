@@ -18,9 +18,11 @@ import {
 import { getMarketplaceFeatureItems } from "../../components/featureBar/marketplaceFeatureItems";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
+  ArrowLeft,
   ArrowUp,
   Calculator,
   Gem,
+  Home,
   LineChart,
   ScanSearch,
   Search,
@@ -141,6 +143,7 @@ function PokemonDetailsForCard() {
   const isDemo = id === "demo";
   const location = useLocation();
   const navigate = useNavigate();
+  const hasAppNavigationHistory = location.key !== "default";
   const cardRequestSequenceRef = useRef(0);
   const variantRequestSequenceRef = useRef(0);
   const variantRequestAbortRef = useRef<AbortController | null>(null);
@@ -580,7 +583,7 @@ function PokemonDetailsForCard() {
     return (
       <DetailsPage
         breadcrumbs={[
-          { label: "Cards", to: "/search" },
+          { label: "Cards", to: "/explore" },
           { label: "Loading card…" },
         ]}
         busy
@@ -612,8 +615,23 @@ function PokemonDetailsForCard() {
           <>
             <h2>Oops</h2>
             <p>We couldn’t load this card. Please try again later.</p>
-            <Button fill="ghost" fitContent onClick={retryCardRequest}>
-              Try again
+            <Button
+              fill="ghost"
+              fitContent
+              onClick={() => {
+                if (hasAppNavigationHistory) navigate(-1);
+                else navigate("/");
+              }}
+            >
+              {hasAppNavigationHistory ? (
+                <>
+                  <ArrowLeft aria-hidden="true" /> Back
+                </>
+              ) : (
+                <>
+                  <Home aria-hidden="true" /> Home
+                </>
+              )}
             </Button>
           </>
         ) : (
@@ -795,7 +813,7 @@ function PokemonDetailsForCard() {
   return (
     <DetailsPage
       breadcrumbs={[
-        { label: "Cards", to: "/search" },
+        { label: "Cards", to: "/explore" },
         {
           label: card.set.name,
           to: `/set?set=${encodeURIComponent(card.set.name)}`,

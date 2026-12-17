@@ -30,6 +30,7 @@ import { useGradingOpportunityFilter } from "../../hooks/useGradingOpportunityFi
 import { GradingOpportunityFilter } from "../../components/gradingOpportunitiesGrid/GradingOpportunityFilter";
 import { GradingOpportunityBadge } from "../../components/gradingOpportunitiesGrid/GradingOpportunityBadge";
 import { GridView } from "../../components/gridView/GridView";
+import { LoadingState } from "../../components/loadingState/LoadingState";
 import LoginModal from "../../components/loginmodal/Loginmodal";
 import {
   OverviewMetric,
@@ -183,12 +184,9 @@ function PortfolioLoading({
   mode?: ListMode;
 }) {
   return (
-    <div className="portfolio portfolio--loading" aria-busy="true">
+    <div className="portfolio portfolio--loading">
       {showHeader && <PortfolioPageHeader mode={mode} />}
-      <div className="portfolio__loading-panel" role="status">
-        <span className="app-btn__spinner" aria-hidden="true" />
-        <span>{showHeader ? `Loading ${mode}` : "Loading"}</span>
-      </div>
+      <LoadingState>{showHeader ? `Loading ${mode}` : "Loading"}</LoadingState>
     </div>
   );
 }
@@ -731,7 +729,7 @@ function PortfolioList({ demo = false }: { demo?: boolean }) {
           <p>{error}</p>
           <div className="portfolio__status-actions">
             <Button onClick={() => void load()}>Try again</Button>
-            <Button fill="ghost" onClick={() => navigate("/search")}>
+            <Button fill="ghost" onClick={() => navigate("/explore")}>
               Explore cards
             </Button>
           </div>

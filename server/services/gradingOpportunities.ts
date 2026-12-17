@@ -203,7 +203,7 @@ export async function findGradingOpportunities(
         AND NOT COALESCE(psa_median_3d = psa_median_7d AND psa_median_7d = psa_price, 0)
         AND near_mint_price >= ?
         AND psa_price - near_mint_price >= ?
-      ORDER BY multiplier DESC, price_increase DESC, id
+      ORDER BY price_increase DESC, multiplier DESC, id
       LIMIT ?
     `,
     args: [

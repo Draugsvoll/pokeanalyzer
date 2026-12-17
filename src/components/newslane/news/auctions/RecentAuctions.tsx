@@ -26,12 +26,17 @@ function formatBidCount(count: number): string {
   return count + (count === 1 ? " bid" : " bids");
 }
 
+function formatCardNumber(cardNumber: string): string {
+  return cardNumber.startsWith("#") ? cardNumber : `#${cardNumber}`;
+}
+
 function getSaleFacts(auction: RecentAuction): string[] {
   return [
-    formatSaleDate(auction.saleDate),
+    formatSaleDate(auction.sale_date),
     auction.marketplace,
     auction.country,
-    auction.bidCount === null ? null : formatBidCount(auction.bidCount),
+    auction.bid_count == null ? null : formatBidCount(auction.bid_count),
+    auction.sale_type === "fixed_price" ? "Fixed price" : null,
   ].filter((fact): fact is string => Boolean(fact?.trim()));
 }
 
@@ -56,8 +61,14 @@ function safeHttpUrl(value: string): string | null {
 }
 
 function AuctionCard({ auction }: { auction: RecentAuction }) {
-  const condition = auction.condition.trim();
   const sourceUrl = safeHttpUrl(auction.url);
+  const cardNumber = auction.card_number?.trim();
+  const productSubtype =
+    auction.product_type === "sealed" &&
+    auction.product_subtype !== null &&
+    auction.product_subtype !== "other"
+      ? auction.product_subtype
+      : null;
 
   return (
     <article className="news-card recent-auctions__card">
@@ -65,15 +76,43 @@ function AuctionCard({ auction }: { auction: RecentAuction }) {
         <header className="news-card__heading">
           <div className="recent-auctions__title-row">
             <h2>{auction.title}</h2>
-            <div className="recent-auctions__sale-price">
-              <strong>{formatAuctionPrice(auction.price)}</strong>
-              <span>Sold price</span>
-            </div>
           </div>
-          <Badge accent="blue" size="sm" weight="strong" title={condition}>
-            {condition}
-          </Badge>
+          <div className="recent-auctions__product-facts">
+            <Badge
+              accent={auction.product_era === "vintage" ? "yellow" : "blue"}
+              size="sm"
+              weight="strong"
+            >
+              {auction.product_era}
+            </Badge>
+            {auction.product_type === "single" ? (
+              <span className="recent-auctions__product-detail">
+                <span>{auction.set_name}</span>
+                {cardNumber && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{formatCardNumber(cardNumber)}</span>
+                  </>
+                )}
+              </span>
+            ) : (
+              <span className="recent-auctions__product-detail">
+                <span>{auction.set_name}</span>
+                {productSubtype && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{productSubtype}</span>
+                  </>
+                )}
+              </span>
+            )}
+          </div>
         </header>
+
+        <div className="recent-auctions__sale-price">
+          <span>Sold for</span>
+          <strong>{formatAuctionPrice(auction.price)}</strong>
+        </div>
 
         <ul className="recent-auctions__facts">
           {getSaleFacts(auction).map((fact, index) => (
@@ -118,8 +157,8 @@ export function RecentAuctions({
     () =>
       payload.sales.filter((auction) =>
         view === "sealed"
-          ? auction.productType === "sealed"
-          : auction.productType === "single",
+          ? auction.product_type === "sealed"
+          : auction.product_type === "single",
       ),
     [payload, view],
   );
@@ -127,8 +166,10 @@ export function RecentAuctions({
     () =>
       [...entries].sort((first, second) => {
         const byDate = sort === "date-asc" || sort === "date-desc";
-        const firstValue = byDate ? Date.parse(first.saleDate) : first.price;
-        const secondValue = byDate ? Date.parse(second.saleDate) : second.price;
+        const firstValue = byDate ? Date.parse(first.sale_date) : first.price;
+        const secondValue = byDate
+          ? Date.parse(second.sale_date)
+          : second.price;
         return sort.endsWith("-asc")
           ? firstValue - secondValue
           : secondValue - firstValue;

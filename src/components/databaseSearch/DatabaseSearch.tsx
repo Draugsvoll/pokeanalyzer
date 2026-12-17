@@ -902,7 +902,7 @@ export const DatabaseSearch: React.FC<DatabaseSearchProps> = ({
               return null;
             }
 
-            /* Embedded (card switch) uses the same grid cards as /search */
+            /* Embedded (card switch) uses the same grid cards as /explore */
             const resultsNode = (
               <div
                 className="search-results search-results--grid ui-render-fade"

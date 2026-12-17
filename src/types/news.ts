@@ -53,6 +53,7 @@ export type MarketSummaryPayload = {
 
 export type NewsFeedsResponse = {
   generalNews: GeneralNewsPayload | null;
+  updatedAt?: string | null;
 };
 
 export type MarketSummaryResponse = {
@@ -63,18 +64,35 @@ export type RecentAuctionSaleType = "auction" | "fixed_price";
 
 export type RecentAuctionProductType = "single" | "sealed";
 
+export type RecentAuctionProductSubtype =
+  | "Booster Box"
+  | "Booster Case"
+  | "Booster Pack"
+  | "Elite Trainer Box"
+  | "Collection Box"
+  | "Theme Deck"
+  | "Blister Pack"
+  | "Tin"
+  | "other";
+
+export type RecentAuctionProductEra = "vintage" | "modern";
+
 export type RecentAuction = {
   title: string;
   price: number;
   summary: string;
   url: string;
-  saleDate: string;
-  country: string | null;
+  sale_date: string;
+  country?: string | null;
   condition: string;
-  saleType: RecentAuctionSaleType;
-  bidCount: number | null;
+  sale_type: RecentAuctionSaleType;
+  bid_count?: number | null;
   marketplace: string;
-  productType: RecentAuctionProductType;
+  product_type: RecentAuctionProductType;
+  product_subtype: RecentAuctionProductSubtype | null;
+  product_era: RecentAuctionProductEra;
+  set_name: string;
+  card_number?: string | null;
 };
 
 export type RecentAuctionsPayload = {

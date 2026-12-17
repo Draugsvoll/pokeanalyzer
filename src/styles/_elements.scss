@@ -483,7 +483,7 @@ input[type="radio"] {
 
 .feature-analysis-eyebrow {
   color: var(--feature-accent, var(--custom-color-blue));
-  font-size: var(--font-size-caption);
+  font-size: var(--font-size-label);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--font-tracking-wider);
   text-transform: uppercase;
@@ -1031,7 +1031,7 @@ input[type="radio"] {
 }
 
 .app-badge:not(.app-badge--accent-neutral) {
-  background: color-mix(in srgb, var(--app-badge-accent) 5%, transparent);
+  background: color-mix(in srgb, var(--app-badge-accent) 4%, transparent);
   border-color: color-mix(in srgb, var(--app-badge-accent) 26%, transparent);
   color: color-mix(in srgb, var(--app-badge-accent) 78%, white);
 }

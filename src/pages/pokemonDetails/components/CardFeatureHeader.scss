@@ -16,7 +16,7 @@
     align-items: center;
     color: var(--feature-accent);
     display: inline-flex;
-    font-size: var(--font-size-caption);
+    font-size: var(--font-size-label);
     font-weight: var(--font-weight-bold);
     letter-spacing: var(--font-tracking-wider);
     text-transform: uppercase;
@@ -109,6 +109,7 @@
   h2 {
     font-size: var(--font-size-h3);
     line-height: var(--font-leading-snug);
+    transform: translateY(1px);
   }
 
   &__metadata {

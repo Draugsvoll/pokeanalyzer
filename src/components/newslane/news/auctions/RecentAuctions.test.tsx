@@ -19,13 +19,16 @@ function auction(
     price,
     summary: "A notable completed sale.",
     url: "https://example.com/sales/" + encodeURIComponent(title),
-    saleDate,
+    sale_date: saleDate,
     country: null,
     condition,
-    saleType: "auction",
-    bidCount,
+    sale_type: "auction",
+    bid_count: bidCount,
     marketplace: "eBay",
-    productType,
+    product_type: productType,
+    product_subtype: productType === "sealed" ? "Booster Box" : null,
+    product_era: "vintage",
+    set_name: "Base Set",
   };
 }
 
@@ -78,8 +81,9 @@ test("sorts sales by date in either direction", () => {
   expect(titles()).toEqual(["Old", "Middle", "New"]);
 });
 
-test("uses the app blue accent for all condition badges", () => {
+test("renders era and product details instead of condition", () => {
   const gem = auction("Gem", 100, "2026-06-01", "PSA 10");
+  gem.card_number = "107";
   render(
     <RecentAuctions
       payload={payload([gem, auction("Raw", 20, "2026-06-01", "Near Mint")])}
@@ -88,15 +92,14 @@ test("uses the app blue accent for all condition badges", () => {
     />,
   );
 
-  const gemBadge = screen.getByText("PSA 10").closest(".app-badge");
-  const rawBadge = screen.getByText("Near Mint").closest(".app-badge");
-  expect(gemBadge).toHaveClass("app-badge--accent-blue");
-  expect(rawBadge).toHaveClass("app-badge--accent-blue");
+  const eraBadge = screen.getAllByText("vintage")[0]?.closest(".app-badge");
+  expect(eraBadge).toHaveClass("app-badge--accent-yellow");
+  expect(screen.getAllByText("Base Set")).toHaveLength(2);
+  expect(screen.getByText("#107")).toBeVisible();
+  expect(screen.queryByText("PSA 10")).toBeNull();
+  expect(screen.queryByText("Near Mint")).toBeNull();
   expect(screen.getByText("$100")).toBeVisible();
-  expect(screen.getAllByText("Sold price")).toHaveLength(2);
-  expect(
-    screen.getByText("PSA 10").closest(".news-card__heading"),
-  ).not.toBeNull();
+  expect(screen.getAllByText("Sold for")).toHaveLength(2);
   expect(screen.queryByText("Image unavailable")).toBeNull();
 });
 
@@ -110,7 +113,7 @@ test("renders sale facts and skips unavailable optional facts", () => {
         },
         {
           ...auction("Fixed price", 80, "2026-06-02"),
-          saleType: "fixed_price",
+          sale_type: "fixed_price",
         },
         auction("No optional facts", 60, "2026-06-03", "Near Mint"),
       ])}

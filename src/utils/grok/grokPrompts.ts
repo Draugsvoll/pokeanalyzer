@@ -499,7 +499,7 @@ Never use the raw sale price directly as the baseline without subtracting its se
 `.trim();
 
 export const recentAuctionsInput: string = `
-Can you give me the 5 most interesting individual completed pokemon sales for the last 30days (as of todays date).
+Can you give me the 10 most interesting individual completed pokemon sales for the last 30days (as of todays date).
 
 `;
 
@@ -511,10 +511,14 @@ changes in market behaviours and trends, sudden price movements, surprising auct
 
 # SALES REQUIREMENT
 
-- At least half of the sales must be English cards/sealed and not other languages.
+- At least half of the sales must be English cards/sealed.
+- At least 4 sales must be modern era and not vintage.
+- At least 1 sale is a sealed product.
 - 1 sale must be below $500 price.
-- 2 sales must be between $500-$10000 price.
+- at least 2 sales must be between $500-$10000 price.
 - The purpose of price requirements is to make this relevant and interesting to all types of collectors, not just for the high-end collectors.
+- The "product_era" field tells us if this is a vintage or modern product.
+- The "product_subtype" field only applies to sealead products, return NULL if it's not sealed.
 
 # OUTPUT RULES
 
@@ -522,6 +526,9 @@ changes in market behaviours and trends, sudden price movements, surprising auct
 - The "summary" field summarizes why it's interesting and relevant to collectors while providing a useful level of depth.
 - The "url" field is a direct URL to a reliable and official source which documents/verifies what you said in title and summary. Sales details must be visible/accessible when opening the link. Sources needs to be official and trusted by collectors.
 - The "bid_count" field is only for auctions which tells you how many bids there was. Must be of type Number. Return NULL if not relevant/available.
+- The "product_era" field tells us if this is a vintage or modern product.
+- The "product_subtype" field only applies to sealead products, return NULL if it's not sealed.
+- The "cardnumber" field only applies to cards/singles and not sealed. If it's sealed then you return NULL.
 
  # OUTPUT STRUCTURE
 
@@ -538,8 +545,12 @@ changes in market behaviours and trends, sudden price movements, surprising auct
     "condition": "State the condition of the product. Examples of what that can look like: "PSA 10", CGC 8", "Near Mint", "Factory Sealed", "Damaged Box" etc..",
     "sale_type": "auction" | "fixed_price",
     "bid_count": Number | Null,
-    "marketplace": "Name of the marketplace where the sale took place",
-    "product_type": "single" | "sealed"
+    "marketplace": "Name of the marketplace where the sale twook place",
+    "product_type": "single" | "sealed",
+    "product_subtype:"Booster Box" | "Booster Case" | "Booster Pack" | "Elite Trainer Box" | "Collection Box" | "Theme Deck" | "Blister Pack" | "Tin" | "other" | Null,
+    "product_era": "vintage" | "modern",
+    "set_name":"",
+    "card_number":""
   }
   }
  ]

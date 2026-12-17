@@ -6,10 +6,12 @@ export type ProductType = "singles" | "sealed";
 
 export function ProductTypeSwitch({
   onChange,
+  size = "small",
   value,
   variant = "default",
 }: {
   onChange: (value: ProductType) => void;
+  size?: "medium" | "small";
   value: ProductType;
   variant?: "default" | "pill";
 }) {
@@ -25,7 +27,7 @@ export function ProductTypeSwitch({
         { label: "Singles", value: "singles" },
         { label: "Sealed", value: "sealed" },
       ]}
-      size="small"
+      size={size}
       value={value}
     />
   );

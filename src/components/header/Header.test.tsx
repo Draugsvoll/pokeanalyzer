@@ -92,7 +92,7 @@ describe("Header", () => {
       within(navigation).getByRole("link", { name: "Home" }),
     ).toBeVisible();
     expect(
-      within(navigation).getByRole("link", { name: "Browse" }),
+      within(navigation).getByRole("link", { name: "Explore" }),
     ).toBeVisible();
     expect(
       within(navigation).getByRole("link", { name: "Explore sets" }),
@@ -193,13 +193,13 @@ describe("Header", () => {
     ).toHaveAttribute("aria-expanded", "false");
   });
 
-  test.each(["/card/demo", "/sealed", "/sealed/product-1"])(
-    "keeps Browse active on %s",
+  test.each(["/explore", "/card/demo", "/sealed", "/sealed/product-1"])(
+    "keeps Explore active on %s",
     (initialEntry) => {
       renderHeader(initialEntry);
 
       expect(
-        screen.getAllByRole("link", { name: "Browse" })[0],
+        screen.getAllByRole("link", { name: "Explore" })[0],
       ).toHaveAttribute("aria-current", "page");
     },
   );

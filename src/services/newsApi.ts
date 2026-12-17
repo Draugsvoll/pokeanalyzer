@@ -26,16 +26,19 @@ export function readCachedNewsFeeds(): CachedNewsFeeds | null {
       cachedAt?: unknown;
       feeds?: Partial<NewsFeedsResponse>;
       generalNews?: NewsFeedsResponse["generalNews"];
+      updatedAt?: unknown;
     };
     const storedFeeds = parsed.feeds ?? parsed;
     const generalNews = storedFeeds.generalNews ?? null;
+    const updatedAt =
+      typeof storedFeeds.updatedAt === "string" ? storedFeeds.updatedAt : null;
     const validGeneralNews =
       generalNews === null ||
       (typeof generalNews === "object" && Array.isArray(generalNews.items));
 
     if (!validGeneralNews) return null;
 
-    const feeds = { generalNews };
+    const feeds = { generalNews, updatedAt };
     if (!hasNewsFeeds(feeds)) return null;
 
     const cachedAt = typeof parsed.cachedAt === "number" ? parsed.cachedAt : 0;
@@ -76,5 +79,6 @@ export async function fetchNewsFeeds(
 
   return {
     generalNews: data.generalNews ?? null,
+    updatedAt: data.updatedAt ?? null,
   };
 }

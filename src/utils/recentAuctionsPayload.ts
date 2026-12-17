@@ -1,25 +1,11 @@
 import type {
   RecentAuction,
   RecentAuctionsPayload,
-  RecentAuctionProductType,
-  RecentAuctionSaleType,
+  RecentAuctionProductEra,
+  RecentAuctionProductSubtype,
 } from "../types/news";
 
 type UnknownRecord = Record<string, unknown>;
-
-type RawRecentAuction = {
-  title: string;
-  price: number;
-  summary: string;
-  url: string;
-  sale_date: string;
-  country?: string | null;
-  condition: string;
-  sale_type: RecentAuctionSaleType;
-  bid_count?: number | null;
-  marketplace: string;
-  product_type: RecentAuctionProductType;
-};
 
 const REQUIRED_RESPONSE_FIELDS = [
   "title",
@@ -31,23 +17,24 @@ const REQUIRED_RESPONSE_FIELDS = [
   "sale_type",
   "marketplace",
   "product_type",
-] as const;
-
-const REQUIRED_STORED_FIELDS = [
-  "title",
-  "price",
-  "summary",
-  "url",
-  "saleDate",
-  "country",
-  "condition",
-  "saleType",
-  "bidCount",
-  "marketplace",
-  "productType",
+  "product_subtype",
+  "product_era",
+  "set_name",
 ] as const;
 
 const MIN_RECENT_AUCTION_SALES = 5;
+const RECENT_AUCTION_PRODUCT_SUBTYPES: readonly RecentAuctionProductSubtype[] =
+  [
+    "Booster Box",
+    "Booster Case",
+    "Booster Pack",
+    "Elite Trainer Box",
+    "Collection Box",
+    "Theme Deck",
+    "Blister Pack",
+    "Tin",
+    "other",
+  ];
 
 function isRecord(value: unknown): value is UnknownRecord {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -102,9 +89,29 @@ function isOptionalBidCount(
   return value === undefined || value === null || isValidBidCount(value);
 }
 
+function isOptionalCardNumber(
+  value: unknown,
+): value is string | null | undefined {
+  return value === undefined || value === null || typeof value === "string";
+}
+
+function isValidProductSubtype(
+  value: unknown,
+): value is RecentAuctionProductSubtype | null {
+  return (
+    value === null ||
+    (typeof value === "string" &&
+      RECENT_AUCTION_PRODUCT_SUBTYPES.some((subtype) => subtype === value))
+  );
+}
+
+function isValidProductEra(value: unknown): value is RecentAuctionProductEra {
+  return value === "vintage" || value === "modern";
+}
+
 export function hasValidRecentAuctionRequiredFields(
   value: unknown,
-): value is RawRecentAuction {
+): value is RecentAuction {
   return (
     hasFields(value, REQUIRED_RESPONSE_FIELDS) &&
     isNonEmptyString(value.title) &&
@@ -119,27 +126,18 @@ export function hasValidRecentAuctionRequiredFields(
     (value.sale_type === "auction" || value.sale_type === "fixed_price") &&
     isOptionalBidCount(value.bid_count) &&
     isNonEmptyString(value.marketplace) &&
-    (value.product_type === "single" || value.product_type === "sealed")
+    (value.product_type === "single" || value.product_type === "sealed") &&
+    isValidProductSubtype(value.product_subtype) &&
+    (value.product_type !== "single" || value.product_subtype === null) &&
+    isValidProductEra(value.product_era) &&
+    isNonEmptyString(value.set_name) &&
+    isOptionalCardNumber(value.card_number) &&
+    (value.product_type !== "sealed" || !isNonEmptyString(value.card_number))
   );
 }
 
 function isRecentAuction(value: unknown): value is RecentAuction {
-  return (
-    hasFields(value, REQUIRED_STORED_FIELDS) &&
-    isNonEmptyString(value.title) &&
-    typeof value.price === "number" &&
-    Number.isFinite(value.price) &&
-    value.price > 0 &&
-    isNonEmptyString(value.summary) &&
-    isHttpUrl(value.url) &&
-    isValidSaleDate(value.saleDate) &&
-    (value.country === null || isNonEmptyString(value.country)) &&
-    isNonEmptyString(value.condition) &&
-    (value.saleType === "auction" || value.saleType === "fixed_price") &&
-    (value.bidCount === null || isValidBidCount(value.bidCount)) &&
-    isNonEmptyString(value.marketplace) &&
-    (value.productType === "single" || value.productType === "sealed")
-  );
+  return hasValidRecentAuctionRequiredFields(value);
 }
 
 export function parseRecentAuctionResponseItems(
@@ -159,19 +157,7 @@ export function parseRecentAuctionResponseItems(
       throw new Error("Sale " + (index + 1) + " has missing or invalid fields");
     }
 
-    return {
-      title: entry.title.trim(),
-      price: entry.price,
-      summary: entry.summary.trim(),
-      url: entry.url.trim(),
-      saleDate: entry.sale_date,
-      country: entry.country?.trim() || null,
-      condition: entry.condition.trim(),
-      saleType: entry.sale_type,
-      bidCount: entry.bid_count ?? null,
-      marketplace: entry.marketplace.trim(),
-      productType: entry.product_type,
-    };
+    return entry;
   });
 }
 

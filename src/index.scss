@@ -224,11 +224,7 @@ body {
 }
 
 .route-loading {
-  align-items: center;
-  display: flex;
-  justify-content: center;
-  min-height: 3rem;
-  padding-block: var(--space-3);
+  margin-top: var(--space-12);
 }
 
 /*

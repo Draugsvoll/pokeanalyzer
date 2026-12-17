@@ -3,8 +3,10 @@ import { Routes, Route } from "react-router-dom";
 import Layout from "./Layout";
 import Homepage from "./pages/homepage/Homepage";
 import NotFound from "./pages/notfound/NotFound";
+import { LoadingState } from "./components/loadingState/LoadingState";
 
 const Search = lazy(() => import("./pages/search/Search"));
+const Market = lazy(() => import("./pages/market/Market"));
 const SetExplorer = lazy(() => import("./pages/set/Set"));
 const Cardview = lazy(() => import("./pages/pokemonDetails/PokemonDetails"));
 const SealedDetails = lazy(() => import("./pages/sealedDetails/SealedDetails"));
@@ -20,19 +22,11 @@ const TermsOfService = lazy(() => import("./pages/legal/TermsOfService"));
 const DataDisclaimer = lazy(() => import("./pages/legal/DataDisclaimer"));
 const Contact = lazy(() => import("./pages/contact/Contact"));
 
-function withRouteLoader(children: ReactNode) {
+function withRouteLoader(children: ReactNode, loadingMessage?: string) {
   return (
     <Suspense
       fallback={
-        <div
-          aria-busy="true"
-          aria-label="Loading"
-          aria-live="polite"
-          className="route-loading"
-          role="status"
-        >
-          <span aria-hidden="true" className="app-loading-spinner" />
-        </div>
+        <LoadingState className="route-loading">{loadingMessage}</LoadingState>
       }
     >
       {children}
@@ -45,7 +39,14 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Homepage />} />
-        <Route path="search" element={withRouteLoader(<Search />)} />
+        <Route
+          path="explore"
+          element={withRouteLoader(<Search showSearchSection={false} />)}
+        />
+        <Route
+          path="market"
+          element={withRouteLoader(<Market />, "Loading market data")}
+        />
         <Route path="set" element={withRouteLoader(<SetExplorer />)} />
         <Route path="card/:id" element={withRouteLoader(<Cardview />)} />
         <Route

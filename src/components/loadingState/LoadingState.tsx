@@ -1,7 +1,7 @@
 import "./LoadingState.scss";
 
 type LoadingStateProps = {
-  children: string;
+  children?: string;
   className?: string;
 };
 
@@ -12,12 +12,13 @@ export function LoadingState({ children, className }: LoadingStateProps) {
       role="status"
       aria-live="polite"
       aria-busy="true"
+      aria-label={children ?? "Loading"}
     >
       <span
-        className="app-loading-spinner loading-state__spinner"
+        className="app-loading-spinner loading-state__spinner ui-render-fade"
         aria-hidden="true"
       />
-      <p className="loading-state__text">{children}</p>
+      {children && <p className="loading-state__text">{children}</p>}
     </div>
   );
 }
