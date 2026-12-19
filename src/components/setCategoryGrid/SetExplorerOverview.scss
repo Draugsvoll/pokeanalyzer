@@ -60,6 +60,7 @@
   margin: 0;
   overflow-wrap: anywhere;
   font-weight: 700;
+  font-size: clamp(1.6rem, 2.5vw, 1.75rem);
 }
 
 .set-explorer-overview__identity p {

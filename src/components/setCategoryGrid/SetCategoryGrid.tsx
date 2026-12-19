@@ -1113,7 +1113,7 @@ export function SetCategoryGrid() {
             }}
             type="checkbox"
           />
-          <span>In portfolio ({portfolioCardCount})</span>
+          <span>{portfolioCardCount} In portfolio</span>
         </label>
         {gradingAvailable && (
           <GradingOpportunityFilter

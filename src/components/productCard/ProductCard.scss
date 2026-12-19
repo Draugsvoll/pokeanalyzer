@@ -52,8 +52,18 @@
 .product-card:hover > .product-card__surface,
 .product-card:focus-within > .product-card__surface {
   background: color-mix(in srgb, var(--bg-card) 99.8%, white);
+  border-color: var(--border-color-strong);
   box-shadow: var(--hover-shadow);
   transform: translateY(var(--hover-lift));
+}
+
+.product-card--saved:hover > .product-card__surface,
+.product-card--saved:focus-within > .product-card__surface {
+  border-color: color-mix(
+    in srgb,
+    var(--custom-color-blue) 82%,
+    var(--border-color-strong)
+  );
 }
 
 .product-card__content {
