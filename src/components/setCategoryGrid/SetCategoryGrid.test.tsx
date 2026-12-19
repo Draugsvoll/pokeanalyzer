@@ -70,10 +70,12 @@ vi.mock("../../services/pokeTraceSets", async (importOriginal) => {
 vi.mock("../pokemonCardView/PokemonCardView", () => ({
   PokemonCardView: ({
     card,
+    dimmed,
     marketDisplay,
     badge,
   }: {
     card: PokemonCard;
+    dimmed?: boolean;
     badge?: ReactNode;
     marketDisplay?: {
       changePercent?: number;
@@ -86,6 +88,7 @@ vi.mock("../pokemonCardView/PokemonCardView", () => ({
       data-change-percent={marketDisplay?.changePercent}
       data-change-period={marketDisplay?.changePeriod}
       data-condition={marketDisplay?.condition}
+      data-dimmed={dimmed ? "true" : "false"}
       data-price={marketDisplay?.price}
       data-testid="set-card"
     >
@@ -250,7 +253,10 @@ function renderSetExplorer(initialEntry = "/set") {
   return result;
 }
 
-function renderSetExplorerWithPortfolio(references: PortfolioReference[]) {
+function renderSetExplorerWithPortfolio(
+  references: PortfolioReference[],
+  initialEntry = "/set",
+) {
   const portfolioReferences = new Map(
     references.map((reference) => [
       portfolioReferenceKey(reference.type, reference.id),
@@ -259,7 +265,7 @@ function renderSetExplorerWithPortfolio(references: PortfolioReference[]) {
   );
 
   return render(
-    <MemoryRouter initialEntries={["/set"]}>
+    <MemoryRouter initialEntries={[initialEntry]}>
       <AuthContext.Provider
         value={{
           user: { uid: "test-user" } as AuthContextType["user"],
@@ -350,6 +356,260 @@ test("omits the progress bar when the set total is unknown", () => {
   expect(
     setCard.querySelector(".set-category-grid__portfolio-progress"),
   ).toBeNull();
+});
+
+test("counts collected numbered cards once when any printing is in the portfolio", async () => {
+  vi.mocked(loadPokeTraceSet).mockResolvedValue({
+    cards: [
+      card("Owned alternate printing", "1/2", 20),
+      card("Cheapest unowned printing", "1/2", 10),
+      card("Owned second card", "2/2", 30),
+    ],
+    salesLeaders: { total: null },
+  });
+  renderSetExplorerWithPortfolio(
+    [
+      {
+        id: "Owned alternate printing",
+        quantity: 1,
+        setName: "Base Set",
+        type: "single",
+      },
+      {
+        id: "Owned second card",
+        quantity: 1,
+        setName: "Base Set",
+        type: "single",
+      },
+    ],
+    "/set?set=Base+Set",
+  );
+
+  const progress = await screen.findByRole("group", { name: "My progress" });
+  expect(within(progress).getByText("Collected: 2/2")).toBeVisible();
+  expect(
+    within(progress).getByRole("progressbar", { name: "100% complete" }),
+  ).toHaveAttribute("aria-valuenow", "100");
+});
+
+test("keeps accessible progress at 1% for small positive completion", async () => {
+  vi.mocked(loadPokeTraceSet).mockResolvedValue({
+    cards: Array.from({ length: 207 }, (_, index) =>
+      card(`Card ${index + 1}`, `${index + 1}/207`, index + 1),
+    ),
+    salesLeaders: { total: null },
+  });
+  renderSetExplorerWithPortfolio(
+    [
+      {
+        id: "Card 1",
+        quantity: 1,
+        setName: "Base Set",
+        type: "single",
+      },
+    ],
+    "/set?set=Base+Set",
+  );
+
+  const progress = await screen.findByRole("group", { name: "My progress" });
+  expect(within(progress).getByText("1%")).toBeVisible();
+  expect(
+    within(progress).getByRole("progressbar", { name: "1% complete" }),
+  ).toHaveAttribute("aria-valuenow", "1");
+});
+
+test("Highlight collected dims unowned cards without filtering and keeps progress numbered", async () => {
+  vi.mocked(loadPokeTraceSet).mockResolvedValue({
+    cards: [
+      card("Owned alternate printing", "1/2", 20),
+      card("Cheapest unowned printing", "1/2", 10),
+      card("Owned second card", "2/2", 30),
+    ],
+    salesLeaders: { total: null },
+  });
+  renderSetExplorerWithPortfolio(
+    [
+      {
+        id: "Owned alternate printing",
+        quantity: 1,
+        setName: "Base Set",
+        type: "single",
+      },
+      {
+        id: "Owned second card",
+        quantity: 1,
+        setName: "Base Set",
+        type: "single",
+      },
+    ],
+    "/set?set=Base+Set",
+  );
+
+  const checkbox = await screen.findByRole("checkbox", {
+    name: "Highlight collected",
+  });
+  expect(screen.getAllByTestId("set-card")).toHaveLength(2);
+  fireEvent.click(checkbox);
+
+  expect(screen.getAllByTestId("set-card")).toHaveLength(2);
+  const numberedCards = screen.getAllByTestId("set-card");
+  expect(
+    numberedCards.find(
+      (element) => element.textContent === "Cheapest unowned printing",
+    ),
+  ).toHaveAttribute("data-dimmed", "true");
+  expect(
+    numberedCards.find(
+      (element) => element.textContent === "Owned second card",
+    ),
+  ).toHaveAttribute("data-dimmed", "false");
+
+  fireEvent.click(screen.getByRole("radio", { name: "All variants" }));
+  await waitFor(() =>
+    expect(screen.getAllByTestId("set-card")).toHaveLength(3),
+  );
+  const variantCards = screen.getAllByTestId("set-card");
+  expect(
+    variantCards.find(
+      (element) => element.textContent === "Owned alternate printing",
+    ),
+  ).toHaveAttribute("data-dimmed", "false");
+  expect(
+    variantCards.find(
+      (element) => element.textContent === "Cheapest unowned printing",
+    ),
+  ).toHaveAttribute("data-dimmed", "true");
+  expect(
+    within(screen.getByRole("group", { name: "My progress" })).getByText(
+      "Collected: 2/2",
+    ),
+  ).toBeVisible();
+});
+
+test("hides Highlight collected when the set has no collected cards", async () => {
+  vi.mocked(loadPokeTraceSet).mockResolvedValue({
+    cards: [card("Unowned card", "1/2", 10)],
+    salesLeaders: { total: null },
+  });
+  renderSetExplorerWithPortfolio([], "/set?set=Base+Set");
+
+  expect(await screen.findByTestId("set-card")).toBeVisible();
+  expect(
+    screen.queryByRole("checkbox", { name: "Highlight collected" }),
+  ).not.toBeInTheDocument();
+});
+
+test("resets Highlight collected when the last card leaves the portfolio", async () => {
+  vi.mocked(loadPokeTraceSet).mockResolvedValue({
+    cards: [card("Owned card", "1/2", 20), card("Unowned card", "2/2", 10)],
+    salesLeaders: { total: null },
+  });
+  const ownedReference: PortfolioReference = {
+    id: "Owned card",
+    quantity: 1,
+    setName: "Base Set",
+    type: "single",
+  };
+  let references = [ownedReference];
+  const renderWithCurrentPortfolio = () => (
+    <MemoryRouter initialEntries={["/set?set=Base+Set"]}>
+      <AuthContext.Provider
+        value={{
+          user: { uid: "test-user" } as AuthContextType["user"],
+          loading: false,
+          logout: async () => undefined,
+        }}
+      >
+        <PortfolioContext.Provider
+          value={
+            {
+              portfolioReferences: new Map(
+                references.map((reference) => [
+                  portfolioReferenceKey(reference.type, reference.id),
+                  reference,
+                ]),
+              ),
+              portfolioReferencesError: null,
+              loadingPortfolioReferences: false,
+            } as unknown as PortfolioContextType
+          }
+        >
+          <SetCategoryGrid />
+        </PortfolioContext.Provider>
+      </AuthContext.Provider>
+    </MemoryRouter>
+  );
+  const { rerender } = render(renderWithCurrentPortfolio());
+
+  const checkbox = await screen.findByRole("checkbox", {
+    name: "Highlight collected",
+  });
+  fireEvent.click(checkbox);
+  expect(screen.getByText("Unowned card")).toHaveAttribute(
+    "data-dimmed",
+    "true",
+  );
+
+  references = [];
+  rerender(renderWithCurrentPortfolio());
+  expect(
+    screen.queryByRole("checkbox", { name: "Highlight collected" }),
+  ).not.toBeInTheDocument();
+  expect(screen.getByText("Unowned card")).toHaveAttribute(
+    "data-dimmed",
+    "false",
+  );
+
+  references = [ownedReference];
+  rerender(renderWithCurrentPortfolio());
+  expect(
+    await screen.findByRole("checkbox", { name: "Highlight collected" }),
+  ).not.toBeChecked();
+});
+
+test("resets Highlight collected when opening another set", async () => {
+  vi.mocked(loadPokeTraceSet).mockImplementation(async (setName) => ({
+    cards:
+      setName === "Base Set"
+        ? [card("Owned card", "1/2", 20), card("Unowned card", "2/2", 10)]
+        : [card("Other set card", "1/2", 15)],
+    salesLeaders: { total: null },
+  }));
+  renderSetExplorerWithPortfolio(
+    [
+      {
+        id: "Owned card",
+        quantity: 1,
+        setName: "Base Set",
+        type: "single",
+      },
+    ],
+    "/set?set=Base+Set",
+  );
+
+  const checkbox = await screen.findByRole("checkbox", {
+    name: "Highlight collected",
+  });
+  fireEvent.click(checkbox);
+  expect(screen.getByText("Unowned card")).toHaveAttribute(
+    "data-dimmed",
+    "true",
+  );
+
+  fireEvent.click(screen.getByRole("button", { name: "Open Base Set 2" }));
+
+  await waitFor(() =>
+    expect(
+      screen.getAllByTestId("set-card").map((element) => element.textContent),
+    ).toContain("Other set card"),
+  );
+  const otherSetCard = screen
+    .getAllByTestId("set-card")
+    .find((element) => element.textContent === "Other set card");
+  expect(otherSetCard).toHaveAttribute("data-dimmed", "false");
+  expect(
+    screen.queryByRole("checkbox", { name: "Highlight collected" }),
+  ).not.toBeInTheDocument();
 });
 
 test.each(["input click", "clear button", "delete text"])(
@@ -1003,7 +1263,7 @@ test("opens a set immediately on suggestion click and sorts the fetched cards lo
   ).toBeNull();
 });
 
-test("shows the actual number of set cards remaining", async () => {
+test("shows more set cards when additional results remain", async () => {
   vi.mocked(loadPokeTraceSet).mockResolvedValue({
     cards: Array.from({ length: 51 }, (_, index) =>
       card(`Card ${index + 1}`, `${index + 1}/102`, index + 1),
@@ -1017,10 +1277,10 @@ test("shows the actual number of set cards remaining", async () => {
   fireEvent.click(screen.getByRole("option", { name: "Base Set" }));
 
   expect(
-    await screen.findByRole("button", { name: "Show next 1" }),
+    await screen.findByRole("button", { name: "Show more" }),
   ).toBeVisible();
-  fireEvent.click(screen.getByRole("button", { name: "Show next 1" }));
-  expect(screen.queryByRole("button", { name: /Show next/ })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Show more" }));
+  expect(screen.queryByRole("button", { name: "Show more" })).toBeNull();
 });
 
 test("changes set movement, featured cards, and card badges with the selected period", async () => {

@@ -293,7 +293,7 @@ test("renders stored sealed details with live graph data", async () => {
   ).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "XY Base Set" })).toHaveAttribute(
     "href",
-    "/sealed?set=XY%20Base%20Set",
+    "/set?set=XY%20Base%20Set",
   );
   expect(fetchSealedProduct).toHaveBeenCalledWith(
     productId,

@@ -39,6 +39,7 @@ export type PokemonCardViewProps = {
   previewOnly?: boolean;
   showSavedBorder?: boolean;
   savedBorderOverride?: boolean;
+  dimmed?: boolean;
   card: PokemonCardType;
   badge?: ReactNode;
   portfolioPnl?: PortfolioPnl;
@@ -84,6 +85,7 @@ export function PokemonCardView({
   previewOnly = false,
   showSavedBorder = true,
   savedBorderOverride,
+  dimmed = false,
   card,
   comparisonPeriod,
   comparisonPriceSnapshot,
@@ -186,7 +188,12 @@ export function PokemonCardView({
         .filter(Boolean)
         .join(" ")}
       overlay={badge}
-      surfaceClassName="pokemon-card-view__card"
+      surfaceClassName={[
+        "pokemon-card-view__card",
+        dimmed && "pokemon-card-view__card--dimmed",
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       {!previewOnly && (
         <button

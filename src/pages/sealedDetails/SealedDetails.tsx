@@ -483,7 +483,7 @@ export default function SealedDetails() {
         { label: "Sealed products", to: "/sealed" },
         {
           label: product.setName,
-          to: `/sealed?set=${encodeURIComponent(product.setName)}`,
+          to: `/set?set=${encodeURIComponent(product.setName)}`,
         },
         { label: product.name },
       ]}

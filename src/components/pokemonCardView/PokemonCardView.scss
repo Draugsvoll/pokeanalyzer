@@ -8,6 +8,10 @@
   }
 }
 
+.pokemon-card-view__card--dimmed {
+  opacity: 0.4;
+}
+
 .portfolio-item-card:hover .pokemon-card-view__card {
   box-shadow: var(--hover-shadow);
   transform: translateY(var(--hover-lift));

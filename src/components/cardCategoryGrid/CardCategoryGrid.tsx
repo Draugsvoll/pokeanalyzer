@@ -13,6 +13,7 @@ import { GradingOpportunityBadge } from "../gradingOpportunitiesGrid/GradingOppo
 export type CardCategoryGridItem = {
   card: PokemonCard;
   badge?: ReactNode;
+  dimmed?: boolean;
   marketDisplay?: PokemonCardViewProps["marketDisplay"];
   savedBorderOverride?: PokemonCardViewProps["savedBorderOverride"];
   content?: ReactNode;
@@ -123,6 +124,7 @@ export function CardCategoryGrid({
             ) : (
               <PokemonCardView
                 card={item.card}
+                dimmed={item.dimmed}
                 key={item.card.id}
                 marketDisplay={grading.active ? undefined : item.marketDisplay}
                 savedBorderOverride={item.savedBorderOverride}

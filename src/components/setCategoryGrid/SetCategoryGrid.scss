@@ -50,7 +50,7 @@
   min-width: 0;
   position: relative;
   padding-bottom: var(--space-1);
-  padding-bottom: 0.35rem;
+  padding-bottom: 0.25rem;
 }
 
 .set-category-grid__header-tools {
@@ -217,7 +217,7 @@
   color: var(--font-color-primary);
   cursor: pointer;
   display: inline-flex;
-  flex-shrink: 0;
+  flex: 0 0 auto;
   font-size: var(--font-size-label);
   font-weight: var(--font-weight-regular);
   min-height: var(--dropdown-trigger-height);

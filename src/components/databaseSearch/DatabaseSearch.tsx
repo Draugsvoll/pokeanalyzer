@@ -982,7 +982,7 @@ export const DatabaseSearch: React.FC<DatabaseSearchProps> = ({
                       onClick={handleShowNext}
                       type="button"
                     >
-                      Show next 50
+                      Show more
                       <ChevronDown aria-hidden="true" />
                     </button>
                   </div>

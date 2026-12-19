@@ -309,6 +309,6 @@
 }
 
 .app-overview-scope__warning {
-  flex: 1 1 0%;
-  min-width: 0;
+  flex: 0 1 auto;
+  min-width: max-content;
 }

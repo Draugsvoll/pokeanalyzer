@@ -19,6 +19,7 @@ type SetExplorerOverviewProps = {
   activeSetName: string;
   cardScope: SetCardScope;
   controls: ReactNode;
+  progressPanel: ReactNode;
   onCardScopeChange: (scope: SetCardScope) => void;
   onFilter: (value: string) => void;
   overview: SetExplorerOverviewData;
@@ -112,6 +113,7 @@ export function SetExplorerOverview({
   activeSetName,
   cardScope,
   controls,
+  progressPanel,
   onCardScopeChange,
   onFilter,
   overview,
@@ -148,6 +150,7 @@ export function SetExplorerOverview({
             {overview.totalCards.toLocaleString("en-US")} {cardLabel}{" "}
           </p>
         </div>
+        {progressPanel}
       </header>
 
       <OverviewPanel

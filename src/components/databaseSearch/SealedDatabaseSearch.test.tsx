@@ -172,10 +172,10 @@ test("resets sealed pagination when sorting", async () => {
   );
 
   expect(
-    await screen.findByRole("button", { name: "Show next 50" }),
+    await screen.findByRole("button", { name: "Show more" }),
   ).toBeVisible();
   expect(screen.getAllByTestId("sealed-product")).toHaveLength(50);
-  fireEvent.click(screen.getByRole("button", { name: "Show next 50" }));
+  fireEvent.click(screen.getByRole("button", { name: "Show more" }));
   expect(screen.getAllByTestId("sealed-product")).toHaveLength(51);
 
   fireEvent.click(screen.getByRole("button", { name: "Sort search results" }));
@@ -184,7 +184,7 @@ test("resets sealed pagination when sorting", async () => {
   await waitFor(() =>
     expect(screen.getAllByTestId("sealed-product")).toHaveLength(50),
   );
-  expect(screen.getByRole("button", { name: "Show next 50" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Show more" })).toBeVisible();
 });
 
 test("invalidates a pending sort when a new search begins", async () => {

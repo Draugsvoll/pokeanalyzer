@@ -70,6 +70,7 @@ import {
   normalizePortfolioSetName,
 } from "./portfolioSetMetrics";
 import { SetExplorerOverview } from "./SetExplorerOverview";
+import { SetExplorerProgress } from "./SetExplorerProgress";
 import {
   getSetDirectoryMetadata,
   type SetDirectoryMetadata,
@@ -546,7 +547,7 @@ export function SetCategoryGrid() {
   const [salesLeaders, setSalesLeaders] =
     useState<PokeTraceSetSalesLeaders | null>(null);
   const [cardFilter, setCardFilter] = useState("");
-  const [inPortfolioOnly, setInPortfolioOnly] = useState(false);
+  const [highlightMyCards, setHighlightMyCards] = useState(false);
   const [rarity, setRarity] = useState("");
   const [sort, setSort] = useState<PokeTraceCardSort>(
     POKETRACE_DEFAULT_CARD_SORT,
@@ -578,38 +579,35 @@ export function SetCategoryGrid() {
     () => (appliedCardScope === "unique" ? selectUniqueSetCards(cards) : cards),
     [appliedCardScope, cards],
   );
-  const portfolioCardCount = useMemo(
+  const hasOwnedCardsInSet = useMemo(
     () =>
-      new Set(
-        scopedCards
-          .filter((card) =>
-            portfolioReferences.has(portfolioReferenceKey("single", card.id)),
-          )
-          .map(({ id }) => id),
-      ).size,
-    [portfolioReferences, scopedCards],
+      cards.some((card) =>
+        portfolioReferences.has(portfolioReferenceKey("single", card.id)),
+      ),
+    [cards, portfolioReferences],
   );
+  const ownedNumberedCardCount = useMemo(() => {
+    const ownedNumbers = new Set<string>();
+    for (const card of cards) {
+      const number = card.number?.trim().toLocaleLowerCase("en-US");
+      if (
+        number &&
+        portfolioReferences.has(portfolioReferenceKey("single", card.id))
+      ) {
+        ownedNumbers.add(number);
+      }
+    }
+    return ownedNumbers.size;
+  }, [cards, portfolioReferences]);
   const filteredCards = useMemo(
     () =>
       scopedCards.filter(
         (card) =>
           cardMatchesFilter(card, cardFilter) &&
           (!rarity || card.rarity?.trim() === rarity) &&
-          (!inPortfolioOnly ||
-            portfolioReferences.has(
-              portfolioReferenceKey("single", card.id),
-            )) &&
           (!gradingActive || gradingMultiplier(card) !== null),
       ),
-    [
-      cardFilter,
-      scopedCards,
-      rarity,
-      inPortfolioOnly,
-      portfolioReferences,
-      gradingActive,
-      gradingMultiplier,
-    ],
+    [cardFilter, scopedCards, rarity, gradingActive, gradingMultiplier],
   );
   const sortedCards = useMemo(
     () =>
@@ -701,6 +699,7 @@ export function SetCategoryGrid() {
   const handlePortfolioFeatureFailure = useCallback(() => {
     setFailedPortfolioFeatureKey(portfolioFeatureResetKey);
     setOnlyPortfolioSets(false);
+    setHighlightMyCards(false);
   }, [portfolioFeatureResetKey]);
 
   /* eslint-disable react-hooks/set-state-in-effect */
@@ -709,6 +708,12 @@ export function SetCategoryGrid() {
       setOnlyPortfolioSets(false);
     }
   }, [onlyPortfolioSets, portfolioMappingAvailable]);
+
+  useEffect(() => {
+    if (!hasOwnedCardsInSet && highlightMyCards) {
+      setHighlightMyCards(false);
+    }
+  }, [hasOwnedCardsInSet, highlightMyCards]);
   /* eslint-enable react-hooks/set-state-in-effect */
   const activeSetReleaseYear = useMemo(
     () =>
@@ -829,6 +834,7 @@ export function SetCategoryGrid() {
   ]);
 
   const openSet = useCallback(async (setName: string) => {
+    setHighlightMyCards(false);
     requestControllerRef.current?.abort();
     requestControllerRef.current = null;
     sortRequestIdRef.current += 1;
@@ -1103,18 +1109,17 @@ export function SetCategoryGrid() {
         value={cardFilter}
       />
       <div className="set-category-grid__result-control-group">
-        <label className="app-checkbox-label set-category-grid__portfolio-filter">
-          <input
-            checked={inPortfolioOnly}
-            className="app-checkbox"
-            onChange={(event) => {
-              setInPortfolioOnly(event.target.checked);
-              setVisibleCount(POKETRACE_SEARCH_PAGE_SIZE);
-            }}
-            type="checkbox"
-          />
-          <span>{portfolioCardCount} In portfolio</span>
-        </label>
+        {hasOwnedCardsInSet && (
+          <label className="app-checkbox-label set-category-grid__portfolio-filter">
+            <input
+              checked={highlightMyCards}
+              className="app-checkbox"
+              onChange={(event) => setHighlightMyCards(event.target.checked)}
+              type="checkbox"
+            />
+            <span>Highlight collected</span>
+          </label>
+        )}
         {gradingAvailable && (
           <GradingOpportunityFilter
             checked={gradingActive}
@@ -1159,10 +1164,6 @@ export function SetCategoryGrid() {
   );
 
   const remainingCardCount = Math.max(sortedCards.length - visibleCount, 0);
-  const nextCardCount = Math.min(
-    POKETRACE_SEARCH_PAGE_SIZE,
-    remainingCardCount,
-  );
   const footer =
     remainingCardCount > 0 ? (
       <button
@@ -1174,7 +1175,7 @@ export function SetCategoryGrid() {
         }
         type="button"
       >
-        Show next {nextCardCount}
+        Show more
         <ChevronDown aria-hidden="true" />
       </button>
     ) : null;
@@ -1194,7 +1195,11 @@ export function SetCategoryGrid() {
               onFailure={handlePortfolioFeatureFailure}
               onOnlyPortfolioSetsChange={setOnlyPortfolioSets}
               onlyPortfolioSets={showOnlyPortfolioSets}
-              portfolioTitle={authUid ? "My portfolio" : "Demo portfolio"}
+              portfolioTitle={
+                authUid || portfolioOverviewStatus === "loading"
+                  ? "My portfolio"
+                  : "Demo portfolio"
+              }
               setsCount={
                 portfolioOverviewStatus === "ready"
                   ? portfolioMetrics.setsCount
@@ -1292,6 +1297,25 @@ export function SetCategoryGrid() {
               activeSetName={activeSetName}
               cardScope={cardScope}
               controls={resultControls}
+              progressPanel={
+                <SetExplorerProgress
+                  key={portfolioFeatureResetKey}
+                  onFailure={handlePortfolioFeatureFailure}
+                  ownedCards={ownedNumberedCardCount}
+                  portfolioTitle={
+                    authUid || portfolioOverviewStatus === "loading"
+                      ? "My progress"
+                      : "Demo progress"
+                  }
+                  status={
+                    portfolioOverviewStatus === "ready" &&
+                    !portfolioMappingAvailable
+                      ? "unavailable"
+                      : portfolioOverviewStatus
+                  }
+                  totalCards={overview.uniqueCards}
+                />
+              }
               onCardScopeChange={handleCardScopeChange}
               onFilter={handleFeaturedFilter}
               overview={overview}
@@ -1328,6 +1352,12 @@ export function SetCategoryGrid() {
                 POKETRACE_RAW_CONDITION_LABELS[DEFAULT_CONDITION];
               return {
                 card,
+                dimmed:
+                  highlightMyCards &&
+                  hasOwnedCardsInSet &&
+                  !portfolioReferences.has(
+                    portfolioReferenceKey("single", card.id),
+                  ),
                 savedBorderOverride: authUid
                   ? undefined
                   : portfolioReferences.has(

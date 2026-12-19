@@ -168,7 +168,7 @@ export function SealedDatabaseSearchResults({
                 }
                 type="button"
               >
-                Show next 50
+                Show more
                 <ChevronDown aria-hidden="true" />
               </button>
             </div>

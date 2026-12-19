@@ -728,11 +728,11 @@ test("loads every match and reveals results 50 at a time", async () => {
     setName: "",
   });
 
-  fireEvent.click(screen.getByRole("button", { name: "Show next 50" }));
+  fireEvent.click(screen.getByRole("button", { name: "Show more" }));
 
   expect(screen.getByText("Card 51")).toBeInTheDocument();
   expect(
-    screen.queryByRole("button", { name: /Show next/ }),
+    screen.queryByRole("button", { name: "Show more" }),
   ).not.toBeInTheDocument();
 });
 
@@ -757,11 +757,11 @@ test("reveals server fallback results 50 at a time", async () => {
   expect(screen.getByText("Server Card 50")).toBeInTheDocument();
   expect(screen.queryByText("Server Card 51")).not.toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole("button", { name: "Show next 50" }));
+  fireEvent.click(screen.getByRole("button", { name: "Show more" }));
 
   expect(screen.getByText("Server Card 51")).toBeInTheDocument();
   expect(
-    screen.queryByRole("button", { name: "Show next 50" }),
+    screen.queryByRole("button", { name: "Show more" }),
   ).not.toBeInTheDocument();
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
