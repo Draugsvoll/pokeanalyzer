@@ -42,6 +42,7 @@ test("PokeTrace deployment migrations are complete and idempotent", async () => 
       [
         "poketrace_cards",
         "poketrace_catalog_payloads",
+        "poketrace_daily_refresh_state",
         "poketrace_filter_options",
         "poketrace_graded_price_history",
         "poketrace_grading_opportunities",
@@ -56,6 +57,14 @@ test("PokeTrace deployment migrations are complete and idempotent", async () => 
         "poketrace_sealed_tcg_market_prices",
         "poketrace_tcg_market_prices",
       ],
+    );
+
+    const refreshStateColumns = await database.execute(
+      "PRAGMA table_info(poketrace_daily_refresh_state)",
+    );
+    assert.equal(
+      refreshStateColumns.rows.some((row) => row.name === "last_run_at"),
+      true,
     );
 
     const cardColumns = await database.execute(
@@ -107,6 +116,47 @@ test("PokeTrace deployment migrations are complete and idempotent", async () => 
       sealedProgressColumns.rows.some((row) => row.name === "finalized"),
       true,
     );
+  } finally {
+    database.close();
+  }
+});
+
+test("PokeTrace migration renames the earlier refresh completion timestamp", async () => {
+  const database = createClient({ url: ":memory:" });
+
+  try {
+    await database.execute(`
+      CREATE TABLE poketrace_daily_refresh_state (
+        name TEXT PRIMARY KEY,
+        completed_at TEXT NOT NULL
+      )
+    `);
+    await database.execute({
+      sql: `
+        INSERT INTO poketrace_daily_refresh_state (name, completed_at)
+        VALUES (?, ?)
+      `,
+      args: ["singles-catalog", "2026-12-18T08:00:00.000Z"],
+    });
+
+    await migratePokeTraceDatabase(database);
+    await migratePokeTraceDatabase(database);
+
+    const columns = await database.execute(
+      "PRAGMA table_info(poketrace_daily_refresh_state)",
+    );
+    const names = new Set(columns.rows.map((row) => row.name));
+    assert.equal(names.has("last_run_at"), true);
+    assert.equal(names.has("completed_at"), false);
+    const state = await database.execute({
+      sql: `
+        SELECT last_run_at
+        FROM poketrace_daily_refresh_state
+        WHERE name = ?
+      `,
+      args: ["singles-catalog"],
+    });
+    assert.equal(state.rows[0]?.last_run_at, "2026-12-18T08:00:00.000Z");
   } finally {
     database.close();
   }

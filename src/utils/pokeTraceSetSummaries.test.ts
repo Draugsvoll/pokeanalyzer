@@ -40,12 +40,34 @@ describe("createPokeTraceSetSummaries", () => {
         asOf,
         comparableCards: 4,
         currency: "USD",
+        oneDayChangePercent: null,
         pricedCards: 5,
         setName: "Base Set",
         sevenDayChangePercent: ((45 - 31) / 31) * 100,
+        thirtyDayChangePercent: null,
         uniqueCards: 5,
       },
     ]);
+  });
+
+  test("summarizes changes for each supported period", () => {
+    const [summary] = createPokeTraceSetSummaries(
+      [
+        {
+          ...card("first", "1/2", 20, 10),
+          priceSnapshots: { "1d": 15, "7d": 10, "30d": 5 },
+        },
+        {
+          ...card("second", "2/2", 30, 20),
+          priceSnapshots: { "1d": 20, "7d": 20, "30d": 10 },
+        },
+      ],
+      "2026-10-03T01:00:00.000Z",
+    );
+
+    expect(summary.oneDayChangePercent).toBeCloseTo(((50 - 35) / 35) * 100);
+    expect(summary.sevenDayChangePercent).toBeCloseTo(((50 - 30) / 30) * 100);
+    expect(summary.thirtyDayChangePercent).toBeCloseTo(((50 - 15) / 15) * 100);
   });
 
   test("keeps a set available when it has no usable comparison history", () => {

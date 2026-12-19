@@ -33,6 +33,7 @@ export function assertExplicitPokeTraceDatabaseTarget() {
 
 type PokeTraceColumnTable =
   | "poketrace_cards"
+  | "poketrace_daily_refresh_state"
   | "poketrace_sealed_import_progress"
   | "poketrace_sealed_products";
 
@@ -282,6 +283,41 @@ export async function migratePokeTraceDatabase(
       expires_at INTEGER NOT NULL
     )
   `);
+  await database.execute(`
+    CREATE TABLE IF NOT EXISTS poketrace_daily_refresh_state (
+      name TEXT PRIMARY KEY,
+      last_run_at TEXT NOT NULL
+    )
+  `);
+  if (
+    !(await hasTableColumn(
+      database,
+      "poketrace_daily_refresh_state",
+      "last_run_at",
+    )) &&
+    (await hasTableColumn(
+      database,
+      "poketrace_daily_refresh_state",
+      "completed_at",
+    ))
+  ) {
+    try {
+      await database.execute(
+        "ALTER TABLE poketrace_daily_refresh_state RENAME COLUMN completed_at TO last_run_at",
+      );
+    } catch (error) {
+      // Another migration runner may have renamed the column concurrently.
+      if (
+        !(await hasTableColumn(
+          database,
+          "poketrace_daily_refresh_state",
+          "last_run_at",
+        ))
+      ) {
+        throw error;
+      }
+    }
+  }
   await database.execute(`
     CREATE TABLE IF NOT EXISTS poketrace_tcg_market_prices (
       card_id TEXT NOT NULL,

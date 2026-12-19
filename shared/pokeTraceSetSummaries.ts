@@ -1,6 +1,7 @@
 import type { PokeTraceCatalogCard } from "./pokeTraceCatalog.js";
 import { POKETRACE_CURRENCY } from "./pokeTraceCurrency.js";
 import { calculateDisplayedPriceChangePercent } from "./pokeTracePriceChange.js";
+import type { PriceChangePeriod } from "./priceChangePeriod.js";
 import { selectUniqueSetCardsByPrice } from "./selectUniqueSetCards.js";
 
 // Only set-list percentages and their gainers/losers rankings use this minimum.
@@ -10,17 +11,56 @@ export type PokeTraceSetSummary = {
   asOf: string;
   comparableCards: number;
   currency: string;
+  oneDayChangePercent: number | null;
   pricedCards: number;
   setName: string;
   sevenDayChangePercent: number | null;
+  thirtyDayChangePercent: number | null;
   uniqueCards: number;
 };
+
+export function getPokeTraceSetChangePercent(
+  summary: PokeTraceSetSummary | undefined,
+  period: PriceChangePeriod,
+) {
+  if (!summary) return null;
+  if (period === "1d") return summary.oneDayChangePercent;
+  if (period === "30d") return summary.thirtyDayChangePercent;
+  return summary.sevenDayChangePercent;
+}
 
 function nearMintPrice(card: PokeTraceCatalogCard) {
   const price = card.conditionPrices.NEAR_MINT;
   return typeof price === "number" && Number.isFinite(price) && price > 0
     ? price
     : null;
+}
+
+function summarizeChange(
+  uniqueCards: readonly PokeTraceCatalogCard[],
+  period: PriceChangePeriod,
+  totalValue: number,
+) {
+  if (totalValue < MINIMUM_SET_LIST_VALUE) return null;
+
+  let currentValue = 0;
+  let previousValue = 0;
+  for (const card of uniqueCards) {
+    const currentPrice = nearMintPrice(card);
+    const previousPrice = card.priceSnapshots[period];
+    if (
+      currentPrice == null ||
+      typeof previousPrice !== "number" ||
+      !Number.isFinite(previousPrice) ||
+      previousPrice <= 0
+    ) {
+      continue;
+    }
+    currentValue += currentPrice;
+    previousValue += previousPrice;
+  }
+
+  return calculateDisplayedPriceChangePercent(currentValue, previousValue);
 }
 
 function summarizeSet(
@@ -31,8 +71,6 @@ function summarizeSet(
   const uniqueCards = selectUniqueSetCardsByPrice(cards, nearMintPrice);
   const currency = POKETRACE_CURRENCY;
   let comparableCards = 0;
-  let currentComparableValue = 0;
-  let previousComparableValue = 0;
   let pricedCards = 0;
   let totalValue = 0;
 
@@ -52,23 +90,17 @@ function summarizeSet(
     }
 
     comparableCards += 1;
-    currentComparableValue += currentPrice;
-    previousComparableValue += previousPrice;
   }
 
   return {
     asOf,
     comparableCards,
     currency,
+    oneDayChangePercent: summarizeChange(uniqueCards, "1d", totalValue),
     pricedCards,
     setName,
-    sevenDayChangePercent:
-      totalValue < MINIMUM_SET_LIST_VALUE
-        ? null
-        : calculateDisplayedPriceChangePercent(
-            currentComparableValue,
-            previousComparableValue,
-          ),
+    sevenDayChangePercent: summarizeChange(uniqueCards, "7d", totalValue),
+    thirtyDayChangePercent: summarizeChange(uniqueCards, "30d", totalValue),
     uniqueCards: uniqueCards.length,
   };
 }

@@ -30,6 +30,11 @@ import {
   withPokeTraceJobLock,
 } from "./pokeTraceJobLock.js";
 import { completePokeTraceDailyRefresh } from "./pokeTraceDailyRefreshJob.js";
+import {
+  formatPokeTraceSavedRefreshDeferredStage,
+  POKETRACE_SAVED_REFRESH_SUMMARY_MESSAGE,
+  type PokeTraceSavedRefreshSummaryMessage,
+} from "./pokeTraceSavedRefreshSummary.js";
 
 const apiKey = process.env.POKETRACE_API_KEY?.trim();
 
@@ -69,6 +74,7 @@ const stats = {
   withoutTcgplayerRef: 0,
   batchFallbacks: 0,
   deferred: 0,
+  deferredByStage: new Map<string, number>(),
   retryAttempts: 0,
   retries: new Map<string, IssueCount>(),
   errors: new Map<string, IssueCount>(),
@@ -168,6 +174,7 @@ function printSummary(result: string) {
   console.log("=== PokeTrace refresh summary ===");
   console.log(`Result: ${result}`);
   console.log(`Date: ${recordedAt}`);
+  if (failedAt) console.log(`Failed at: ${failedAt}`);
   console.log(`Selected: ${stats.selected}`);
   console.log(`Updated: ${stats.refreshed}`);
   console.log(`TCG market snapshots saved: ${stats.snapshots}`);
@@ -180,15 +187,54 @@ function printSummary(result: string) {
     `Individual fallbacks after incomplete batch: ${stats.batchFallbacks}`,
   );
   console.log(`Deferred for a later run: ${stats.deferred}`);
+  for (const [stage, cards] of stats.deferredByStage) {
+    console.log(
+      `  - ${formatPokeTraceSavedRefreshDeferredStage({ stage, cards })}`,
+    );
+  }
   console.log(`Retry attempts: ${stats.retryAttempts}`);
   printIssueSummary("Retries by cause", stats.retries);
   printIssueSummary("Deferred errors by cause", stats.errors);
   console.log(
     `Search catalog: ${stats.catalogCards === null ? "not generated" : `${stats.catalogCards} cards saved`}`,
   );
-  if (stats.fatalError) console.log(`Fatal error: ${stats.fatalError}`);
+  if (stats.fatalError) console.log(`Error: ${stats.fatalError}`);
   console.log(`Duration: ${Math.round((Date.now() - startedAt) / 1000)}s`);
   console.log("=================================");
+}
+
+async function sendSummaryToParent(
+  result: "SUCCESS" | "PARTIAL SUCCESS" | "FAILED",
+) {
+  const send = process.send;
+  if (typeof send !== "function") return;
+
+  const message: PokeTraceSavedRefreshSummaryMessage = {
+    type: POKETRACE_SAVED_REFRESH_SUMMARY_MESSAGE,
+    summary: {
+      result,
+      selected: stats.selected,
+      refreshed: stats.refreshed,
+      snapshots: stats.snapshots,
+      marketSnapshots: stats.marketSnapshots,
+      withoutMarketPrice: stats.withoutMarketPrice,
+      withoutTcgplayerRef: stats.withoutTcgplayerRef,
+      batchFallbacks: stats.batchFallbacks,
+      deferred: stats.deferred,
+      deferredByStage: [...stats.deferredByStage].map(([stage, cards]) => ({
+        stage,
+        cards,
+      })),
+      retryAttempts: stats.retryAttempts,
+      catalogCards: stats.catalogCards,
+      failedAt,
+      fatalError: stats.fatalError,
+    },
+  };
+
+  await new Promise<void>((resolve) => {
+    send.call(process, message, () => resolve());
+  });
 }
 
 async function paced<T>(request: () => Promise<T>) {
@@ -228,8 +274,10 @@ async function saveCards(cards: PokeTraceCard[]) {
 async function deferCandidates(
   candidates: PokeTraceRefreshCandidate[],
   error: unknown,
+  stage: string,
 ) {
   if (candidates.length === 0) return 0;
+  currentStage = "Schedule deferred singles for retry";
   await pokeTraceDb.batch(
     candidates.map((candidate) =>
       cardRefreshFailureUpdate(candidate.id, candidate.failures),
@@ -238,6 +286,10 @@ async function deferCandidates(
   );
   const details = errorDetails(error);
   incrementIssue(stats.errors, details.kind, candidates);
+  stats.deferredByStage.set(
+    stage,
+    (stats.deferredByStage.get(stage) ?? 0) + candidates.length,
+  );
   console.warn(
     `[WARNING ${timestamp()}] Deferred ${candidates.length} card(s): ${details.kind}`,
   );
@@ -247,7 +299,9 @@ async function deferCandidates(
   return candidates.length;
 }
 
-let result = "FAILED";
+let result: "SUCCESS" | "PARTIAL SUCCESS" | "FAILED" = "FAILED";
+let currentStage = "Validate refresh configuration";
+let failedAt: string | null = null;
 try {
   if (!apiKey) {
     throw new Error("Set POKETRACE_API_KEY before refreshing cards");
@@ -274,13 +328,29 @@ try {
     60_000,
     "PokeTrace request gap",
   );
+  const recentRefreshCutoff =
+    process.env.POKETRACE_REFRESH_RECENT_CUTOFF_AT?.trim();
+  if (
+    recentRefreshCutoff &&
+    !Number.isFinite(Date.parse(recentRefreshCutoff))
+  ) {
+    throw new Error("POKETRACE_REFRESH_RECENT_CUTOFF_AT must be a valid date");
+  }
 
   console.log("=== PokeTrace daily refresh started ===");
   console.log(`Date: ${recordedAt}`);
   console.log(`Maximum cards: ${limit}`);
+  currentStage = "Initialize the PokeTrace database";
   await ensurePokeTraceReady();
+  currentStage = "Acquire the singles refresh lock";
   const acquired = await withPokeTraceJobLock(async (assertHeld) => {
-    const rows = await loadOldestPokeTraceRefreshCandidates(pokeTraceDb, limit);
+    currentStage = "Select saved singles eligible for refresh";
+    const rows = await loadOldestPokeTraceRefreshCandidates(
+      pokeTraceDb,
+      limit,
+      undefined,
+      recentRefreshCutoff || undefined,
+    );
     stats.selected = rows.length;
     console.log(`Selected ${rows.length} oldest eligible card(s)`);
     const withoutRef = rows.filter((row) => !row.tcgplayerId);
@@ -304,6 +374,7 @@ try {
         let cursor: string | null = null;
         const seenCursors = new Set<string>();
         let hasMore: boolean;
+        currentStage = "Fetch saved singles by TCGPlayer reference";
         do {
           const page = await paced(() =>
             fetchPokeTracePage(
@@ -329,6 +400,7 @@ try {
         } while (hasMore);
 
         assertHeld();
+        currentStage = "Write refreshed singles and market snapshots";
         const saved = await saveCards([...found.values()]);
         stats.refreshed += saved.cards;
         stats.snapshots += saved.snapshots;
@@ -347,18 +419,20 @@ try {
         }
       } catch (error) {
         if (mustStop(error)) throw error;
-        stats.deferred += await deferCandidates(group, error);
+        stats.deferred += await deferCandidates(group, error, currentStage);
       }
     }
 
     for (const row of withoutRef) {
       try {
+        currentStage = "Fetch a saved single by PokeTrace ID";
         const card = await paced(() =>
           fetchPokeTraceCard(apiKey, row.id, {
             onRetry: (event) => logRetry(event, [row]),
           }),
         );
         assertHeld();
+        currentStage = "Write refreshed singles and market snapshots";
         const saved = await saveCards([card]);
         stats.refreshed += saved.cards;
         stats.snapshots += saved.snapshots;
@@ -367,10 +441,11 @@ try {
         logProgress();
       } catch (error) {
         if (mustStop(error)) throw error;
-        stats.deferred += await deferCandidates([row], error);
+        stats.deferred += await deferCandidates([row], error, currentStage);
       }
     }
 
+    currentStage = "Remove expired price history";
     await pokeTraceDb.execute(
       expiredDailyPricesDelete(recordedAt, retentionDays),
     );
@@ -383,6 +458,7 @@ try {
         `PokeTrace refresh made no progress; deferred all ${stats.deferred} selected card(s)`,
       );
     }
+    currentStage = "Regenerate the singles search catalog";
     const completion = await completePokeTraceDailyRefresh(
       pokeTraceDb,
       assertHeld,
@@ -403,6 +479,7 @@ try {
     );
   }
 } catch (error) {
+  failedAt = currentStage;
   const details = errorDetails(error);
   stats.fatalError = `${details.kind}: ${details.message}`;
   if (error instanceof PokeTraceDailyLimitError) {
@@ -415,6 +492,13 @@ try {
   console.error("  Action: job stopped and will exit with an error status");
   process.exitCode = 1;
 } finally {
+  try {
+    await sendSummaryToParent(result);
+  } catch (error) {
+    console.warn(
+      `Could not send saved-card refresh summary to parent: ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
   printSummary(result);
   pokeTraceDb.close();
 }

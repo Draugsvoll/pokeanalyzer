@@ -749,34 +749,39 @@ test("sorts eras and their sets by oldest release year with Other last", () => {
   ).toEqual(["Open Base Set", "Open Base Set 2"]);
 });
 
-test("sorts sets by percentage change within each era", () => {
+test("sorts all sets globally by percentage change and hides era headings", () => {
   renderSetExplorer();
 
   fireEvent.click(screen.getByRole("button", { name: "Sort set directory" }));
   fireEvent.click(screen.getByRole("option", { name: "% Change: high–low" }));
 
-  const headings = screen
-    .getAllByRole("heading", { level: 3 })
-    .map((heading) => heading.textContent);
-  expect(headings).toEqual(["Sword & Shield", "Platinum", "Base", "Other"]);
-
-  const baseGroup = screen
-    .getByRole("heading", { level: 3, name: "Base" })
-    .closest("section");
+  expect(screen.queryAllByRole("heading", { level: 3 })).toHaveLength(0);
   expect(
-    [
-      ...(baseGroup?.querySelectorAll(".set-category-grid__set-card") ?? []),
-    ].map((cardElement) => cardElement.getAttribute("aria-label")),
-  ).toEqual(["Open Base Set", "Open Base Set 2"]);
+    [...document.querySelectorAll(".set-category-grid__set-card")].map(
+      (cardElement) => cardElement.getAttribute("aria-label"),
+    ),
+  ).toEqual([
+    "Open Base Set",
+    "Open Base Set 2",
+    "Open Battle Academy",
+    "Open Arceus",
+    "Open Unmapped Set",
+  ]);
 
   fireEvent.click(screen.getByRole("button", { name: "Sort set directory" }));
   fireEvent.click(screen.getByRole("option", { name: "% Change: low–high" }));
 
   expect(
-    [
-      ...(baseGroup?.querySelectorAll(".set-category-grid__set-card") ?? []),
-    ].map((cardElement) => cardElement.getAttribute("aria-label")),
-  ).toEqual(["Open Base Set 2", "Open Base Set"]);
+    [...document.querySelectorAll(".set-category-grid__set-card")].map(
+      (cardElement) => cardElement.getAttribute("aria-label"),
+    ),
+  ).toEqual([
+    "Open Base Set 2",
+    "Open Base Set",
+    "Open Battle Academy",
+    "Open Arceus",
+    "Open Unmapped Set",
+  ]);
 });
 
 test("clears the set filter and restores the full directory", () => {

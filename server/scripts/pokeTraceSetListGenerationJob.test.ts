@@ -98,9 +98,11 @@ test("generates missing catalog and atomically stores the enriched set list", as
       asOf: catalog?.generatedAt,
       comparableCards: 1,
       currency: "USD",
+      oneDayChangePercent: null,
       pricedCards: 1,
       setName: "Test Set",
       sevenDayChangePercent: 20,
+      thirtyDayChangePercent: null,
       uniqueCards: 1,
     },
   ]);

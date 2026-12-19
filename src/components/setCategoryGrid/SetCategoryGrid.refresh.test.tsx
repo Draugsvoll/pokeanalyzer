@@ -34,7 +34,9 @@ test("a stalled focus refresh hides weekly rankings, keeps the directory, and pe
         comparableCards: 10,
         pricedCards: 10,
         uniqueCards: 10,
+        oneDayChangePercent: null,
         sevenDayChangePercent: index - 3,
+        thirtyDayChangePercent: null,
       })),
     };
   };

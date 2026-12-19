@@ -517,15 +517,13 @@ changes in market behaviours and trends, sudden price movements, surprising auct
 - 1 sale must be below $500 price.
 - at least 2 sales must be between $500-$10000 price.
 - The purpose of price requirements is to make this relevant and interesting to all types of collectors, not just for the high-end collectors.
-- The "product_era" field tells us if this is a vintage or modern product.
-- The "product_subtype" field only applies to sealead products, return NULL if it's not sealed.
 
 # OUTPUT RULES
 
-- The "title" should ideally let me know the pokemon/product name and briefly mention whats interesting about the sale. do NOT include price in title, we already have a field for that. Must be less than 16 words.
+- The "title" should let me know the pokemon/product name and briefly mention whats interesting about the sale. do NOT include price in title, we already have a field for that. Must be less than 16 words.
 - The "summary" field summarizes why it's interesting and relevant to collectors while providing a useful level of depth.
 - The "url" field is a direct URL to a reliable and official source which documents/verifies what you said in title and summary. Sales details must be visible/accessible when opening the link. Sources needs to be official and trusted by collectors.
-- The "bid_count" field is only for auctions which tells you how many bids there was. Must be of type Number. Return NULL if not relevant/available.
+- The "bid_count" field is only for auctions which tells you how many bids there was. Must be of type Number. Return NULL if it's not available/relevant.
 - The "product_era" field tells us if this is a vintage or modern product.
 - The "product_subtype" field only applies to sealead products, return NULL if it's not sealed.
 - The "cardnumber" field only applies to cards/singles and not sealed. If it's sealed then you return NULL.
@@ -559,6 +557,7 @@ changes in market behaviours and trends, sudden price movements, surprising auct
 
  - Verify that you are following all rules and instructions
  - Never invent any facts or numbers
+ - If you dont have the information/data that's needed in a field, then return NULL in it.
  - All sources are reliable and official sources
 
 `;
@@ -591,13 +590,15 @@ Respond in the JSON format provided below. Your entire response must only be a v
  }
 
  Rules: Limit to top 5-8 items. "action" array: only 1-3 bullets if they add real value
- (why important + how to act); leave empty array [] if redundant or minor.
+ (why important + how to act); leave empty array [] if redundant information or minor.
 
  Only populate "url" field if it's a direct link to a specific article, otherwise leave it empty.
   Never add a link that's just a generic homepage or news section, only add if it links directly to an article or the content.
   For example never add a link like "https://www.pokemon.com/us/pokemon-news/", but if you have a specific article, add that link.
   Don't put links to YouTube videos. The url link must be the actual http link so user can see
   the source. Prioritize high-impact news for serious collectors/investors.
+
+  Maximum 2 news items can be about a sale/auction.
 
   Use today's date for reference in "date" field.
 

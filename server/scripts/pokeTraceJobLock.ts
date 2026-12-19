@@ -2,15 +2,23 @@ import { randomUUID } from "node:crypto";
 import { pokeTraceDb } from "../db/pokeTraceDb.js";
 
 const lockName = "poketrace-maintenance";
-const leaseSeconds = 120;
-const renewEveryMs = 30_000;
+const defaultLeaseSeconds = 120;
+const defaultRenewEveryMs = 30_000;
+
+export type PokeTraceJobLockOptions = {
+  leaseSeconds?: number;
+  renewEveryMs?: number;
+};
 
 export class PokeTraceJobLockLostError extends Error {}
 
 export async function withPokeTraceJobLock(
   work: (assertHeld: () => void) => Promise<void>,
   database = pokeTraceDb,
+  options: PokeTraceJobLockOptions = {},
 ): Promise<boolean> {
+  const leaseSeconds = options.leaseSeconds ?? defaultLeaseSeconds;
+  const renewEveryMs = options.renewEveryMs ?? defaultRenewEveryMs;
   const token = randomUUID();
   const acquired = await database.execute({
     sql: `

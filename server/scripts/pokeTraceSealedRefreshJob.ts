@@ -23,6 +23,7 @@ type RefreshDependencies = {
     filters: Record<string, string>,
   ) => Promise<PokeTraceSealedPage>;
   log?: (message: string) => void;
+  onStage?: (stage: string) => void;
   onCheckpoint?: (checkpoint: PokeTraceSealedRefreshCheckpoint) => void;
   requestGapMs?: number;
   sleep?: (milliseconds: number) => Promise<void>;
@@ -57,6 +58,7 @@ export async function refreshPokeTraceSealedProducts(
     database,
     fetchPage = fetchPokeTraceSealedPage,
     log = console.log,
+    onStage,
     onCheckpoint,
     requestGapMs = DEFAULT_POKETRACE_REQUEST_GAP_MS,
     sleep = defaultSleep,
@@ -77,8 +79,10 @@ export async function refreshPokeTraceSealedProducts(
 
   for (;;) {
     if (cursor) seenCursors.add(cursor);
+    onStage?.("Fetch a provider sealed-products page");
     const page = await fetchPage(apiKey, cursor ? { cursor } : {});
     assertHeld();
+    onStage?.("Validate the sealed-products page and pagination");
     const nextCursor = page.pagination.nextCursor;
     if (page.pagination.hasMore) {
       if (!nextCursor) {
@@ -100,6 +104,7 @@ export async function refreshPokeTraceSealedProducts(
       snapshots += upserts.length - 1;
       return upserts;
     });
+    onStage?.("Write sealed products and market snapshots");
     if (statements.length > 0) await database.batch(statements, "write");
     assertHeld();
 
@@ -124,12 +129,14 @@ export async function refreshPokeTraceSealedProducts(
   if (products === 0) {
     throw new Error("PokeTrace sealed refresh returned no products");
   }
+  onStage?.("Remove obsolete sealed products");
   const reconciliation = await database.batch(
     obsoleteSealedProductDeletes(crawlId),
     "write",
   );
   const removedProducts = Number(reconciliation.at(-1)?.rowsAffected ?? 0);
   assertHeld();
+  onStage?.("Expire old sealed price history");
   await database.batch(
     [
       expiredSealedPricesDelete(recordedAt, 40),
@@ -138,6 +145,7 @@ export async function refreshPokeTraceSealedProducts(
     "write",
   );
   assertHeld();
+  onStage?.("Generate the sealed-products catalog");
   await generateAndSavePokeTraceSealedCatalog(database, assertHeld);
   return { pages, products, removedProducts, snapshots };
 }

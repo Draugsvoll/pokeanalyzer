@@ -122,7 +122,7 @@ test("keeps each grade's costs separate and updates the weighted outcome", () =>
   expect(card).toHaveTextContent("−$35.00");
   expect(card).toHaveTextContent("−$86.75");
   expect(card).toHaveTextContent("Raw proceeds");
-  expect(card).toHaveTextContent("Net gains");
+  expect(card).toHaveTextContent("Incremental gains");
   expect(card).not.toHaveTextContent("Sell raw vs. sell graded");
 
   expect(card).not.toHaveTextContent("+$886.00 net proceeds");

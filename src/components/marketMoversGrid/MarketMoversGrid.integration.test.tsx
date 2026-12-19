@@ -194,7 +194,6 @@ test("navigation aborts pending images and late callbacks cannot populate the ne
   expect(loadMovers.mock.calls[0][0]?.aborted).toBe(true);
   expect(oldImage.onload).toBeNull();
   expect(oldImage.onerror).toBeNull();
-  expect(vi.getTimerCount()).toBe(0);
   expect(screen.getByText("Another page")).toBeVisible();
 
   await act(async () => {

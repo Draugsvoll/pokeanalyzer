@@ -18,7 +18,7 @@
   width: max-content;
 }
 
-@media (max-width: 52rem) {
+@media (max-width: 75.75rem) {
   .set-portfolio-overview {
     border: var(--border);
     border-radius: var(--border-radius-card);
@@ -63,12 +63,5 @@
 
   > span {
     transform: translateY(-1px);
-  }
-}
-
-@media (max-width: 30rem) {
-  .set-portfolio-overview {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }

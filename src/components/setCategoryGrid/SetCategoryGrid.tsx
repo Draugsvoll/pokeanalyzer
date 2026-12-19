@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   useTransition,
+  type CSSProperties,
   type KeyboardEvent,
 } from "react";
 import { ChevronDown } from "lucide-react";
@@ -17,6 +18,7 @@ import {
   type PriceChangePeriod,
 } from "../../../shared/priceChangePeriod";
 import { calculateDisplayedPriceChangePercent } from "../../../shared/pokeTracePriceChange";
+import { getPokeTraceSetChangePercent } from "../../../shared/pokeTraceSetSummaries";
 import type { PokeTraceSetSalesLeaders } from "../../../shared/pokeTraceSet";
 import {
   POKETRACE_RAW_CONDITION_LABELS,
@@ -150,13 +152,14 @@ function compareSetDirectoryOptions(
   left: SetDirectoryOption,
   right: SetDirectoryOption,
   sort: SetDirectorySort,
+  period: PriceChangePeriod,
 ) {
   if (sort === "newest" || sort === "oldest") {
     return compareSetReleaseYears(left, right, sort);
   }
 
-  const leftChange = left.setSummary?.sevenDayChangePercent ?? null;
-  const rightChange = right.setSummary?.sevenDayChangePercent ?? null;
+  const leftChange = getPokeTraceSetChangePercent(left.setSummary, period);
+  const rightChange = getPokeTraceSetChangePercent(right.setSummary, period);
   if (leftChange === null && rightChange !== null) return 1;
   if (leftChange !== null && rightChange === null) return -1;
   if (
@@ -188,6 +191,7 @@ function eraReleaseYear(
 function groupSetDirectoryOptions(
   options: readonly SetDirectoryOption[],
   sort: SetDirectorySort,
+  period: PriceChangePeriod,
 ) {
   const optionsByEra = new Map<string, SetDirectoryOption[]>();
 
@@ -200,7 +204,7 @@ function groupSetDirectoryOptions(
 
   for (const eraOptions of optionsByEra.values()) {
     eraOptions.sort((left, right) =>
-      compareSetDirectoryOptions(left, right, sort),
+      compareSetDirectoryOptions(left, right, sort, period),
     );
   }
 
@@ -233,6 +237,8 @@ type SetDirectoryCardProps = {
   onOpen: (setName: string) => void;
   option: SetDirectoryOption;
   portfolioSingles?: number;
+  heatMapEnabled: boolean;
+  period: PriceChangePeriod;
 };
 
 function SetDirectoryCard({
@@ -241,12 +247,28 @@ function SetDirectoryCard({
   onOpen,
   option,
   portfolioSingles,
+  heatMapEnabled,
+  period,
 }: SetDirectoryCardProps) {
   const details = setDirectoryDetails(option);
   const changeDescriptionId = useId();
-  const changePercent = option.setSummary?.sevenDayChangePercent;
+  const changePercent = getPokeTraceSetChangePercent(option.setSummary, period);
+  const heatMapPercent =
+    changePercent == null || !Number.isFinite(changePercent)
+      ? 0
+      : changePercent;
+  const heatMapColor =
+    heatMapPercent > 0
+      ? "var(--custom-color-green)"
+      : heatMapPercent < 0
+        ? "var(--custom-color-red)"
+        : "var(--font-color-muted)";
+  const heatMapStrength =
+    heatMapPercent === 0
+      ? 2
+      : 7 + Math.pow(Math.min(Math.abs(heatMapPercent), 30) / 30, 1.5) * 41;
   const changeTitle = option.setSummary
-    ? `7-day Near Mint set value change as of ${formatDateStamp(option.setSummary.asOf)}`
+    ? `${formatPriceChangePeriodLong(period)} Near Mint set value change as of ${formatDateStamp(option.setSummary.asOf)}`
     : null;
   const savedSingles = portfolioSingles ?? 0;
   const inPortfolio = savedSingles > 0;
@@ -267,6 +289,8 @@ function SetDirectoryCard({
   const className = [
     "set-category-grid__set-card",
     "ui-render-fade",
+    heatMapEnabled && "is-heat-map-enabled",
+    heatMapEnabled && heatMapPercent === 0 && "is-heat-map-neutral",
     active && "is-active",
     inPortfolio && "is-in-portfolio",
   ]
@@ -291,6 +315,14 @@ function SetDirectoryCard({
       className={className}
       disabled={disabled}
       onClick={() => onOpen(option.value)}
+      style={
+        heatMapEnabled
+          ? ({
+              "--set-heat-map-color": heatMapColor,
+              "--set-heat-map-strength": `${heatMapStrength}%`,
+            } as CSSProperties)
+          : undefined
+      }
       type="button"
     >
       <span className="set-category-grid__set-card-content">
@@ -310,8 +342,9 @@ function SetDirectoryCard({
             <PriceChange
               animate
               className="set-category-grid__set-change"
+              key={period}
               percent={changePercent}
-              period="7d"
+              period={period}
               title={changeTitle}
             />
             <span
@@ -347,18 +380,24 @@ type SetDirectoryGroupProps = {
   activeSetName: string | null;
   disabled: boolean;
   era: string;
+  hideHeader?: boolean;
   onOpen: (setName: string) => void;
   options: SetDirectoryOption[];
   portfolioSinglesBySet: ReadonlyMap<string, number>;
+  heatMapEnabled: boolean;
+  period: PriceChangePeriod;
 };
 
 function SetDirectoryGroup({
   activeSetName,
   disabled,
   era,
+  hideHeader = false,
   onOpen,
   options,
   portfolioSinglesBySet,
+  heatMapEnabled,
+  period,
 }: SetDirectoryGroupProps) {
   const revealRef = useScrollReveal<HTMLElement>();
 
@@ -367,13 +406,15 @@ function SetDirectoryGroup({
       className="set-category-grid__era-group ui-scroll-reveal"
       ref={revealRef}
     >
-      <header className="set-category-grid__era-header">
-        <h3>{era}</h3>
-        <span>
-          {options.length.toLocaleString("en-US")}{" "}
-          {options.length === 1 ? "set" : "sets"}
-        </span>
-      </header>
+      {!hideHeader && (
+        <header className="set-category-grid__era-header">
+          <h3>{era}</h3>
+          <span>
+            {options.length.toLocaleString("en-US")}{" "}
+            {options.length === 1 ? "set" : "sets"}
+          </span>
+        </header>
+      )}
       <div className="set-category-grid__set-list">
         {options.map((option) => (
           <SetDirectoryCard
@@ -385,6 +426,8 @@ function SetDirectoryGroup({
             portfolioSingles={portfolioSinglesBySet.get(
               normalizePortfolioSetName(option.value),
             )}
+            heatMapEnabled={heatMapEnabled}
+            period={period}
           />
         ))}
       </div>
@@ -485,7 +528,10 @@ export function SetCategoryGrid() {
   const [eraFilter, setEraFilter] = useState("");
   const [directorySort, setDirectorySort] =
     useState<SetDirectorySort>("newest");
+  const [directoryChangePeriod, setDirectoryChangePeriod] =
+    useState<PriceChangePeriod>("7d");
   const [onlyPortfolioSets, setOnlyPortfolioSets] = useState(false);
+  const [heatMapEnabled, setHeatMapEnabled] = useState(false);
   const [failedPortfolioFeatureKey, setFailedPortfolioFeatureKey] = useState<
     string | null
   >(null);
@@ -531,6 +577,17 @@ export function SetCategoryGrid() {
   const scopedCards = useMemo(
     () => (appliedCardScope === "unique" ? selectUniqueSetCards(cards) : cards),
     [appliedCardScope, cards],
+  );
+  const portfolioCardCount = useMemo(
+    () =>
+      new Set(
+        scopedCards
+          .filter((card) =>
+            portfolioReferences.has(portfolioReferenceKey("single", card.id)),
+          )
+          .map(({ id }) => id),
+      ).size,
+    [portfolioReferences, scopedCards],
   );
   const filteredCards = useMemo(
     () =>
@@ -583,6 +640,14 @@ export function SetCategoryGrid() {
     () => setNameOptions.map(enrichSetDirectoryOption),
     [setNameOptions],
   );
+  const hasDirectoryPeriodSummaries =
+    setDirectoryOptions.length > 0 &&
+    setDirectoryOptions.every(
+      ({ setSummary }) =>
+        setSummary != null &&
+        setSummary.oneDayChangePercent !== undefined &&
+        setSummary.thirtyDayChangePercent !== undefined,
+    );
   const portfolioMetrics = useMemo(() => {
     try {
       return buildPortfolioSetMetrics(
@@ -674,11 +739,16 @@ export function SetCategoryGrid() {
   const setEraOptions = useMemo(
     () => [
       { label: "All Eras", value: "" },
-      ...groupSetDirectoryOptions(setDirectoryOptions, directorySort).map(
-        ([era]) => ({ label: era, value: era }),
-      ),
+      ...groupSetDirectoryOptions(
+        setDirectoryOptions,
+        directorySort,
+        directoryChangePeriod,
+      ).map(([era]) => ({
+        label: era,
+        value: era,
+      })),
     ],
-    [directorySort, setDirectoryOptions],
+    [directoryChangePeriod, directorySort, setDirectoryOptions],
   );
   const filteredSetOptions = useMemo(
     () =>
@@ -705,12 +775,34 @@ export function SetCategoryGrid() {
     ],
   );
   const groupedSetOptions = useMemo(
-    () => groupSetDirectoryOptions(filteredSetOptions, directorySort),
-    [directorySort, filteredSetOptions],
+    () =>
+      directorySort === "change-high-low" || directorySort === "change-low-high"
+        ? [
+            [
+              "All sets",
+              [...filteredSetOptions].sort((left, right) =>
+                compareSetDirectoryOptions(
+                  left,
+                  right,
+                  directorySort,
+                  directoryChangePeriod,
+                ),
+              ),
+            ] as [string, SetDirectoryOption[]],
+          ]
+        : groupSetDirectoryOptions(
+            filteredSetOptions,
+            directorySort,
+            directoryChangePeriod,
+          ),
+    [directoryChangePeriod, directorySort, filteredSetOptions],
   );
   const weeklyCategories = useMemo(() => {
     if (inputValue || eraFilter || directorySort !== "newest") return [];
-    const rankings = selectWeeklyMovers(setDirectoryOptions);
+    const rankings = selectWeeklyMovers(
+      setDirectoryOptions,
+      directoryChangePeriod,
+    );
     if (!rankings) return [];
     const options = [
       ...new Set([...rankings.gainers, ...rankings.losers]),
@@ -728,6 +820,7 @@ export function SetCategoryGrid() {
     ];
   }, [
     directorySort,
+    directoryChangePeriod,
     eraFilter,
     inputValue,
     portfolioSinglesBySet,
@@ -923,6 +1016,12 @@ export function SetCategoryGrid() {
           setInputValue(value);
           setSelectedSetName(null);
           setInvalid(false);
+          if (
+            directorySort === "change-high-low" ||
+            directorySort === "change-low-high"
+          ) {
+            setDirectorySort("newest");
+          }
         }}
         onKeyDown={handleInputKeyDown}
         onSelect={openSetFromDirectory}
@@ -941,7 +1040,16 @@ export function SetCategoryGrid() {
       <SelectDropdown
         ariaLabel="Filter sets by era"
         className="set-category-grid__era-select"
-        onChange={setEraFilter}
+        onChange={(era) => {
+          setEraFilter(era);
+          if (
+            era &&
+            (directorySort === "change-high-low" ||
+              directorySort === "change-low-high")
+          ) {
+            setDirectorySort("newest");
+          }
+        }}
         options={setEraOptions}
         value={eraFilter}
       />
@@ -953,7 +1061,13 @@ export function SetCategoryGrid() {
       <SelectDropdown
         ariaLabel="Sort set directory"
         className="set-category-grid__directory-sort"
-        onChange={setDirectorySort}
+        onChange={(sort) => {
+          setDirectorySort(sort);
+          if (sort === "change-high-low" || sort === "change-low-high") {
+            setEraFilter("");
+            resetSetFilter();
+          }
+        }}
         options={SET_DIRECTORY_SORT_OPTIONS}
         value={directorySort}
       />
@@ -999,7 +1113,7 @@ export function SetCategoryGrid() {
             }}
             type="checkbox"
           />
-          <span>In portfolio</span>
+          <span>In portfolio ({portfolioCardCount})</span>
         </label>
         {gradingAvailable && (
           <GradingOpportunityFilter
@@ -1073,31 +1187,52 @@ export function SetCategoryGrid() {
 
       <div className="set-category-grid__discovery">
         <div className="set-category-grid__filters">
-          <SetPortfolioOverview
-            key={portfolioFeatureResetKey}
-            mappingAvailable={portfolioMappingAvailable}
-            onFailure={handlePortfolioFeatureFailure}
-            onOnlyPortfolioSetsChange={setOnlyPortfolioSets}
-            onlyPortfolioSets={showOnlyPortfolioSets}
-            portfolioTitle={authUid ? "My portfolio" : "Demo portfolio"}
-            setsCount={
-              portfolioOverviewStatus === "ready"
-                ? portfolioMetrics.setsCount
-                : null
-            }
-            singlesCount={
-              portfolioOverviewStatus === "ready"
-                ? portfolioMetrics.singlesCount
-                : null
-            }
-            status={portfolioOverviewStatus}
-          />
+          <div className="set-category-grid__header-tools">
+            <SetPortfolioOverview
+              key={portfolioFeatureResetKey}
+              mappingAvailable={portfolioMappingAvailable}
+              onFailure={handlePortfolioFeatureFailure}
+              onOnlyPortfolioSetsChange={setOnlyPortfolioSets}
+              onlyPortfolioSets={showOnlyPortfolioSets}
+              portfolioTitle={authUid ? "My portfolio" : "Demo portfolio"}
+              setsCount={
+                portfolioOverviewStatus === "ready"
+                  ? portfolioMetrics.setsCount
+                  : null
+              }
+              singlesCount={
+                portfolioOverviewStatus === "ready"
+                  ? portfolioMetrics.singlesCount
+                  : null
+              }
+              status={portfolioOverviewStatus}
+            />
+          </div>
           <div className="set-category-grid__filters-controls">
             <div className="set-category-grid__center-controls">
               {setPicker}
               {eraSelector}
             </div>
-            {directorySortSelector}
+            <div className="set-category-grid__right-controls">
+              <label className="app-checkbox-label set-category-grid__heat-map-toggle">
+                <input
+                  checked={heatMapEnabled}
+                  className="app-checkbox"
+                  onChange={(event) => setHeatMapEnabled(event.target.checked)}
+                  type="checkbox"
+                />
+                <span>Heat map</span>
+              </label>
+              {hasDirectoryPeriodSummaries && (
+                <PriceChangePeriodSelector
+                  ariaLabel="Set directory price change period"
+                  className="set-category-grid__directory-period"
+                  onChange={setDirectoryChangePeriod}
+                  value={directoryChangePeriod}
+                />
+              )}
+              {directorySortSelector}
+            </div>
           </div>
         </div>
 
@@ -1107,7 +1242,10 @@ export function SetCategoryGrid() {
           key={showOnlyPortfolioSets ? "portfolio-only" : "all-sets"}
         >
           {filteredSetOptions.length > 0 ? (
-            <div className="set-category-grid__era-list">
+            <div
+              className="set-category-grid__era-list"
+              key={directoryChangePeriod}
+            >
               {weeklyCategories.map(({ title, options }) => (
                 <SetDirectoryGroup
                   key={title}
@@ -1117,6 +1255,8 @@ export function SetCategoryGrid() {
                   onOpen={openSetFromDirectory}
                   options={options}
                   portfolioSinglesBySet={portfolioSinglesBySet}
+                  heatMapEnabled={heatMapEnabled}
+                  period={directoryChangePeriod}
                 />
               ))}
               {groupedSetOptions.map(([era, options]) => (
@@ -1124,10 +1264,16 @@ export function SetCategoryGrid() {
                   activeSetName={highlightedSetName}
                   disabled={loading}
                   era={era}
+                  hideHeader={
+                    directorySort === "change-high-low" ||
+                    directorySort === "change-low-high"
+                  }
                   key={era}
                   onOpen={openSetFromDirectory}
                   options={options}
                   portfolioSinglesBySet={portfolioSinglesBySet}
+                  heatMapEnabled={heatMapEnabled}
+                  period={directoryChangePeriod}
                 />
               ))}
             </div>

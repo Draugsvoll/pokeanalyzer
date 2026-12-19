@@ -10,8 +10,17 @@ import {
   refreshPokeTraceSealedProducts,
   type PokeTraceSealedRefreshCheckpoint,
 } from "./pokeTraceSealedRefreshJob.js";
+import {
+  sendPokeTraceDailyJobSummary,
+  type PokeTraceDailyJobSummary,
+} from "./pokeTraceDailyJobSummary.js";
 
-let result = "FAILED";
+const startedAt = Date.now();
+let result: PokeTraceDailyJobSummary["result"] = "FAILED";
+let currentStage = "Validate refresh configuration";
+let failedAt: string | null = null;
+let fatalError: string | null = null;
+let details: string[] = [];
 let lastCheckpoint: PokeTraceSealedRefreshCheckpoint | undefined;
 
 try {
@@ -19,11 +28,14 @@ try {
   if (!apiKey) {
     throw new Error("Set POKETRACE_API_KEY before refreshing sealed products");
   }
+  currentStage = "Validate database target";
   assertExplicitPokeTraceDatabaseTarget();
+  currentStage = "Initialize the PokeTrace database";
   await ensurePokeTraceReady();
 
   let summary:
     Awaited<ReturnType<typeof refreshPokeTraceSealedProducts>> | undefined;
+  currentStage = "Acquire the sealed-products refresh lock";
   const acquired = await withPokeTraceJobLock(async (assertHeld) => {
     summary = await refreshPokeTraceSealedProducts(
       apiKey,
@@ -31,6 +43,9 @@ try {
       assertHeld,
       {
         database: pokeTraceDb,
+        onStage: (stage) => {
+          currentStage = stage;
+        },
         onCheckpoint: (checkpoint) => {
           lastCheckpoint = checkpoint;
         },
@@ -45,16 +60,19 @@ try {
   if (!summary) throw new Error("Sealed refresh did not return a result");
 
   result = "SUCCESS";
-  console.log(
-    `Sealed refresh saved ${summary.products} products and ${summary.snapshots} price/market snapshots; removed ${summary.removedProducts} obsolete products`,
-  );
+  details = [
+    `${summary.products} products saved across ${summary.pages} pages.`,
+    `${summary.snapshots} price/market snapshots saved; ${summary.removedProducts} obsolete products removed.`,
+  ];
 } catch (error) {
+  failedAt = currentStage;
   if (error instanceof PokeTraceDailyLimitError) {
-    console.error("Sealed refresh failed: PokeTrace daily quota exhausted");
+    fatalError = "PokeTrace daily quota exhausted";
   } else {
-    console.error(
-      `Sealed refresh failed: ${error instanceof Error ? error.message : String(error)}`,
-    );
+    fatalError =
+      error instanceof Error
+        ? `${error.name}: ${error.message}`
+        : String(error);
   }
   if (lastCheckpoint) {
     const position = lastCheckpoint.complete
@@ -62,12 +80,36 @@ try {
       : lastCheckpoint.nextCursor
         ? `next cursor ${lastCheckpoint.nextCursor}`
         : "no page committed";
-    console.error(
-      `Last committed checkpoint: ${lastCheckpoint.pages} page(s), ${lastCheckpoint.products} products, ${lastCheckpoint.snapshots} snapshots; ${position}`,
+    details.push(
+      `Last committed checkpoint: ${lastCheckpoint.pages} page(s), ${lastCheckpoint.products} products, ${lastCheckpoint.snapshots} snapshots; ${position}.`,
     );
+  } else {
+    details.push("No provider page was committed.");
   }
   process.exitCode = 1;
 } finally {
+  const jobSummary: PokeTraceDailyJobSummary = {
+    job: "sealed",
+    result,
+    failedAt,
+    error: fatalError,
+    details,
+  };
+  try {
+    await sendPokeTraceDailyJobSummary(jobSummary);
+  } catch (error) {
+    console.warn(
+      `Could not send the sealed status summary to the daily runner: ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
+
+  console.log("");
+  console.log("=== PokeTrace sealed refresh summary ===");
   console.log(`Result: ${result}`);
+  if (failedAt) console.log(`Failed at: ${failedAt}`);
+  if (fatalError) console.log(`Error: ${fatalError}`);
+  for (const detail of details) console.log(`- ${detail}`);
+  console.log(`Duration: ${Math.round((Date.now() - startedAt) / 1000)}s`);
+  console.log("========================================");
   pokeTraceDb.close();
 }

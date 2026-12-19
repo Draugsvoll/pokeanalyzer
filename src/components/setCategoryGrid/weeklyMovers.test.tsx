@@ -32,7 +32,9 @@ function options(): PokeTraceSetNameOption[] {
       uniqueCards: 100,
       pricedCards: 90,
       comparableCards: 80,
+      oneDayChangePercent: null,
       sevenDayChangePercent: index + 1,
+      thirtyDayChangePercent: null,
     },
   }));
 }

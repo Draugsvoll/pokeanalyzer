@@ -676,7 +676,7 @@ export function GradingCalculator({
                         </strong>
                       </div>
                       <div className="grading-calculator__ledger-row grading-calculator__ledger-row--total">
-                        <span>Net gains</span>
+                        <span>Incremental gains</span>
                         <strong
                           aria-label={`PSA ${grade} profit`}
                           className={toneClass(gain)}
