@@ -499,7 +499,7 @@ Never use the raw sale price directly as the baseline without subtracting its se
 `.trim();
 
 export const recentAuctionsInput: string = `
-Can you give me the 10 most interesting individual completed pokemon sales for the last 30days (as of todays date).
+Give me the 10 most interesting individual completed pokemon sales for the last 30days (as of today's date).
 
 `;
 
@@ -520,7 +520,7 @@ changes in market behaviours and trends, sudden price movements, surprising auct
 
 # OUTPUT RULES
 
-- The "title" should let me know the pokemon/product name and briefly mention whats interesting about the sale. do NOT include price in title, we already have a field for that. Must be less than 16 words.
+- The "title" must contain pokemon/product name and mention whats interesting about the sale. do NOT include price in title, we already have a field for that. Must be less than 16 words.
 - The "summary" field summarizes why it's interesting and relevant to collectors while providing a useful level of depth.
 - The "url" field is a direct URL to a reliable and official source which documents/verifies what you said in title and summary. Sales details must be visible/accessible when opening the link. Sources needs to be official and trusted by collectors.
 - The "bid_count" field is only for auctions which tells you how many bids there was. Must be of type Number. Return NULL if it's not available/relevant.
