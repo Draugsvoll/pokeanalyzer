@@ -96,6 +96,7 @@ export function MarketplaceListings({
               className="marketplace-listings__listing-toggle"
               name={`${id}-listing-type`}
               value={dual ? "both" : side}
+              size="smedium"
               onChange={(value) => {
                 if (value === "both") onDualChange(true);
                 else {

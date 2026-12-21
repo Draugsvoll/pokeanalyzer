@@ -17,7 +17,7 @@ type SegmentedRadioGroupProps<T extends string> = {
   name: string;
   onChange: (value: T) => void;
   options: readonly SegmentedRadioOption<T>[];
-  size?: "medium" | "small";
+  size?: "medium" | "small" | "smedium";
   value: T;
 };
 
@@ -35,7 +35,9 @@ export function SegmentedRadioGroup<T extends string>({
     <div
       className={[
         "segmented-radio-group",
-        size === "small" && "segmented-radio-group--small",
+        (size === "small" || size === "smedium") &&
+          "segmented-radio-group--small",
+        size === "smedium" && "segmented-radio-group--smedium",
         className,
       ]
         .filter(Boolean)

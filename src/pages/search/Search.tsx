@@ -65,7 +65,7 @@ export default function Search({
           <h1>Explore Pokémon cards</h1>
           <ProductTypeSwitch
             onChange={setProductType}
-            size="small"
+            size="smedium"
             value={productType}
             variant="pill"
           />

@@ -529,7 +529,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     .marketplace-listings__price {
-      margin-top: 0.27rem;
+      margin-top: 0.2rem;
     }
 
     .marketplace-listings__price-summary dd {
@@ -612,7 +612,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
-    margin-block: -0.1rem;
+    margin-block: -0.15rem;
   }
 
   &__media {

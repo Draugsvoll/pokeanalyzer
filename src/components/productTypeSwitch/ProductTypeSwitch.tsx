@@ -11,7 +11,7 @@ export function ProductTypeSwitch({
   variant = "default",
 }: {
   onChange: (value: ProductType) => void;
-  size?: "medium" | "small";
+  size?: "medium" | "small" | "smedium";
   value: ProductType;
   variant?: "default" | "pill";
 }) {
