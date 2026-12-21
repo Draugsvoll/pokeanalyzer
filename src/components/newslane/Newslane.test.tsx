@@ -14,9 +14,9 @@ const newsMocks = vi.hoisted(() => ({
 }));
 
 const summaryMocks = vi.hoisted(() => ({
-  cacheMarketSummary: vi.fn(),
-  fetchMarketSummary: vi.fn(),
-  readCachedMarketSummary: vi.fn(),
+  cacheMarketSummaries: vi.fn(),
+  fetchMarketSummaries: vi.fn(),
+  readCachedMarketSummaries: vi.fn(),
 }));
 
 const auctionMocks = vi.hoisted(() => ({
@@ -85,9 +85,9 @@ beforeEach(() => {
     generalNews: null,
   });
   newsMocks.readCachedNewsFeeds.mockReset().mockReturnValue(null);
-  summaryMocks.cacheMarketSummary.mockReset();
-  summaryMocks.fetchMarketSummary.mockReset().mockResolvedValue(null);
-  summaryMocks.readCachedMarketSummary.mockReset().mockReturnValue(null);
+  summaryMocks.cacheMarketSummaries.mockReset();
+  summaryMocks.fetchMarketSummaries.mockReset().mockResolvedValue(null);
+  summaryMocks.readCachedMarketSummaries.mockReset().mockReturnValue(null);
   auctionMocks.cacheRecentAuctions.mockReset();
   auctionMocks.fetchRecentAuctions.mockReset().mockResolvedValue(null);
   auctionMocks.readCachedRecentAuctions.mockReset().mockReturnValue({
@@ -101,8 +101,8 @@ test("uses fresh caches without refetching resources", () => {
     feeds: cachedFeeds,
     isFresh: true,
   });
-  summaryMocks.readCachedMarketSummary.mockReturnValue({
-    marketSummary,
+  summaryMocks.readCachedMarketSummaries.mockReturnValue({
+    marketSummaries: [marketSummary],
     isFresh: true,
   });
 
@@ -111,7 +111,7 @@ test("uses fresh caches without refetching resources", () => {
   expect(screen.getByText("Cached market news")).toBeInTheDocument();
   expect(screen.getByText("The market was mixed")).toBeInTheDocument();
   expect(newsMocks.fetchNewsFeeds).not.toHaveBeenCalled();
-  expect(summaryMocks.fetchMarketSummary).not.toHaveBeenCalled();
+  expect(summaryMocks.fetchMarketSummaries).not.toHaveBeenCalled();
   expect(auctionMocks.fetchRecentAuctions).not.toHaveBeenCalled();
 });
 
@@ -143,7 +143,12 @@ test("retries once when the news request fails", async () => {
 });
 
 test("loads a market summary independently from market news", async () => {
-  summaryMocks.fetchMarketSummary.mockResolvedValue(marketSummary);
+  const olderSummary = {
+    ...marketSummary,
+    marketTone: { headline: "Older market report", label: "mixed" },
+  };
+  const history = [olderSummary, marketSummary];
+  summaryMocks.fetchMarketSummaries.mockResolvedValue(history);
 
   render(<NewsLane />);
 
@@ -151,7 +156,8 @@ test("loads a market summary independently from market news", async () => {
     await screen.findByRole("heading", { name: "Weekly Market Report" }),
   ).toBeVisible();
   expect(screen.getByText("The market was mixed")).toBeVisible();
-  expect(summaryMocks.cacheMarketSummary).toHaveBeenCalledWith(marketSummary);
+  expect(screen.queryByText("Older market report")).not.toBeInTheDocument();
+  expect(summaryMocks.cacheMarketSummaries).toHaveBeenCalledWith(history);
 });
 
 test("a fresh news cache does not suppress the summary request", async () => {
@@ -159,18 +165,18 @@ test("a fresh news cache does not suppress the summary request", async () => {
     feeds: cachedFeeds,
     isFresh: true,
   });
-  summaryMocks.fetchMarketSummary.mockResolvedValue(marketSummary);
+  summaryMocks.fetchMarketSummaries.mockResolvedValue([marketSummary]);
 
   render(<NewsLane />);
 
   expect(await screen.findByText("The market was mixed")).toBeVisible();
   expect(newsMocks.fetchNewsFeeds).not.toHaveBeenCalled();
-  expect(summaryMocks.fetchMarketSummary).toHaveBeenCalledTimes(1);
+  expect(summaryMocks.fetchMarketSummaries).toHaveBeenCalledTimes(1);
 });
 
 test("skips market summary when its request fails", async () => {
   newsMocks.fetchNewsFeeds.mockResolvedValue(freshFeeds);
-  summaryMocks.fetchMarketSummary.mockRejectedValue(
+  summaryMocks.fetchMarketSummaries.mockRejectedValue(
     new Error("Market summary unavailable"),
   );
 
@@ -178,7 +184,7 @@ test("skips market summary when its request fails", async () => {
 
   expect(await screen.findByText("Fresh market news")).toBeVisible();
   await waitFor(() =>
-    expect(summaryMocks.fetchMarketSummary).toHaveBeenCalledTimes(2),
+    expect(summaryMocks.fetchMarketSummaries).toHaveBeenCalledTimes(2),
   );
   expect(
     screen.queryByRole("region", { name: "Weekly Market Report" }),
@@ -187,13 +193,13 @@ test("skips market summary when its request fails", async () => {
 
 test("skips market summary when the API has no stored summary", async () => {
   newsMocks.fetchNewsFeeds.mockResolvedValue(freshFeeds);
-  summaryMocks.fetchMarketSummary.mockResolvedValue(null);
+  summaryMocks.fetchMarketSummaries.mockResolvedValue(null);
 
   render(<NewsLane />);
 
   expect(await screen.findByText("Fresh market news")).toBeVisible();
   await waitFor(() =>
-    expect(summaryMocks.fetchMarketSummary).toHaveBeenCalledTimes(2),
+    expect(summaryMocks.fetchMarketSummaries).toHaveBeenCalledTimes(2),
   );
   expect(
     screen.queryByRole("region", { name: "Weekly Market Report" }),

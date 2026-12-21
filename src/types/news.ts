@@ -57,7 +57,7 @@ export type NewsFeedsResponse = {
 };
 
 export type MarketSummaryResponse = {
-  marketSummary: MarketSummaryPayload | null;
+  marketSummaries: unknown[];
 };
 
 export type RecentAuctionSaleType = "auction" | "fixed_price";

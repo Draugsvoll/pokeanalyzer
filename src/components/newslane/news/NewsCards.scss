@@ -29,7 +29,7 @@
   position: relative;
 
   &::before {
-    background: color-mix(in srgb, var(--news-accent) 58%, transparent);
+    background: color-mix(in srgb, var(--news-accent) 46%, transparent);
     border-radius: var(--border-radius-pill);
     content: "";
     height: 4rem;

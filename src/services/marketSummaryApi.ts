@@ -1,40 +1,33 @@
 import { isAbortError } from "../hooks/useAbortableRequest";
-import type {
-  MarketSummaryPayload,
-  MarketSummaryResponse,
-} from "../types/news";
-import {
-  isMarketSummaryPayload,
-  parseMarketSummaryPayload,
-} from "../utils/marketSummaryPayload";
+import type { MarketSummaryResponse } from "../types/news";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
-const MARKET_SUMMARY_CACHE_KEY = "pokelyzer:market-summary:v2";
+const MARKET_SUMMARY_CACHE_KEY = "pokelyzer:market-summary-history:v1";
 const MARKET_SUMMARY_CACHE_MAX_AGE_MS = 12 * 60 * 60 * 1_000;
 
 type MarketSummaryApiError = {
   error?: string;
 };
 
-export type CachedMarketSummary = {
-  marketSummary: MarketSummaryPayload;
+export type CachedMarketSummaries = {
+  marketSummaries: unknown[];
   isFresh: boolean;
 };
 
-export function readCachedMarketSummary(): CachedMarketSummary | null {
+export function readCachedMarketSummaries(): CachedMarketSummaries | null {
   try {
     const stored = localStorage.getItem(MARKET_SUMMARY_CACHE_KEY);
     if (!stored) return null;
 
     const parsed = JSON.parse(stored) as {
       cachedAt?: unknown;
-      marketSummary?: unknown;
+      marketSummaries?: unknown;
     };
-    if (!isMarketSummaryPayload(parsed.marketSummary)) return null;
+    if (!Array.isArray(parsed.marketSummaries)) return null;
 
     const cachedAt = typeof parsed.cachedAt === "number" ? parsed.cachedAt : 0;
     return {
-      marketSummary: parsed.marketSummary,
+      marketSummaries: parsed.marketSummaries,
       isFresh:
         cachedAt > 0 && Date.now() - cachedAt < MARKET_SUMMARY_CACHE_MAX_AGE_MS,
     };
@@ -43,13 +36,11 @@ export function readCachedMarketSummary(): CachedMarketSummary | null {
   }
 }
 
-export function cacheMarketSummary(marketSummary: MarketSummaryPayload): void {
-  if (!isMarketSummaryPayload(marketSummary)) return;
-
+export function cacheMarketSummaries(marketSummaries: unknown[]): void {
   try {
     localStorage.setItem(
       MARKET_SUMMARY_CACHE_KEY,
-      JSON.stringify({ cachedAt: Date.now(), marketSummary }),
+      JSON.stringify({ cachedAt: Date.now(), marketSummaries }),
     );
   } catch {
     // The summary still renders when browser storage is unavailable.
@@ -60,9 +51,9 @@ async function readJson(response: Response): Promise<unknown> {
   return response.json() as Promise<unknown>;
 }
 
-export async function fetchMarketSummary(
+export async function fetchMarketSummaries(
   signal?: AbortSignal,
-): Promise<MarketSummaryPayload | null> {
+): Promise<unknown[] | null> {
   try {
     const response = await fetch(`${API_URL}/api/market-summary`, {
       cache: "no-store",
@@ -73,7 +64,7 @@ export async function fetchMarketSummary(
 
     if (!response.ok) return null;
 
-    return parseMarketSummaryPayload(data.marketSummary);
+    return Array.isArray(data.marketSummaries) ? data.marketSummaries : null;
   } catch (error: unknown) {
     if (isAbortError(error)) throw error;
     return null;

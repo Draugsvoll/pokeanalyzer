@@ -9,7 +9,8 @@ export type NewsAccent =
   | "red"
   | "pink"
   | "purple"
-  | "teal";
+  | "teal"
+  | "copper-rose";
 
 const LABEL_COLORS: Record<string, NewsAccent> = {
   competitive: "teal",
@@ -27,7 +28,7 @@ const LABEL_COLORS: Record<string, NewsAccent> = {
   neutral: "blue",
   "neutral-positive": "teal",
   "new release": "orange",
-  population: "pink",
+  population: "copper-rose",
   positive: "green",
   promo: "yellow",
   release: "orange",

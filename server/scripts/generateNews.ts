@@ -11,6 +11,7 @@ import {
   recentAuctionsInput,
   recentAuctionsInstructions,
 } from "../../src/utils/grok/grokPrompts.js";
+import { parseMarketSummaryPayload } from "../../src/utils/marketSummaryPayload.js";
 import { closeDatabase } from "../db/db.js";
 import {
   assertNewsContentSchemaCompatible,
@@ -233,9 +234,10 @@ async function saveGeneration<T>(
 
 async function shouldSkipMarketSummary(): Promise<boolean> {
   try {
-    const { marketSummary } = await getMarketSummary();
+    const { marketSummaries } = await getMarketSummary();
+    const latestSummary = parseMarketSummaryPayload(marketSummaries.at(-1));
     return Boolean(
-      marketSummary && isMarketSummaryFresh(marketSummary.generatedAt),
+      latestSummary && isMarketSummaryFresh(latestSummary.generatedAt),
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

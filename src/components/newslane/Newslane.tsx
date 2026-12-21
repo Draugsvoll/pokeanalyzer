@@ -7,17 +7,18 @@ import {
   readCachedNewsFeeds,
 } from "../../services/newsApi";
 import {
-  cacheMarketSummary,
-  fetchMarketSummary,
-  readCachedMarketSummary,
+  cacheMarketSummaries,
+  fetchMarketSummaries,
+  readCachedMarketSummaries,
 } from "../../services/marketSummaryApi";
 import {
   cacheRecentAuctions,
   fetchRecentAuctions,
   readCachedRecentAuctions,
 } from "../../services/recentAuctionsApi";
-import type { MarketSummaryPayload, NewsFeedsResponse } from "../../types/news";
+import type { NewsFeedsResponse } from "../../types/news";
 import { logClientError } from "../../utils/logClientError";
+import { parseMarketSummaryPayload } from "../../utils/marketSummaryPayload";
 import { ProductTypeSwitch } from "../productTypeSwitch/ProductTypeSwitch";
 import { SelectDropdown } from "../selectDropdown/SelectDropdown";
 import { GeneralNews } from "./news/general/GeneralNews";
@@ -82,13 +83,13 @@ export function NewsLane({
   const [newsFeeds, setNewsFeeds] = useState<NewsFeedsResponse | null>(() => {
     return cachedNews?.feeds ?? null;
   });
-  const [cachedSummary] = useState(() =>
-    showMarketSections ? readCachedMarketSummary() : null,
+  const [cachedSummaries] = useState(() =>
+    showMarketSections ? readCachedMarketSummaries() : null,
   );
-  const [marketSummary, setMarketSummary] =
-    useState<MarketSummaryPayload | null>(
-      () => cachedSummary?.marketSummary ?? null,
-    );
+  const [marketSummaries, setMarketSummaries] = useState<unknown[]>(
+    () => cachedSummaries?.marketSummaries ?? [],
+  );
+  const marketSummary = parseMarketSummaryPayload(marketSummaries.at(-1));
   const [cachedRecentAuctions] = useState(() =>
     showAuctionSection ? readCachedRecentAuctions() : null,
   );
@@ -138,7 +139,7 @@ export function NewsLane({
   useEffect(() => {
     const controller = new AbortController();
 
-    if (!showMarketSections || cachedSummary?.isFresh) {
+    if (!showMarketSections || cachedSummaries?.isFresh) {
       return () => controller.abort();
     }
 
@@ -147,17 +148,17 @@ export function NewsLane({
 
       for (let attempt = 0; attempt < 2; attempt += 1) {
         try {
-          const summary = await fetchMarketSummary(controller.signal);
+          const summaries = await fetchMarketSummaries(controller.signal);
           if (controller.signal.aborted) return;
 
-          if (summary) {
-            cacheMarketSummary(summary);
-            setMarketSummary(summary);
-            return;
+          if (summaries?.length) {
+            cacheMarketSummaries(summaries);
+            setMarketSummaries(summaries);
+            if (parseMarketSummaryPayload(summaries.at(-1))) return;
           }
 
           lastError = new Error(
-            "Market summary response did not contain a summary",
+            "Market summary response did not contain a valid latest summary",
           );
         } catch (error: unknown) {
           if (isAbortError(error)) return;
@@ -171,7 +172,7 @@ export function NewsLane({
     void refreshMarketSummary();
 
     return () => controller.abort();
-  }, [cachedSummary, showMarketSections]);
+  }, [cachedSummaries, showMarketSections]);
 
   useEffect(() => {
     const controller = new AbortController();

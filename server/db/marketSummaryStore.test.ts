@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createClient } from "@libsql/client";
 import {
-  MARKET_SUMMARY_UPSERT_SQL,
   parseStoredMarketSummaryRows,
+  saveMarketSummary,
 } from "./marketSummaryStore.js";
 import { PRIMARY_DATABASE_MIGRATIONS } from "./primaryDatabaseMigrations.js";
 
@@ -22,7 +22,7 @@ const marketSummary = {
   whatToWatch: [],
 };
 
-test("market summary storage keeps one standalone JSON document", async () => {
+test("market summary storage appends reports to one JSON array", async () => {
   const client = createClient({ url: "file::memory:" });
 
   try {
@@ -30,67 +30,92 @@ test("market summary storage keeps one standalone JSON document", async () => {
       await client.executeMultiple(migration.sql);
     }
 
-    await client.execute({
-      sql: MARKET_SUMMARY_UPSERT_SQL,
-      args: [JSON.stringify(marketSummary), marketSummary.generatedAt],
-    });
+    await saveMarketSummary(marketSummary, client);
 
     const updated = {
       ...marketSummary,
       generatedAt: "2026-07-30T12:00:00.000Z",
     };
-    await client.execute({
-      sql: MARKET_SUMMARY_UPSERT_SQL,
-      args: [JSON.stringify(updated), updated.generatedAt],
-    });
+    await saveMarketSummary(updated, client);
 
     const result = await client.execute(
       "SELECT payload_json, generated_at FROM market_summary_content",
     );
     assert.equal(result.rows.length, 1);
     assert.equal(result.rows[0]?.generated_at, updated.generatedAt);
+    const reports = JSON.parse(String(result.rows[0]?.payload_json));
+    assert.equal(Array.isArray(reports), true);
+    assert.equal(reports.length, 2);
+    assert.equal(reports[0]?.generatedAt, marketSummary.generatedAt);
+    assert.equal(reports[1]?.generatedAt, updated.generatedAt);
+  } finally {
+    client.close();
+  }
+});
+
+test("saving rejects a stored single report instead of wrapping it", async () => {
+  const client = createClient({ url: "file::memory:" });
+
+  try {
+    for (const migration of PRIMARY_DATABASE_MIGRATIONS) {
+      await client.executeMultiple(migration.sql);
+    }
+    await client.execute({
+      sql: "INSERT INTO market_summary_content (id, payload_json, generated_at) VALUES (1, ?, ?)",
+      args: [JSON.stringify(marketSummary), marketSummary.generatedAt],
+    });
+
+    const nextReport = {
+      ...marketSummary,
+      generatedAt: "2026-07-30T12:00:00.000Z",
+    };
+    await assert.rejects(
+      saveMarketSummary(nextReport, client),
+      /Stored market summary payload must be a JSON array/,
+    );
+
+    const result = await client.execute(
+      "SELECT payload_json FROM market_summary_content WHERE id = 1",
+    );
     assert.equal(
-      JSON.parse(String(result.rows[0]?.payload_json)).generatedAt,
-      updated.generatedAt,
+      String(result.rows[0]?.payload_json),
+      JSON.stringify(marketSummary),
     );
   } finally {
     client.close();
   }
 });
 
-test("stored market summary JSON is parsed independently", () => {
+test("stored market summary JSON must be an array", () => {
   assert.deepEqual(
     parseStoredMarketSummaryRows([
-      { payload_json: JSON.stringify(marketSummary) },
+      { payload_json: JSON.stringify([marketSummary]) },
     ]),
-    { marketSummary },
+    { marketSummaries: [marketSummary] },
   );
   assert.deepEqual(parseStoredMarketSummaryRows([]), {
-    marketSummary: null,
+    marketSummaries: [],
   });
+  assert.throws(
+    () =>
+      parseStoredMarketSummaryRows([
+        { payload_json: JSON.stringify(marketSummary) },
+      ]),
+    /Stored market summary payload must be a JSON array/,
+  );
 });
 
-test("stored old market summary JSON is skipped", () => {
+test("stored market summary history is returned in full", () => {
+  const updated = {
+    ...marketSummary,
+    generatedAt: "2026-07-30T12:00:00.000Z",
+  };
   assert.deepEqual(
     parseStoredMarketSummaryRows([
       {
-        payload_json: JSON.stringify({
-          generatedAt: "2026-07-29T12:00:00.000Z",
-          marketScore: null,
-          marketTone: {
-            headline: "Markets were mixed",
-            label: "mixed",
-          },
-          marketOverview: ["Modern products remained stable."],
-          keyThemesAndChanges: [],
-          liquidity: [],
-          marketDrivers: [],
-          segmentSummary: [],
-          collectorOutlook: null,
-          whatToWatch: [],
-        }),
+        payload_json: JSON.stringify([marketSummary, updated]),
       },
     ]),
-    { marketSummary: null },
+    { marketSummaries: [marketSummary, updated] },
   );
 });

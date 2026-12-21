@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { fetchMarketSummary } from "./marketSummaryApi";
+import { fetchMarketSummaries } from "./marketSummaryApi";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -13,56 +13,54 @@ function jsonResponse(body: unknown, ok = true) {
   };
 }
 
-test("returns a valid server market summary", async () => {
+test("returns the full server market summary history", async () => {
+  const history = [
+    {
+      generatedAt: "2026-11-07T12:00:00.000Z",
+      marketScore: 54,
+      marketTone: { headline: "Earlier report", label: "mixed" },
+      keyThemesAndChanges: [],
+      marketDrivers: [],
+      segmentSummary: [],
+      collectorOutlook: null,
+      whatToWatch: [],
+    },
+    {
+      generatedAt: "2026-11-21T12:00:00.000Z",
+      marketScore: 58,
+      marketScoreExplanation: ["Indexes eased over the week."],
+      marketTone: {
+        headline: "Modern chase softened while vintage gained.",
+        label: "mixed",
+      },
+      keyThemesAndChanges: [],
+      marketDrivers: [],
+      segmentSummary: [],
+      collectorOutlook: null,
+      whatToWatch: [],
+    },
+  ];
   vi.stubGlobal(
     "fetch",
     vi.fn(async () =>
       jsonResponse({
-        marketSummary: {
-          generatedAt: "2026-11-21T12:00:00.000Z",
-          marketScore: 58,
-          marketScoreExplanation: ["Indexes eased over the week."],
-          marketTone: {
-            headline: "Modern chase softened while vintage gained.",
-            label: "mixed",
-          },
-          keyThemesAndChanges: [],
-          marketDrivers: [],
-          segmentSummary: [],
-          collectorOutlook: null,
-          whatToWatch: [],
-        },
+        marketSummaries: history,
       }),
     ),
   );
 
-  const summary = await fetchMarketSummary();
-  expect(summary?.marketScore).toBe(58);
-  expect(summary?.marketScoreExplanation).toEqual([
-    "Indexes eased over the week.",
-  ]);
+  expect(await fetchMarketSummaries()).toEqual(history);
 });
 
-test("skips the report when the saved server report is invalid", async () => {
+test("returns an empty result when the response has no report history", async () => {
   vi.stubGlobal(
     "fetch",
     vi.fn(async () =>
       jsonResponse({
-        marketSummary: {
-          generatedAt: "2026-09-30T12:00:00.000Z",
-          marketScore: null,
-          marketTone: { headline: "Old report", label: "mixed" },
-          marketOverview: ["Legacy overview"],
-          keyThemesAndChanges: [],
-          liquidity: [],
-          marketDrivers: [],
-          segmentSummary: [],
-          collectorOutlook: null,
-          whatToWatch: [],
-        },
+        marketSummaries: null,
       }),
     ),
   );
 
-  expect(await fetchMarketSummary()).toBeNull();
+  expect(await fetchMarketSummaries()).toBeNull();
 });
