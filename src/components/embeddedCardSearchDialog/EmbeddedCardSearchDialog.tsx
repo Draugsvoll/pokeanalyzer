@@ -2,12 +2,17 @@ import { createPortal } from "react-dom";
 import type { RefObject } from "react";
 import { useModalDialog } from "../../hooks/useModalDialog";
 import { CloseButton } from "../closeButton/CloseButton";
-import { DatabaseSearch } from "../databaseSearch/DatabaseSearch";
+import {
+  DatabaseSearch,
+  type DatabaseSearchInitialSearch,
+} from "../databaseSearch/DatabaseSearch";
 import type { ProductType } from "../productTypeSwitch/ProductTypeSwitch";
 import "./EmbeddedCardSearchDialog.scss";
 
 type EmbeddedCardSearchDialogProps = {
   ariaLabel: string;
+  autoSubmitInitialSearch?: boolean;
+  initialSearch?: DatabaseSearchInitialSearch;
   initialProductType?: ProductType;
   isOpen: boolean;
   onClose: () => void;
@@ -16,6 +21,8 @@ type EmbeddedCardSearchDialogProps = {
 
 export function EmbeddedCardSearchDialog({
   ariaLabel,
+  autoSubmitInitialSearch = false,
+  initialSearch,
   initialProductType = "singles",
   isOpen,
   onClose,
@@ -61,7 +68,9 @@ export function EmbeddedCardSearchDialog({
         <div className="embedded-card-search__content">
           <DatabaseSearch
             autoFocusName
+            autoSubmitInitialSearch={autoSubmitInitialSearch}
             embedded
+            initialSearch={initialSearch}
             initialProductType={initialProductType}
             onClose={onClose}
           />

@@ -82,10 +82,18 @@ function saveProductType(productType: ProductType) {
   }
 }
 
+export type DatabaseSearchInitialSearch = {
+  cardNumber?: string;
+  pokemonName?: string;
+  setName?: string;
+};
+
 type DatabaseSearchProps = {
   autoFocusName?: boolean;
+  autoSubmitInitialSearch?: boolean;
   /** Compact results/wrapper layout for inside another view. Search bar stays shared. */
   embedded?: boolean;
+  initialSearch?: DatabaseSearchInitialSearch;
   initialProductType?: ProductType;
   onClose?: () => void;
   onProductTypeChange?: (productType: ProductType) => void;
@@ -447,7 +455,9 @@ function getSearchResultMarketDisplay(
 
 export const DatabaseSearch: React.FC<DatabaseSearchProps> = ({
   autoFocusName = false,
+  autoSubmitInitialSearch = false,
   embedded = false,
+  initialSearch,
   initialProductType = "singles",
   onClose,
   onProductTypeChange,
@@ -476,14 +486,16 @@ export const DatabaseSearch: React.FC<DatabaseSearchProps> = ({
     !embedded,
   );
   const [pokemonName, setPokemonName] = useState(
-    initialSinglesSearch?.pokemonName ?? "",
+    initialSinglesSearch?.pokemonName ?? initialSearch?.pokemonName ?? "",
   );
-  const [setName, setSetName] = useState(initialSinglesSearch?.setName ?? "");
+  const [setName, setSetName] = useState(
+    initialSinglesSearch?.setName ?? initialSearch?.setName ?? "",
+  );
   const [setNameExact, setSetNameExact] = useState(
     initialSinglesSearch?.setNameExact ?? false,
   );
   const [cardNumber, setCardNumber] = useState(
-    initialSinglesSearch?.cardNumber ?? "",
+    initialSinglesSearch?.cardNumber ?? initialSearch?.cardNumber ?? "",
   );
   const [filters, setFilters] = useState<DatabaseSearchFilters>(
     initialSinglesSearch?.filters ?? DEFAULT_SEARCH_FILTERS,
@@ -499,6 +511,7 @@ export const DatabaseSearch: React.FC<DatabaseSearchProps> = ({
   const [resultRenderKey, setResultRenderKey] = useState(0);
   const searchRequestIdRef = useRef(0);
   const searchRequestControllerRef = useRef<AbortController | null>(null);
+  const autoSubmitInitialSearchRef = useRef(false);
   const sortRequestIdRef = useRef(0);
   const searchCooldownTimerRef = useRef<number | undefined>(undefined);
   const runSinglesUrlSearchRef = useRef<
@@ -750,6 +763,48 @@ export const DatabaseSearch: React.FC<DatabaseSearchProps> = ({
     }
     setSearchParams(nextSearchParams);
   }
+
+  useEffect(() => {
+    if (
+      !autoSubmitInitialSearch ||
+      !embedded ||
+      productType !== "singles" ||
+      autoSubmitInitialSearchRef.current
+    ) {
+      return;
+    }
+
+    const initialSearch = {
+      cardNumber,
+      filters,
+      pokemonName,
+      setName,
+      setNameExact,
+    };
+    if (
+      !initialSearch.pokemonName.trim() &&
+      !initialSearch.setName.trim() &&
+      !initialSearch.cardNumber.trim()
+    ) {
+      return;
+    }
+
+    const searchTimer = window.setTimeout(() => {
+      autoSubmitInitialSearchRef.current = true;
+      void runSinglesUrlSearchRef.current(initialSearch, true);
+    }, 0);
+
+    return () => window.clearTimeout(searchTimer);
+  }, [
+    autoSubmitInitialSearch,
+    cardNumber,
+    embedded,
+    filters,
+    pokemonName,
+    productType,
+    setName,
+    setNameExact,
+  ]);
 
   async function handleSortChange(nextSort: PokeTraceCardSort) {
     if (nextSort === sortDirection || isSearching || isSorting) return;

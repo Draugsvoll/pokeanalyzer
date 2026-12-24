@@ -1,4 +1,5 @@
 import { NewsLane } from "../../components/newslane/Newslane";
+import { CollectorPicks } from "./CollectorPicks";
 import "./Market.scss";
 
 export default function Market() {
@@ -8,6 +9,7 @@ export default function Market() {
         <h1>Market Summary</h1>
       </header>
       <NewsLane sections="all" />
+      <CollectorPicks />
     </div>
   );
 }
