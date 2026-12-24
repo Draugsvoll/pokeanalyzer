@@ -8,9 +8,10 @@
 
 .news-card-grid {
   align-items: stretch;
+  column-gap: var(--space-6);
   display: grid;
-  gap: var(--space-5);
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: var(--space-5);
   width: 100%;
 }
 
@@ -107,7 +108,7 @@
 
 .general-news .news-card__source {
   margin-top: auto;
-  padding-top: 0.75rem;
+  padding-top: 0.6rem;
 }
 
 .news-card__list {
@@ -123,9 +124,9 @@
   color: var(--font-color-secondary);
   display: flex;
   font-size: var(--font-size-paragraph-sm);
-  gap: var(--space-3);
+  gap: var(--space-4);
   line-height: var(--font-leading-normal);
-  padding: 0.6rem 0.8rem;
+  padding: 0.5rem 0.8rem;
 }
 
 .news-card__list li::before {

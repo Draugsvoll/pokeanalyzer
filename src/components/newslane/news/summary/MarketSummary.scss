@@ -120,13 +120,12 @@
 
 .market-summary__entries {
   display: grid;
-  gap: 2.1rem;
+  gap: 1.65rem;
 }
 
 .market-summary__entries .market-summary__entry {
   align-items: flex-start;
   padding: 0;
-  max-width: 36rem;
   margin: auto;
 
   &::before {

@@ -49,6 +49,8 @@
     "news:generate:recent-auctions": "tsx server/scripts/generateNews.ts --force-recent-auctions --recent-auctions-only",
     "news:generate:recent-auctions:dry-run": "tsx server/scripts/generateNews.ts --dry-run --force-recent-auctions --recent-auctions-only",
     "update-auctions": "tsx server/scripts/updateAuctions.ts",
+    "update-collector-picks": "tsx server/scripts/updateCollectorPicks.ts",
+    "notifications": "tsx server/scripts/notifications.ts",
     "test:server": "tsx --import ./server/testSetup.ts --test --test-concurrency=1 \"server/**/*.test.ts\""
   },
   "dependencies": {
