@@ -21,6 +21,7 @@ import {
 import { Badge } from "../../components/ui/Badge";
 import { useCredits, useMembershipSubscription } from "../../subscriptions";
 import { useEbayCredits } from "../../ebay/useEbayCredits";
+import { getMembershipPlan } from "../../../shared/subscriptions/plans";
 import type {
   MembershipPlan,
   SubscriptionStatus,
@@ -55,7 +56,11 @@ export default function Profile() {
     subscriptionMessage,
     updatingSubscription,
   } = useMembershipSubscription();
-  const { creditsRemaining, membershipCreditsTotal } = useCredits(subscription);
+  const {
+    creditsRemaining,
+    membershipCreditsRemaining,
+    membershipCreditsTotal,
+  } = useCredits(subscription);
   const { credits: ebayCredits, loading: loadingEbayCredits } =
     useEbayCredits();
 
@@ -75,6 +80,30 @@ export default function Profile() {
   );
   const canUseMembership =
     subscription?.status === "active" || subscription?.status === "trialing";
+  const isPaidMembership =
+    subscription?.status === "active" && subscription.planId !== "free";
+  const marketCreditsAllowance =
+    ebayCredits?.membershipCreditsTotal ||
+    (canUseMembership
+      ? (getMembershipPlan(subscription?.planId)?.ebayCredits ?? 0)
+      : 0);
+  const marketCreditsPercentRemaining =
+    marketCreditsAllowance > 0 && ebayCredits
+      ? Math.round(
+          Math.min(
+            100,
+            Math.max(
+              0,
+              (ebayCredits.creditsRemaining / marketCreditsAllowance) * 100,
+            ),
+          ),
+        )
+      : undefined;
+  const marketCreditsRenewalDate =
+    ebayCredits?.currentPeriodEnd ?? subscription?.currentPeriodEnd;
+  const marketCreditsRenewalDateLabel = marketCreditsRenewalDate
+    ? new Date(marketCreditsRenewalDate).toLocaleDateString("en-US")
+    : "—";
   const displayedPeriodEnd =
     subscription?.planId !== "free" ||
     (!DISABLE_CARD_AI_ANALYSIS && membershipCreditsTotal > 0)
@@ -432,7 +461,7 @@ export default function Profile() {
             >
               <div className="profile__section-heading">
                 <span className="profile__eyebrow" id="profile-credits-title">
-                  Credits remaining
+                  Market credits
                 </span>
                 <span className="profile__credits-icon" aria-hidden="true">
                   <Coins />
@@ -452,6 +481,20 @@ export default function Profile() {
                             !loadingSubscription && subscription
                               ? membershipCreditsTotal
                               : undefined,
+                          percentageRemaining:
+                            membershipCreditsTotal > 0
+                              ? Math.round(
+                                  Math.min(
+                                    100,
+                                    Math.max(
+                                      0,
+                                      (membershipCreditsRemaining /
+                                        membershipCreditsTotal) *
+                                        100,
+                                    ),
+                                  ),
+                                )
+                              : undefined,
                           loading: loadingSubscription,
                         },
                       ]
@@ -460,7 +503,10 @@ export default function Profile() {
                     label: "Market credits",
                     unlimited: ebayCredits?.unlimited,
                     remaining: ebayCredits?.creditsRemaining,
-                    allowance: ebayCredits?.membershipCreditsTotal,
+                    allowance: marketCreditsAllowance,
+                    percentageRemaining: ebayCredits?.unlimited
+                      ? 100
+                      : marketCreditsPercentRemaining,
                     loading: loadingEbayCredits,
                   },
                 ].map(
@@ -468,6 +514,7 @@ export default function Profile() {
                     label,
                     remaining,
                     allowance,
+                    percentageRemaining,
                     unlimited,
                     loading: balanceLoading,
                   }) => (
@@ -483,27 +530,53 @@ export default function Profile() {
                             ? "Unlimited Market credits"
                             : remaining == null || allowance == null
                               ? `${label}: balance unavailable`
-                              : `${label}: ${remaining} remaining, ${allowance} per month`
+                              : label === "Market credits" && allowance > 0
+                                ? `${label}: ${remaining} total credits left, ${percentageRemaining ?? 0}% of monthly quota remaining`
+                                : `${label}: ${remaining} remaining, ${allowance} per month`
                         }
                       >
                         <strong
                           className={
-                            unlimited ? "profile__credit-unlimited" : undefined
+                            unlimited
+                              ? "profile__credit-unlimited"
+                              : label === "Market credits"
+                                ? "profile__credit-market-total"
+                                : undefined
                           }
                         >
-                          {unlimited ? "∞" : (remaining ?? "—")}
+                          {unlimited ? (
+                            "∞"
+                          ) : label === "Market credits" && allowance ? (
+                            <>
+                              {remaining ?? "—"}
+                              <span className="profile__credit-monthly-quota">
+                                {`/ ${allowance}`}
+                              </span>
+                            </>
+                          ) : (
+                            (remaining ?? "—")
+                          )}
                         </strong>
-                        <span className="profile__credit-label">{label}</span>
+                        {label !== "Market credits" && (
+                          <span className="profile__credit-label">{label}</span>
+                        )}
                         <span className="profile__credit-allowance">
                           {unlimited
                             ? "Unlimited monthly"
-                            : `${allowance ?? "—"} Monthly`}
+                            : percentageRemaining != null
+                              ? `${percentageRemaining}% remaining`
+                              : label === "Market credits"
+                                ? `${allowance ?? "—"} Monthly quota`
+                                : `${allowance ?? "—"} Monthly`}
                         </span>
                       </span>
                       <div className="profile__credit-bar" aria-hidden="true">
                         <span
+                          key={
+                            unlimited ? "unlimited" : (percentageRemaining ?? 0)
+                          }
                           style={{
-                            width: `${unlimited ? 100 : allowance ? Math.min(100, Math.max(0, ((remaining ?? 0) / allowance) * 100)) : (remaining ?? 0) > 0 ? 100 : 0}%`,
+                            width: `${unlimited ? 100 : (percentageRemaining ?? 0)}%`,
                           }}
                         />
                       </div>
@@ -511,16 +584,25 @@ export default function Profile() {
                   ),
                 )}
               </div>
-              <p className="profile__credits-description">
-                Only paid membership gets monthly renewal.
-              </p>
+              <div className="profile__credits-description">
+                {isPaidMembership ? (
+                  <time
+                    className="profile__period"
+                    dateTime={marketCreditsRenewalDate}
+                  >
+                    Renews on <strong>{marketCreditsRenewalDateLabel}</strong>
+                  </time>
+                ) : (
+                  <span>Only paid membership gets monthly renewal.</span>
+                )}
+              </div>
             </article>
           </div>
 
           <div className="profile__plan-actions">
             {subscriptionMessage && (
               <div className="profile__billing-notices" aria-live="polite">
-                <small>{subscriptionMessage}</small>
+                <small className="is-warning">{subscriptionMessage}</small>
               </div>
             )}
 

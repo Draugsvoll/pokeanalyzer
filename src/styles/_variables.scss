@@ -3,13 +3,13 @@
    ========================================================================== */
 
 :root {
-  --bg: #0a0d12;
-  --bg2: #121720;
+  --bg: #090c11;
+  --bg2: #11161f;
   --surface2: #182230;
   --surface3: #202c3c;
   --surface4: #0f131b;
   --surface5: #181f2b;
-  --card-border-color: rgba(152, 172, 203, 0.14);
+  --card-border-color: rgba(152, 172, 203, 0.16);
   --portfolio-saved-border-color: color-mix(
     in srgb,
     var(--custom-color-blue) 65%,
@@ -82,7 +82,7 @@
   --custom-color-chart: var(--blue);
 
   --border: 1px solid var(--border-color);
-  --border-color: rgba(152, 172, 203, 0.11);
+  --border-color: rgba(152, 172, 203, 0.13);
   --app-badge-border: 1px solid rgba(255, 255, 255, 0.16);
   --border-hover: 1px solid var(--border-color-strong);
   --border-subtle: 1px solid var(--border-color);
@@ -141,7 +141,7 @@
 
   /* Shared page shells. Detail views retain the narrower reading width. */
   --shell-max-width: 1270px;
-  --shell-wide-max-width: 1480px;
+  --shell-wide-max-width: 1470px;
   /* Search bar — sizings matched to mock left */
   --search-max-width: 625px;
   --search-grid-gap: var(--space-1);

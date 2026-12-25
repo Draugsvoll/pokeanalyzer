@@ -576,7 +576,7 @@ export default function SealedDetails() {
               ) : (
                 <>
                   <Search size={16} strokeWidth={2.25} aria-hidden="true" />
-                  <span>Next Sealed</span>
+                  <span>Next sealed</span>
                 </>
               )}
             </Button>

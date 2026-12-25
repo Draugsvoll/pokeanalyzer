@@ -5,6 +5,21 @@
 .market-summary__hero {
   grid-column: 1 / -1;
 
+  .feature-analysis-hero {
+    position: relative;
+
+    &::before {
+      background: color-mix(in srgb, var(--feature-accent) 46%, transparent);
+      border-radius: var(--border-radius-pill);
+      content: "";
+      height: 4rem;
+      left: 0;
+      position: absolute;
+      top: var(--space-3);
+      width: 1px;
+    }
+  }
+
   .feature-analysis-hero__badge .app-badge {
     text-transform: capitalize;
   }
@@ -54,13 +69,10 @@
   padding: 1.25rem var(--space-7);
   padding-bottom: 1.75rem;
   padding-top: 1rem;
+  box-shadow: none;
 
   .news-card__content {
     align-self: flex-start;
-  }
-
-  &::before {
-    display: none;
   }
 
   .news-card__heading {

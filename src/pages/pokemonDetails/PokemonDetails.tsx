@@ -923,7 +923,7 @@ function PokemonDetailsForCard() {
                 ) : (
                   <>
                     <Search size={16} strokeWidth={2.25} aria-hidden="true" />
-                    <span>Next Card</span>
+                    <span>Next card</span>
                   </>
                 )}
               </Button>

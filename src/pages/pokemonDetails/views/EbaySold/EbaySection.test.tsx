@@ -821,18 +821,14 @@ test("shows independent demo results without fetching or spending credits", () =
   expect(mocks.updateCredits).not.toHaveBeenCalled();
 });
 
-test("unlimited Pro can search with zero credits", async () => {
+test("Pro cannot search with an empty market-credit balance", async () => {
   mocks.planId = "pro";
-  mocks.unlimited = true;
+  mocks.unlimited = false;
   mocks.creditsRemaining = 0;
   render(view());
-  const search = screen.getByRole("button", { name: "1 Market credit" });
-  expect(search).toBeEnabled();
-  fireEvent.click(search);
-  expect(
-    await screen.findByRole("heading", { name: "Pikachu Psa 10" }),
-  ).toBeVisible();
-  expect(mocks.authenticatedFetch).toHaveBeenCalledTimes(1);
+  const addCredits = screen.getByRole("button", { name: "Add credits" });
+  expect(addCredits).toBeEnabled();
+  expect(mocks.authenticatedFetch).not.toHaveBeenCalled();
 });
 
 test("provider rate limiting shows a temporary message and disables search for 15 seconds", async () => {

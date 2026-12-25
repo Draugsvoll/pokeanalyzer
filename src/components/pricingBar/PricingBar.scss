@@ -30,6 +30,11 @@
       > .app-btn:disabled {
         cursor: default;
         opacity: 1;
+        background: var(--bg-input);
+        border: var(--border-subtle);
+        box-shadow: none;
+        color: var(--font-color-muted);
+        filter: none;
       }
     }
 
@@ -41,6 +46,8 @@
   &__plan-heading {
     align-items: center;
     display: flex;
+    gap: var(--space-3);
+    justify-content: flex-start;
     min-height: 2rem;
 
     h3,
@@ -50,6 +57,21 @@
       letter-spacing: var(--font-tracking-tight);
       line-height: var(--font-leading-snug);
     }
+  }
+
+  &__current-indicator {
+    align-items: center;
+    background: color-mix(in srgb, var(--feature-accent) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--feature-accent) 30%, transparent);
+    border-radius: var(--border-radius-pill);
+    color: color-mix(in srgb, var(--feature-accent) 74%, white);
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    padding: var(--space-1) var(--space-2);
+    white-space: nowrap;
   }
 
   &__description {
@@ -114,7 +136,7 @@
     }
 
     .is-highlighted {
-      background: color-mix(in srgb, var(--feature-accent) 14%, transparent);
+      background: color-mix(in srgb, var(--feature-accent) 17%, transparent);
       border-radius: var(--border-radius-sm);
       color: var(--font-color-primary);
       margin-inline: calc(var(--space-2) * -1);

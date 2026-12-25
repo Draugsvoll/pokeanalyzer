@@ -103,6 +103,22 @@ test("renders era and product details instead of condition", () => {
   expect(screen.queryByText("Image unavailable")).toBeNull();
 });
 
+test("formats decimal auction prices to two cents and whole prices without cents", () => {
+  render(
+    <RecentAuctions
+      payload={payload([
+        auction("Decimal price", 64.5, "2026-06-01"),
+        auction("Whole price", 64, "2026-06-02"),
+      ])}
+      sort="price-desc"
+      view="singles"
+    />,
+  );
+
+  expect(screen.getByText("$64.50")).toBeVisible();
+  expect(screen.getByText("$64")).toBeVisible();
+});
+
 test("renders sale facts and skips unavailable optional facts", () => {
   render(
     <RecentAuctions

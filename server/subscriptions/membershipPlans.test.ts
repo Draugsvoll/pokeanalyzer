@@ -15,7 +15,7 @@ test("Basic and Pro expose the new prices and preserve AI allowances", () => {
   );
   assert.deepEqual(
     [pro.price, pro.currency, pro.ebayCredits, pro.credits],
-    [5.99, "USD", null, 9],
+    [5.99, "USD", 400, 9],
   );
   assert.equal(getMembershipPlan("collector"), basic);
 });

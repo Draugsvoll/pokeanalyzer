@@ -396,7 +396,7 @@ test("opens the embedded search with sealed selected", async () => {
     </EbayCreditsProvider>,
   );
 
-  const trigger = await screen.findByRole("button", { name: "Next Sealed" });
+  const trigger = await screen.findByRole("button", { name: "Next sealed" });
   trigger.focus();
   fireEvent.click(trigger);
 

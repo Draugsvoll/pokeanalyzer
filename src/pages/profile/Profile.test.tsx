@@ -25,7 +25,8 @@ const mocks = vi.hoisted(() => ({
   startMembershipCheckout: vi.fn(),
   subscription: null as UserSubscription | null,
   updatingSubscription: false,
-  unlimitedEbay: false,
+  marketCreditsRemaining: 10,
+  marketCreditsTotal: 0,
   deleteAccount: vi.fn(),
   showNotification: vi.fn(),
 }));
@@ -40,10 +41,10 @@ vi.mock("../../firebase", () => ({ db: {} }));
 vi.mock("../../ebay/useEbayCredits", () => ({
   useEbayCredits: () => ({
     credits: {
-      unlimited: mocks.unlimitedEbay,
-      creditsRemaining: 10,
+      unlimited: false,
+      creditsRemaining: mocks.marketCreditsRemaining,
       membershipCreditsRemaining: 0,
-      membershipCreditsTotal: 0,
+      membershipCreditsTotal: mocks.marketCreditsTotal,
       bonusCreditsRemaining: 10,
     },
     loading: false,
@@ -141,7 +142,8 @@ beforeEach(() => {
   mocks.membershipPlans = MEMBERSHIP_PLANS;
   mocks.subscription = subscription();
   mocks.updatingSubscription = false;
-  mocks.unlimitedEbay = false;
+  mocks.marketCreditsRemaining = 10;
+  mocks.marketCreditsTotal = 0;
   mocks.deleteAccount.mockReset();
   mocks.showNotification.mockReset();
 });
@@ -258,12 +260,17 @@ test("deletion errors preserve the account and allow another attempt", async () 
   expect(mocks.deleteAccount).toHaveBeenCalledTimes(2);
 });
 
-test("keeps the current plan disabled and starts checkout for an upgrade", async () => {
+test("marks the current plan and starts checkout for an upgrade", async () => {
   renderProfile();
 
   expect(
-    await screen.findByRole("button", { name: "Current plan" }),
-  ).toBeDisabled();
+    screen.queryByRole("button", { name: "Current plan" }),
+  ).not.toBeInTheDocument();
+  expect(
+    await screen.findByText("Current plan", {
+      selector: ".pricing-bar__current-indicator",
+    }),
+  ).toBeVisible();
 
   fireEvent.click(screen.getByRole("button", { name: "Choose Basic" }));
 
@@ -290,7 +297,10 @@ test("shows no included credits or credit renewal date for Free", async () => {
   expect(screen.queryByLabelText(/AI credits:/)).not.toBeInTheDocument();
   expect(
     screen.getByLabelText("Market credits: 10 remaining, 0 per month"),
-  ).toHaveTextContent(/10\s*Market credits\s*0 Monthly/);
+  ).toHaveTextContent(/10\s*0 Monthly quota/);
+  expect(
+    screen.getByText("Only paid membership gets monthly renewal."),
+  ).toBeVisible();
   expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
 });
 
@@ -325,8 +335,13 @@ test("uses the billing portal when an active subscriber changes plans", async ()
   renderProfile();
 
   expect(
-    await screen.findByRole("button", { name: "Current plan" }),
-  ).toBeDisabled();
+    screen.queryByRole("button", { name: "Current plan" }),
+  ).not.toBeInTheDocument();
+  expect(
+    await screen.findByText("Current plan", {
+      selector: ".pricing-bar__current-indicator",
+    }),
+  ).toBeVisible();
   expect(
     screen.getByText(
       "To cancel your membership, switch to the Free plan below.",
@@ -370,10 +385,34 @@ test("disables a scheduled downgrade and shows its effective date", async () => 
   expect(mocks.startMembershipCheckout).not.toHaveBeenCalled();
 });
 
-test("shows unlimited eBay searches without a numeric allowance for Pro", async () => {
-  mocks.unlimitedEbay = true;
+test("shows remaining Pro market credits against the 400 monthly allowance", async () => {
+  mocks.subscription = subscription({
+    currentPeriodEnd: "2026-11-20T00:00:00.000Z",
+    planId: "pro",
+    planName: "Pro",
+  });
+  mocks.marketCreditsRemaining = 98;
   renderProfile();
-  const balance = await screen.findByLabelText("Unlimited Market credits");
-  expect(balance).toHaveTextContent("Unlimited monthly");
-  expect(balance).not.toHaveTextContent("renewed monthly");
+  const balance = await screen.findByLabelText(
+    "Market credits: 98 total credits left, 25% of monthly quota remaining",
+  );
+  expect(balance.querySelector("strong")).toHaveTextContent("98");
+  expect(
+    balance.querySelector(".profile__credit-monthly-quota"),
+  ).toHaveTextContent("/ 400");
+  expect(balance.querySelector(".profile__credit-allowance")).toHaveTextContent(
+    "25% remaining",
+  );
+  expect(
+    screen.queryByText("Only paid membership gets monthly renewal."),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByText("11/20/2026", {
+      selector: ".profile__credits-description strong",
+    }),
+  ).toBeVisible();
+  expect(
+    screen.getByText("Market credits", { selector: ".profile__eyebrow" }),
+  ).toBeVisible();
+  expect(screen.getByText("400 Market credits every month")).toBeVisible();
 });

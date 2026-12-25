@@ -29,9 +29,19 @@
   padding: var(--space-6);
   padding-block: var(--space-5);
   position: relative;
+  transition: border-color var(--delay-short) ease;
+
+  &:not(.market-summary__card):hover,
+  &:not(.market-summary__card):focus-within {
+    border-color: color-mix(
+      in srgb,
+      var(--news-accent) 45%,
+      var(--border-color)
+    );
+  }
 
   &::before {
-    background: color-mix(in srgb, var(--news-accent) 46%, transparent);
+    background: color-mix(in srgb, var(--news-accent) 65%, transparent);
     border-radius: var(--border-radius-pill);
     content: "";
     height: 4rem;

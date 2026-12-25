@@ -30,7 +30,7 @@ function SaveButton({
   hoverOnly?: boolean;
 }) {
   const name = label.toLowerCase();
-  const visibleLabel = saved ? `In ${name}` : label;
+  const visibleLabel = saved ? `In ${name}` : `Add to ${name}`;
   const description = unavailable
     ? `${label} is unavailable`
     : busy

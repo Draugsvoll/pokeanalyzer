@@ -343,6 +343,35 @@ for (const type of ["single", "sealed"] as const) {
   });
 }
 
+for (const [type, item] of [
+  ["single", single],
+  ["sealed", sealed],
+] as const) {
+  test(`${type} detail actions show explicit add labels`, async () => {
+    render(
+      <Providers>
+        <AssetSaveActions
+          item={item}
+          layout="detail"
+          portfolio={{
+            saved: false,
+            busy: false,
+            unavailable: false,
+            onToggle: vi.fn(),
+          }}
+        />
+      </Providers>,
+    );
+
+    expect(
+      await screen.findByRole("button", { name: "Add to portfolio" }),
+    ).toHaveTextContent("Add to portfolio");
+    expect(
+      await screen.findByRole("button", { name: "Add to watchlist" }),
+    ).toHaveTextContent("Add to watchlist");
+  });
+}
+
 test("card tiles keep the other list button visible when one action is hover-only", async () => {
   render(
     <Providers>
@@ -445,18 +474,18 @@ test("detail actions retain their labels and prevent repeated writes while savin
     ).toBeEnabled(),
   );
   const watchButton = screen.getByRole("button", { name: "Add to watchlist" });
+  expect(watchButton).toHaveTextContent("Add to watchlist");
+  const portfolioButton = screen.getByRole("button", {
+    name: "In portfolio, Remove from portfolio",
+  });
+  expect(portfolioButton).toHaveTextContent("In portfolio");
   expect(
     Array.from(watchButton.parentElement!.querySelectorAll("button")),
-  ).toEqual([
-    screen.getByRole("button", {
-      name: "In portfolio, Remove from portfolio",
-    }),
-    watchButton,
-  ]);
+  ).toEqual([portfolioButton, watchButton]);
   fireEvent.click(watchButton);
   const pending = screen.getByRole("button", { name: "Updating watchlist" });
   expect(pending).toBeDisabled();
-  expect(pending).toHaveTextContent("Watchlist");
+  expect(pending).toHaveTextContent("Add to watchlist");
   fireEvent.click(pending);
   expect(mocks.addWatchlist).toHaveBeenCalledTimes(1);
   finish({ created: true, entry: { id: "card-1", type: "single" } });

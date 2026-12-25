@@ -18,6 +18,10 @@ import { InfoTooltip } from "../../components/ui/InfoTooltip";
 import Button from "../../components/button/Button";
 import { CloseButton } from "../../components/closeButton/CloseButton";
 import { EmbeddedCardSearchDialog } from "../../components/embeddedCardSearchDialog/EmbeddedCardSearchDialog";
+import {
+  SelectDropdown,
+  type SelectDropdownOption,
+} from "../../components/selectDropdown/SelectDropdown";
 import { useModalDialog } from "../../hooks/useModalDialog";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import {
@@ -26,12 +30,21 @@ import {
   readCachedCollectorPicks,
 } from "../../services/collectorPicksApi";
 import { isAbortError } from "../../hooks/useAbortableRequest";
+import { formatUsdPrice } from "../../utils/formatUsdPrice";
 import { logClientError } from "../../utils/logClientError";
 import "./CollectorPicks.scss";
 
 type CollectorPickWithEra = CollectorPick & {
   era: "Vintage" | "Modern";
 };
+
+type CollectorPicksSortOrder = "price-desc" | "price-asc";
+
+const COLLECTOR_PICKS_SORT_OPTIONS: SelectDropdownOption<CollectorPicksSortOrder>[] =
+  [
+    { value: "price-desc", label: "Price: high–low" },
+    { value: "price-asc", label: "Price: low–high" },
+  ];
 
 function safeHttpUrl(value: string): string | null {
   try {
@@ -44,20 +57,11 @@ function safeHttpUrl(value: string): string | null {
   }
 }
 
-function formatMarketValue(value: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  }).format(value);
-}
-
 function formatTargetBuyRange(
   range: CollectorPick["target_buy_range"],
 ): string {
-  const low = formatMarketValue(range.range_low);
-  const high = formatMarketValue(range.range_high);
+  const low = formatUsdPrice(range.range_low);
+  const high = formatUsdPrice(range.range_high);
   return `${low} \u2013 ${high}`;
 }
 
@@ -111,7 +115,7 @@ function getRiskBadgeAccent(
 function getCollectorPickSearchInitialValues(pick: CollectorPick) {
   return {
     pokemonName: pick.pokemon_name,
-    cardNumber: pick.card_number.split(/[\/()]/, 1)[0]?.trim() ?? "",
+    cardNumber: pick.card_number.split(/[/()]/, 1)[0]?.trim() ?? "",
     setName: pick.set_name.trim().split(/\s+/, 1)[0] ?? "",
   };
 }
@@ -126,7 +130,24 @@ function CollectorPickCard({
   const variantName = formatCollectorPickVariant(pick.variant);
 
   return (
-    <article className="collector-picks__card surface-hover-lift">
+    <article
+      aria-label={`Open details for ${pick.opportunity_title}`}
+      className="collector-picks__card"
+      onClick={() => onShowDetails(pick)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          onShowDetails(pick);
+        } else if (event.key === " ") {
+          event.preventDefault();
+        }
+      }}
+      onKeyUp={(event) => {
+        if (event.key === " ") onShowDetails(pick);
+      }}
+      role="button"
+      tabIndex={0}
+    >
       <div className="collector-picks__image-panel">
         {pick.card_in_database.card_image_url ? (
           <img
@@ -176,22 +197,12 @@ function CollectorPickCard({
 
         <div className="collector-picks__market-value">
           <span>Market value</span>
-          <strong>{formatMarketValue(pick.market_value)}</strong>
+          <strong>{formatUsdPrice(pick.market_value)}</strong>
         </div>
 
         <div className="collector-picks__body">
           <p>{pick.synopsis}</p>
         </div>
-
-        <Button
-          className="collector-picks__details-button"
-          fitContent
-          fill="ghost"
-          onClick={() => onShowDetails(pick)}
-          size="large"
-        >
-          Read more
-        </Button>
       </div>
     </article>
   );
@@ -296,206 +307,202 @@ function CollectorPickDetailsDialog({
       <div
         aria-labelledby="collector-pick-dialog-title"
         aria-modal={!showCardSearch}
-        className="collector-picks__dialog app-scrollbar ui-scroll-reveal"
+        className="collector-picks__dialog-frame ui-scroll-reveal"
         ref={modalDialogRevealRef}
         role="dialog"
         tabIndex={-1}
       >
-        <header className="collector-picks__dialog-header">
-          <div className="collector-picks__dialog-heading">
-            <div className="collector-picks__dialog-meta">
-              {pick.opportunity_badge && (
-                <>
-                  <Badge
-                    accent={getCollectorPickBadgeAccent(pick.opportunity_badge)}
-                    size="sm"
-                    weight="strong"
-                  >
-                    {formatCollectorPickBadge(pick.opportunity_badge)}
-                  </Badge>
-                  <span aria-hidden="true">·</span>
-                </>
-              )}
-              <span>{pick.era}</span>
-            </div>
-            <h2 id="collector-pick-dialog-title">{pick.opportunity_title}</h2>
-          </div>
-          <CloseButton
-            ariaLabel="Close pick details"
-            className="collector-picks__dialog-close"
-            onClick={onClose}
-          />
-        </header>
-
-        <div className="collector-picks__dialog-main">
-          <aside className="collector-picks__dialog-sidebar">
-            <div className="collector-picks__dialog-image-box">
-              {pick.card_in_database.card_image_url ? (
-                <img
-                  src={pick.card_in_database.card_image_url}
-                  alt={`${pick.pokemon_name} ${pick.set_name} card`}
-                />
-              ) : (
-                <span>Card image unavailable</span>
-              )}
-              <div className="collector-picks__dialog-card-facts">
-                <strong>{pick.pokemon_name}</strong>
-                <span>#{pick.card_number}</span>
-                <span>{pick.set_name}</span>
-                {(variantName || rarityName) && (
-                  <span className="collector-picks__dialog-card-detail">
-                    {variantName && <span>{variantName}</span>}
-                    {variantName && rarityName && (
-                      <span aria-hidden="true">·</span>
-                    )}
-                    {rarityName && <span>{rarityName}</span>}
-                  </span>
-                )}
-              </div>
-            </div>
-            <Button
-              aria-expanded={showCardSearch}
-              className="collector-picks__find-button"
-              fill="ghost"
-              fullWidth
-              onClick={() => setShowCardSearch(true)}
-              ref={cardSearchTriggerRef}
-              size="large"
-            >
-              <Search size={16} strokeWidth={2.25} aria-hidden="true" />
-              <span>Find this card</span>
-            </Button>
-          </aside>
-
-          <div className="collector-picks__dialog-content">
-            <section className="collector-picks__detail-section">
-              <div
-                className="collector-picks__pricing-comparison"
-                data-expanded={priceGuideOpen}
-              >
-                <div className="collector-picks__pricing-column collector-picks__pricing-value">
-                  <span>Market value</span>
-                  <div className="collector-picks__pricing-content">
-                    <div className="collector-picks__market-value-heading">
-                      <strong>{formatMarketValue(pick.market_value)}</strong>
-                      <button
-                        aria-controls="collector-pick-market-explanation collector-pick-target-explanation"
-                        aria-expanded={priceGuideOpen}
-                        className="collector-picks__price-guide-toggle"
-                        onClick={() => setPriceGuideOpen((open) => !open)}
-                        type="button"
-                      >
-                        <span>Details</span>
-                        <ChevronDown
-                          aria-hidden="true"
-                          className="collector-picks__price-guide-chevron"
-                          size={18}
-                          strokeWidth={1.75}
-                        />
-                      </button>
-                    </div>
-                    <PricingExplanation
-                      expanded={priceGuideOpen}
-                      id="collector-pick-market-explanation"
-                    >
-                      {comps && (
-                        <p className="collector-picks__pricing-detail">
-                          {comps}
-                        </p>
+        <div className="collector-picks__dialog app-scrollbar">
+          <header className="collector-picks__dialog-header">
+            <div className="collector-picks__dialog-heading">
+              <div className="collector-picks__dialog-meta">
+                {pick.opportunity_badge && (
+                  <>
+                    <Badge
+                      accent={getCollectorPickBadgeAccent(
+                        pick.opportunity_badge,
                       )}
-                    </PricingExplanation>
-                  </div>
-                </div>
-                <div className="collector-picks__pricing-column collector-picks__target-price">
-                  <span>Target buy range</span>
-                  <div className="collector-picks__pricing-content">
-                    <strong>
-                      {formatTargetBuyRange(pick.target_buy_range)}
-                    </strong>
-                    <PricingExplanation
-                      expanded={priceGuideOpen}
-                      id="collector-pick-target-explanation"
+                      size="sm"
+                      weight="strong"
                     >
-                      <p className="collector-picks__pricing-detail">
-                        {pick.target_buy_range.explanation}
-                      </p>
-                    </PricingExplanation>
-                  </div>
+                      {formatCollectorPickBadge(pick.opportunity_badge)}
+                    </Badge>
+                    <span aria-hidden="true">·</span>
+                  </>
+                )}
+                <span>{pick.era}</span>
+              </div>
+              <h2 id="collector-pick-dialog-title">{pick.opportunity_title}</h2>
+            </div>
+            <CloseButton
+              ariaLabel="Close pick details"
+              className="collector-picks__dialog-close"
+              onClick={onClose}
+            />
+          </header>
+
+          <div className="collector-picks__dialog-main">
+            <aside className="collector-picks__dialog-sidebar">
+              <div className="collector-picks__dialog-image-box">
+                {pick.card_in_database.card_image_url ? (
+                  <img
+                    src={pick.card_in_database.card_image_url}
+                    alt={`${pick.pokemon_name} ${pick.set_name} card`}
+                  />
+                ) : (
+                  <span>Card image unavailable</span>
+                )}
+                <div className="collector-picks__dialog-card-facts">
+                  <strong>{pick.pokemon_name}</strong>
+                  <span>#{pick.card_number}</span>
+                  <span>{pick.set_name}</span>
+                  {(variantName || rarityName) && (
+                    <span className="collector-picks__dialog-card-detail">
+                      {variantName && <span>{variantName}</span>}
+                      {variantName && rarityName && (
+                        <span aria-hidden="true">·</span>
+                      )}
+                      {rarityName && <span>{rarityName}</span>}
+                    </span>
+                  )}
                 </div>
               </div>
-            </section>
+              <Button
+                aria-expanded={showCardSearch}
+                className="collector-picks__find-button"
+                fill="ghost"
+                fullWidth
+                onClick={() => setShowCardSearch(true)}
+                ref={cardSearchTriggerRef}
+                size="large"
+              >
+                <Search size={16} strokeWidth={2.25} aria-hidden="true" />
+                <span>Find this card</span>
+              </Button>
+            </aside>
 
-            <div className="collector-picks__detail-panel">
+            <div className="collector-picks__dialog-content">
               <section className="collector-picks__detail-section">
-                <h3>Why this card?</h3>
-                {whyThisCardContent.map((paragraph, index) => (
-                  <p
-                    key={`${pick.card_in_database.card_id}-explanation-${index}`}
-                  >
-                    {paragraph}
-                  </p>
-                ))}
+                <div
+                  className="collector-picks__pricing-comparison"
+                  data-expanded={priceGuideOpen}
+                >
+                  <div className="collector-picks__pricing-column collector-picks__pricing-value">
+                    <span>Market value</span>
+                    <div className="collector-picks__pricing-content">
+                      <div className="collector-picks__market-value-heading">
+                        <strong>{formatUsdPrice(pick.market_value)}</strong>
+                        <button
+                          aria-controls="collector-pick-market-explanation collector-pick-target-explanation"
+                          aria-expanded={priceGuideOpen}
+                          className="collector-picks__price-guide-toggle"
+                          onClick={() => setPriceGuideOpen((open) => !open)}
+                          type="button"
+                        >
+                          <span>Details</span>
+                          <ChevronDown
+                            aria-hidden="true"
+                            className="collector-picks__price-guide-chevron"
+                            size={18}
+                            strokeWidth={1.75}
+                          />
+                        </button>
+                      </div>
+                      <PricingExplanation
+                        expanded={priceGuideOpen}
+                        id="collector-pick-market-explanation"
+                      >
+                        {comps && (
+                          <p className="collector-picks__pricing-detail">
+                            {comps}
+                          </p>
+                        )}
+                      </PricingExplanation>
+                    </div>
+                  </div>
+                  <div className="collector-picks__pricing-column collector-picks__target-price">
+                    <span>Target buy range</span>
+                    <div className="collector-picks__pricing-content">
+                      <strong>
+                        {formatTargetBuyRange(pick.target_buy_range)}
+                      </strong>
+                      <PricingExplanation
+                        expanded={priceGuideOpen}
+                        id="collector-pick-target-explanation"
+                      >
+                        <p className="collector-picks__pricing-detail">
+                          {pick.target_buy_range.explanation}
+                        </p>
+                      </PricingExplanation>
+                    </div>
+                  </div>
+                </div>
               </section>
 
-              {pick.risk && (
+              <div className="collector-picks__detail-panel">
                 <section className="collector-picks__detail-section">
-                  <div className="collector-picks__risk-heading">
-                    <div className="collector-picks__risk-title">
-                      <h3>Risk profile</h3>
-                      {isScoreNumber(pick.risk.risk_score) && (
-                        <Badge
-                          accent={getRiskBadgeAccent(pick.risk.risk_score)}
-                          size="sm"
-                          weight="strong"
-                        >
-                          {pick.risk.risk_score}/100
-                        </Badge>
-                      )}
-                    </div>
-                    <InfoTooltip
-                      className="collector-picks__risk-tooltip"
-                      label="Risk score explanation"
-                      title="Risk score"
+                  <h3>Why this card?</h3>
+                  {whyThisCardContent.map((paragraph, index) => (
+                    <p
+                      key={`${pick.card_in_database.card_id}-explanation-${index}`}
                     >
-                      The score reflects the overall risk level. A higher score
-                      means higher risk.
-                    </InfoTooltip>
-                  </div>
-                  {riskSummary.map((paragraph, index) => (
-                    <p key={`${pick.card_in_database.card_id}-risk-${index}`}>
                       {paragraph}
                     </p>
                   ))}
                 </section>
-              )}
 
-              {validSources.length > 0 && (
-                <details className="collector-picks__detail-section collector-picks__sources-disclosure">
-                  <summary>
-                    <span>Sources ({validSources.length})</span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="collector-picks__sources-chevron"
-                      size={18}
-                      strokeWidth={1.75}
-                    />
-                  </summary>
-                  <ul className="collector-picks__sources collector-picks__source-footer">
-                    {validSources.map((source) => (
-                      <li key={source.url}>
-                        <a
-                          href={source.url}
-                          rel="noopener noreferrer"
-                          target="_blank"
-                        >
-                          {source.title}
-                          <ExternalLink aria-hidden="true" />
-                        </a>
-                      </li>
+                {pick.risk && (
+                  <section className="collector-picks__detail-section">
+                    <div className="collector-picks__risk-heading">
+                      <div className="collector-picks__risk-title">
+                        <h3>Risk profile</h3>
+                        {isScoreNumber(pick.risk.risk_score) && (
+                          <Badge
+                            accent={getRiskBadgeAccent(pick.risk.risk_score)}
+                            size="sm"
+                            weight="strong"
+                          >
+                            {pick.risk.risk_score}/100
+                          </Badge>
+                        )}
+                      </div>
+                      <InfoTooltip
+                        className="collector-picks__risk-tooltip"
+                        label="Risk score explanation"
+                        title="Risk score"
+                      >
+                        The score reflects the overall risk level. A higher
+                        score means higher risk.
+                      </InfoTooltip>
+                    </div>
+                    {riskSummary.map((paragraph, index) => (
+                      <p key={`${pick.card_in_database.card_id}-risk-${index}`}>
+                        {paragraph}
+                      </p>
                     ))}
-                  </ul>
-                </details>
-              )}
+                  </section>
+                )}
+
+                {validSources.length > 0 && (
+                  <section className="collector-picks__detail-section">
+                    <h3>Sources</h3>
+                    <ul className="collector-picks__sources">
+                      {validSources.map((source) => (
+                        <li key={source.url}>
+                          <a
+                            href={source.url}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            {source.title}
+                            <ExternalLink aria-hidden="true" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -525,6 +532,8 @@ export function CollectorPicks() {
   const [selectedPick, setSelectedPick] = useState<CollectorPickWithEra | null>(
     null,
   );
+  const [collectorPicksSort, setCollectorPicksSort] =
+    useState<CollectorPicksSortOrder>("price-desc");
   const closeDetails = useCallback(() => setSelectedPick(null), []);
 
   useEffect(() => {
@@ -579,7 +588,6 @@ export function CollectorPicks() {
           grid.querySelectorAll<HTMLElement>(".collector-picks__card"),
         );
         const cardParts = cards.map((card) => ({
-          card,
           imagePanel: card.querySelector<HTMLElement>(
             ".collector-picks__image-panel",
           ),
@@ -591,20 +599,19 @@ export function CollectorPicks() {
           if (heading) heading.style.height = "";
         });
 
-        const rows = new Map<
-          number,
-          { imagePanels: HTMLElement[]; headings: HTMLElement[] }
-        >();
+        const columnCount = Math.max(
+          1,
+          getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length,
+        );
 
-        cardParts.forEach(({ card, imagePanel, heading }) => {
-          const rowTop = Math.round(card.getBoundingClientRect().top);
-          const row = rows.get(rowTop) ?? { imagePanels: [], headings: [] };
-          if (imagePanel) row.imagePanels.push(imagePanel);
-          if (heading) row.headings.push(heading);
-          rows.set(rowTop, row);
-        });
-
-        rows.forEach(({ imagePanels, headings }) => {
+        for (let index = 0; index < cardParts.length; index += columnCount) {
+          const row = cardParts.slice(index, index + columnCount);
+          const imagePanels = row.flatMap(({ imagePanel }) =>
+            imagePanel ? [imagePanel] : [],
+          );
+          const headings = row.flatMap(({ heading }) =>
+            heading ? [heading] : [],
+          );
           const imagePanelHeight = Math.max(
             0,
             ...imagePanels.map((panel) => panel.getBoundingClientRect().height),
@@ -622,7 +629,7 @@ export function CollectorPicks() {
           headings.forEach((heading) => {
             heading.style.height = `${headingHeight}px`;
           });
-        });
+        }
       });
     };
 
@@ -648,7 +655,7 @@ export function CollectorPicks() {
       grid.removeEventListener("load", equalizeRows, true);
       window.removeEventListener("resize", equalizeRows);
     };
-  }, [collectorPicksData]);
+  }, [collectorPicksData, collectorPicksSort]);
 
   if (!collectorPicksData) return null;
 
@@ -656,6 +663,11 @@ export function CollectorPicks() {
     ...collectorPicksData.vintage.map((item) => ({ ...item, era: "Vintage" })),
     ...collectorPicksData.modern.map((item) => ({ ...item, era: "Modern" })),
   ] as CollectorPickWithEra[];
+  collectorPicks.sort((first, second) =>
+    collectorPicksSort === "price-desc"
+      ? second.market_value - first.market_value
+      : first.market_value - second.market_value,
+  );
   const collectorPicksDateValue = new Date(collectorPicksData.generatedAt);
   const collectorPicksDisplayDate = new Intl.DateTimeFormat("en-US", {
     month: "short",
@@ -676,23 +688,34 @@ export function CollectorPicks() {
         <h2 className="news-lane__title" id="collector-picks-title">
           Weekly Collector Picks
         </h2>
-        <time
-          className="news-lane__updated"
-          dateTime={collectorPicksDisplayDateTime}
-        >
-          Updated {collectorPicksDisplayDate}
-        </time>
+        <div className="news-lane__header-aside">
+          <SelectDropdown
+            ariaLabel="Sort collector picks by price"
+            className="collector-picks__sort"
+            onChange={setCollectorPicksSort}
+            options={COLLECTOR_PICKS_SORT_OPTIONS}
+            value={collectorPicksSort}
+          />
+          <time
+            className="news-lane__updated"
+            dateTime={collectorPicksDisplayDateTime}
+          >
+            Updated {collectorPicksDisplayDate}
+          </time>
+        </div>
       </header>
       <div
-        className="news-card-grid collector-picks__grid"
+        className="news-card-grid collector-picks__grid ui-card-grid-enter"
+        key={collectorPicksSort}
         ref={collectorPicksGridRef}
       >
         {collectorPicks.map((pick) => (
-          <CollectorPickCard
+          <div
+            className="collector-picks__card-motion"
             key={pick.card_in_database.card_id}
-            pick={pick}
-            onShowDetails={setSelectedPick}
-          />
+          >
+            <CollectorPickCard pick={pick} onShowDetails={setSelectedPick} />
+          </div>
         ))}
       </div>
       {selectedPick && (

@@ -4,6 +4,7 @@ import type {
   RecentAuction,
   RecentAuctionsPayload,
 } from "../../../../types/news";
+import { formatUsdPrice } from "../../../../utils/formatUsdPrice";
 import { Badge } from "../../../ui/Badge";
 import type { RecentAuctionsSortOrder } from "./recentAuctionsSortOptions";
 import "../NewsCards.scss";
@@ -38,15 +39,6 @@ function getSaleFacts(auction: RecentAuction): string[] {
     auction.bid_count == null ? null : formatBidCount(auction.bid_count),
     auction.sale_type === "fixed_price" ? "Fixed price" : null,
   ].filter((fact): fact is string => Boolean(fact?.trim()));
-}
-
-function formatAuctionPrice(price: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  }).format(price);
 }
 
 function safeHttpUrl(value: string): string | null {
@@ -111,7 +103,7 @@ function AuctionCard({ auction }: { auction: RecentAuction }) {
 
         <div className="recent-auctions__sale-price">
           <span>Sold for</span>
-          <strong>{formatAuctionPrice(auction.price)}</strong>
+          <strong>{formatUsdPrice(auction.price)}</strong>
         </div>
 
         <ul className="recent-auctions__facts">

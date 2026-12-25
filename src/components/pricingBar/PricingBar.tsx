@@ -55,12 +55,18 @@ export function PricingBar({
 
         return (
           <article
+            aria-current={current ? "true" : undefined}
             className={`pricing-bar__plan pricing-bar__plan--${plan.id} default-container-inner${current ? " is-current" : ""}`}
             key={plan.id}
             style={getCustomColors(accent)}
           >
             <div className="pricing-bar__plan-heading">
               <h3>{plan.name}</h3>
+              {current && (
+                <span className="pricing-bar__current-indicator">
+                  Current plan
+                </span>
+              )}
             </div>
 
             <p className="pricing-bar__description">{plan.description}</p>
@@ -86,7 +92,7 @@ export function PricingBar({
               ))}
             </ul>
 
-            {action && (
+            {action && !current && (
               <Button
                 aria-busy={action.busy}
                 disabled={action.disabled}

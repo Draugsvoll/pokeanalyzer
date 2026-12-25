@@ -183,6 +183,14 @@
   }
 }
 
+.feature-bar__panel:has(.marketplace-listings__result-panels--advanced) {
+  --marketplace-dual-width: min(1480px, calc(100vw - 2rem));
+
+  margin-inline: calc((100% - var(--marketplace-dual-width)) / 2);
+  max-width: none;
+  width: var(--marketplace-dual-width);
+}
+
 .feature-bar__panel--animated {
   opacity: 1;
   transform: translateY(0);

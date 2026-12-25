@@ -1,6 +1,6 @@
 .card-feature-header {
   display: grid;
-  gap: var(--space-2);
+  gap: 0.35rem;
   justify-items: center;
   margin-top: var(--space-2);
   margin-bottom: 0;
@@ -16,7 +16,7 @@
     align-items: center;
     color: var(--feature-accent);
     display: inline-flex;
-    font-size: var(--font-size-label);
+    font-size: var(--font-size-caption);
     font-weight: var(--font-weight-bold);
     letter-spacing: var(--font-tracking-wider);
     text-transform: uppercase;

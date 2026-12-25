@@ -263,7 +263,7 @@ test("concurrent signup grants apply the ten-credit bonus only once", async (t) 
   assert.equal(writes.length, 1);
 });
 
-test("Basic gets five monthly searches and Pro gets unlimited access, ignoring AI balances", async (t) => {
+test("Basic gets five monthly searches and Pro gets 400, ignoring AI balances", async (t) => {
   const subscription = buildSubscription();
   const { documents, writes, setSubscription } = mockFirestore(t, subscription);
   const basic = await getEbayCredits("user-1");
@@ -277,10 +277,11 @@ test("Basic gets five monthly searches and Pro gets unlimited access, ignoring A
 
   setSubscription({ ...subscription, planId: "pro", planName: "Pro" });
   const pro = await getEbayCredits("user-1");
-  assert.equal(pro.membershipCreditsTotal, 0);
+  assert.equal(pro.membershipCreditsTotal, 400);
+  assert.equal(pro.membershipCreditsRemaining, 400);
   assert.equal(pro.bonusCreditsTotal, 0);
-  assert.equal(pro.creditsRemaining, 0);
-  assert.equal(pro.unlimited, true);
+  assert.equal(pro.creditsRemaining, 400);
+  assert.equal(pro.unlimited, false);
 });
 
 test("successful fetches spend membership market credits before the signup bonus", async (t) => {
@@ -313,7 +314,7 @@ test("Pro searches never spend bonus credits, including failed requests", async 
   await grantEbaySignupCredits("user-1");
   for (let index = 0; index < 6; index += 1) {
     const result = await runEbayFeature("user-1", async () => "listings");
-    assert.equal(result.credits.unlimited, true);
+    assert.equal(result.credits.unlimited, false);
   }
   await assert.rejects(
     runEbayFeature("user-1", async () => {
@@ -322,18 +323,21 @@ test("Pro searches never spend bonus credits, including failed requests", async 
     /provider failed/,
   );
   const balance = await getEbayCredits("user-1");
+  assert.equal(balance.membershipCreditsTotal, 400);
+  assert.equal(balance.membershipCreditsRemaining, 394);
+  assert.equal(balance.membershipCreditsUsed, 6);
   assert.equal(balance.bonusCreditsRemaining, 10);
   assert.equal(balance.bonusCreditsUsed, 0);
-  assert.equal(balance.membershipCreditsUsed, 0);
 });
 
-test("Pro with no numeric balance can search, but loses unlimited access when inactive", async (t) => {
+test("Pro gets 400 monthly credits and loses them when inactive", async (t) => {
   const subscription = buildSubscription({ planId: "pro", planName: "Pro" });
   const { setSubscription } = mockFirestore(t, subscription);
-  assert.equal(
-    (await runEbayFeature("user-1", async () => "listings")).credits.unlimited,
-    true,
-  );
+  const initial = await getEbayCredits("user-1");
+  assert.equal(initial.membershipCreditsTotal, 400);
+  assert.equal(initial.membershipCreditsRemaining, 400);
+  const search = await runEbayFeature("user-1", async () => "listings");
+  assert.equal(search.credits.membershipCreditsRemaining, 399);
   for (const next of [
     { ...subscription, status: "past_due" as const },
     {
@@ -368,9 +372,9 @@ test("an upgrade increases the allowance without forgetting existing eBay spendi
   await runEbayFeature("user-1", async () => "listings");
   setSubscription({ ...subscription, planId: "pro", planName: "Pro" });
   const upgraded = await getEbayCredits("user-1");
-  assert.equal(upgraded.membershipCreditsTotal, 0);
-  assert.equal(upgraded.membershipCreditsRemaining, 0);
-  assert.equal(upgraded.unlimited, true);
+  assert.equal(upgraded.membershipCreditsTotal, 400);
+  assert.equal(upgraded.membershipCreditsRemaining, 399);
+  assert.equal(upgraded.unlimited, false);
   assert.equal(upgraded.membershipCreditsUsed, 1);
 
   setSubscription(subscription);

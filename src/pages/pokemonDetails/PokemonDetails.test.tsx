@@ -518,7 +518,7 @@ test("keeps the embedded card search open while using its controls", async () =>
   );
 
   await screen.findByRole("heading", { name: "Pikachu", level: 1 });
-  fireEvent.click(screen.getByRole("button", { name: "Next Card" }));
+  fireEvent.click(screen.getByRole("button", { name: "Next card" }));
 
   const dialog = await screen.findByRole("dialog", { name: "Switch card" });
   const filtersButton = screen.getByRole("button", {
@@ -548,7 +548,7 @@ test("closes the embedded card search with its visible close button", async () =
   );
 
   await screen.findByRole("heading", { name: "Pikachu", level: 1 });
-  const trigger = screen.getByRole("button", { name: "Next Card" });
+  const trigger = screen.getByRole("button", { name: "Next card" });
   trigger.focus();
   fireEvent.click(trigger);
 
@@ -561,7 +561,7 @@ test("closes the embedded card search with its visible close button", async () =
   expect(
     screen.queryByRole("dialog", { name: "Switch card" }),
   ).not.toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Next Card" })).toHaveFocus();
+  expect(screen.getByRole("button", { name: "Next card" })).toHaveFocus();
 });
 
 test("shows regular loading instead of locked content while the demo card loads", async () => {
@@ -647,7 +647,14 @@ test("shows membership pricing at the bottom of the demo card page", async () =>
   expect(
     await screen.findByRole("heading", { name: "Compare plans" }),
   ).toBeVisible();
-  expect(screen.getByRole("button", { name: "Current plan" })).toBeDisabled();
+  expect(
+    screen.queryByRole("button", { name: "Current plan" }),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByText("Current plan", {
+      selector: ".pricing-bar__current-indicator",
+    }),
+  ).toBeVisible();
   expect(screen.getByRole("button", { name: "Choose Basic" })).toBeVisible();
 });
 
@@ -659,7 +666,7 @@ test("contains focus and lets autocomplete dismiss itself before the dialog", as
   );
 
   await screen.findByRole("heading", { name: "Pikachu", level: 1 });
-  fireEvent.click(screen.getByRole("button", { name: "Next Card" }));
+  fireEvent.click(screen.getByRole("button", { name: "Next card" }));
 
   const dialog = await screen.findByRole("dialog", { name: "Switch card" });
   const closeButton = screen.getByRole("button", {

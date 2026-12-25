@@ -23,11 +23,15 @@ test("renders only the membership plan columns", () => {
   expect(screen.getByRole("heading", { name: "Free" })).toBeVisible();
   expect(screen.getByRole("heading", { name: "Basic" })).toBeVisible();
   expect(screen.getByRole("heading", { name: "Pro" })).toBeVisible();
-  expect(screen.getByText("Weekly market report")).toBeVisible();
+  expect(
+    screen.getAllByText(
+      "Weekly market report, market brief and collector picks",
+    ),
+  ).toHaveLength(2);
   expect(screen.getByText("$5.99")).toBeVisible();
   expect(screen.getByText("$2.99")).toBeVisible();
   expect(screen.getByText("5 Market credits every month")).toBeVisible();
-  expect(screen.getByText("Unlimited market credits")).toBeVisible();
+  expect(screen.getByText("400 Market credits every month")).toBeVisible();
   expect(
     screen.getByText("Explore card details and market prices at no cost."),
   ).toBeVisible();
@@ -69,15 +73,18 @@ test("renders full pricing cards when embedded and delegates plan actions", () =
     { uid: "user-1" } as User,
   );
 
-  expect(screen.getByRole("button", { name: "Current plan" })).toBeDisabled();
-  expect(screen.getAllByText("Current plan")).toHaveLength(1);
-  expect(document.querySelector(".pricing-bar__plan--free")).toHaveClass(
-    "is-current",
-  );
+  expect(
+    screen.queryByRole("button", { name: "Current plan" }),
+  ).not.toBeInTheDocument();
+  const currentPlanCard = document.querySelector(".pricing-bar__plan--free");
+  expect(currentPlanCard).toHaveClass("is-current");
+  expect(
+    currentPlanCard?.querySelector(".pricing-bar__current-indicator"),
+  ).toHaveTextContent("Current plan");
   expect(document.querySelector(".pricing-bar__plan--pro")).not.toHaveClass(
     "is-current",
   );
-  expect(screen.getByText("Everything in Free")).toBeVisible();
+  expect(screen.getByText("10 Market credits at signup")).toBeVisible();
 
   fireEvent.click(screen.getByRole("button", { name: "Choose Basic" }));
   expect(chooseBasic).toHaveBeenCalledOnce();

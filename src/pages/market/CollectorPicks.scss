@@ -4,7 +4,40 @@
 }
 
 .collector-picks__grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.collector-picks__sort {
+  flex: 0 0 auto;
+}
+
+.collector-picks__card-motion {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+}
+
+.collector-picks__grid.ui-card-grid-enter > * {
+  animation: collector-picks-card-grid-enter 800ms
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@for $index from 2 through 10 {
+  .collector-picks__grid.ui-card-grid-enter > :nth-child(#{$index}) {
+    animation-delay: #{($index - 1) * 35ms};
+  }
+}
+
+@keyframes collector-picks-card-grid-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .collector-picks__card {
@@ -18,13 +51,42 @@
   min-width: 0;
   overflow: hidden;
   padding: var(--space-5);
-  padding-top: 0.75rem;
-  padding-bottom: 1rem;
+  padding-top: 0.7rem;
+  padding-bottom: 1.25rem;
+  position: relative;
+  cursor: pointer;
+  transition:
+    border-color var(--delay-short) ease,
+    transform var(--delay-short) ease;
+
+  &:hover,
+  &:focus-within {
+    border-color: color-mix(
+      in srgb,
+      var(--custom-color-blue) 55%,
+      var(--border-color)
+    );
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &::before {
+    background: color-mix(in srgb, var(--custom-color-blue) 65%, transparent);
+    border-radius: var(--border-radius-pill);
+    content: "";
+    height: 4rem;
+    left: 0;
+    position: absolute;
+    top: var(--space-3);
+    width: 1px;
+  }
 }
 
 .collector-picks__image-panel {
   align-items: center;
-  align-content: space-between;
+  align-content: start;
   background: var(--surface5);
   border: var(--border);
   box-sizing: border-box;
@@ -32,11 +94,13 @@
   display: grid;
   gap: var(--space-3);
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 11rem auto;
   justify-items: center;
   margin: 0;
   min-width: 0;
   overflow: hidden;
   padding: 0.65rem;
+  margin-bottom: 0.25rem;
 
   img {
     max-height: 11rem;
@@ -55,20 +119,19 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
   min-width: 0;
   padding: 0;
 }
 
 .collector-picks__heading {
-  border-bottom: 1px solid var(--border-divider);
   box-sizing: border-box;
   display: grid;
   font-size: var(--font-size-h3);
   gap: 0;
   grid-template-rows: auto auto minmax(0, 1fr);
   padding-bottom: var(--space-3);
-  padding-top: 0.75rem;
+  padding-top: 0.85rem;
 
   h3 {
     font-size: var(--font-size-h3);
@@ -92,10 +155,12 @@
 }
 
 .collector-picks__facts {
+  align-self: start;
   color: var(--font-color-secondary);
   display: grid;
   font-size: var(--font-size-caption);
   gap: var(--space-1);
+  margin-bottom: 0.1rem;
   min-width: 0;
   width: 100%;
 }
@@ -132,11 +197,6 @@
   }
 }
 
-.collector-picks__details-button {
-  align-self: center;
-  margin-top: auto;
-}
-
 .collector-picks__market-value {
   align-items: center;
   display: flex;
@@ -144,6 +204,11 @@
   justify-content: space-between;
   min-width: 0;
   width: 100%;
+  margin-top: -0.5rem;
+  margin-bottom: 0.25rem;
+  padding-block: 0.85rem;
+  border-top: var(--border);
+  border-bottom: var(--border);
 
   span {
     color: var(--font-color-muted);
@@ -271,6 +336,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .collector-picks__grid.ui-card-grid-enter > * {
+    animation: none;
+  }
+
+  .collector-picks__card {
+    transition: none;
+  }
+
+  .collector-picks__card:hover {
+    transform: none;
+  }
+
   .collector-picks__pricing-column {
     transition: none;
   }
@@ -309,10 +386,6 @@
   }
 }
 
-.collector-picks__source-footer {
-  margin-top: var(--space-1);
-}
-
 .collector-picks__dialog-backdrop {
   align-items: flex-start;
   backdrop-filter: blur(8px);
@@ -328,19 +401,27 @@
   z-index: 2000;
 }
 
+.collector-picks__dialog-frame {
+  margin: auto;
+  max-width: 58rem;
+  outline: none;
+  position: relative;
+  width: 100%;
+}
+
 .collector-picks__dialog {
   background: var(--bg2);
   border: var(--border);
   border-radius: var(--border-radius);
   box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.45);
-  margin: auto;
+  margin: 0;
   max-height: calc(97vh - 2rem);
-  max-width: 60rem;
+  max-width: none;
   outline: none;
   overflow-y: auto;
   overscroll-behavior: contain;
   position: relative;
-  width: min(100%, 74rem);
+  width: 100%;
 }
 
 .collector-picks__dialog-header {
@@ -352,7 +433,7 @@
   justify-content: space-between;
   padding-inline: 1.5rem;
   padding-top: 1.25rem;
-  padding-bottom: 0.85rem;
+  padding-bottom: 0.75rem;
 }
 
 .collector-picks__dialog-heading {
@@ -490,37 +571,6 @@
   gap: var(--space-7);
 }
 
-.collector-picks__sources-disclosure > summary {
-  align-items: center;
-  color: var(--font-color-primary-muted);
-  cursor: pointer;
-  display: flex;
-  font-size: var(--font-size-h3);
-  font-weight: var(--font-weight-bold);
-  justify-content: space-between;
-  line-height: var(--font-leading-snug);
-  list-style: none;
-
-  &::-webkit-details-marker {
-    display: none;
-  }
-
-  &:focus-visible {
-    border-radius: var(--radius-sm);
-    outline: 1px solid var(--border-color-strong);
-    outline-offset: 0.2rem;
-  }
-}
-
-.collector-picks__sources-chevron {
-  flex: 0 0 auto;
-  transition: transform var(--delay-short) ease;
-
-  .collector-picks__sources-disclosure[open] > summary & {
-    transform: rotate(180deg);
-  }
-}
-
 .collector-picks__price-guide-toggle {
   align-items: center;
   background: transparent;
@@ -590,12 +640,6 @@
   transform: translate(-5px, 0px);
 }
 
-@media (max-width: 75rem) {
-  .collector-picks__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 53rem) {
   .collector-picks__dialog-backdrop {
     align-items: center;
@@ -607,7 +651,7 @@
   .collector-picks__dialog {
     border: var(--border);
     border-radius: var(--border-radius);
-    margin: auto;
+    margin: 0;
     max-height: calc(
       100vh - max(1rem, var(--safe-top)) - max(1rem, var(--safe-bottom))
     );
@@ -647,11 +691,5 @@
     > span {
       min-height: 8rem;
     }
-  }
-}
-
-@media (max-width: 42rem) {
-  .collector-picks__grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
