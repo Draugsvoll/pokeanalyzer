@@ -127,7 +127,13 @@ function CollectorPickCard({
   pick: CollectorPickWithEra;
   onShowDetails: (pick: CollectorPickWithEra) => void;
 }) {
-  const variantName = formatCollectorPickVariant(pick.variant);
+  const normalizedPokemonName = pick.pokemon_name.toLowerCase();
+  const showSetName = !normalizedPokemonName.includes(
+    pick.set_name.trim().toLowerCase(),
+  );
+  const showCardNumber = !normalizedPokemonName.includes(
+    pick.card_number.trim().toLowerCase(),
+  );
 
   return (
     <article
@@ -161,21 +167,15 @@ function CollectorPickCard({
           </span>
         )}
         <div className="collector-picks__facts">
-          <span className="collector-picks__fact-detail">
-            <span className="collector-picks__fact-pokemon">
-              {pick.pokemon_name}
+          {(showSetName || showCardNumber) && (
+            <span className="collector-picks__fact-detail">
+              {showSetName && <span>{pick.set_name}</span>}
+              {showSetName && showCardNumber && (
+                <span aria-hidden="true">&middot;</span>
+              )}
+              {showCardNumber && <span>#{pick.card_number}</span>}
             </span>
-            <span aria-hidden="true">·</span>
-            <span>{pick.set_name}</span>
-            <span aria-hidden="true">·</span>
-            <span>#{pick.card_number}</span>
-            {variantName && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{variantName}</span>
-              </>
-            )}
-          </span>
+          )}
         </div>
       </div>
 

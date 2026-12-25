@@ -35,7 +35,7 @@
   &:not(.market-summary__card):focus-within {
     border-color: color-mix(
       in srgb,
-      var(--news-accent) 45%,
+      var(--news-accent) 50%,
       var(--border-color)
     );
   }
