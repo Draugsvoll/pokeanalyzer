@@ -26,12 +26,12 @@ export const GeneralNews: React.FC<GeneralNewsProps> = ({ payload }) => {
               >
                 <div className="news-card__content">
                   <div className="news-card__heading">
-                    {item.headline && <h2>{item.headline}</h2>}
                     {label && (
                       <Badge accent={accent} size="sm" weight="strong">
                         {label}
                       </Badge>
                     )}
+                    {item.headline && <h2>{item.headline}</h2>}
                   </div>
 
                   {item.summary && (

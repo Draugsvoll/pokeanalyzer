@@ -1,4 +1,5 @@
 import { NewsLane } from "../../components/newslane/Newslane";
+import { CollectorPicks } from "../market/CollectorPicks";
 import { useCallback, useState } from "react";
 import { MarketMoversGrid } from "../../components/marketMoversGrid/MarketMoversGrid";
 import { HomeFeatureRow } from "../../components/homeFeatureRow/HomeFeatureRow";
@@ -72,6 +73,7 @@ export default function Homepage() {
         />
       )}
       <NewsLane sections="auctions" />
+      <CollectorPicks />
     </div>
   );
 }

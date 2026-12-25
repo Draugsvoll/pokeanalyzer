@@ -58,7 +58,7 @@ function formatTargetBuyRange(
 ): string {
   const low = formatMarketValue(range.range_low);
   const high = formatMarketValue(range.range_high);
-  return `${low}\u2013${high}`;
+  return `${low} \u2013 ${high}`;
 }
 
 function formatCollectorPickBadge(value: string): string {
@@ -126,7 +126,7 @@ function CollectorPickCard({
   const variantName = formatCollectorPickVariant(pick.variant);
 
   return (
-    <article className="collector-picks__card">
+    <article className="collector-picks__card surface-hover-lift">
       <div className="collector-picks__image-panel">
         {pick.card_in_database.card_image_url ? (
           <img
@@ -160,7 +160,6 @@ function CollectorPickCard({
 
       <div className="collector-picks__content">
         <header className="collector-picks__heading">
-          <h3>{pick.opportunity_title}</h3>
           {pick.opportunity_badge && (
             <div className="collector-picks__heading-facts">
               <Badge
@@ -172,6 +171,7 @@ function CollectorPickCard({
               </Badge>
             </div>
           )}
+          <h3>{pick.opportunity_title}</h3>
         </header>
 
         <div className="collector-picks__market-value">
@@ -515,6 +515,8 @@ function CollectorPickDetailsDialog({
 }
 
 export function CollectorPicks() {
+  const collectorPicksGridRef = useRef<HTMLDivElement>(null);
+  const collectorPicksRevealRef = useScrollReveal<HTMLElement>();
   const [cachedCollectorPicks] = useState(() => readCachedCollectorPicks());
   const [collectorPicksData, setCollectorPicksData] =
     useState<CollectorPicksPayload | null>(
@@ -563,6 +565,91 @@ export function CollectorPicks() {
     return () => controller.abort();
   }, [cachedCollectorPicks]);
 
+  useLayoutEffect(() => {
+    const grid = collectorPicksGridRef.current;
+    if (!grid) return;
+
+    let animationFrame = 0;
+    let previousWidth = grid.getBoundingClientRect().width;
+
+    const equalizeRows = () => {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = window.requestAnimationFrame(() => {
+        const cards = Array.from(
+          grid.querySelectorAll<HTMLElement>(".collector-picks__card"),
+        );
+        const cardParts = cards.map((card) => ({
+          card,
+          imagePanel: card.querySelector<HTMLElement>(
+            ".collector-picks__image-panel",
+          ),
+          heading: card.querySelector<HTMLElement>(".collector-picks__heading"),
+        }));
+
+        cardParts.forEach(({ imagePanel, heading }) => {
+          if (imagePanel) imagePanel.style.height = "";
+          if (heading) heading.style.height = "";
+        });
+
+        const rows = new Map<
+          number,
+          { imagePanels: HTMLElement[]; headings: HTMLElement[] }
+        >();
+
+        cardParts.forEach(({ card, imagePanel, heading }) => {
+          const rowTop = Math.round(card.getBoundingClientRect().top);
+          const row = rows.get(rowTop) ?? { imagePanels: [], headings: [] };
+          if (imagePanel) row.imagePanels.push(imagePanel);
+          if (heading) row.headings.push(heading);
+          rows.set(rowTop, row);
+        });
+
+        rows.forEach(({ imagePanels, headings }) => {
+          const imagePanelHeight = Math.max(
+            0,
+            ...imagePanels.map((panel) => panel.getBoundingClientRect().height),
+          );
+          const headingHeight = Math.max(
+            0,
+            ...headings.map(
+              (heading) => heading.getBoundingClientRect().height,
+            ),
+          );
+
+          imagePanels.forEach((panel) => {
+            panel.style.height = `${imagePanelHeight}px`;
+          });
+          headings.forEach((heading) => {
+            heading.style.height = `${headingHeight}px`;
+          });
+        });
+      });
+    };
+
+    const handleGridResize = () => {
+      const nextWidth = grid.getBoundingClientRect().width;
+      if (Math.abs(nextWidth - previousWidth) < 0.5) return;
+      previousWidth = nextWidth;
+      equalizeRows();
+    };
+
+    const resizeObserver =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(handleGridResize);
+    resizeObserver?.observe(grid);
+    grid.addEventListener("load", equalizeRows, true);
+    window.addEventListener("resize", equalizeRows);
+    equalizeRows();
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      resizeObserver?.disconnect();
+      grid.removeEventListener("load", equalizeRows, true);
+      window.removeEventListener("resize", equalizeRows);
+    };
+  }, [collectorPicksData]);
+
   if (!collectorPicksData) return null;
 
   const collectorPicks = [
@@ -581,8 +668,9 @@ export function CollectorPicks() {
 
   return (
     <section
-      className="news-lane__section news-collection collector-picks"
+      className="news-lane__section news-collection collector-picks ui-scroll-reveal"
       aria-labelledby="collector-picks-title"
+      ref={collectorPicksRevealRef}
     >
       <header className="news-lane__header">
         <h2 className="news-lane__title" id="collector-picks-title">
@@ -595,7 +683,10 @@ export function CollectorPicks() {
           Updated {collectorPicksDisplayDate}
         </time>
       </header>
-      <div className="news-card-grid collector-picks__grid">
+      <div
+        className="news-card-grid collector-picks__grid"
+        ref={collectorPicksGridRef}
+      >
         {collectorPicks.map((pick) => (
           <CollectorPickCard
             key={pick.card_in_database.card_id}

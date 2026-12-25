@@ -1,156 +1,203 @@
 {
-  "generatedAt": "2026-12-24T11:15:19.368Z",
+  "generatedAt": "2026-12-25T00:59:14.166Z",
   "vintage": [
     {
       "card_in_database": {
-        "card_id": "019bff83-863f-718a-b5c2-62a65c04f82c",
-        "card_image_url": "https://cdn.poketrace.com/cards/faa5d4d0cfc7c1ef.webp"
+        "card_id": "019bff7b-60a6-776a-9f3d-73181090d9f9",
+        "card_image_url": "https://cdn.poketrace.com/cards/15d575a0d6be4bcc.webp"
       },
-      "pokemon_name": "Umbreon",
-      "set_name": "Neo Discovery",
-      "card_number": "32/75",
-      "rarity": "Rare",
-      "variant": "Unlimited",
-      "market_value": 133.02,
+      "pokemon_name": "Entei",
+      "set_name": "WoTC Promo",
+      "card_number": "34/53",
+      "rarity": "Promo",
+      "variant": "Reverse_Holofoil",
+      "market_value": 26.42,
       "target_buy_range": {
-        "explanation": "Recent transactions around $125 provide a realistic entry point. Allow some flexibility for excellent centering and clean black borders, but avoid chasing the recent premium sales.",
-        "range_low": 120,
-        "range_high": 128
+        "explanation": "Recent transactions support buying in the low twenties. Prioritize copies with clean reflective surfaces and minimal edge wear, even if that means paying toward the upper end.",
+        "range_low": 22,
+        "range_high": 24
       },
-      "opportunity_title": "Umbreon's overlooked Neo Discovery sunset artwork",
-      "synopsis": "An original English Umbreon with distinctive artwork and a hidden connection to Espeon, ideal for vintage Eeveelution and illustration collectors.",
+      "opportunity_title": "Entei — The first international reverse holo at a discount",
+      "synopsis": "A historically significant movie promo for collectors interested in early Pokémon printing techniques, legendary Pokémon and theatrical memorabilia.",
       "opportunity_score_explanation": [
-        "Naoyo Kimura's illustration belongs to a larger composition featuring Espeon, Eevee and Umbreon. English Neo Discovery Espeon 20/75 shares that composition, although the English Eevee received different artwork. ",
-        "The non-holographic Umbreon has its own sunset illustration, attacks and card identity. Collectors pursuing Umbreon's earliest English expansion can acquire an independently desirable piece of its history.",
-        "The December 24 near-mint market value is $133.02, compared with $817.16 for the Unlimited holographic Umbreon from the same expansion. Recent near-mint transactions for this version include $123.13, $125.40 and $124.78. "
+        "Entei was the first reverse holofoil Pokémon card released outside Japan. That distinction gives it a permanent place in the history of a printing technique that subsequently became a staple of the hobby.",
+        "Distributed alongside the theatrical release of Pokémon 3: The Movie in April 2001, it also captures the early intersection of the Pokémon movies and trading cards. Ken Sugimori's fiery illustration and the reflective card body make it particularly effective as a display piece.",
+        "Its widespread original distribution makes it unusually accessible for a card representing a major historical milestone. Collectors can acquire an important piece of Wizards of the Coast history without relying on scarce promotional variants.",
+        "The 30-day median across 82 explicitly near-mint sales was $26.42 through December 24, 2026, down 11.9% over three months. TCGplayer sales recorded on December 23 included $22.40, $22.49 and $29.17, supporting a patient buying strategy."
       ],
-      "opportunity_badge": "affordable_alternative",
+      "opportunity_badge": "historical_significance",
       "risk": {
-        "risk_score": 48,
+        "risk_score": 29,
         "risk_summary": [
-          "The market has recently reached the upper end of its 90-day range, and relatively few near-mint transactions can move the quoted value considerably.",
-          "Holographic Umbreon commands a substantial collector premium that may persist indefinitely. The opportunity depends on appreciation for this particular illustration."
+          "The original promotional distribution created substantial supply. Its historical distinction does not guarantee significant appreciation.",
+          "The extensive reflective surface is susceptible to scratches that ordinary listing photographs can conceal. Request angled photographs before purchasing."
         ]
       },
-      "opportunity_score": 93,
+      "opportunity_score": 94,
       "sources": [
         {
-          "title": "Neo Discovery connected illustrations",
-          "url": "https://bulbapedia.bulbagarden.net/wiki/Combined_illustration_(TCG)"
+          "title": "TCGQuery — Entei 34 near-mint sales and price history",
+          "url": "https://tcgquery.com/pokemon/cards/wizards-black-star-promos/entei-34"
         },
         {
-          "title": "Eevee artwork and English release differences",
-          "url": "https://bulbapedia.bulbagarden.net/wiki/Eevee_(Neo_Discovery_38)"
+          "title": "TCGX — Entei reverse holofoil completed sales",
+          "url": "https://tcgx.gg/product/257892/pokemon-wotc-promo-entei-reverse-foil-34"
         },
         {
-          "title": "Umbreon 32 Unlimited market and completed sales",
-          "url": "https://thelabtcg.com/card/90142%3AUnlimited"
-        },
-        {
-          "title": "Umbreon 13 holographic market comparison",
-          "url": "https://holofile.app/pokemon/sets/neo/neo-discovery/13-umbreon"
+          "title": "Bulbapedia — Entei movie distribution and reverse holo history",
+          "url": "https://bulbapedia.bulbagarden.net/wiki/Entei_%28Wizards_Promo_34%29"
         }
       ]
     },
     {
       "card_in_database": {
-        "card_id": "019bff77-befa-771d-bab1-4fc9c9a910aa",
-        "card_image_url": "https://cdn.poketrace.com/cards/84034e021944d9a2.webp"
+        "card_id": "019bff7a-78f3-7153-ae66-44467cf942f9",
+        "card_image_url": "https://cdn.poketrace.com/cards/447658a29a2a6ba6.webp"
       },
-      "pokemon_name": "Gyarados",
-      "set_name": "Base Set",
-      "card_number": "006/102",
-      "rarity": "Holo Rare",
-      "variant": "Holofoil",
-      "market_value": 52.65,
+      "pokemon_name": "Dark Raichu",
+      "set_name": "Team Rocket",
+      "card_number": "83/82",
+      "rarity": "Secret Rare",
+      "variant": "Unlimited_Holofoil",
+      "market_value": 95,
       "target_buy_range": {
-        "explanation": "The lower half of the recent trading range offers an attractive entry for collectors rebuilding their original Base Set. Prioritize a clean holographic surface and minimal edge whitening.",
-        "range_low": 45,
-        "range_high": 50
+        "explanation": "Look for auctions and individually photographed copies in the lower half of the recent sales distribution. Allow a modest premium within this range for particularly clean holographic surfaces.",
+        "range_low": 80,
+        "range_high": 93
       },
-      "opportunity_title": "Base Set Gyarados falls 16% in a month",
-      "synopsis": "A historically significant 1999 holographic card experiencing a meaningful correction, particularly attractive for original Kanto and Base Set collectors.",
+      "opportunity_title": "Dark Raichu — Own Pokémon's original secret rare",
+      "synopsis": "A foundational card for collectors building a history-of-rarities collection or assembling an original Team Rocket master set.",
       "opportunity_score_explanation": [
-        "Gyarados was the featured holographic evolution in the original Overgrowth theme deck, which also contained two Magikarp. That gives this card a direct connection to one of the earliest ways English-speaking players experienced the Pokémon TCG. ",
-        "Mitsuhiro Arita's illustration represents Gyarados's original English card appearance. Its combination of recognizable artwork, historical relevance and accessibility makes it an especially compelling entry into vintage holographics.",
-        "The Unlimited near-mint market declined 16% over 30 days to $52.65 as of December 23. December transactions include $45.00, $46.49 and $49.71, supporting a purchase below the current market reference. "
+        "Dark Raichu introduced the secret rare concept to Pokémon TCG expansions. Its 83/82 numbering established a collecting convention that remains central to modern chase cards.",
+        "An equally interesting detail is that Wizards of the Coast developed it specifically for the English expansion. It appeared internationally before its Japanese release, reversing the familiar release sequence of early Pokémon cards.",
+        "The unlimited printing preserves the original Mitsuhiro Arita illustration, secret numbering and Team Rocket identity. This makes it an especially compelling choice for collectors who prioritize historically important cards over first-edition stamps.",
+        "The 30-day median of 39 explicitly near-mint sales was $95 through December 24, 2026. Ten transactions fell between $80 and $93. TCGX also recorded an accepted $108.56 offer on December 21 and a $134.99 TCGplayer sale on December 23, illustrating the premium commanded by some copies."
       ],
-      "opportunity_badge": "price_drop",
+      "opportunity_badge": "historical_significance",
       "risk": {
-        "risk_score": 39,
+        "risk_score": 44,
         "risk_summary": [
-          "The original theme deck distribution contributed to substantial supply. Availability could limit future appreciation, particularly for average-condition copies.",
-          "Vintage holographic surfaces often conceal fine scratches and indentations. Request angled photographs before paying a near-mint premium."
+          "The spread between marketplace transactions is substantial. Seller assessments of vintage near-mint condition vary considerably, particularly around scratches and whitening.",
+          "First-edition copies compete for premium collector demand. Unlimited copies remain attractive for historical collections, although their greater availability may limit appreciation."
+        ]
+      },
+      "opportunity_score": 92,
+      "sources": [
+        {
+          "title": "TCGQuery — Dark Raichu 83 completed sales",
+          "url": "https://tcgquery.com/pokemon/cards/team-rocket/dark-raichu-83"
+        },
+        {
+          "title": "TCGX — Dark Raichu unlimited holofoil transactions",
+          "url": "https://tcgx.gg/product/257458/pokemon-team-rocket-dark-raichu-unlimited-foil-83"
+        },
+        {
+          "title": "Bulbapedia — Dark Raichu and the first secret rare",
+          "url": "https://bulbapedia.bulbagarden.net/wiki/Dark_Raichu_%28Team_Rocket_83%29"
+        }
+      ]
+    },
+    {
+      "card_in_database": {
+        "card_id": "019bff7e-fc4f-7384-9b8a-7270031e4146",
+        "card_image_url": "https://cdn.poketrace.com/cards/8b29ae0c4233683e.webp"
+      },
+      "pokemon_name": "Mew (8)",
+      "set_name": "WoTC Promo",
+      "card_number": "08/53",
+      "rarity": "Promo",
+      "variant": "Normal",
+      "market_value": 10.96,
+      "target_buy_range": {
+        "explanation": "Under $10 is achievable with patience, especially when combining purchases to minimize shipping. Favor a clean front and well-preserved yellow borders.",
+        "range_low": 8,
+        "range_high": 10
+      },
+      "opportunity_title": "Mew #8 — The original League artwork for 92% less",
+      "synopsis": "An exceptionally accessible vintage Mew for Ken Sugimori collectors, original Pokémon League collections and collectors seeking the artwork shared with the expensive holo promo.",
+      "opportunity_score_explanation": [
+        "The inexpensive non-holographic Mew was actually released before its highly sought-after holographic counterpart. Pokémon League distribution began in January 2000, while the holographic #9 followed in April.",
+        "Both cards feature the same Ken Sugimori illustration. The non-holographic background gives the colorful artwork a softer appearance, and the two individually numbered promos make a particularly satisfying side-by-side display.",
+        "Collectors pursuing one representative example of each vintage Mew illustration can obtain this artwork through the earlier English printing while preserving their budget for other designs.",
+        "Through December 24, 2026, the 30-day median of 85 explicitly near-mint #8 sales was $10.96, compared with $134 across 26 near-mint #9 sales. That represents approximately a 92% discount. Fifteen #8 sales fell within the recommended $8–$10 range."
+      ],
+      "opportunity_badge": "affordable_alternative",
+      "risk": {
+        "risk_score": 23,
+        "risk_summary": [
+          "The large difference in value reflects genuine collector preference for holographic cards and differences in supply. Expecting the two printings to converge would be speculative.",
+          "The ordinary non-holographic promo is widely available. Verify that the listing corresponds to the standard English #8 printing and account for shipping costs when comparing sellers."
         ]
       },
       "opportunity_score": 90,
       "sources": [
         {
-          "title": "Gyarados Unlimited near-mint price history",
-          "url": "https://holofile.app/pokemon/sets/base/base-set/6-gyarados"
+          "title": "TCGQuery — Mew #8 near-mint completed sales",
+          "url": "https://tcgquery.com/pokemon/cards/wizards-black-star-promos/mew-8"
         },
         {
-          "title": "Gyarados completed near-mint transactions",
-          "url": "https://thelabtcg.com/card/42404%3AHolofoil"
+          "title": "TCGQuery — Mew #9 holographic comparison",
+          "url": "https://tcgquery.com/pokemon/cards/wizards-black-star-promos/mew-9"
         },
         {
-          "title": "Original Overgrowth theme deck contents",
-          "url": "https://bulbapedia.bulbagarden.net/wiki/Overgrowth_(TCG)"
+          "title": "TCGX — Standard Mew #8 printing",
+          "url": "https://tcgx.gg/product/257880/pokemon-wotc-promo-mew-8"
         },
         {
-          "title": "TCGplayer Base Set Gyarados card details",
-          "url": "https://www.tcgplayer.com/product/42404/pokemon-base-set-gyarados"
+          "title": "Bulbapedia — Mew Pokémon League promotional history",
+          "url": "https://bulbapedia.bulbagarden.net/wiki/Mew_%28Wizards_Promo_8%29"
         }
       ]
     },
     {
       "card_in_database": {
-        "card_id": "019bff77-befc-77ae-b883-1d3e75952d68",
-        "card_image_url": "https://cdn.poketrace.com/cards/edf6d25e01a0701d.webp"
+        "card_id": "019bff77-befb-757f-890c-b5c6a189bc48",
+        "card_image_url": "https://cdn.poketrace.com/cards/5708fd54ffedbdaa.webp"
       },
-      "pokemon_name": "Mew",
-      "set_name": "Southern Islands",
-      "card_number": "01/18",
-      "rarity": "Promo",
-      "variant": "Reverse_Holofoil",
-      "market_value": 694.68,
+      "pokemon_name": "Gengar (20)",
+      "set_name": "Fossil",
+      "card_number": "20/62",
+      "rarity": "Rare",
+      "variant": "Unlimited",
+      "market_value": 35,
       "target_buy_range": {
-        "explanation": "This is a selective acquisition for collectors seeking a centerpiece. Aim near the lower end of recent verified sales and reserve the upper end for copies with exceptionally clean reverse holographic foil.",
-        "range_low": 665,
-        "range_high": 690
+        "explanation": "Target individually photographed copies around the recent auction median. The price difference between marketplaces rewards shopping around and makes paying a substantial retail premium unnecessary.",
+        "range_low": 30,
+        "range_high": 35
       },
-      "opportunity_title": "Southern Islands Mew anchors a hidden three-card panorama",
-      "synopsis": "An aspirational vintage centerpiece combining early reverse holographic printing, connected artwork and a miniature Charizard cameo.",
+      "opportunity_title": "Gengar — Fossil's original illustration at a quarter of the holo price",
+      "synopsis": "A budget-conscious route into vintage Gengar collecting, particularly for original Kanto binders and collectors of early computer-generated Pokémon artwork.",
       "opportunity_score_explanation": [
-        "The yellow wing entering Mew's illustration belongs to Pidgeot. Placing Mew, Pidgeot and Onix together recreates Keiko Fukuyama's Rainbow Island sky scene. A tiny flying Charizard also appears beneath Mew. ",
-        "The 2001 English Southern Islands collection preserved six larger illustrations across its 18 cards. Mew opens the set and provides the reverse holographic component of its three-card scene, giving collectors a particularly rewarding miniature collection to complete.",
-        "The December 24 near-mint market reference is $694.68. Recorded eBay near-mint sales include $683 on December 17 and $699 on December 22. TCGComps estimates $760 from five qualifying transactions, although the limited sample warrants caution. "
+        "The non-holographic Fossil Gengar features the same distinctive Keiji Kinebuchi character illustration as the holographic #5. Its warm orange background creates a dramatic contrast with Gengar's purple body and long shadow.",
+        "The individually numbered non-holographic release is an essential component of a complete English Fossil set. That gives it relevance to both species collectors and expansion collectors.",
+        "The opportunity is particularly interesting for collectors assembling early Gengar appearances who would prefer to allocate their remaining budget toward additional original illustrations.",
+        "The 30-day median through December 24, 2026, was $35 across 75 explicitly near-mint sales, compared with $146 for the holographic #5 across 50 sales. Twenty non-holo transactions landed between $30 and $35. Recent TCGplayer sales around $50–$58 demonstrate a significant marketplace price gap."
       ],
-      "opportunity_badge": "connected_artwork",
+      "opportunity_badge": "price_gap",
       "risk": {
-        "risk_score": 73,
+        "risk_score": 36,
         "risk_summary": [
-          "The extensive reverse holographic surface makes scratches and other imperfections particularly consequential. Small differences in condition can translate into hundreds of dollars.",
-          "Near-mint trading volume is extremely limited, and individual high sales can distort valuations. The current market reference is also close to its recent 90-day high. This opportunity is strongest for long-term collection ownership."
+          "The non-holographic printing has appreciated over the preceding three months, leaving some exposure to a reversal in vintage Gengar demand.",
+          "Higher retail prices may partly reflect stricter condition expectations. Inspect corners, surface impressions and back-edge whitening carefully when purchasing through auctions."
         ]
       },
-      "opportunity_score": 85,
+      "opportunity_score": 87,
       "sources": [
         {
-          "title": "Original Rainbow Island sky panorama",
-          "url": "https://www.artofpkm.com/artwork/2804"
+          "title": "TCGQuery — Fossil Gengar #20 sales history",
+          "url": "https://tcgquery.com/pokemon/cards/fossil/gengar-20"
         },
         {
-          "title": "Southern Islands collection and artwork history",
-          "url": "https://bulbapedia.bulbagarden.net/wiki/Southern_Islands_Collection_(TCG)"
+          "title": "TCGQuery — Fossil Gengar #5 holographic comparison",
+          "url": "https://tcgquery.com/pokemon/cards/fossil/gengar-5"
         },
         {
-          "title": "Mew near-mint market history",
-          "url": "https://holofile.app/pokemon/sets/other/southern-islands/1-mew"
+          "title": "TCGX — Unlimited non-holo Gengar sales and artwork",
+          "url": "https://tcgx.gg/product/257725/pokemon-fossil-gengar-20-unlimited"
         },
         {
-          "title": "Mew condition-specific completed sales",
-          "url": "https://tcgcomps.com/cards/pokemon/648-southern-islands/46466-mew"
+          "title": "TCGX — Unlimited holographic Gengar sales and artwork",
+          "url": "https://tcgx.gg/product/257791/pokemon-fossil-gengar-5-unlimited-foil-05"
         }
       ]
     }
@@ -166,146 +213,205 @@
       "card_number": "203/193",
       "rarity": "Classic Collection",
       "variant": "Holofoil",
-      "market_value": 55.66,
+      "market_value": 64,
       "target_buy_range": {
-        "explanation": "Strong transaction volume gives collectors room to negotiate. Target the lower end of recent completed sales while anniversary products continue supplying the market.",
-        "range_low": 49,
-        "range_high": 53
+        "explanation": "The latest sales indicate that buyers can secure copies below the trailing monthly median. Concentrate on accurately identified anniversary copies with clean gold borders and strong centering.",
+        "range_low": 55,
+        "range_high": 58
       },
-      "opportunity_title": "Magikarp's celebrated Shinji Kanda artwork at an 81% discount",
-      "synopsis": "An accessible anniversary printing of one of the Scarlet & Violet era's most recognizable illustrations, especially appealing to artist and evolution-themed collectors.",
+      "opportunity_title": "Magikarp — Shinji Kanda's celebrated artwork for 75% less",
+      "synopsis": "An accessible anniversary printing for Shinji Kanda collectors, Magikarp enthusiasts and anyone building a collection of modern illustration highlights.",
       "opportunity_score_explanation": [
-        "A Gyarados emerges from the intricate scenery in the upper-right corner, turning Magikarp's struggle against the waterfall into a visual story about its eventual evolution.",
-        "The English anniversary printing preserves Shinji Kanda's illustration and original collector number while introducing a gold border, glittering foil and anniversary logo. These features give it a distinct collecting identity. ",
-        "On December 23, the anniversary version traded at $55.66 against $296.76 for the original Paldea Evolved illustration rare, an approximately 81% discount. The anniversary version also declined 7.1% over the preceding week, with 202 near-mint sales during that period. "
+        "The English anniversary reprint retains the original Paldea Evolved illustration and 203/193 numbering. Its gold border, glittering holographic treatment and anniversary emblem give collectors a visually distinct version of the same celebrated artwork.",
+        "Kanda's intricate waterfall composition contains a particularly rewarding detail. Gyarados is concealed within the upper landscape, making the illustration a miniature representation of Magikarp's evolution.",
+        "The anniversary release creates an opportunity to collect the artwork independently of the original printing's substantial premium. It also makes an excellent companion piece for collectors who already own the Paldea Evolved version.",
+        "Through December 24, 2026, the 30-day near-mint median was $64 across 1,354 sales, compared with $253 for the original across 157 sales. The anniversary printing has declined 46.7% over three months. Its 131 recorded near-mint transactions from December 18–24 had a median of $58.08, and December 24 TCGplayer sales included $56.04 and $56.06."
       ],
-      "opportunity_badge": "price_gap",
+      "opportunity_badge": "affordable_alternative",
       "risk": {
-        "risk_score": 43,
+        "risk_score": 55,
         "risk_summary": [
-          "Anniversary product availability could push prices lower as additional packs are opened. Recent trading volume demonstrates substantial circulating supply.",
-          "Collectors frequently favor original releases. The valuation gap may remain substantial even if demand for the anniversary printing grows."
+          "The anniversary printing is relatively new and has substantial circulating supply. Further product availability could continue pushing prices lower.",
+          "The original Paldea Evolved printing retains its status as the illustration's first English release. Collectors who prioritize original printings may consistently favor it.",
+          "Both English cards share their collector number. Verify the gold border and anniversary emblem before purchasing or comparing sales."
+        ]
+      },
+      "opportunity_score": 96,
+      "sources": [
+        {
+          "title": "TCGQuery — Anniversary Magikarp near-mint sales",
+          "url": "https://tcgquery.com/pokemon/cards/30th-celebration-classic-collection/magikarp-203"
+        },
+        {
+          "title": "TCGQuery — Original Paldea Evolved Magikarp comparison",
+          "url": "https://tcgquery.com/pokemon/cards/paldea-evolved/magikarp-203"
+        },
+        {
+          "title": "TCGX — Anniversary Magikarp artwork and recent sales",
+          "url": "https://tcgx.gg/product/465896/pokemon-30th-celebration-classic-collection-magikarp-foil-203"
+        },
+        {
+          "title": "Bulbapedia — Magikarp illustration and anniversary printing",
+          "url": "https://bulbapedia.bulbagarden.net/wiki/Magikarp_%28Paldea_Evolved_42%29"
+        }
+      ]
+    },
+    {
+      "card_in_database": {
+        "card_id": "019bffa2-09bf-74f6-b7ed-56997b110d12",
+        "card_image_url": "https://cdn.poketrace.com/cards/727d6c8fa2ebc5da.webp"
+      },
+      "pokemon_name": "Charizard VSTAR - SWSH262",
+      "set_name": "SWSH: Sword & Shield Promo Cards",
+      "card_number": "SWSH262",
+      "rarity": "Promo",
+      "variant": "Holofoil",
+      "market_value": 64.91,
+      "target_buy_range": {
+        "explanation": "Frequent transactions around $60 make this a realistic acquisition range. Pay toward the upper end for an especially clean copy with balanced borders and no packaging damage.",
+        "range_low": 56,
+        "range_high": 61
+      },
+      "opportunity_title": "Charizard VSTAR — The affordable half of Mewtwo's battle scene",
+      "synopsis": "A striking two-card storytelling opportunity for connected-artwork collectors and owners of Crown Zenith's Mewtwo VSTAR.",
+      "opportunity_score_explanation": [
+        "Charizard VSTAR and Crown Zenith's Mewtwo VSTAR GG44 depict the same battle from opposing perspectives. Displaying them together reveals how the illustrations relate spatially, with each Pokémon dominating its own viewpoint.",
+        "The smaller details reward closer inspection. Diglett and Tangrowth appear in the chaos, while Charizard's unusually pale blue tail flame references its heightened fury. These details give the pair additional appeal for cameo collectors.",
+        "The promotional distribution of Charizard provides considerably easier access to this shared scene. Collectors who already own Mewtwo can complete a particularly memorable pairing with a single additional purchase.",
+        "The 30-day median through December 24, 2026, was $64.91 across 438 explicitly near-mint Charizard sales, compared with $212 across 200 Mewtwo sales. Charizard declined 13.5% over three months. Eighty-nine sales occurred within the recommended range, and multiple December 24 TCGplayer transactions closed around $60.65–$60.79."
+      ],
+      "opportunity_badge": "matching_artwork",
+      "risk": {
+        "risk_score": 37,
+        "risk_summary": [
+          "The original Charizard Ultra-Premium Collection generated considerable promotional supply. Continued availability of sealed products and loose promos can limit appreciation.",
+          "Packaging-related edge wear and inconsistent centering deserve particular attention. A seller's near-mint designation does not guarantee a strong grading candidate.",
+          "Completing the matching pair requires a considerably larger overall budget because of Mewtwo's premium."
         ]
       },
       "opportunity_score": 95,
       "sources": [
         {
-          "title": "Magikarp illustration and anniversary reprint details",
-          "url": "https://bulbapedia.bulbagarden.net/wiki/Magikarp_(Paldea_Evolved_42)"
+          "title": "TCGQuery — Charizard VSTAR SWSH262 completed sales",
+          "url": "https://tcgquery.com/pokemon/cards/swsh-black-star-promos/charizard-vstar-swsh262"
         },
         {
-          "title": "30th Celebration Magikarp artwork and printing",
-          "url": "https://holofile.app/pokemon/sets/mega-evolution/30th-celebration-classic-collection/203-magikarp"
+          "title": "TCGQuery — Mewtwo VSTAR GG44 comparison",
+          "url": "https://tcgquery.com/pokemon/cards/crown-zenith-galarian-gallery/mewtwo-vstar-gg44"
         },
         {
-          "title": "Anniversary Magikarp market and completed sales",
-          "url": "https://thelabtcg.com/card/716210%3AHolofoil"
+          "title": "TCGX — Charizard VSTAR promotional artwork and transactions",
+          "url": "https://tcgx.gg/product/230490/pokemon-swsh-sword-shield-promo-cards-charizard-vstar-swsh262-foil"
         },
         {
-          "title": "Original Paldea Evolved Magikarp market comparison",
-          "url": "https://thelabtcg.com/card/497606%3AHolofoil"
+          "title": "Bulbapedia — Charizard and Mewtwo artwork connection",
+          "url": "https://bulbapedia.bulbagarden.net/wiki/Charizard_VSTAR_%28Brilliant_Stars_18%29"
         }
       ]
     },
     {
       "card_in_database": {
-        "card_id": "019c0000-6799-73fc-8903-7a32f6675611",
-        "card_image_url": "https://cdn.poketrace.com/cards/e26a3595ed8805e1.webp"
+        "card_id": "019bffac-ba79-773e-9b06-670b19752af1",
+        "card_image_url": "https://cdn.poketrace.com/cards/344d7bc70916cec8.webp"
       },
-      "pokemon_name": "Pikachu",
-      "set_name": "SV: Scarlet & Violet Promo Cards",
-      "card_number": "214",
-      "rarity": "Promo",
-      "variant": "Normal",
-      "market_value": 10.49,
+      "pokemon_name": "Mew ex",
+      "set_name": "SV: Paldean Fates",
+      "card_number": "232/091",
+      "rarity": "Special Illustration Rare",
+      "variant": "Holofoil",
+      "market_value": 665,
       "target_buy_range": {
-        "explanation": "The card remains readily available, making patient purchasing practical. Look for clean individual copies or combine purchases with other illustration contest promos to minimize shipping costs.",
-        "range_low": 8.5,
-        "range_high": 10
+        "explanation": "Recent completed auctions support substantially lower entry prices than several retail transactions. Reserve the upper end for authenticated, individually photographed copies with exceptional visual presentation.",
+        "range_low": 590,
+        "range_high": 640
       },
-      "opportunity_title": "Pikachu's grand-prize illustration drops below its recent average",
-      "synopsis": "An inexpensive, award-winning Pikachu promo with a documented artistic backstory, ideal for illustration contest and character-focused collections.",
+      "opportunity_title": "Bubble Mew — A 20% correction in a modern art favorite",
+      "synopsis": "An aspirational acquisition for Shiny Mew collectors, illustration-focused collections and collectors building a centerpiece around nostalgic Kanto cameos.",
       "opportunity_score_explanation": [
-        "Kazuki Minami drew inspiration from their own dog when creating this yawning Pikachu. The illustration won the grand prize in the 2024 Pokémon TCG Illustration Contest, which attracted more than 10,000 submissions. ",
-        "The official competition history gives collectors an unusually well-documented story behind the artwork. Pikachu can also anchor a compact three-card display alongside the winning Feraligatr and Toxtricity ex illustrations.",
-        "The December 23 market value of $10.49 represents a 14.6% decline over 30 days. Twenty-one near-mint copies traded between $8.46 and $10.45 on December 22 alone. "
+        "The small Pokémon surrounding Mew give this card more collecting depth than its nickname suggests. Poliwag, Rattata, Oddish and Diglett appear within the simplified landscape, creating a compact Kanto-themed illustration.",
+        "USGMEN's minimalist depiction of Shiny Mew is unusually recognizable among special illustration rares. The expansive blue sky and hand-drawn character design make it visually distinctive even when displayed alongside much more detailed premium cards.",
+        "Its combination of Shiny Pokémon appeal, a popular mythical species and numerous recognizable cameos provides several independent reasons to collect the card. The recent correction makes it particularly interesting for collectors who previously found the acquisition cost prohibitive.",
+        "TCGQuery's overall near-mint benchmark declined 20.3% over three months. The median across 157 explicitly near-mint sales was $665 through December 24, 2026. The 18 recorded sales from December 18–24 had a median of $602.50, while TCGplayer transactions on December 22 and 24 closed at $698.96."
       ],
-      "opportunity_badge": "historical_significance",
+      "opportunity_badge": "price_drop",
       "risk": {
-        "risk_score": 24,
+        "risk_score": 68,
         "risk_summary": [
-          "The promotional distribution created considerable supply, and the non-holographic finish may attract fewer collectors seeking premium treatments.",
-          "The low acquisition cost limits absolute financial exposure, although shipping and selling fees can consume much of any potential appreciation."
+          "The downward trend remains active. Recent sales demonstrate considerable volatility, and there is no established evidence that the correction has finished.",
+          "Its substantial absolute purchase price creates meaningful downside exposure even during an ordinary percentage decline. Modern supply and changing collector preferences remain important risks.",
+          "The large premium associated with pristine graded copies can encourage sellers to retain their strongest examples. Examine the reverse, corners, centering and surface texture before committing to an expensive raw copy."
         ]
       },
-      "opportunity_score": 92,
+      "opportunity_score": 91,
       "sources": [
         {
-          "title": "Official contest results and artist commentary",
-          "url": "https://www.ptcgic-cr.com/2024/en/result/prize-winners/"
+          "title": "TCGQuery — Bubble Mew near-mint sales and historical movement",
+          "url": "https://tcgquery.com/pokemon/cards/paldean-fates/mew-ex-232"
         },
         {
-          "title": "The Pokémon Company contest winner announcement",
-          "url": "https://press.pokemon.com/en/Pokemon-Trading-Card-Game-Illustration-Contest-2024-Winners-Unveiled"
+          "title": "TCGX — Mew ex 232/091 recent transactions",
+          "url": "https://tcgx.gg/product/220747/pokemon-paldean-fates-mew-ex-232-091-foil"
         },
         {
-          "title": "Official winning promo card distribution",
-          "url": "https://www.pokemon.com/uk/news/pokemon-trading-card-game-illustration-contest-2024-winners-promo-cards"
+          "title": "Bulbapedia — Shiny Mew ex printing and illustrator",
+          "url": "https://bulbapedia.bulbagarden.net/wiki/Mew_ex_%28Paldean_Fates_232%29"
         },
         {
-          "title": "Pikachu 214 market history and completed sales",
-          "url": "https://thelabtcg.com/card/620106%3ANormal"
+          "title": "Card Cameos — Pokémon appearances in Bubble Mew",
+          "url": "https://cardcameos.com/poliwag-cameo-cards/"
         }
       ]
     },
     {
       "card_in_database": {
-        "card_id": "019bffae-2204-77ea-9954-d3438bbe80f3",
-        "card_image_url": "https://cdn.poketrace.com/cards/654c64b2e0ff94b0.webp"
+        "card_id": "019bff9b-b935-713a-8620-8904d7aadc18",
+        "card_image_url": "https://cdn.poketrace.com/cards/350782cedc1024f7.webp"
       },
-      "pokemon_name": "Gastly",
-      "set_name": "SV05: Temporal Forces",
-      "card_number": "177/162",
-      "rarity": "Illustration Rare",
+      "pokemon_name": "Dragonite V (Alternate Full Art)",
+      "set_name": "SWSH07: Evolving Skies",
+      "card_number": "192/203",
+      "rarity": "Ultra Rare",
       "variant": "Holofoil",
-      "market_value": 75.73,
+      "market_value": 377.49,
       "target_buy_range": {
-        "explanation": "Recent sales suggest that patient buyers can acquire well-centered copies in the low seventies. Favor copies with clean silver edges and an uninterrupted illustration surface.",
-        "range_low": 70,
-        "range_high": 74
+        "explanation": "Target completed-auction territory around $360. This range offers room to purchase a visually strong copy without immediately accepting the higher prices common among retail listings.",
+        "range_low": 350,
+        "range_high": 370
       },
-      "opportunity_title": "Gastly brings its entire evolution family together near a 90-day low",
-      "synopsis": "A single illustration featuring Gastly, Haunter and Gengar, with an additional hidden Meowth cameo, suited to Ghost-type and evolution-family collectors.",
+      "opportunity_title": "Dragonite V — A 16% pullback on the sleeping alternate art",
+      "synopsis": "A mid-to-premium opportunity for Evolving Skies collectors, sleeping Pokémon collections and fans of peaceful, character-driven alternate artwork.",
       "opportunity_score_explanation": [
-        "Look beneath the attack text and a frightened Meowth appears beside the doorway. Its reaction gives context to the gathering of Gastly, Haunter and Gengar throughout the alley. ",
-        "Mousho captures the entire original Ghost-type evolution family interacting in one environment. That makes this card particularly useful for Gengar collectors and collectors assembling complete evolutionary stories within individual binder slots.",
-        "The December 24 near-mint market value is $75.73, approximately 22% below its September 25 level of $97.29 and close to its 90-day low of $73.78. Recent near-mint transactions reached $70.99 and $72.19. "
+        "The surrounding flock of Spearow and Fearow gives this illustration an additional collecting dimension. Their movement emphasizes just how relaxed Dragonite appears while drifting through the sky.",
+        "Atsushi Furusawa's illustration captures a recognizable personality through posture and expression. Its peaceful composition makes it particularly suitable for themed collections of sleeping Pokémon and Pokémon in natural environments.",
+        "Within Evolving Skies, Dragonite offers collectors a prominent original Kanto Pokémon outside the expansion's heavily collected Eeveelution lineup. It is especially attractive for collectors seeking variety when assembling representative alternate artworks from the Sword & Shield era.",
+        "The near-mint market benchmark declined 16.1% over three months to $377.49 through December 24, 2026, across 52 explicitly near-mint sales in the preceding 30 days. Eleven transactions fell between $350 and $370. TCGX recorded a $380 accepted offer and a $388 TCGplayer sale on December 23."
       ],
-      "opportunity_badge": "evolution_family",
+      "opportunity_badge": "price_drop",
       "risk": {
-        "risk_score": 45,
+        "risk_score": 54,
         "risk_summary": [
-          "The existing valuation already reflects meaningful demand from Gengar collectors. Further buying opportunities could emerge if enthusiasm for modern illustration rares softens.",
-          "The recent recovery from its quarterly low remains modest. Additional supply and competing Gengar artwork could delay a sustained recovery."
+          "Evolving Skies commands a substantial collector premium, leaving individual alternate artworks exposed to broader sentiment changes surrounding the expansion.",
+          "The recent decline could continue. Marketplace sales also show meaningful differences between ordinary binder-quality copies and especially attractive raw examples.",
+          "At this purchase price, authentication and condition verification are essential. Inspect textured surfaces, borders and the card back before buying."
         ]
       },
       "opportunity_score": 89,
       "sources": [
         {
-          "title": "Official Pokémon TCG Gastly card database",
-          "url": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sv05/177"
+          "title": "TCGQuery — Dragonite V 192/203 completed sales and price history",
+          "url": "https://tcgquery.com/pokemon/cards/evolving-skies/dragonite-v-192"
         },
         {
-          "title": "Gastly artwork and 90-day near-mint market history",
-          "url": "https://holofile.app/pokemon/sets/scarlet-violet/temporal-forces/177-gastly"
+          "title": "TCGX — Dragonite alternate artwork recent transactions",
+          "url": "https://tcgx.gg/product/226778/pokemon-evolving-skies-dragonite-v-alternate-full-art-foil-192"
         },
         {
-          "title": "Gastly near-mint completed sales",
-          "url": "https://thelabtcg.com/card/542898%3AHolofoil"
+          "title": "Card Cameos — Spearow and Fearow appearances",
+          "url": "https://cardcameos.com/spearow-cameo-cards/"
         },
         {
-          "title": "Gastly independent transaction median",
-          "url": "https://tcgquery.com/pokemon/cards/temporal-forces/gastly-177"
+          "title": "Bulbapedia — Dragonite V alternate illustration and release",
+          "url": "https://bulbapedia.bulbagarden.net/wiki/Dragonite_V_%28Evolving_Skies_192%29"
         }
       ]
     }

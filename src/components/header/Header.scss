@@ -545,10 +545,6 @@
     gap: var(--space-3);
   }
 
-  .header__signup-action {
-    display: none;
-  }
-
   .header--menu-open .header__guest-actions {
     display: none;
   }
@@ -574,6 +570,12 @@
   }
 }
 
+@media (max-width: 525px) {
+  .header__login-action {
+    display: none;
+  }
+}
+
 @media (max-width: 1200px) {
   .header__search {
     justify-content: center;
@@ -587,9 +589,17 @@
   }
 }
 
-@media (max-width: 26rem) {
-  .header__guest-actions .app-btn {
-    min-width: 0;
-    padding-inline: var(--space-3);
+@media (max-width: 1300px) {
+  .header--guest .header__search {
+    justify-content: center;
+    padding: 0;
+    width: var(--header-control-height);
+
+    kbd,
+    span {
+      display: none;
+    }
   }
 }
+
+

@@ -499,66 +499,11 @@ Never use the raw sale price directly as the baseline without subtracting its se
 `.trim();
 
 export const recentAuctionsInput: string = `
-Give me the 10 most interesting individual completed pokemon sales for the last 30days (as of today's date).
 
 `;
 
 export const recentAuctionsInstructions: string = `
 ${extraToolsInstructions}
-
-The most interesting sales does not simply mean highest price, but whats interesting from a collectibles perspective. Examples of this could be
-changes in market behaviours and trends, sudden price movements, surprising auction results or bidding activity, new records and more...
-
-# SALES REQUIREMENT
-
-- At least half of the sales must be English cards/sealed.
-- At least 4 sales must be modern era and not vintage.
-- At least 1 sale is a sealed product.
-- 1 sale must be below $500 price.
-- at least 2 sales must be between $500-$10000 price.
-- The purpose of price requirements is to make this relevant and interesting to all types of collectors, not just for the high-end collectors.
-
-# OUTPUT RULES
-
-- The "price" field must be of type Number.
-- The "title" must contain pokemon/product name and mention whats interesting about the sale. do NOT include price in title, we already have a field for that. Must be less than 16 words.
-- The "summary" field summarizes why it's interesting and relevant to collectors while providing a useful level of depth.
-- The "url" field is a direct URL to a reliable and official source which documents/verifies what you said in title and summary. Sales details must be visible/accessible when opening the link. Sources needs to be official and trusted by collectors.
-- The "bid_count" field is only for auctions which tells you how many bids there was. Must be of type Number. Return NULL if it's not available/relevant.
-- The "product_era" field tells us if this is a vintage or modern product.
-- The "product_subtype" field only applies to sealead products, return NULL if it's not sealed.
-- The "card_number" field only applies to cards/singles and not sealed. If it's sealed then you return NULL.
-
- # OUTPUT STRUCTURE
-
- Your entire response can only be a valid JSON structure. Each sale is an entry.
-
-[
-  {
-    "title": "",
-    "price": Number,
-    "summary": "",
-    "url": "",
-    "sale_date": "Date of when the sale happened. Must be specifically in "YYYY-MM-DD" format",
-    "country": "Name the country of where the sale occured",
-    "condition": "State the condition of the product. Examples of what that can look like: "PSA 10", CGC 8", "Near Mint", "Factory Sealed", "Damaged Box" etc..",
-    "sale_type": "auction" | "fixed_price",
-    "bid_count": Number | null,
-    "marketplace": "Name of the marketplace where the sale twook place",
-    "product_type": "single" | "sealed",
-    "product_subtype":"Booster Box" | "Booster Case" | "Booster Pack" | "Elite Trainer Box" | "Collection Box" | "Theme Deck" | "Blister Pack" | "Tin" | "other" | null,
-    "product_era": "vintage" | "modern",
-    "set_name":"",
-    "card_number":""
-  }
- ]
-
- # FINAL CHECK
-
- - Verify that you are following all rules and instructions
- - Never invent any facts or numbers
- - If you dont have the information/data that's needed in a field, then return NULL in it.
- - All sources are reliable and official sources
 
 `;
 

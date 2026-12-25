@@ -236,7 +236,7 @@ export const Header: React.FC = () => {
 
   return (
     <header
-      className={`header${isScrolled ? " header--scrolled" : ""}${mobileNavOpen ? " header--menu-open" : ""}`}
+      className={`header${!user ? " header--guest" : ""}${isScrolled ? " header--scrolled" : ""}${mobileNavOpen ? " header--menu-open" : ""}`}
     >
       <div className="nav-container">
         <div className="header__left">
@@ -340,9 +340,15 @@ export const Header: React.FC = () => {
                   Sign up
                 </Button>
               </span>
-              <Button fill="ghost" size="medium" onClick={() => setOpen(true)}>
-                Log in
-              </Button>
+              <span className="header__login-action">
+                <Button
+                  fill="solid"
+                  size="medium"
+                  onClick={() => setOpen(true)}
+                >
+                  Log in
+                </Button>
+              </span>
             </div>
           )}
           <button

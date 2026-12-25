@@ -27,6 +27,7 @@
   gap: var(--space-4);
   overflow: hidden;
   padding: var(--space-6);
+  padding-block: var(--space-5);
   position: relative;
 
   &::before {
@@ -52,7 +53,7 @@
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.55rem;
   margin-bottom: var(--space-3);
   padding-bottom: var(--space-4);
 }
@@ -73,6 +74,10 @@
 
 .news-card__heading .app-badge {
   text-transform: capitalize;
+}
+
+.general-news .news-card__heading .app-badge {
+  margin-left: -0.15rem;
 }
 
 .news-card__body {

@@ -75,6 +75,7 @@ export function NewsLane({
 }) {
   const showMarketSections = sections !== "auctions";
   const showAuctionSection = sections !== "market";
+  const generalNewsRevealRef = useScrollReveal<HTMLElement>();
   const marketSummaryRevealRef = useScrollReveal<HTMLElement>();
   const recentAuctionsRevealRef = useScrollReveal<HTMLElement>();
   const [cachedNews] = useState(() =>
@@ -235,7 +236,8 @@ export function NewsLane({
       {showMarketSections && newsFeeds?.generalNews && (
         <section
           aria-label="Weekly Market Brief"
-          className="news-lane__section ui-render-fade"
+          className="news-lane__section ui-scroll-reveal ui-render-fade"
+          ref={generalNewsRevealRef}
         >
           <header className="news-lane__header">
             <h3 className="news-lane__title">Weekly Market Brief</h3>
