@@ -613,7 +613,7 @@ test("resets Highlight collected when opening another set", async () => {
 });
 
 test.each(["input click", "clear button", "delete text"])(
-  "clearing an opened set via %s preserves the URL only for input clicks",
+  "keeps the opened set when clicking its input and clears it via %s otherwise",
   async (method) => {
     vi.mocked(loadPokeTraceSet).mockResolvedValue({
       cards: [card("Pikachu", "1", 10)],
@@ -628,7 +628,8 @@ test.each(["input click", "clear button", "delete text"])(
       fireEvent.click(screen.getByRole("button", { name: "Clear set filter" }));
     else fireEvent.change(input, { target: { value: "" } });
 
-    expect(input).toHaveValue("");
+    const shouldClear = method !== "input click";
+    expect(input).toHaveValue(shouldClear ? "" : "Base Set");
     expect(screen.getByTestId("current-location")).toHaveTextContent(
       method === "input click"
         ? /^\/set\?set=Base\+Set&other=keep$/
@@ -636,7 +637,7 @@ test.each(["input click", "clear button", "delete text"])(
     );
     if (method === "input click") {
       expect(screen.getByTestId("set-card")).toBeVisible();
-      expect(screen.getByRole("option", { name: "Arceus" })).toBeVisible();
+      expect(screen.getByRole("option", { name: "Base Set" })).toBeVisible();
     } else {
       expect(screen.queryByTestId("set-card")).not.toBeInTheDocument();
     }
@@ -957,7 +958,7 @@ test("shows all set suggestions while combining the directory filters", () => {
   expect(screen.getByText("No sets match the current filters.")).toBeVisible();
 });
 
-test("clears the set filter when its input is clicked", () => {
+test("preserves the set filter when its input is clicked", () => {
   renderSetExplorer();
   const setInput = screen.getByRole("combobox", { name: "Set name" });
 
@@ -965,8 +966,8 @@ test("clears the set filter when its input is clicked", () => {
 
   fireEvent.change(setInput, { target: { value: "Base" } });
   fireEvent.click(setInput);
-  expect(setInput).toHaveValue("");
-  expect(screen.getByRole("option", { name: "Arceus" })).toBeVisible();
+  expect(setInput).toHaveValue("Base");
+  expect(screen.getByRole("option", { name: "Base Set" })).toBeVisible();
 });
 
 test("keeps the displayed set when the era filter is clicked", async () => {

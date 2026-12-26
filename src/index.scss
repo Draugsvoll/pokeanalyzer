@@ -239,14 +239,8 @@ body {
   margin-right: auto;
   padding-top: var(--page-pad-y);
   padding-bottom: calc(var(--page-pad-y) + var(--space-7) + var(--safe-bottom));
-  padding-left: max(
-    var(--safe-left),
-    calc(var(--page-pad-x-lg) - var(--space-3))
-  );
-  padding-right: max(
-    var(--safe-right),
-    calc(var(--page-pad-x-lg) - var(--space-3))
-  );
+  padding-left: max(var(--safe-left), var(--shell-wide-inline-padding));
+  padding-right: max(var(--safe-right), var(--shell-wide-inline-padding));
   background: transparent;
 
   @media (min-width: 1024px) {
@@ -261,14 +255,6 @@ body {
 
 @media (max-width: 40rem) {
   .main-content {
-    padding-left: max(
-      var(--safe-left),
-      calc(var(--page-pad-x) - var(--space-2))
-    );
-    padding-right: max(
-      var(--safe-right),
-      calc(var(--page-pad-x) - var(--space-2))
-    );
     padding-top: var(--space-5);
     padding-bottom: calc(var(--space-8) + var(--safe-bottom));
   }
@@ -276,34 +262,6 @@ body {
   .main-content:has(> .search-page) {
     padding-top: 0;
     padding-bottom: 0;
-  }
-}
-
-/* Only the visible shared feature panel in dual mode uses the wider layout. */
-.main-content--details:has(
-  .feature-bar__panel:not([hidden])
-    .marketplace-listings__result-panels--advanced:not([hidden] *)
-) {
-  --details-shell-padding: calc(var(--page-pad-x-lg) - var(--space-3));
-  --details-content-max-width: calc(
-    var(--shell-max-width) - 2 * var(--details-shell-padding)
-  );
-  max-width: var(--shell-wide-max-width);
-
-  @media (max-width: 40rem) {
-    --details-shell-padding: calc(var(--page-pad-x) - var(--space-2));
-  }
-
-  .details-page__primary,
-  .feature-bar-section__divider,
-  .feature-bar,
-  .card-view__page,
-  .card-view__demo-pricing,
-  .ebay-section > .card-feature-header {
-    box-sizing: border-box;
-    margin-inline: auto;
-    max-width: var(--details-content-max-width);
-    width: 100%;
   }
 }
 

@@ -201,9 +201,6 @@ export function PokemonCardView({
           className="pokemon-card__open"
           data-result-open
           onClick={handleCardClick}
-          title={[card.name, card.set?.name, variantName]
-            .filter(Boolean)
-            .join(" · ")}
           type="button"
         />
       )}

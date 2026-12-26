@@ -35,7 +35,7 @@
   &:not(.market-summary__card):focus-within {
     border-color: color-mix(
       in srgb,
-      var(--news-accent) 50%,
+      var(--news-accent) 55%,
       var(--border-color)
     );
   }
@@ -48,7 +48,12 @@
     left: 0;
     position: absolute;
     top: var(--space-3);
+    transition: opacity 0.25s ease;
     width: 1px;
+  }
+
+  &:not(.market-summary__card):hover::before {
+    opacity: 0;
   }
 }
 

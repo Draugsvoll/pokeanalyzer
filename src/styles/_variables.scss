@@ -9,7 +9,8 @@
   --surface3: #202c3c;
   --surface4: #0f131b;
   --surface5: #181f2b;
-  --card-border-color: rgba(152, 172, 203, 0.16);
+  --card-border-color: rgba(152, 172, 203, 0.18);
+  --card-border-color-hover: rgba(152, 172, 203, 0.7);
   --portfolio-saved-border-color: color-mix(
     in srgb,
     var(--custom-color-blue) 65%,
@@ -141,7 +142,7 @@
 
   /* Shared page shells. Detail views retain the narrower reading width. */
   --shell-max-width: 1270px;
-  --shell-wide-max-width: 1470px;
+  --shell-wide-max-width: 1515px;
   /* Search bar — sizings matched to mock left */
   --search-max-width: 625px;
   --search-grid-gap: var(--space-1);
@@ -180,6 +181,7 @@
   --page-pad-y: 32px;
   --page-pad-x-lg: 32px;
   --page-pad-x-xl: 40px;
+  --shell-wide-inline-padding: 22px;
   --section-gap: 140px;
   --card-gap: 21px;
   --card-row-gap: 16px;
@@ -295,7 +297,7 @@
   --price-value-neutral: var(--font-color-muted);
 
   --font-size-display: 48px;
-  --font-size-h1: 30px;
+  --font-size-h1: 31px;
   --font-size-h2: 24px;
   --font-size-h3: 18px;
   --font-size-h4: 15px;
@@ -342,6 +344,18 @@
   --text-soft: var(--secondary);
   --font-size-title: var(--font-size-h4);
   --font-size-subtitle: var(--font-size-paragraph-sm);
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --shell-wide-inline-padding: 24px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --shell-wide-inline-padding: calc(var(--page-pad-x) - var(--space-2));
+  }
 }
 
 @media (max-width: 1350px) {

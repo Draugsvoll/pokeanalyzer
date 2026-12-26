@@ -524,6 +524,8 @@ export function SetCategoryGrid() {
   const requestedSetParameter = searchParams.get("set")?.trim() ?? "";
   const requestControllerRef = useRef<AbortController | null>(null);
   const sortRequestIdRef = useRef(0);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const pendingScrollSetNameRef = useRef<string | null>(null);
   const cardFilterInputRef = useRef<HTMLInputElement>(null);
   const [inputValue, setInputValue] = useState(requestedSetParameter);
   const [eraFilter, setEraFilter] = useState("");
@@ -913,6 +915,14 @@ export function SetCategoryGrid() {
   }, [openSet, requestedSetName, requestedSetParameter]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
+  useEffect(() => {
+    const pendingSetName = pendingScrollSetNameRef.current;
+    if (!pendingSetName || loading || activeSetName !== pendingSetName) return;
+
+    pendingScrollSetNameRef.current = null;
+    resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [activeSetName, loading]);
+
   function requestSetOpen(setName: string) {
     const currentSetParameter = searchParams.get("set")?.trim() ?? "";
     if (
@@ -942,6 +952,22 @@ export function SetCategoryGrid() {
     setInputValue(setName);
     setSelectedSetName(setName);
     setInvalid(false);
+
+    const currentSetParameter = searchParams.get("set")?.trim() ?? "";
+    if (
+      activeSetName === setName &&
+      currentSetParameter.localeCompare(setName, "en-US", {
+        sensitivity: "base",
+      }) === 0
+    ) {
+      resultsRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      return;
+    }
+
+    pendingScrollSetNameRef.current = setName;
     requestSetOpen(setName);
   }
 
@@ -978,6 +1004,7 @@ export function SetCategoryGrid() {
   }
 
   function cancelPendingRequest() {
+    pendingScrollSetNameRef.current = null;
     sortRequestIdRef.current += 1;
     const controller = requestControllerRef.current;
     requestControllerRef.current = null;
@@ -1004,11 +1031,6 @@ export function SetCategoryGrid() {
         ariaLabel="Set name"
         className={`set-category-grid__combobox${invalid ? " is-invalid" : ""}`}
         clearLabel="Clear set filter"
-        clearOnClick={() => {
-          setInputValue("");
-          setSelectedSetName(null);
-          setInvalid(false);
-        }}
         inputAriaDescribedBy={invalid ? validationId : undefined}
         inputAriaInvalid={invalid}
         menuLabel="Set name suggestions"
@@ -1291,7 +1313,7 @@ export function SetCategoryGrid() {
       </div>
 
       {(loading || error || activeSetName) && (
-        <div className="set-category-grid__results">
+        <div className="set-category-grid__results" ref={resultsRef}>
           {!loading && activeSetName && cards.length > 0 && (
             <SetExplorerOverview
               activeSetName={activeSetName}

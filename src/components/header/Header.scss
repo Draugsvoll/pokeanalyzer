@@ -23,25 +23,20 @@
   background-color: var(--bg);
 }
 
-/*
- * Full viewport width — not tied to --shell-max-width.
- * Three zones: logo left, nav center, actions right.
- */
+/* Keep the header background full width and align its contents to the wide shell. */
 .nav-container {
   align-items: center;
+  box-sizing: border-box;
   display: grid;
   gap: var(--space-4);
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  margin: 0;
+  margin: 0 auto;
+  max-width: var(--shell-wide-max-width);
   min-height: var(--header-height);
-  padding: var(--space-3) max(var(--page-pad-x-lg), var(--safe-right))
-    var(--space-3) max(var(--page-pad-x-lg), var(--safe-left));
+  padding: var(--space-3)
+    max(var(--safe-right), var(--shell-wide-inline-padding)) var(--space-3)
+    max(var(--safe-left), var(--shell-wide-inline-padding));
   width: 100%;
-
-  @media (min-width: 1440px) {
-    padding-left: max(var(--page-pad-x-xl), var(--safe-left));
-    padding-right: max(var(--page-pad-x-xl), var(--safe-right));
-  }
 }
 
 .header__left {
@@ -59,6 +54,7 @@
   flex-shrink: 0;
   gap: 0.65rem;
   text-decoration: none;
+  transform: translateX(-1px);
   transition: opacity var(--delay-short) ease;
 
   &:visited,
@@ -226,8 +222,9 @@
   display: none;
   height: auto;
   left: 0;
-  padding: var(--space-3) max(var(--page-pad-x), var(--safe-right))
-    var(--space-3) max(var(--page-pad-x), var(--safe-left));
+  padding: var(--space-3)
+    max(var(--safe-right), var(--shell-wide-inline-padding)) var(--space-3)
+    max(var(--safe-left), var(--shell-wide-inline-padding));
   position: absolute;
   right: 0;
   top: 0;
@@ -551,10 +548,6 @@
 }
 
 @media (max-width: 640px) {
-  .nav-container {
-    padding: 0 max(16px, var(--safe-right)) 0 max(16px, var(--safe-left));
-  }
-
   .header__credits {
     justify-content: center;
     min-width: var(--header-control-height);
