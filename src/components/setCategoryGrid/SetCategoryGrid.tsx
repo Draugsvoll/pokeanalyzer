@@ -1270,8 +1270,8 @@ export function SetCategoryGrid() {
         >
           {filteredSetOptions.length > 0 ? (
             <div
-              className="set-category-grid__era-list"
-              key={directoryChangePeriod}
+              className="set-category-grid__era-list ui-render-fade"
+              key={`${directoryChangePeriod}:${normalizedSetFilter}`}
             >
               {weeklyCategories.map(({ title, options }) => (
                 <SetDirectoryGroup
@@ -1305,7 +1305,10 @@ export function SetCategoryGrid() {
               ))}
             </div>
           ) : (
-            <p className="set-category-grid__directory-empty">
+            <p
+              className="set-category-grid__directory-empty ui-render-fade"
+              key={normalizedSetFilter}
+            >
               No sets match the current filters.
             </p>
           )}

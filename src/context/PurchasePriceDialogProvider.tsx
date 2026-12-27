@@ -8,6 +8,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { formatPokeTraceMoney } from "../../shared/pokeTraceCurrency";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useModalDialog } from "../hooks/useModalDialog";
 import Button from "../components/button/Button";
 import {
@@ -54,6 +55,14 @@ export function PurchasePriceDialogProvider({
     isOpen: request !== null,
     onClose: close,
   });
+  const revealRef = useScrollReveal<HTMLFormElement>();
+  const dialogRevealRef = useCallback(
+    (element: HTMLFormElement | null) => {
+      dialogRef.current = element;
+      revealRef(element);
+    },
+    [dialogRef, revealRef],
+  );
   const parsedPrice = Number(price);
   const parsedQuantity = Number(quantity);
   const initialPrice =
@@ -107,9 +116,9 @@ export function PurchasePriceDialogProvider({
             <form
               aria-labelledby="purchase-price-title"
               aria-modal="true"
-              className="purchase-price-dialog"
+              className="purchase-price-dialog ui-scroll-reveal"
               onSubmit={submit}
-              ref={dialogRef}
+              ref={dialogRevealRef}
               role="dialog"
             >
               <header className="purchase-price-dialog__header">

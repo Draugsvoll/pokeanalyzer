@@ -12,6 +12,8 @@
 }
 
 .purchase-price-dialog {
+  --news-accent: var(--custom-color-blue);
+
   background: var(--surface4);
   border: var(--border);
   border-radius: var(--border-radius-card);
@@ -19,7 +21,7 @@
   box-sizing: border-box;
   color: var(--font-color-primary);
   display: grid;
-  gap: 1.25rem;
+  gap: 1rem;
   margin: auto;
   max-height: calc(100dvh - 2rem);
   max-width: 27rem;
@@ -28,6 +30,18 @@
   position: relative;
   text-align: center;
   width: 100%;
+
+  &::before {
+    background: color-mix(in srgb, var(--news-accent) 65%, transparent);
+    border-radius: var(--border-radius-pill);
+    content: "";
+    height: 4rem;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: var(--space-3);
+    width: 1px;
+  }
 }
 
 .purchase-price-dialog__header {
@@ -35,7 +49,6 @@
     font-size: var(--font-size-section-title);
     letter-spacing: var(--font-tracking-tight);
     margin: 0;
-    margin-bottom: -0.5rem;
     margin-top: -0.1rem;
     text-align: center;
   }
@@ -159,7 +172,7 @@
   display: flex;
   gap: 1rem;
   justify-content: center;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
 
   .app-btn {
     min-width: 8.5rem;
