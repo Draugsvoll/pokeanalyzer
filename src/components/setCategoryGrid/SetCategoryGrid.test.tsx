@@ -851,7 +851,7 @@ test("defaults to unique card numbers and can show every set card", async () => 
   expect(
     within(scope).getByRole("radio", { name: "All variants" }),
   ).not.toBeChecked();
-  expect(within(overview).getByText("1999 · 2 cards")).toBeVisible();
+  expect(within(overview).queryByText(/1999.*cards/)).not.toBeInTheDocument();
   expect(within(overview).getByText("$15.00")).toBeVisible();
   const initialMostValuable = within(overview)
     .getByText("Most valuable")
@@ -1111,7 +1111,7 @@ test("opens a set immediately on suggestion click and sorts the fetched cards lo
   expect(
     within(overview).getByRole("heading", { name: "Base Set" }),
   ).toBeVisible();
-  expect(within(overview).getByText("1999 · 2 cards")).toBeVisible();
+  expect(within(overview).queryByText(/1999.*cards/)).not.toBeInTheDocument();
   expect(within(overview).getByText("Set value")).toBeVisible();
   expect(
     within(overview).queryByText("All cards have price data"),

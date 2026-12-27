@@ -7,6 +7,7 @@ import { OverviewMetric, OverviewPanel } from "../overviewPanel/OverviewPanel";
 import { InfoTooltip } from "../ui/InfoTooltip";
 import { PriceChange } from "../priceChange/PriceChange";
 import { OverviewScopeControl } from "../overviewPanel/OverviewScopeControl";
+import { SetCollectorGuide } from "./SetCollectorGuide";
 import {
   formatAbsolutePriceChangePercent,
   priceChangeTone,
@@ -18,12 +19,14 @@ import "./SetExplorerOverview.scss";
 type SetExplorerOverviewProps = {
   activeSetName: string;
   cardScope: SetCardScope;
+  collectorGuide?: Record<string, unknown>;
   controls: ReactNode;
+  onViewModeChange: (mode: "collection" | "guide") => void;
   progressPanel: ReactNode;
   onCardScopeChange: (scope: SetCardScope) => void;
   onFilter: (value: string) => void;
   overview: SetExplorerOverviewData;
-  releaseYear?: number;
+  viewMode: "collection" | "guide";
   updating: boolean;
 };
 
@@ -112,15 +115,20 @@ function FeaturedCardMetric({
 export function SetExplorerOverview({
   activeSetName,
   cardScope,
+  collectorGuide,
   controls,
+  onViewModeChange,
   progressPanel,
   onCardScopeChange,
   onFilter,
   overview,
-  releaseYear,
+  viewMode,
   updating,
 }: SetExplorerOverviewProps) {
   const revealRef = useScrollReveal<HTMLElement>();
+  const hasGuide =
+    collectorGuide != null && Object.keys(collectorGuide).length > 0;
+  const showingGuide = hasGuide && viewMode === "guide";
   const changePeriodLong = formatPriceChangePeriodLong(overview.changePeriod);
   const tone =
     overview.movementPercent == null
@@ -132,12 +140,11 @@ export function SetExplorerOverview({
       : formatAbsolutePriceChangePercent(overview.movementPercent);
   const movementDirection =
     tone === "up" ? "Up" : tone === "down" ? "Down" : "Unchanged";
-  const cardLabel = overview.totalCards === 1 ? "card" : "cards";
   const unpricedCards = Math.max(0, overview.totalCards - overview.pricedCards);
 
   return (
     <section
-      aria-label={`${activeSetName} market overview`}
+      aria-label={`${activeSetName} ${showingGuide ? "set guide" : "market overview"}`}
       aria-busy={updating || undefined}
       className="set-explorer-overview ui-scroll-reveal"
       ref={revealRef}
@@ -145,118 +152,143 @@ export function SetExplorerOverview({
       <header className="set-explorer-overview__header ui-render-fade">
         <div className="set-explorer-overview__identity">
           <h2 className="app-overview-value">{activeSetName}</h2>
-          <p>
-            {releaseYear != null && `${releaseYear} · `}
-            {overview.totalCards.toLocaleString("en-US")} {cardLabel}{" "}
-          </p>
+          {hasGuide && (
+            <div
+              className="set-explorer-overview__view-toggle"
+              role="group"
+              aria-label="Set view"
+            >
+              <button
+                aria-pressed={!showingGuide}
+                onClick={() => onViewModeChange("collection")}
+                type="button"
+              >
+                Collection
+              </button>
+              <button
+                aria-pressed={showingGuide}
+                onClick={() => onViewModeChange("guide")}
+                type="button"
+              >
+                Set Guide
+              </button>
+            </div>
+          )}
         </div>
-        {progressPanel}
+        {!showingGuide && progressPanel}
       </header>
 
-      <OverviewPanel
-        ariaLabel={`${activeSetName} summary`}
-        className="set-explorer-overview__summary"
-      >
-        <OverviewMetric
-          className="set-explorer-overview__market"
-          detail={
-            <OverviewScopeControl
-              ariaLabel="Cards included in set value"
-              disabled={updating}
-              onChange={onCardScopeChange}
-              options={CARD_SCOPE_OPTIONS}
-              value={cardScope}
-              missingPrices={unpricedCards}
-              itemLabel="card"
+      {showingGuide ? (
+        <SetCollectorGuide guide={collectorGuide!} />
+      ) : (
+        <>
+          <OverviewPanel
+            ariaLabel={`${activeSetName} summary`}
+            className="set-explorer-overview__summary"
+          >
+            <OverviewMetric
+              className="set-explorer-overview__market"
+              detail={
+                <OverviewScopeControl
+                  ariaLabel="Cards included in set value"
+                  disabled={updating}
+                  onChange={onCardScopeChange}
+                  options={CARD_SCOPE_OPTIONS}
+                  value={cardScope}
+                  missingPrices={unpricedCards}
+                  itemLabel="card"
+                />
+              }
+              label="Set value"
+              primary
+              value={
+                <>
+                  <span>
+                    {overview.pricedCards > 0
+                      ? formatPokeTraceMoney(overview.totalValue)
+                      : "—"}
+                  </span>
+                  <PriceChange
+                    animate
+                    ariaLabel={
+                      overview.movementPercent == null
+                        ? undefined
+                        : `${movementDirection} by ${formattedPercent}. ${changePeriodLong} Near Mint movement`
+                    }
+                    percent={overview.movementPercent}
+                    period={overview.changePeriod}
+                    title={`${changePeriodLong} Near Mint movement`}
+                    unavailableLabel={`${changePeriodLong} Near Mint movement is not available`}
+                  />
+                </>
+              }
+              valueClassName="set-explorer-overview__market-line"
             />
-          }
-          label="Set value"
-          primary
-          value={
-            <>
-              <span>
-                {overview.pricedCards > 0
-                  ? formatPokeTraceMoney(overview.totalValue)
-                  : "—"}
-              </span>
-              <PriceChange
-                animate
-                ariaLabel={
-                  overview.movementPercent == null
-                    ? undefined
-                    : `${movementDirection} by ${formattedPercent}. ${changePeriodLong} Near Mint movement`
-                }
-                percent={overview.movementPercent}
-                period={overview.changePeriod}
-                title={`${changePeriodLong} Near Mint movement`}
-                unavailableLabel={`${changePeriodLong} Near Mint movement is not available`}
-              />
-            </>
-          }
-          valueClassName="set-explorer-overview__market-line"
-        />
 
-        <OverviewMetric
-          className="set-explorer-overview__card-count"
-          detail={
-            <>
-              {overview.uniqueCards.toLocaleString("en-US")} numbered
-              <br />
-              {overview.variantCards.toLocaleString("en-US")} all variants
-            </>
-          }
-          label={
-            <>
-              Cards{" "}
-              <InfoTooltip label="About numbered cards and all variants">
-                <strong>Numbered cards</strong>
-                <span>
-                  One of each numbered card, including Secret Rares. Uses the
-                  lowest priced variant.
-                </span>
-                <span></span>
-                <strong>All variants</strong>
-                <span>
-                  Includes every variant and treatment of all cards in the set.
-                </span>
-              </InfoTooltip>
-            </>
-          }
-          size="compact"
-          value={overview.uniqueCards.toLocaleString("en-US")}
-        />
+            <OverviewMetric
+              className="set-explorer-overview__card-count"
+              detail={
+                <>
+                  {overview.uniqueCards.toLocaleString("en-US")} numbered
+                  <br />
+                  {overview.variantCards.toLocaleString("en-US")} all variants
+                </>
+              }
+              label={
+                <>
+                  Cards{" "}
+                  <InfoTooltip label="About numbered cards and all variants">
+                    <strong>Numbered cards</strong>
+                    <span>
+                      One of each numbered card, including Secret Rares. Uses
+                      the lowest priced variant.
+                    </span>
+                    <span></span>
+                    <strong>All variants</strong>
+                    <span>
+                      Includes every variant and treatment of all cards in the
+                      set.
+                    </span>
+                  </InfoTooltip>
+                </>
+              }
+              size="compact"
+              value={overview.uniqueCards.toLocaleString("en-US")}
+            />
 
-        <FeaturedCardMetric
-          changePeriod={overview.changePeriod}
-          changePeriodLong={changePeriodLong}
-          data={overview.bestPerformer}
-          label="Best performer"
-          onFilter={onFilter}
-          unavailableLabel="Price change unavailable"
-        />
+            <FeaturedCardMetric
+              changePeriod={overview.changePeriod}
+              changePeriodLong={changePeriodLong}
+              data={overview.bestPerformer}
+              label="Best performer"
+              onFilter={onFilter}
+              unavailableLabel="Price change unavailable"
+            />
 
-        <FeaturedCardMetric
-          breakBefore
-          changePeriod={overview.changePeriod}
-          changePeriodLong={changePeriodLong}
-          data={overview.mostValuable}
-          label="Most valuable"
-          onFilter={onFilter}
-          unavailableLabel="No priced cards"
-        />
+            <FeaturedCardMetric
+              breakBefore
+              changePeriod={overview.changePeriod}
+              changePeriodLong={changePeriodLong}
+              data={overview.mostValuable}
+              label="Most valuable"
+              onFilter={onFilter}
+              unavailableLabel="No priced cards"
+            />
 
-        <FeaturedCardMetric
-          changeAriaPrefix="Most sold card "
-          changePeriod={overview.changePeriod}
-          changePeriodLong={changePeriodLong}
-          data={overview.mostSold}
-          label="Most sold"
-          onFilter={onFilter}
-          unavailableLabel="Sales data unavailable"
-        />
-      </OverviewPanel>
+            <FeaturedCardMetric
+              changeAriaPrefix="Most sold card "
+              changePeriod={overview.changePeriod}
+              changePeriodLong={changePeriodLong}
+              data={overview.mostSold}
+              label="Most sold"
+              onFilter={onFilter}
+              unavailableLabel="Sales data unavailable"
+            />
+          </OverviewPanel>
 
-      {controls}
+          {controls}
+        </>
+      )}
     </section>
   );
 }

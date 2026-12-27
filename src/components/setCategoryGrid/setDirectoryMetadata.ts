@@ -24,41 +24,40 @@ const SET_DIRECTORY_METADATA_BY_NAME: Readonly<
         master_set_count: 337,
         key_features: [
           "Crystal Pokémon",
-          "H-numbered holos",
-          "e-Reader dot codes",
-          "Eeveelutions",
-          "Puzzle Continent",
+          "H1–H32 holos",
+          "e-Reader a/b pairs",
+          "Espeon & Umbreon",
         ],
         summary: [
-          "Aquapolis was the second English e-Card expansion and the first to number regular holos separately. Wizards of the Coast combined two Japanese sets into a journey from a port city to sunken ruins.",
+          "Aquapolis moves from a port city’s clock tower to ruins beneath the sea. Wizards of the Coast combined two Japanese sets for the second English e-Card expansion. Its 186 numbered cards made it the largest English Pokémon set at launch, despite the 147 printed on most cards.",
         ],
         expansion_type: "Standard Expansion",
         subsets: [
           {
-            name: "H-numbered holo rares",
+            name: "Rare Holos (H1/H32–H32/H32)",
             card_count: 32,
           },
           {
-            name: "Crystal Pokémon",
+            name: "Crystal Pokémon (148/147–150/147)",
             card_count: 3,
           },
         ],
       },
       what_defines_this_set: [
         {
-          title: "A region built for the cards",
+          title: "The first Crystal Pokémon",
           description:
-            "The port and ruins belong to the Puzzle Continent, a region created for the TCG. The tower behind Eevee and the columns around Kingdra reappear in the wider views on Stadium cards.",
+            "Aquapolis introduced Crystal Pokémon. Each starts out Colorless. Attach a basic Energy card of one of the three listed types from your hand, and the Pokémon takes on that type until the turn ends.",
         },
         {
-          title: "Crystal Type debuts",
+          title: "Holos get their own numbering",
           description:
-            "The three Crystal Pokémon start out Colorless. Attaching one of three specified basic Energy types from your hand changes the Pokémon’s type to match until the turn ends.",
+            "Aquapolis was the first English expansion to give regular holos a separate H-numbered checklist. All 32 illustrations also appear in the standard run, so art collectors can get every scene in non-holo. Skyridge kept the H numbering.",
         },
         {
-          title: "Matching art, different e-Reader data",
+          title: "How to spot each card’s Japanese origin",
           description:
-            "Golduck 50, Drowzee 74, Mr. Mime 95 and Porygon 103 each have an ‘a’ and a ‘b’ printing. Each non-holo pair shares artwork and attacks but carries different data for the Game Boy Advance e-Reader.",
+            "Check the small ID below the artwork. C identifies The Town on No Map and D identifies Wind from the Sea. All 182 Japanese numbers have English counterparts. Four split into a/b pairs carrying different Game Boy Advance e-Reader data.",
         },
       ],
       key_chase_cards: [
@@ -66,159 +65,167 @@ const SET_DIRECTORY_METADATA_BY_NAME: Readonly<
           name: "Lugia",
           number: "149/147",
           description:
-            "Naoyo Kimura’s white Lugia cuts across a deep blue field of foil. Of the three Crystal Pokémon, Lugia alone has no other card in Aquapolis.",
+            "Naoyo Kimura sets Lugia’s white wings against deep blue foil. While Kingdra and Nidoking both have other illustrations in Aquapolis, the Crystal is Lugia’s only appearance on the checklist.",
         },
         {
           name: "Umbreon",
           number: "H29/H32",
           description:
-            "Mitsuhiro Arita sets Umbreon on a rooftop beneath an orange moon. Compare the glittering sky on H29 with the sharper skyline on non-holo 41/147.",
-        },
-        {
-          name: "Espeon",
-          number: "H9/H32",
-          description:
-            "Kyoko Umemoto looks down on Espeon crossing a blue-and-white mosaic. The bright overhead view makes a natural daytime companion to Arita’s rooftop Umbreon.",
+            "Mitsuhiro Arita frames Umbreon against an orange moon above the rooftops. His companion piece, Japanese McDonald’s promo 025/P, shows the city in daylight. English Aquapolis includes only the night scene.",
         },
         {
           name: "Kingdra",
           number: "148/147",
           description:
-            "Mikio Menjo outlines Kingdra in pale light against dark water. Pair it with Atsuko Nishida’s 19/147 for a brighter view among the ruins.",
+            "Mikio Menjo traces Kingdra’s silhouette in pale blue light. Pair this still, upright portrait with Atsuko Nishida’s headlong dive on Kingdra H14/H32.",
         },
         {
           name: "Nidoking",
           number: "150/147",
           description:
-            "Compare its Crystal Type text with Japan’s 088/087. The English print shows Fire in place of Fighting. The published correction matches the Fighting cost of Rolling Thunder.",
+            "Look below Hironobu Yoshida’s illustration for a telling regional difference. The English Crystal Type text mistakenly lists Fire. The correction specifies Fighting, matching Japanese 088/087 and the Rolling Thunder attack.",
         },
         {
-          name: "Houndoom",
-          number: "H11/H32",
+          name: "Espeon",
+          number: "H9/H32",
           description:
-            "Hajime Kusajima frames Houndoom between bare branches against a red sky. The same scene appears on 15/147. Check the number carefully, as 14/147 is a separate Fire-type card.",
+            "Kyoko Umemoto draws Espeon looking straight up at the viewer. The foil catches between the blue mosaic shapes underfoot, a detail that stands out beside non-holo 11/147.",
+        },
+        {
+          name: "Tyranitar",
+          number: "H28/H32",
+          description:
+            "Naoyo Kimura places the viewer among the leaves, looking up at Tyranitar in a thunderstorm. On non-holo 40/147, you can trace the lightning behind the ruins more easily.",
         },
       ],
       hidden_gems: [
         {
+          name: "Horsea",
+          number: "84/147",
+          description:
+            "Hisao Nakamura draws Horsea asleep on a distinctly unhappy Shellder. Cameo collectors can easily miss Shellder because it has no card of its own in Aquapolis.",
+        },
+        {
           name: "Pokémon Park",
           number: "131/147",
           description:
-            "Pikachu, Chikorita and Cyndaquil play below the clock tower. None has a card of its own in Aquapolis, so a name search misses all three.",
+            "Look past Pikachu, Chikorita and Cyndaquil to the clock tower. Pair this Stadium with Eevee 75/147 and Umbreon 41/147 for three views of the same landmark.",
         },
         {
-          name: "Undersea Ruins",
-          number: "138/147",
+          name: "Psyduck",
+          number: "104/147",
           description:
-            "Place Midori Harada’s overhead view of the stone terraces between Kingdra 19/147 and Lanturn 20/147 for three perspectives on the ruins.",
+            "Keiko Fukuyama gives Psyduck a moment of bliss on a swing. Pair it with her Wooper 117/147, where two Wooper float in an upturned yellow umbrella.",
         },
         {
-          name: "Porygon",
-          number: "103b/147",
+          name: "Golduck",
+          number: "50a/147, 50b/147",
           description:
-            "The non-holo’s dot code reveals Miracle Beam, an attack absent from the printed text. The otherwise identical 103a supplies a game map.",
+            "The non-holos look nearly identical. Scan 50a for a map in the e-Reader game Construction: Action, or 50b for the hidden attack Spiral Damage.",
         },
       ],
       collecting_notes: {
         summary: [
-          "The printed run has 147 positions. Four a/b splits bring it to 151 distinct cards. Add H1/H32 through H32/H32 and secrets 148/147 through 150/147 for 186 unique numbers. The 151 reverses bring the booster master set to 337.",
-          "Check suffixes in listing photos, even on reverses. Ask for angled shots of the foil and close-ups of the top-right and bottom-left corners, where collectors have reported factory nicks.",
+          "The 147 standard slots yield 151 cards when you keep both letters of Golduck 50, Drowzee 74, Mr. Mime 95 and Porygon 103. Add 32 H holos and three Crystals for 186 unique numbers. The 151 reverse holos bring the booster master set to 337.",
+          "Check the number in listing photos. The Darkness-type Houndoom 15/147 shares its artwork with H11/H32. The Fire-type Houndoom 14/147 has a different illustration.",
         ],
         variants: [
-          "Every main-run card, including each a/b version, comes in non-holo and reverse holo.",
-          "H-numbered cards and Crystal rares are holo only.",
+          "All 151 standard entries, including both letters of each split number, come in non-holo and reverse holo.",
+          "The 32 H cards and three Crystals appear only as holos in Aquapolis.",
         ],
         pull_rates: [
           {
             rarity: "Reverse holo",
-            rate: "1 per nine-card pack, as reported by PSA.",
-            source: {
-              title: "PSA — Aquapolis booster breakdown",
-              url: "https://www.psacard.com/articles/articleview/9721/psa-set-registry-collecting-2003-poke-mon-aquapolis-its-appeal-crystal-clear",
-            },
+            rate: "PSA reports one per nine-card booster.",
           },
           {
-            rarity: "Regular holo rare",
-            rate: "About 1 in 3 packs, an unofficial estimate from PSA.",
-            source: {
-              title: "PSA — Aquapolis booster breakdown",
-              url: "https://www.psacard.com/articles/articleview/9721/psa-set-registry-collecting-2003-poke-mon-aquapolis-its-appeal-crystal-clear",
-            },
+            rarity: "H-numbered Rare Holo",
+            rate: "About 1 in 3 packs, by PSA’s estimate.",
           },
           {
             rarity: "Crystal Pokémon",
-            rate: "In a seven-box collector sample, four boxes held none, two held two each and one held three. These are unofficial observations.",
-            source: {
-              title: "Elite Fourum — Aquapolis box observations",
-              url: "https://www.elitefourum.com/t/the-english-pokemon-card-rarity-guide/39762/33",
-            },
+            rate: "Collectors cited by PSA reported roughly 1–3 per 36-pack box across all three Crystals. This is an unofficial estimate with no guaranteed minimum.",
+          },
+        ],
+        pull_rates_sources: [
+          {
+            title:
+              "PSA — Aquapolis pack contents and collector-reported pull rates",
+            url: "https://www.psacard.com/articles/articleview/9721/psa-set-registry-collecting-2003-poke-mon-aquapolis-its-appeal-crystal-clear",
           },
         ],
         completion_difficulty:
-          "High for 186 numbers and very high for 337 printings. Even without duplicates, four booster boxes yield only 144 of the 151 reverses.",
+          "The non-holo run is the most accessible route to the art. The three Crystals make the numbered set demanding. Four boxes yield just 144 reverse holos before duplicates, so singles are the practical route to all 151.",
         suggested_goals: [
-          "Start with the three-card Undersea Ruins scene.",
-          "Fill nine pockets with both finishes of Eevee 75, Espeon 11 and Umbreon 41, then add H9, H29 and Pokémon Park.",
-          "For a master set, pair each non-holo with its reverse and reserve 35 pockets for the H cards and Crystals.",
+          "Start with one card per number from 1 to 147, choosing either letter at the four split slots.",
+          "Fill a nine-pocket page with Houndoom (15, H11), Tyranitar (40, H28) and Umbreon (41, H29). Give each a row showing the non-holo, reverse holo and H holo.",
+          "For the master set, allow 38 nine-pocket binder sides and track the 151 reverses separately.",
         ],
         product_notes:
-          "English boxes contained 36 nine-card packs and one oversized topper featuring Entei, Espeon, Scizor or Suicune. Toppers fall outside the booster count. The theme decks were Abyss and Rock Garden.",
+          "English boxes held 36 nine-card packs and one oversized topper. Entei, Espeon, Scizor and Suicune are numbered 05/12–08/12 in a separate series and sit outside the booster count. The theme decks were Abyss and Rock Garden.",
       },
       interesting_trivia: [
         {
-          title: "Dream Eater needs both Drowzee cards",
+          title: "The Crystals keep their Japanese order in small print",
           description:
-            "Scan non-holos 11, 16, 18, 61, 74a, 74b and 95a to play as Drowzee trying to put Primeape to sleep without being spotted.",
+            "The IDs D-72 Nidoking, D-73 Kingdra and D-74 Lugia follow Japanese numbers 088/087 through 090/087. The English checklist rearranges the trio alphabetically.",
         },
         {
-          title: "Umbreon in daylight",
+          title: "Crystal Energy cannot trigger Crystal Type",
           description:
-            "Japan’s McDonald’s promo 025/P shows Arita’s Umbreon on a sunlit green roof. That alternate illustration never appeared in English Aquapolis.",
+            "Despite its name, Crystal Energy 146/147 is a Special Energy card. Crystal Type requires a basic Energy card attached from the hand.",
         },
         {
-          title: "Two sets in one symbol",
+          title: "A shared European checklist",
           description:
-            "Look inside the water drop at the lower right. The tiny skyline echoes The Town on No Map, while the drop evokes Wind from the Sea.",
+            "German, French and Italian Aquapolis follow the English numbering, including the H cards. Both Japanese source sets have 1st Edition and unlimited printings.",
         },
       ],
       collector_verdict:
-        "Aquapolis suits art collectors who enjoy tracing the same landmarks across different illustrators’ work. For a more ambitious project, its three Crystals and Skyridge’s six fill a nine-pocket page with every original Crystal Pokémon.",
+        "Aquapolis rewards collectors who follow a setting across different artists’ work. Start with the non-holos for clear views of the city and coastline, then choose the scenes where foil adds the most. Game Boy Advance fans can capture what made this era unusual with just the eight lettered non-holos.",
       related_expansions: [
         {
           name: "The Town on No Map",
           reason:
-            "This 92-card Japanese set supplied Espeon and Umbreon. Each English a/b pair shares a single Japanese number.",
+            "This 92-card Japanese set includes the clock-tower scenes and all four cards that split into English a/b pairs.",
         },
         {
           name: "Wind from the Sea",
           reason:
-            "Its 90 cards complete the Japanese sources. The three Crystals run from 088/087 to 090/087 in the order Nidoking, Kingdra, Lugia.",
+            "This 90-card Japanese set pairs the undersea ruins with the first three Crystals, numbered 088/087 to 090/087.",
         },
         {
           name: "Expedition Base Set",
           reason:
-            "The preceding English e-Card set puts all 32 holos at numbers 1–32 within its main checklist.",
+            "The first English e-Card expansion numbers its 32 holos within the main set, before Aquapolis introduced the H prefix.",
         },
         {
           name: "Skyridge",
           reason:
-            "The next English set kept H numbering and offered its six Crystals in both holo and reverse holo.",
+            "The last Wizards of the Coast expansion adds six more Crystals, completing a nine-pocket page with the Aquapolis trio.",
         },
       ],
       sources: [
         {
-          title: "Bulbapedia — Aquapolis English and Japanese checklists",
+          title:
+            "Wizards of the Coast — Aquapolis launch announcement, archived by Pojo",
+          url: "https://www.pojo.com/Features/Jan2003/AquapolisTCGPressRelease.htm",
+        },
+        {
+          title: "Bulbapedia — Aquapolis and both Japanese set lists",
           url: "https://bulbapedia.bulbagarden.net/wiki/Aquapolis_(TCG)",
+        },
+        {
+          title:
+            "Bulbapedia — English and Japanese card numbers by e-Reader ID",
+          url: "https://bulbapedia.bulbagarden.net/wiki/List_of_TCG_cards_by_e-Reader_card_ID",
         },
         {
           title: "PSA Set Registry — 151 Aquapolis reverse holos",
           url: "https://www.psacard.com/psasetregistry/tcg/company-sets/2003-pokemon-aquapolis-reverse-holofoils/16386",
         },
-        {
-          title: "Pokémon Card Game — Japanese e-Card release history",
-          url: "https://www.pokemon-card.com/ex/25th/chronicle/",
-        },
       ],
+      errors: null,
     },
     cardCount: 182,
     era: "e-Card",
