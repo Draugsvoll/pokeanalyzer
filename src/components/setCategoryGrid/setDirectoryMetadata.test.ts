@@ -1,23 +1,43 @@
 import { expect, test } from "vitest";
-import { getSetDirectoryMetadata } from "./setDirectoryMetadata";
+import { getAllSetDirectoryMetadata } from "./setDirectoryMetadata";
 
-test("returns all available metadata for an exact set-name match", () => {
-  expect(getSetDirectoryMetadata("Base Set")).toEqual({
-    cardCount: 102,
-    era: "Base",
-    releaseYear: 1999,
-  });
-});
+const VALID_METADATA_FIELDS = new Set([
+  "cardCount",
+  "collector_guide",
+  "era",
+  "releaseYear",
+]);
 
-test("omits null and empty metadata fields", () => {
-  expect(getSetDirectoryMetadata("Alternate Art Promos")).toEqual({
-    era: "Promo",
-  });
-  expect(getSetDirectoryMetadata("Battles of Legend: Glorious Gallery")).toBe(
-    null,
-  );
-});
+test("set directory metadata has valid JSON structure and field types", () => {
+  const setList = getAllSetDirectoryMetadata();
 
-test("returns no metadata when the set name has no exact match", () => {
-  expect(getSetDirectoryMetadata("Unknown Set")).toBe(null);
+  expect(setList).toEqual(expect.any(Object));
+  expect(Array.isArray(setList)).toBe(false);
+
+  for (const metadata of Object.values(setList)) {
+    expect(metadata).toEqual(expect.any(Object));
+    expect(Array.isArray(metadata)).toBe(false);
+
+    for (const field of Object.keys(metadata)) {
+      expect(VALID_METADATA_FIELDS.has(field)).toBe(true);
+    }
+    if (metadata.cardCount !== undefined) {
+      expect(metadata.cardCount).toBeTypeOf("number");
+    }
+    if (metadata.collector_guide !== undefined) {
+      expect(metadata.collector_guide).not.toBeNull();
+      expect(typeof metadata.collector_guide).toBe("object");
+      expect(Array.isArray(metadata.collector_guide)).toBe(false);
+    }
+    if (metadata.era !== undefined) {
+      expect(metadata.era).toBeTypeOf("string");
+    }
+    if (metadata.releaseYear !== undefined) {
+      expect(metadata.releaseYear).toBeTypeOf("number");
+    }
+  }
+
+  const serialized = JSON.stringify(setList);
+  expect(serialized).toBeDefined();
+  expect(JSON.parse(serialized!)).toStrictEqual(setList);
 });

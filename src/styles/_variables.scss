@@ -142,7 +142,7 @@
 
   /* Shared page shells. Detail views retain the narrower reading width. */
   --shell-max-width: 1270px;
-  --shell-wide-max-width: 1515px;
+  --shell-wide-max-width: 1520px;
   /* Search bar — sizings matched to mock left */
   --search-max-width: 625px;
   --search-grid-gap: var(--space-1);
@@ -181,7 +181,7 @@
   --page-pad-y: 32px;
   --page-pad-x-lg: 32px;
   --page-pad-x-xl: 40px;
-  --shell-wide-inline-padding: 22px;
+  --shell-wide-inline-padding: 2rem;
   --section-gap: 140px;
   --card-gap: 21px;
   --card-row-gap: 16px;
@@ -346,9 +346,9 @@
   --font-size-subtitle: var(--font-size-paragraph-sm);
 }
 
-@media (min-width: 1440px) {
+@media (max-width: 64rem) {
   :root {
-    --shell-wide-inline-padding: 24px;
+    --shell-wide-inline-padding: var(--page-pad-x);
   }
 }
 
