@@ -66,5 +66,14 @@
     overflow-y: auto;
     right: auto;
     width: 100%;
+
+    .ui-select-dropdown__option {
+      box-sizing: border-box;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
   }
 }

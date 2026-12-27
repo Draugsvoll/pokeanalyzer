@@ -487,7 +487,7 @@ test("suggests matching rarity options from filter options", async () => {
   expect(mocks.searchResponse).not.toHaveBeenCalled();
 });
 
-test("marks a suggested set name as an exact catalog match", async () => {
+test("marks a suggested set name exact and preserves it when reopened", async () => {
   mocks.loadPokeTraceFilterOptions.mockResolvedValue({
     rarities: [],
     setNames: ["Base Set", "Base Set 2"],
@@ -520,7 +520,10 @@ test("marks a suggested set name as an exact catalog match", async () => {
   );
 
   fireEvent.click(setNameInput);
-  expect(setNameInput).toHaveValue("");
+  expect(setNameInput).toHaveValue("Base Set");
+  expect(
+    screen.getByRole("button", { name: "Clear set filter" }),
+  ).toBeVisible();
   expect(fetchMock).toHaveBeenCalledOnce();
 });
 

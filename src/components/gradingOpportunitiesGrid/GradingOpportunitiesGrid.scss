@@ -7,7 +7,6 @@
   position: absolute;
   left: 36%;
   bottom: -1.27rem;
-  transition: transform var(--delay-short) ease;
   z-index: 4;
 
   .app-badge:not(.app-badge--accent-neutral) {
@@ -21,9 +20,4 @@
     padding: 0.5rem 0.7rem;
     font-weight: 500;
   }
-}
-
-.product-card:hover > .grading-opportunity__multiplier,
-.product-card:focus-within > .grading-opportunity__multiplier {
-  transform: translateY(var(--hover-lift));
 }

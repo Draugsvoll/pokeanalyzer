@@ -33,7 +33,7 @@
 .embedded-card-search__content {
   @include shell.wide-shell;
 
-  margin: 15vh auto 3rem;
+  margin: 10vh auto 3rem;
 
   .database-search-control,
   .database-search-bar {
@@ -50,6 +50,11 @@
   .product-type-switch {
     display: flex;
   }
+}
+
+.embedded-card-search__title {
+  margin: 0 0 var(--space-3);
+  text-align: center;
 }
 
 @media (max-width: 40rem) {

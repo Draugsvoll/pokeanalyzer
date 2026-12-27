@@ -467,8 +467,13 @@
 .database-search-set-combobox {
   height: 100%;
 
+  .ui-autosuggest__clear {
+    background: var(--main-search-bar-surface);
+    right: calc(0.5rem - var(--search-field-pad-x));
+  }
+
   > input {
-    padding-right: 1.6rem;
+    padding-right: 1rem;
   }
 
   .ui-autosuggest__chevron {

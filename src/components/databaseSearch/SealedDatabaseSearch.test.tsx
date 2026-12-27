@@ -347,7 +347,7 @@ test("aborts an active request before starting a forced replacement search", asy
   expect(await screen.findByText("Replacement Box")).toBeVisible();
 });
 
-test("searches when a sealed set suggestion is selected", async () => {
+test("preserves the selected sealed set when the input is reopened", async () => {
   render(
     <MemoryRouter initialEntries={["/sealed"]}>
       <SealedSearchHarness />
@@ -367,7 +367,10 @@ test("searches when a sealed set suggestion is selected", async () => {
 
   vi.mocked(searchSealedProducts).mockClear();
   fireEvent.click(setInput);
-  expect(setInput).toHaveValue("");
+  expect(setInput).toHaveValue("XY Base Set");
+  expect(
+    screen.getByRole("button", { name: "Clear set filter" }),
+  ).toBeVisible();
   expect(searchSealedProducts).not.toHaveBeenCalled();
 });
 

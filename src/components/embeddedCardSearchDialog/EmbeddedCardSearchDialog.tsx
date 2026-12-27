@@ -66,6 +66,7 @@ export function EmbeddedCardSearchDialog({
           onClick={onClose}
         />
         <div className="embedded-card-search__content">
+          <h1 className="embedded-card-search__title">Search catalog</h1>
           <DatabaseSearch
             autoFocusName
             autoSubmitInitialSearch={autoSubmitInitialSearch}

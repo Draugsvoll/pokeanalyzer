@@ -421,7 +421,7 @@ function CollectorPickDetailsDialog({
                     </div>
                   </div>
                   <div className="collector-picks__pricing-column collector-picks__target-price">
-                    <span>Target buy range</span>
+                    <span>Target buy</span>
                     <div className="collector-picks__pricing-content">
                       <strong>
                         {formatTargetBuyRange(pick.target_buy_range)}
@@ -579,25 +579,7 @@ export function CollectorPicks() {
     if (!grid) return;
 
     let animationFrame = 0;
-    let accentHideFrame = 0;
-    let accentShowFrame = 0;
     let previousWidth = grid.getBoundingClientRect().width;
-    const cardsForAccentRefresh = Array.from(
-      grid.querySelectorAll<HTMLElement>(".collector-picks__card-motion"),
-    );
-
-    accentHideFrame = window.requestAnimationFrame(() => {
-      cardsForAccentRefresh.forEach((card) => {
-        card.classList.add("collector-picks__card-motion--accent-refresh");
-      });
-      accentShowFrame = window.requestAnimationFrame(() => {
-        cardsForAccentRefresh.forEach((card) => {
-          card.classList.remove(
-            "collector-picks__card-motion--accent-refresh",
-          );
-        });
-      });
-    });
 
     const equalizeRows = () => {
       window.cancelAnimationFrame(animationFrame);
@@ -669,11 +651,6 @@ export function CollectorPicks() {
 
     return () => {
       window.cancelAnimationFrame(animationFrame);
-      window.cancelAnimationFrame(accentHideFrame);
-      window.cancelAnimationFrame(accentShowFrame);
-      cardsForAccentRefresh.forEach((card) => {
-        card.classList.remove("collector-picks__card-motion--accent-refresh");
-      });
       resizeObserver?.disconnect();
       grid.removeEventListener("load", equalizeRows, true);
       window.removeEventListener("resize", equalizeRows);

@@ -1,7 +1,10 @@
 .portfolio-item-card {
   height: 100%;
   position: relative;
+  top: 0;
+  transition: top var(--delay-short) ease;
   width: 100%;
+  z-index: 0;
 }
 
 .portfolio-item-card__quantity-anchor {
@@ -12,7 +15,7 @@
 
   .app-badge {
     backdrop-filter: blur(0.4rem);
-    background: color-mix(in srgb, var(--bg5) 92%, transparent);
+    background: color-mix(in srgb, var(--bg5) 95%, transparent);
     border-color: var(--border-color-strong);
     box-shadow: 0 0.2rem 0.55rem rgba(0, 0, 0, 0.24);
     color: var(--font-color-primary);
@@ -26,6 +29,7 @@
 
 .portfolio-item-card:hover,
 .portfolio-item-card:focus-within {
+  top: var(--hover-lift);
   z-index: 10;
 }
 

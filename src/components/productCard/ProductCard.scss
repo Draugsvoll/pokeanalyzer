@@ -2,17 +2,21 @@
   border-radius: var(--border-radius-card);
   height: 100%;
   position: relative;
+  top: 0;
+  transition: top var(--delay-short) ease;
   width: 100%;
+  z-index: 0;
 
   &::after {
     border: 1px solid var(--card-border-color);
-    border-radius: var(--border-radius-card);
+    border-radius: inherit;
+    box-sizing: border-box;
     content: "";
     inset: 0;
     pointer-events: none;
     position: absolute;
     transition: border-color var(--delay-short) ease;
-    z-index: 2;
+    z-index: 4;
   }
 }
 
@@ -32,8 +36,9 @@
   padding-top: 13px;
   position: relative;
   text-align: left;
-  transform: translateY(0);
-  transition: var(--delay-short) ease;
+  transition:
+    background var(--delay-short) ease,
+    box-shadow var(--delay-short) ease;
   width: 100%;
   z-index: 0;
 
@@ -66,12 +71,22 @@
 .product-card:focus-within > .product-card__surface {
   background: color-mix(in srgb, var(--bg-card) 99.8%, white);
   box-shadow: var(--hover-shadow);
-  transform: translateY(var(--hover-lift));
 }
 
 .product-card:hover::after,
 .product-card:focus-within::after {
   border-color: var(--card-border-color-hover);
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  top: var(--hover-lift);
+  z-index: 10;
+}
+
+.portfolio-item-card .product-card:is(:hover, :focus-within) {
+  top: 0;
+  z-index: 0;
 }
 
 .product-card--saved:hover::after,

@@ -32,6 +32,10 @@
   flex: 1;
   height: 100%;
   min-width: 0;
+
+  &::before {
+    content: none;
+  }
 }
 
 .recent-auctions__content {
@@ -134,7 +138,7 @@
 .recent-auctions__source {
   align-self: flex-start;
   margin-top: auto;
-  padding-top: 0.5rem;
+  padding-top: 0.35rem;
 }
 
 .recent-auctions__empty {

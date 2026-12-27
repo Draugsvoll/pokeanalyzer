@@ -419,9 +419,10 @@ export function DatabaseSearchBar({
             <AutosuggestCombobox
               ariaLabel="Set name"
               className="database-search-set-combobox"
-              clearOnClick
+              clearLabel="Clear set filter"
               inputClassName="database-search"
               menuLabel="Set name suggestions"
+              onClear={() => onSetNameChange("", false)}
               onInputChange={(value) => onSetNameChange(value, false)}
               onKeyDown={onSearchKeyDown}
               onSelect={(value) => onSetNameChange(value, true)}

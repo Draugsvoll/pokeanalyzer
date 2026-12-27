@@ -76,9 +76,10 @@ export function SealedDatabaseSearchBar({
             <AutosuggestCombobox
               ariaLabel="Set name"
               className="database-search-set-combobox"
-              clearOnClick
+              clearLabel="Clear set filter"
               inputClassName="database-search"
               menuLabel="Sealed set suggestions"
+              onClear={() => search.setSetNameFilter("")}
               onInputChange={search.setSetNameFilter}
               onKeyDown={search.onKeyDown}
               onSelect={search.selectSetNameFilter}
