@@ -40,3 +40,8 @@ server/db/pokemon.sqlite*
 # Local scratch scripts and generated audit/test output
 tmp/
 tmp-*.mjs
+
+# Generated set collector prompts and name list
+/set_to_fetch/
+/set_summary_prompt.json
+/set-names.json
