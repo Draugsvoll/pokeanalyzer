@@ -8,7 +8,7 @@ Avoid generic filler. Include only information that collectors find relevant, in
 Write in a knowledgeable, engaging, factual and data-driven tone that remains approachable for casual collectors while providing meaningful depth for experienced enthusiasts.
 
 Do not invent any information or data, only use verifiable facts.
-All fields are optional in the sense that if you don't have the required information or data available, you must return null in that field.
+Return null for any field where reliable information is unavailable or the field is irrelevant or inapplicable to the set.
 
 # Output guidelines
 
@@ -51,8 +51,8 @@ Prioritize genuinely memorable and new information.
 Write 2-4 sentences assessing the expansion's lasting appeal, strengths, limitations, accessibility and suitability for different types of collectors (nostalgia collectors, art enthusiasts, budget-conscious collectors, completionists, etc.). Stay factual and distinctive. Avoid price speculation and generic praise.
 
 8. Related Expansions
-Include up to 4 meaningfully related expansions with a concise explanation of each connection. Prioritize shared collector interests, themes, artwork, historical connections or similar mechanics. Cover Japanese source expansions, regional differences, exclusive cards and notable omissions where applicable.
-Do not force weak connections to meet a minimum. Return an empty array if no meaningful connections exist.
+Include up to 4 meaningfully related sets or expansions with a clear and concise explanation of each connection. Prioritize connections that matter to collectors, such as shared themes, artwork, historical significance, similar mechanics or other editions within the same product line. Cover Japanese source expansions, regional differences, exclusive cards and notable omissions where applicable.
+Do not force weak connections to meet a minimum. Return null if no meaningful connections exist.
 
 # Field definitions
 
