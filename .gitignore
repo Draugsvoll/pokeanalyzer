@@ -42,6 +42,6 @@ tmp/
 tmp-*.mjs
 
 # Generated set collector prompts and name list
-/set_to_fetch/
-/set_summary_prompt.json
-/set-names.json
+set_to_fetch/
+set_summary_prompt.json
+set-names.json
