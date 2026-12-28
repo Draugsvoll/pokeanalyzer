@@ -152,35 +152,20 @@ export function SetExplorerOverview({
       <header className="set-explorer-overview__header ui-render-fade">
         <div className="set-explorer-overview__identity">
           <h2 className="app-overview-value">{activeSetName}</h2>
-          {hasGuide && (
-            <div
-              className="set-explorer-overview__view-toggle"
-              role="group"
-              aria-label="Set view"
-            >
-              <button
-                aria-pressed={!showingGuide}
-                onClick={() => onViewModeChange("collection")}
-                type="button"
-              >
-                Collection
-              </button>
-              <button
-                aria-pressed={showingGuide}
-                onClick={() => onViewModeChange("guide")}
-                type="button"
-              >
-                Set Guide
-              </button>
-            </div>
-          )}
         </div>
         {!showingGuide && progressPanel}
       </header>
 
-      {showingGuide ? (
-        <SetCollectorGuide guide={collectorGuide!} />
-      ) : (
+      {hasGuide && (
+        <SetCollectorGuide
+          activeSetName={activeSetName}
+          guide={collectorGuide!}
+          onViewModeChange={onViewModeChange}
+          viewMode={viewMode}
+        />
+      )}
+
+      {!showingGuide && (
         <>
           <OverviewPanel
             ariaLabel={`${activeSetName} summary`}

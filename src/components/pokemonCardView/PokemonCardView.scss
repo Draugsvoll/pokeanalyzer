@@ -85,10 +85,10 @@
   letter-spacing: var(--font-tracking-normal);
   line-height: inherit;
   position: relative;
-  top: -0.03em;
+  top: -0.03rem;
   white-space: nowrap;
   margin-top: 0.1rem;
-  margin-bottom: -0.05rem;
+  margin-bottom: -0.1rem;
 }
 
 .pokemon-card__variant {
@@ -194,7 +194,6 @@
 
 .pokemon-card__image {
   background: transparent;
-  border-radius: var(--border-radius-pokemon-image);
   box-sizing: border-box;
   box-shadow: inset 0 0 0 1px
     color-mix(in srgb, var(--border-color) 35%, transparent);
@@ -211,7 +210,8 @@
 }
 
 .pokemon-card__image > img {
-  border-radius: var(--border-radius-pokemon-image);
+  border: 1px solid var(--border-color-strong);
+  border-radius: 8px;
   display: block;
   height: 100%;
   object-fit: contain;

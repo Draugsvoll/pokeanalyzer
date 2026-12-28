@@ -833,7 +833,12 @@ export function SetCategoryGrid() {
   ]);
 
   const openSet = useCallback(async (setName: string) => {
-    setSetExplorerView("collection");
+    const collectorGuide = getSetDirectoryMetadata(setName)?.collector_guide;
+    setSetExplorerView(
+      collectorGuide && Object.keys(collectorGuide).length > 0
+        ? "guide"
+        : "collection",
+    );
     setHighlightMyCards(false);
     requestControllerRef.current?.abort();
     requestControllerRef.current = null;

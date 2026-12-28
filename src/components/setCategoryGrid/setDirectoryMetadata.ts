@@ -2340,19 +2340,674 @@ const SET_DIRECTORY_METADATA_BY_NAME: Readonly<
     releaseYear: 2024,
   },
   "Best of Promos": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Best of Promos",
+        series: "e-Card Series",
+        release_date: "2002-12-01",
+        main_set_count: 9,
+        secret_rare_count: 0,
+        total_card_count: 9,
+        master_set_count: null,
+        key_features: [
+          "BattleZone Promos",
+          "Gold Winner Stamps",
+          "Reverse Holofoil Reprints",
+          "Japanese Promo Debuts",
+          "Dark Pokémon",
+          "Rocket's Pokémon",
+        ],
+        summary: [
+          "Best of Promos, also known as Best of Game, commemorates the closing chapter of Wizards of the Coast's Pokémon TCG era. Five familiar cards returned with distinctive reverse holofoil treatments, while four previously Japanese-exclusive promotional cards made their English debuts.",
+          "Catalogued with a December 1, 2002 release date, the collection was distributed in stages through July 2003, primarily through BattleZone organized play. Its nine numbered cards comprise eight Pokémon and one Trainer, with no secret rares. Gold Winner stamps and an interrupted distribution schedule produced 15 distinct standard-size versions, making completion considerably more demanding than the checklist suggests.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Two generations of card design",
+          description:
+            "The five returning cards retain their original layouts, with sparkling reverse holofoil covering the card outside the illustration. The four English debuts use non-holographic e-Card frames. This creates an unusually compact visual record of the transition between early Pokémon cards and the e-Card era.",
+        },
+        {
+          title: "The beginning of Winner stamps",
+          description:
+            "Best of Game introduced the gold Winner stamp to the Pokémon TCG. The lowercase lettering, with a star above the i, appears inside the illustration. This organized-play distinction continued in subsequent Pokémon League promotions after Wizards' departure.",
+        },
+        {
+          title: "A rare English connection to Pokémon VS",
+          description:
+            "Rocket's Scizor and Rocket's Sneasel are the only two VS-style Pokémon cards released outside Japan. Both are Basic Pokémon, following the Japanese VS design convention. Scizor is particularly unusual because it can enter play without evolving from Scyther.",
+        },
+        {
+          title: "A collection shaped by an ending",
+          description:
+            "Wizards' loss of the Pokémon TCG license interrupted the planned promotional schedule. The final two cards consequently lack unstamped editions, permanently preserving the circumstances surrounding the end of Wizards' organized-play program.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Rocket's Mewtwo",
+          number: "8",
+          description:
+            "The collection's centerpiece combines Shin-ichi Yoshida's atmospheric Gym Challenge illustration with a deep purple reverse holofoil and mandatory Winner stamp. Mewtwo's glowing energy and elongated shadow give the artwork a particularly sinister character. Its original card design was also the first to accommodate three attacks, requiring a shorter illustration window.",
+        },
+        {
+          name: "Dark Venusaur",
+          number: "7",
+          description:
+            "Shin-ichi Yoshida's blue-toned Venusaur crouches beneath a striking yellow flower, creating a distinctly different personality from its familiar Base Set counterpart. This was Dark Venusaur's English debut, completing an evolutionary pairing previously available in Japan. The Winner edition adds an organized-play distinction to an already unusual collectible.",
+        },
+        {
+          name: "Rocket's Hitmonchan",
+          number: "9",
+          description:
+            "The final numbered card revisits Ken Sugimori's Gym Heroes illustration, with Hitmonchan poised against a dark purple background. Its reverse holofoil and Winner-only distribution make it an important historical endpoint. Displaying it beside Hitmonchan 2 also reveals how differently Sugimori portrayed the same Pokémon across two expansions.",
+        },
+        {
+          name: "Electabuzz",
+          number: "1",
+          description:
+            "The opening card revives one of the defining attackers of the original Haymaker deck. Ken Sugimori's lightning-filled illustration gains a sparkling reverse holofoil surround. The Winner version is particularly meaningful for collectors tracing the beginnings of Pokémon's stamped tournament prizes.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Professor Elm",
+          number: "3",
+          description:
+            "Look closely at Ken Sugimori's illustration and you'll see Elm holding a Cyndaquil above his head. This Neo Genesis Trainer received a blue reverse holofoil treatment and was distributed at Gen Con 2003. It is the collection's sole Trainer and the only card without either a Winner or jumbo edition.",
+        },
+        {
+          name: "Rocket's Sneasel",
+          number: "5",
+          description:
+            "Katsura Tabata depicts Sneasel lunging through streaks of color in front of the Iron-Masked Marauder from Pokémon 4Ever. Rocket's Scizor features the same villain in a closely matching composition by a different illustrator, creating a particularly rewarding two-card movie-themed display.",
+        },
+        {
+          name: "Dark Ivysaur",
+          number: "6",
+          description:
+            "Its Vine Pull Poké-BODY hides an interesting change from the original Japanese promotional printing. The earlier version allowed the opponent to choose which Benched Pokémon came forward when Dark Ivysaur retreated. The English version gives that choice to Dark Ivysaur's player, substantially improving its tactical usefulness.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "Nine cards complete the numbered checklist. Collecting every standard-size printing requires 15 cards, comprising seven unstamped editions and eight Winner editions. Adding the eight jumbo cards brings the extended collection to 23 physical versions.",
+          "The collection has no booster-based master set because every card originated as a promotional release. The 15-card standard-size checklist is the most practical completionist equivalent and corresponds to PSA's Master Set Registry.",
+        ],
+        variants: [
+          "Electabuzz 1 and Hitmonchan 2 exist as reverse holos with and without the gold Winner stamp.",
+          "Professor Elm 3 exists exclusively as an unstamped reverse holo.",
+          "Rocket's Scizor 4, Rocket's Sneasel 5, Dark Ivysaur 6 and Dark Venusaur 7 have non-holographic card surfaces and exist with and without the gold Winner stamp.",
+          "Rocket's Mewtwo 8 and Rocket's Hitmonchan 9 exist exclusively as Winner-stamped reverse holos in standard size.",
+          "All eight Pokémon have jumbo Winner editions. These lack the reverse holofoil treatment and use a printed Winner marking instead of the standard-size gold foil stamp.",
+          "The BEST emblem identifies the collection. Check the lower-right corner of the illustration separately for the Winner stamp, as both stamped and unstamped cards carry the BEST emblem.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "High for the nine-card checklist and very high for all 15 standard-size versions. Rocket's Mewtwo is the principal acquisition hurdle, followed by Rocket's Hitmonchan. Both are unavoidable even for collectors seeking one copy per number. Reverse holofoil surfaces also warrant careful inspection for scratches and wear when purchasing ungraded singles.",
+        suggested_goals: [
+          {
+            title: "The Iron-Masked Marauder pair",
+            description:
+              "Collect unstamped Rocket's Scizor and Rocket's Sneasel. Two comparatively accessible singles capture the collection's movie connection and its unusual VS-style design without requiring either Winner premium.",
+            difficulty: 23,
+          },
+          {
+            title: "The four English debuts",
+            description:
+              "Collect unstamped cards 4–7 to assemble every design that entered the English TCG through this collection. Dark Venusaur raises the acquisition cost, but the four-card goal avoids the two compulsory Winner-only cards.",
+            difficulty: 43,
+          },
+          {
+            title: "The complete numbered collection",
+            description:
+              "Acquire one standard-size copy of each number from 1 through 9. The entire collection fits on a single nine-pocket binder page. Rocket's Mewtwo and Rocket's Hitmonchan account for much of the difficulty because neither has a more accessible unstamped alternative.",
+            difficulty: 78,
+          },
+          {
+            title: "Every standard-size printing",
+            description:
+              "Collect all 15 versions, including the six stamped and unstamped pairs. This preserves the full distribution history and adds several scarce Winner cards to an already demanding numbered checklist.",
+            difficulty: 87,
+          },
+        ],
+        product_notes:
+          "There were no retail booster packs or booster boxes. BattleZone organizers received prize kits containing designated promotional cards. Typical kits contained eight standard-size Winner cards, sixteen Classic promos and one jumbo Winner card. The Classic allocation often featured an earlier season's Pokémon without its Winner stamp. These allocations describe event distribution and cannot be interpreted as booster pull rates.",
+      },
+      interesting_trivia: [
+        {
+          title: "Hitmonchan lost 10 HP",
+          description:
+            "Hitmonchan 2 displays 60 HP despite its Base Set counterpart having 70 HP. The familiar artwork and attacks make the discrepancy easy to overlook. It is a documented printing error.",
+        },
+        {
+          title: "Number five arrived before number two",
+          description:
+            "Rocket's Sneasel 5 was January 2003's BattleZone Winner card. Hitmonchan 2 followed in February and Rocket's Scizor 4 in March. Numerical order therefore differs from the original distribution sequence.",
+        },
+        {
+          title: "Three consecutive Shin-ichi Yoshida illustrations",
+          description:
+            "Dark Ivysaur, Dark Venusaur and Rocket's Mewtwo occupy numbers 6–8. All three share the same illustrator, giving collectors an opportunity to compare Yoshida's work across two card layouts and dramatically different finishes.",
+        },
+        {
+          title: "A Game Boy Color connection",
+          description:
+            "Dark Ivysaur and Dark Venusaur originally appeared together in Japan's Pokémon Card Trainers magazine in 2001. Their original promotional printings carried a GB symbol referencing the Japan-exclusive Pokémon Trading Card Game 2 video game.",
+        },
+      ],
+      collector_verdict:
+        "Best of Promos offers an unusually concentrated record of early competitive Pokémon, Japanese-exclusive designs and Wizards of the Coast's final organized-play program. The four English debuts make a particularly satisfying collection for artwork and regional-release enthusiasts. Budget-conscious collectors can build meaningful pairs, while completionists should expect Rocket's Mewtwo to dominate the effort required for an otherwise compact set.",
+      related_expansions: [
+        {
+          name: "Pokémon Web",
+          reason:
+            "The Japanese expansion contains Dark Ivysaur 017/048 and Dark Venusaur 041/048. These e-Card printings supplied the designs subsequently released in English through Best of Promos.",
+        },
+        {
+          name: "P Promotional Cards",
+          reason:
+            "Japan's Rocket's Scizor 002/P and Rocket's Sneasel 003/P originated as separate magazine promotions in 2001. Collecting them alongside the English versions highlights the international adaptation of VS-style cards.",
+        },
+        {
+          name: "Base Set",
+          reason:
+            "Electabuzz 20/102 and Hitmonchan 7/102 supplied the collection's first two designs. Comparing the originals with their promotional counterparts reveals the reverse holofoil treatment and Hitmonchan's unexpected HP discrepancy.",
+        },
+        {
+          name: "Gym Challenge",
+          reason:
+            "Rocket's Mewtwo 14/132 introduced the artwork and three-attack layout reused for Best of Promos 8. The original holo and promotional reverse holo form a compelling comparison of two different foil treatments.",
+        },
+      ],
+      sources: [
+        {
+          title: "PSA — Best of Game Master Set Checklist",
+          url: "https://www.psacard.com/psasetregistry/tcg/english-company-sets/2003-pokemon-best-game-promo-master/composition/16182",
+        },
+        {
+          title:
+            "Pokumon — Wizards Pokémon League BattleZone History and Prize Kits",
+          url: "https://pokumon.com/wizards-pokemon-league-year-4-battlezone/",
+        },
+        {
+          title: "Bulbapedia — Best of Game Release History and Card Variants",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Best_of_Game_(TCG)",
+        },
+        {
+          title: "Pokellector — Best of Game Release Date and Card Gallery",
+          url: "https://www.pokellector.com/Best-of-Game-Expansion/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 9,
     era: "Other",
     releaseYear: 2002,
   },
   "Black and White": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Black & White",
+        series: "Black & White",
+        release_date: "2011-04-25",
+        main_set_count: 114,
+        secret_rare_count: 1,
+        total_card_count: 115,
+        master_set_count: 219,
+        key_features: [
+          "Generation V Debut",
+          "First Full Art Cards",
+          "Unova Starters",
+          "Reshiram & Zekrom",
+          "Secret Rare Pikachu",
+          "Abilities Debut",
+        ],
+        summary: [
+          "Black & White opened the Pokémon TCG’s fifth generation with a remarkably focused introduction to Unova. Every Pokémon in the main set belongs to Generation V, with the three starter families receiving two complete illustrated evolution lines each. The expansion also introduced Full Art cards, establishing one of the most enduring traditions in Pokémon collecting.",
+          "Released in English on April 25, 2011, the expansion contains 114 main-set cards and one secret rare. Alongside its new card layout, Black & White introduced Abilities and reorganized the numbering system, making complete evolution families particularly satisfying to display together.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The beginning of Full Art collecting",
+          description:
+            "Black & White introduced a dedicated Full Art treatment that extended the Pokémon illustration and foil across the card face. These early designs used restrained, nearly monochromatic backgrounds, giving them a distinctive appearance compared with the more elaborate Full Arts that followed.",
+        },
+        {
+          title: "Two artistic interpretations of every starter family",
+          description:
+            "Snivy, Tepig and Oshawott each receive two cards at every evolutionary stage. Kagemaru Himeno illustrates one complete Snivy line, Kouki Saitou handles Tepig and Masakazu Fukuda illustrates Oshawott. The corresponding alternative lines are all illustrated by 5ban Graphics, creating an unusually cohesive comparison between individual illustrators and computer-rendered artwork.",
+        },
+        {
+          title: "The introduction of Abilities",
+          description:
+            "Abilities replaced the separate Poké-Power and Poké-Body classifications. Five Pokémon showcase the new mechanic, covering healing, Energy acceleration, damage reduction and resource redistribution. All five are holographic Stage 2 Pokémon illustrated by 5ban Graphics, making them a particularly coherent historical collection.",
+        },
+        {
+          title: "A new approach to set organization",
+          description:
+            "Pokémon were arranged primarily by type and then by National Pokédex order, keeping evolutionary relatives together across different rarities. Trainer cards also gained a clearer hierarchy encompassing Items, Supporters and Stadiums. Both changes helped establish the structure familiar to modern collectors.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Zekrom",
+          number: "114/114",
+          description:
+            "One of the TCG’s first two Full Arts. The dark, almost monochromatic composition by 5ban Graphics uses fine silver outlines to separate Zekrom from its surroundings. Its imposing silhouette, historical significance and position at the very end of the main checklist make it a centerpiece of the expansion.",
+        },
+        {
+          name: "Reshiram",
+          number: "113/114",
+          description:
+            "Pale blue shading and sweeping white wings give Reshiram a luminous appearance opposite Zekrom’s dark composition. Together, the two illustrations translate the games’ contrasting visual identities into a matching pair that captures the origins of Full Art collecting.",
+        },
+        {
+          name: "Pikachu",
+          number: "115/114",
+          description:
+            "The expansion’s only secret rare and its sole Pokémon from outside Generation V. Kouki Saitou depicts Pikachu bounding through a sunny meadow. Its unusual Pokédex text directly congratulates the collector for discovering the card, adding a playful personal touch to an already unexpected inclusion.",
+        },
+        {
+          name: "Zoroark",
+          number: "71/114",
+          description:
+            "Naoki Saito’s dynamic illustration uses streaks of blue and violet to emphasize Zoroark’s movement and crimson mane. Its Foul Play attack copies an opposing Pokémon’s attack, an especially fitting translation of the species’ illusion-based identity into gameplay.",
+        },
+        {
+          name: "Emboar",
+          number: "20/114",
+          description:
+            "The Inferno Fandango version of Emboar has genuine competitive pedigree. Its Ability allowed repeated Fire Energy attachments from the hand and powered David Cohen’s Magnezone deck to the 2011 Masters World Championship title. Check the collector number carefully, as the adjacent Emboar has different attacks and artwork.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Reuniclus",
+          number: "57/114",
+          description:
+            "Damage Swap revives a mechanic familiar from Base Set Alakazam. Ross Cawthon used it to redistribute damage in his 2011 World Championships finalist deck, The Truth. Pairing the two Psychic-type holographics creates a fascinating comparison across twelve years of card design.",
+        },
+        {
+          name: "Whirlipede",
+          number: "53/114",
+          description:
+            "Masakazu Fukuda captures Whirlipede hurtling through flying debris. He also illustrated the adjacent Venipede and Scolipede, whose lush vegetation frames the evolution line at either end. The three consecutive cards form an inexpensive illustration study with a strong sense of movement and scale.",
+        },
+        {
+          name: "Professor Juniper",
+          number: "101/114",
+          description:
+            "Ken Sugimori depicts Unova’s professor outside her laboratory. The expansion’s only Supporter brings back Base Set Professor Oak’s famous discard-and-draw-seven effect under the newer Supporter rules, making this uncommon a meaningful link between the original game and modern deck building.",
+        },
+        {
+          name: "Lillipup",
+          number: "81/114",
+          description:
+            "Warm woodland light and soft textures distinguish sui’s illustration from the neighboring Lillipup. The artist contributed just four illustrations to this expansion, allowing collectors to assemble a small, visually consistent collection using ordinary commons and an uncommon.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 114-card main set consists of 91 regular Pokémon cards, 13 Trainers, eight basic Energy cards and two Full Arts. Adding secret rare Pikachu brings the numbered collection to 115 cards.",
+          "Cards 1–104 each have a booster-pack reverse holo counterpart, bringing the master set to 219 cards. The official checklist identifies these eligible parallels with hexagonal checkboxes. The eight basic Energy cards, two Full Arts and secret rare have no additional booster-pack reverse holo versions.",
+          "The first 91 numbered cards represent exactly 72 distinct Pokémon species. Collecting one representative of each fills eight nine-pocket binder pages and provides an unusually neat alternative to completing the entire expansion.",
+        ],
+        variants: [
+          "Standard holographics feature a horizontal striped foil pattern within the illustration. The main set contains 12 regular holo rares.",
+          "Reverse holos have a reflective finish surrounding the illustration. Black & White uses a plain reverse foil treatment, preceding the repeating type-symbol pattern introduced in Emerging Powers.",
+          "The theme decks contain distinctive cracked-ice holographic and non-holographic versions of Serperior 5/114, Emboar 19/114 and Samurott 31/114. These product-exclusive variants fall outside the 219-card master set.",
+          "Additional promotional variants include stamped prerelease Darmanitan, Pokémon League crosshatch foils and special product-exclusive holographics. Their shared collector numbers make photographs of the actual card particularly useful when buying singles.",
+        ],
+        pull_rates: [
+          {
+            rarity: "Parallel foil (reverse holo)",
+            rate: "One guaranteed per standard 10-card English booster pack (100%). Official Full Art and secret rare pull rates are unavailable.",
+          },
+        ],
+        pull_rates_sources: [
+          {
+            title: "Pokémon.com — Black & White Booster Pack Contents",
+            url: "https://www.pokemon.com/us/pokemon-tcg/black-white?section=overview",
+          },
+        ],
+        completion_difficulty:
+          "Moderate for a representative Unova collection, challenging for the numbered set and considerably harder for the master set. The two original Full Arts and secret rare Pikachu account for a substantial share of the acquisition cost. Completing all 104 reverse holos introduces a separate challenge, particularly when seeking consistently clean foil surfaces.",
+        suggested_goals: [
+          {
+            title: "The four illustrations by sui",
+            description:
+              "Collect Pansage 7/114, Alomomola 38/114, Lillipup 81/114 and Minccino 88/114. Their soft lighting and expressive compositions make a cohesive miniature collection. Three commons and one uncommon keep acquisition straightforward and inexpensive.",
+            difficulty: 8,
+          },
+          {
+            title: "Two pages of Unova starters",
+            description:
+              "Collect cards 1–6, 15–20 and 27–32. Arrange the nine individually illustrated cards on one page and their nine 5ban Graphics counterparts on another. Six holo rares provide the main challenge, while the remaining cards are commons and uncommons.",
+            difficulty: 24,
+          },
+          {
+            title: "The 72-species Unova collection",
+            description:
+              "Choose one card for every distinct Pokémon represented in positions 1–91. This eight-page collection captures the expansion’s regional identity while allowing flexibility between duplicate species. Several holo rares are necessary, but all three premium chase cards can be omitted.",
+            difficulty: 35,
+          },
+          {
+            title: "The original Full Art dragon pair",
+            description:
+              "Acquire Reshiram 113/114 and Zekrom 114/114 alongside their regular holographic counterparts, 26/114 and 47/114. The four cards demonstrate how dramatically the new format changed familiar artwork presentation. The cost of both original Full Arts makes this a substantial goal despite its small size.",
+            difficulty: 48,
+          },
+          {
+            title: "Complete numbered collection",
+            description:
+              "Collect all 115 individually numbered cards, including Pikachu. The relatively compact checklist makes steady progress achievable, although securing all three premium cards and the original holo rares requires a meaningful budget.",
+            difficulty: 64,
+          },
+          {
+            title: "Complete booster-pack master set",
+            description:
+              "Assemble all 219 cards, including every eligible reverse holo. The 104 additional parallels nearly double the collection, and locating individual reverse holos in matching condition can require purchases from numerous sellers. The absence of large secret rare or supplementary subsets keeps the challenge manageable for dedicated collectors.",
+            difficulty: 79,
+          },
+        ],
+        product_notes:
+          "Black & White was a standard retail expansion sold in 10-card booster packs featuring four artwork designs depicting Reshiram, Zekrom, Zoroark and Zebstrika. Green Tornado, Red Frenzy and Blue Assault theme decks launched on April 6, 2011, ahead of the April 25 booster release. Each included a code to unlock its digital counterpart in Pokémon TCG Online’s Trainer Challenge.",
+      },
+      interesting_trivia: [
+        {
+          title: "The official checklist hides the surprise",
+          description:
+            "Pokémon’s original printable checklist ends with Zekrom at 114/114. The official Card-Dex continues onto a final page dedicated exclusively to secret rare Pikachu.",
+        },
+        {
+          title: "Every original Ability shares an illustrator",
+          description:
+            "Serperior 6/114, Emboar 20/114, Samurott 32/114, Reuniclus 57/114 and Klinklang 76/114 are the expansion’s five Ability-bearing Pokémon. Every one credits 5ban Graphics.",
+        },
+        {
+          title: "An unexpected booster-pack mascot",
+          description:
+            "Zebstrika appears alongside three holographic Pokémon on the four booster designs, despite receiving only an uncommon and a non-holographic rare in the standard set.",
+        },
+        {
+          title: "Pikachu appeared in both Japanese expansions",
+          description:
+            "The same secret rare Pikachu appeared as 056/053 in both Black Collection and White Collection. English collectors received a single numbered version when material from the two Japanese releases was combined.",
+        },
+      ],
+      collector_verdict:
+        "Black & White is particularly rewarding for Unova enthusiasts and collectors interested in the origins of modern Full Art cards. Its paired starter illustrations and compact regional roster offer substantial artistic depth at accessible entry points. Completing the numbered set requires a disproportionate investment in three cards, while the master set rewards collectors who enjoy tracking down older foil variants.",
+      related_expansions: [
+        {
+          name: "Black Collection (Japanese)",
+          reason:
+            "Released on December 17, 2010, this Japanese source expansion contains the original Reshiram Full Art at 055/053. Its Tornadus Full Art was held back from the English debut expansion and subsequently appeared in Emerging Powers.",
+        },
+        {
+          name: "White Collection (Japanese)",
+          reason:
+            "The companion Japanese release contains Zekrom at 055/053 and the original Thundurus Full Art. Collecting both Japanese dragons highlights a regional numbering difference, as their Full Arts exceed the Japanese set denominators but occupy regular numbered positions in English.",
+        },
+        {
+          name: "Black & White—Emerging Powers",
+          reason:
+            "The next English expansion introduced additional cards from the original Japanese releases, including Thundurus 97/98 and Tornadus 98/98. These two Full Arts complement the original dragon pair and document the early development of the format.",
+        },
+        {
+          name: "Celebrations",
+          reason:
+            "The 2021 Classic Collection revisited both original Full Art dragons using their original collector numbers. Its distinctive 25th-anniversary Pikachu emblem and different foil finish make the reprints easy to distinguish and offer an accessible way to display the iconic designs.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon TCG — Black & White Official Checklist and Parallel Cards",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/bw1_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon TCG — Black & White Card-Dex, Illustrators and Secret Rare",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/black_white.pdf",
+        },
+        {
+          title: "Pokémon TCG — Emerging Powers Official Checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/bw2_web_cardlist_en.pdf",
+        },
+        {
+          title: "Pokémon TCG — Celebrations and Classic Collection Checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/25th_web_cardlist_en.pdf",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 115,
     era: "Black & White",
     releaseYear: 2011,
   },
   "Black and White Promos": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "BW Black Star Promos",
+        series: "Black & White",
+        release_date: "2011-03-09",
+        main_set_count: 99,
+        secret_rare_count: 0,
+        total_card_count: 99,
+        master_set_count: null,
+        key_features: [
+          "Unova Starters",
+          "Pokémon-EX",
+          "Team Plasma",
+          "Eeveelutions",
+          "World Championships Promos",
+          "Victory Cup Trophies",
+        ],
+        summary: [
+          "The BW Black Star Promos capture the Black & White era through retail exclusives, tournament prizes and commemorative cards. The series opened on March 9, 2011, with Snivy, Tepig and Oshawott in Sneak-Peek Tins, introducing collectors to Unova ahead of the English Black & White expansion.",
+          "Running through December 2013, the series contains 99 physically released English cards across 101 assigned numbers, with two unreleased entries and no secret rares. Highlights include 13 Pokémon-EX, distinctive Team Plasma artwork, eight coordinated Eevee family promos and three World Championships Stadium cards that document the era's competitive history.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "A record of the Unova era",
+          description:
+            "The opening promos feature Unova's three first partners, followed by its legendary dragons and eventually the starters' fully evolved forms. Their progression gives collectors a concise visual history of Generation V's introduction to the international TCG.",
+        },
+        {
+          title: "Four generations of Pokémon-EX tins",
+          description:
+            "Twelve of the 13 Pokémon-EX promos came in four groups of three, covering the original EX Tins, Legendary EX Tins, EX Power Tins and Team Plasma Tins. The remaining card, Tornadus-EX BW96, was a Legendary Treasures prerelease promo. These groups provide a natural way to organize the era's signature two-Prize Pokémon.",
+        },
+        {
+          title: "Team Plasma's distinctive visual identity",
+          description:
+            "Team Plasma cards introduced blue borders, a faction designation and a shield emblem. The promotional series extends this treatment to Full Art Pokémon and alternate-art Pokémon-EX, making the faction recognizable across several otherwise separate products.",
+        },
+        {
+          title: "Tournament history preserved in print",
+          description:
+            "Seven prerelease promos span Dark Explorers through Legendary Treasures. Separate staff versions, seasonal Battle Road prizes and World Championships stamps preserve details about when and how individual cards were distributed. Matching these details adds a historical dimension to collecting.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Tropical Beach",
+          number: "BW28",
+          description:
+            "Naoki Saito depicts the three Unova starters enjoying a beach holiday in this 2011 World Championships promo. Its ability to replenish a player's hand to seven cards at the cost of ending their turn helped Ross Cawthon's unconventional deck reach the 2011 Worlds finals. Few event promos combine such memorable artwork with documented competitive importance.",
+        },
+        {
+          name: "Victory Cup",
+          number: "BW31",
+          description:
+            "Awarded to first-place Battle Road competitors, this trophy features Victini, the three Unova starters, Reshiram and Zekrom in artwork by 5ban Graphics. Its placement lettering and seasonal stamp connect each copy to a specific competitive achievement. Matching it with the second- and third-place cards recreates the tournament podium.",
+        },
+        {
+          name: "Umbreon",
+          number: "BW93",
+          description:
+            "Umbreon's yellow rings stand out against a patterned nighttime backdrop of stars and crescent moons. The Pokémon Company Art Team created a coordinated visual identity for the eight Eevee family promos, originally released through Japan's 2012 Eevee Collection campaign. Umbreon makes a particularly striking centerpiece for the group.",
+        },
+        {
+          name: "Champions Festival",
+          number: "BW95",
+          description:
+            "The inaugural Champions Festival commemorates the 2013 Vancouver World Championships. Naoki Saito's illustration places Bidoof, Oshawott and Wailmer against the North Shore Mountains. Subsequent World Championships continued the card with new location-specific artwork, giving this original printing importance beyond the Black & White era.",
+        },
+        {
+          name: "Mew",
+          number: "BW98",
+          description:
+            "Naoki Saito's playful, floating Mew is framed by luminous green and yellow foliage. The artwork originated on Japanese promo 220/BW-P, awarded to participants at Battle Carnival 2013 Spring, before reaching English collectors through Legendary Treasures three-pack blisters. The two releases make an appealing international artwork pair.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Battle City",
+          number: "BW39",
+          description:
+            "Hideaki Hakozaki illustrates Mewtwo and Kyurem clashing above a city, making this Stadium an easily overlooked addition to either Pokémon's collection. Its Japanese counterpart, 107/BW-P, features additional expansion branding and the CoroCoro dragon mascot behind the rules text.",
+        },
+        {
+          name: "Meloetta",
+          number: "BW69",
+          description:
+            "Shin Nagasawa's illustration captures Pirouette Forme Meloetta mid-spin, with Meowth flying through the upper-left corner and Crustle behind it. Pair it with the moonlit Aria Forme BW68 to showcase Meloetta's transformation and the corresponding change from Psychic to Fighting type.",
+        },
+        {
+          name: "N",
+          number: "BW100",
+          description:
+            "Yusuke Ohmura's reflective portrait gives this influential Supporter a quieter character study. The original Pokémon League mirror holo and subsequent non-holo Battle Arena Deck printing share the same number, offering a compact illustration of how distribution changes a card's collectible identity.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The numbering runs from BW01 to BW101, but Pikachu BW77 and Raichu BW78 never received physical English releases. A complete numbered collection therefore contains 99 cards, fitting exactly into eleven nine-pocket binder pages.",
+          "There are no additional secret rares or separately numbered subsets. A conventional booster-based master set count is inapplicable because the entire series consists of promotional releases. Collectors pursuing every documented printing should maintain a separate checklist for finishes, event stamps and distribution variants.",
+          "The six numbered Victory Cup and World Championships cards represent the greatest structural obstacle to completion. Several retail exclusives also require substantial collecting budgets, particularly the Team Plasma Full Arts and Eevee family promos.",
+        ],
+        variants: [
+          "Minccino BW13, Scraggy BW25 and Luxio BW34 exist in Cosmos and Cracked Ice holofoil finishes. Look for rounded reflective patterns versus angular, fractured foil shapes.",
+          "Riolu BW33 and Keldeo BW60 have both holographic and non-holographic printings. Keldeo's non-holo version accompanied the Kyurem VS. The Sword of Justice DVD.",
+          "Drifblim BW64, Ninetales BW66 and Ampharos BW67 have Pixel Cosmos and Smooth Cosmos holofoil variants associated with different blister releases.",
+          "Victory Cup BW29, BW30 and BW31 represent third, second and first place respectively. Each has four seasonal stamps, producing twelve combinations across the three numbers.",
+          "Prerelease participation and Staff copies share their card numbers. World Championships promos also have additional staff and placement stamps, including exceptionally restricted finalist and champion versions.",
+          "N BW100 appears as a mirror holo with the Pokémon League logo and as a non-holo without that logo in the Rayquaza vs. Keldeo Battle Arena Decks.",
+          "Check Tropical Beach carefully for World Championships Deck reprints. These reproductions have silver borders, printed player signatures and distinctive card backs, distinguishing them from the original event promos.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Very high for all 99 numbered cards and exceptionally high for every event variant. Most retail promos can be pursued individually, while tournament prizes have restricted original distribution. Even a numbered collection requires six cards associated with Battle Roads or Worlds. The difficulty scores below assume ungraded English singles and exclude optional variants unless specified.",
+        suggested_goals: [
+          {
+            title: "Unova starter showcase",
+            description:
+              "Collect BW01–BW03, BW06–BW08 and BW20–BW22. Arrange each starter's two introductory promos alongside its final evolution on a single nine-pocket page. All nine originated in retail products, keeping this goal relatively accessible despite the age of the cards.",
+            difficulty: 23,
+          },
+          {
+            title: "Seven prerelease promos",
+            description:
+              "Collect BW40, BW48, BW53, BW51, BW75, BW84 and BW96 in expansion release order. Together they document seven consecutive expansions from Dark Explorers through Legendary Treasures. Event distribution makes the group more demanding than ordinary tin promos, although accepting standard participation copies avoids the scarcity of Staff versions.",
+            difficulty: 46,
+          },
+          {
+            title: "The Sylveon Collection page",
+            description:
+              "Collect BW87–BW94 and add Sylveon XY04 to recreate the original nine-card product lineup. The coordinated patterns and contrasting colors reward displaying the cards together. Competition from individual Eeveelution collectors, especially for Umbreon, makes this an expensive goal for its modest size.",
+            difficulty: 65,
+          },
+          {
+            title: "Complete numbered English collection",
+            description:
+              "Acquire one original physical English printing of every issued number, accepting any documented seasonal stamp or finish. The 99-card requirement combines numerous discontinued retail products with three Battle Road trophies and three Worlds promos. These restricted distributions make completion a substantial long-term undertaking even without premium variants.",
+            difficulty: 94,
+          },
+        ],
+        product_notes:
+          "There was no dedicated BW Black Star Promos booster box. Cards appeared in tins, blisters, collection boxes, DVD releases, Pokémon League distributions and organized-play events. Buying singles is the most direct route to completion. Oversized cards, anniversary reprints and World Championships Deck reproductions can be tracked separately.",
+      },
+      interesting_trivia: [
+        {
+          title: "The two missing numbers",
+          description:
+            "Pikachu BW77 and Raichu BW78 were planned for Plasma Freeze blisters. Their images briefly appeared in Pokémon's online database in July 2014, and the cards were available in Pokémon TCG Online. Their Japanese counterparts, 151/BW-P and 152/BW-P, received physical releases.",
+        },
+        {
+          title: "Psyduck's three-year holiday",
+          description:
+            "Psyduck appears in all three Worlds Stadium illustrations. Look for it floating offshore in Tropical Beach BW28, behind the dancers in BW50 and riding Wailmer's water spout in Champions Festival BW95.",
+        },
+        {
+          title: "An unusual pair of leading zeros",
+          description:
+            "Reshiram and Zekrom from the New Legends Tins are printed BW004 and BW005. The surrounding cards use two-digit numbering, making the extra zero a genuine cataloguing detail worth preserving.",
+        },
+        {
+          title: "Two different Tropical Beaches",
+          description:
+            "The 2012 Tropical Beach BW50 retains the original card's effect but replaces the starter trio with Pikachu, Pansage, Pansear and Panpour dancing onstage. Both illustrations are by Naoki Saito.",
+        },
+      ],
+      collector_verdict:
+        "BW Black Star Promos offers an unusually rich combination of Unova nostalgia, coordinated artwork and competitive history. Budget-conscious collectors can build meaningful starter and character collections, while art enthusiasts have distinctive Eeveelution and Team Plasma groups to pursue. The tournament exclusives make full completion disproportionately demanding, giving carefully chosen thematic collections particular appeal.",
+      related_expansions: [
+        {
+          name: "BW-P Promotional cards",
+          reason:
+            "The Japanese promotional series contains numerous original artwork releases later adapted for English distribution, including Umbreon 188/BW-P and Mew 220/BW-P. It also provides physical counterparts to the unreleased English Pikachu and Raichu promos.",
+        },
+        {
+          name: "Black & White—Dark Explorers",
+          reason:
+            "The seven Eevee evolutions in the Sylveon Collection reinterpret cards from Dark Explorers with coordinated alternate artwork. Comparing both groups reveals how dramatically art direction can change the presentation of identical gameplay designs.",
+        },
+        {
+          name: "Team Plasma Battle Gift Set",
+          reason:
+            "This Japanese product supplied the Full Art Darkrai BW73 and Giratina BW74. Other cards from the product appeared in Plasma Freeze, making it a useful reference for collectors reconstructing the original Japanese lineup.",
+        },
+        {
+          name: "XY Black Star Promos",
+          reason:
+            "Sylveon XY04 completes the nine-card Sylveon Collection alongside BW87–BW94. Champions Festival also continued into the XY era with XY27, XY91 and XY176, creating a second direct collecting connection between the two promotional series.",
+        },
+      ],
+      sources: [
+        {
+          title: "Bulbapedia – BW Black Star Promos checklist and variants",
+          url: "https://bulbapedia.bulbagarden.net/wiki/BW_Black_Star_Promos_(TCG)",
+        },
+        {
+          title:
+            "Bulbapedia – Black & White merchandise and distribution history",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_TCG_Series_merchandise",
+        },
+        {
+          title:
+            "Pokémon – Black & White competitive history and Tropical Beach",
+          url: "https://www.pokemon.com/uk/news/favorite-black-white-series-cards-of-pokemon-tcg-superstars",
+        },
+        {
+          title: "Pokémon – Sylveon Collection product guide",
+          url: "https://www.pokemon.com/uk/pokemon-tcg/product-gallery/bw-sylveon-collection/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 101,
     era: "Black & White",
     releaseYear: 2011,
@@ -2362,18 +3017,674 @@ const SET_DIRECTORY_METADATA_BY_NAME: Readonly<
     era: "Promo",
   },
   "Boundaries Crossed": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Black & White",
+        series: "Black & White",
+        release_date: "2011-04-25",
+        main_set_count: 114,
+        secret_rare_count: 1,
+        total_card_count: 115,
+        master_set_count: 219,
+        key_features: [
+          "Generation V Debut",
+          "First Full Art Cards",
+          "Unova Starters",
+          "Reshiram & Zekrom",
+          "Secret Rare Pikachu",
+          "Abilities Debut",
+        ],
+        summary: [
+          "Black & White opened the Pokémon TCG’s fifth generation with a remarkably focused introduction to Unova. Every Pokémon in the main set belongs to Generation V, with the three starter families receiving two complete illustrated evolution lines each. The expansion also introduced Full Art cards, establishing one of the most enduring traditions in Pokémon collecting.",
+          "Released in English on April 25, 2011, the expansion contains 114 main-set cards and one secret rare. Alongside its new card layout, Black & White introduced Abilities and reorganized the numbering system, making complete evolution families particularly satisfying to display together.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The beginning of Full Art collecting",
+          description:
+            "Black & White introduced a dedicated Full Art treatment that extended the Pokémon illustration and foil across the card face. These early designs used restrained, nearly monochromatic backgrounds, giving them a distinctive appearance compared with the more elaborate Full Arts that followed.",
+        },
+        {
+          title: "Two artistic interpretations of every starter family",
+          description:
+            "Snivy, Tepig and Oshawott each receive two cards at every evolutionary stage. Kagemaru Himeno illustrates one complete Snivy line, Kouki Saitou handles Tepig and Masakazu Fukuda illustrates Oshawott. The corresponding alternative lines are all illustrated by 5ban Graphics, creating an unusually cohesive comparison between individual illustrators and computer-rendered artwork.",
+        },
+        {
+          title: "The introduction of Abilities",
+          description:
+            "Abilities replaced the separate Poké-Power and Poké-Body classifications. Five Pokémon showcase the new mechanic, covering healing, Energy acceleration, damage reduction and resource redistribution. All five are holographic Stage 2 Pokémon illustrated by 5ban Graphics, making them a particularly coherent historical collection.",
+        },
+        {
+          title: "A new approach to set organization",
+          description:
+            "Pokémon were arranged primarily by type and then by National Pokédex order, keeping evolutionary relatives together across different rarities. Trainer cards also gained a clearer hierarchy encompassing Items, Supporters and Stadiums. Both changes helped establish the structure familiar to modern collectors.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Zekrom",
+          number: "114/114",
+          description:
+            "One of the TCG’s first two Full Arts. The dark, almost monochromatic composition by 5ban Graphics uses fine silver outlines to separate Zekrom from its surroundings. Its imposing silhouette, historical significance and position at the very end of the main checklist make it a centerpiece of the expansion.",
+        },
+        {
+          name: "Reshiram",
+          number: "113/114",
+          description:
+            "Pale blue shading and sweeping white wings give Reshiram a luminous appearance opposite Zekrom’s dark composition. Together, the two illustrations translate the games’ contrasting visual identities into a matching pair that captures the origins of Full Art collecting.",
+        },
+        {
+          name: "Pikachu",
+          number: "115/114",
+          description:
+            "The expansion’s only secret rare and its sole Pokémon from outside Generation V. Kouki Saitou depicts Pikachu bounding through a sunny meadow. Its unusual Pokédex text directly congratulates the collector for discovering the card, adding a playful personal touch to an already unexpected inclusion.",
+        },
+        {
+          name: "Zoroark",
+          number: "71/114",
+          description:
+            "Naoki Saito’s dynamic illustration uses streaks of blue and violet to emphasize Zoroark’s movement and crimson mane. Its Foul Play attack copies an opposing Pokémon’s attack, an especially fitting translation of the species’ illusion-based identity into gameplay.",
+        },
+        {
+          name: "Emboar",
+          number: "20/114",
+          description:
+            "The Inferno Fandango version of Emboar has genuine competitive pedigree. Its Ability allowed repeated Fire Energy attachments from the hand and powered David Cohen’s Magnezone deck to the 2011 Masters World Championship title. Check the collector number carefully, as the adjacent Emboar has different attacks and artwork.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Reuniclus",
+          number: "57/114",
+          description:
+            "Damage Swap revives a mechanic familiar from Base Set Alakazam. Ross Cawthon used it to redistribute damage in his 2011 World Championships finalist deck, The Truth. Pairing the two Psychic-type holographics creates a fascinating comparison across twelve years of card design.",
+        },
+        {
+          name: "Whirlipede",
+          number: "53/114",
+          description:
+            "Masakazu Fukuda captures Whirlipede hurtling through flying debris. He also illustrated the adjacent Venipede and Scolipede, whose lush vegetation frames the evolution line at either end. The three consecutive cards form an inexpensive illustration study with a strong sense of movement and scale.",
+        },
+        {
+          name: "Professor Juniper",
+          number: "101/114",
+          description:
+            "Ken Sugimori depicts Unova’s professor outside her laboratory. The expansion’s only Supporter brings back Base Set Professor Oak’s famous discard-and-draw-seven effect under the newer Supporter rules, making this uncommon a meaningful link between the original game and modern deck building.",
+        },
+        {
+          name: "Lillipup",
+          number: "81/114",
+          description:
+            "Warm woodland light and soft textures distinguish sui’s illustration from the neighboring Lillipup. The artist contributed just four illustrations to this expansion, allowing collectors to assemble a small, visually consistent collection using ordinary commons and an uncommon.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 114-card main set consists of 91 regular Pokémon cards, 13 Trainers, eight basic Energy cards and two Full Arts. Adding secret rare Pikachu brings the numbered collection to 115 cards.",
+          "Cards 1–104 each have a booster-pack reverse holo counterpart, bringing the master set to 219 cards. The official checklist identifies these eligible parallels with hexagonal checkboxes. The eight basic Energy cards, two Full Arts and secret rare have no additional booster-pack reverse holo versions.",
+          "The first 91 numbered cards represent exactly 72 distinct Pokémon species. Collecting one representative of each fills eight nine-pocket binder pages and provides an unusually neat alternative to completing the entire expansion.",
+        ],
+        variants: [
+          "Standard holographics feature a horizontal striped foil pattern within the illustration. The main set contains 12 regular holo rares.",
+          "Reverse holos have a reflective finish surrounding the illustration. Black & White uses a plain reverse foil treatment, preceding the repeating type-symbol pattern introduced in Emerging Powers.",
+          "The theme decks contain distinctive cracked-ice holographic and non-holographic versions of Serperior 5/114, Emboar 19/114 and Samurott 31/114. These product-exclusive variants fall outside the 219-card master set.",
+          "Additional promotional variants include stamped prerelease Darmanitan, Pokémon League crosshatch foils and special product-exclusive holographics. Their shared collector numbers make photographs of the actual card particularly useful when buying singles.",
+        ],
+        pull_rates: [
+          {
+            rarity: "Parallel foil (reverse holo)",
+            rate: "One guaranteed per standard 10-card English booster pack (100%). Official Full Art and secret rare pull rates are unavailable.",
+          },
+        ],
+        pull_rates_sources: [
+          {
+            title: "Pokémon.com — Black & White Booster Pack Contents",
+            url: "https://www.pokemon.com/us/pokemon-tcg/black-white?section=overview",
+          },
+        ],
+        completion_difficulty:
+          "Moderate for a representative Unova collection, challenging for the numbered set and considerably harder for the master set. The two original Full Arts and secret rare Pikachu account for a substantial share of the acquisition cost. Completing all 104 reverse holos introduces a separate challenge, particularly when seeking consistently clean foil surfaces.",
+        suggested_goals: [
+          {
+            title: "The four illustrations by sui",
+            description:
+              "Collect Pansage 7/114, Alomomola 38/114, Lillipup 81/114 and Minccino 88/114. Their soft lighting and expressive compositions make a cohesive miniature collection. Three commons and one uncommon keep acquisition straightforward and inexpensive.",
+            difficulty: 8,
+          },
+          {
+            title: "Two pages of Unova starters",
+            description:
+              "Collect cards 1–6, 15–20 and 27–32. Arrange the nine individually illustrated cards on one page and their nine 5ban Graphics counterparts on another. Six holo rares provide the main challenge, while the remaining cards are commons and uncommons.",
+            difficulty: 24,
+          },
+          {
+            title: "The 72-species Unova collection",
+            description:
+              "Choose one card for every distinct Pokémon represented in positions 1–91. This eight-page collection captures the expansion’s regional identity while allowing flexibility between duplicate species. Several holo rares are necessary, but all three premium chase cards can be omitted.",
+            difficulty: 35,
+          },
+          {
+            title: "The original Full Art dragon pair",
+            description:
+              "Acquire Reshiram 113/114 and Zekrom 114/114 alongside their regular holographic counterparts, 26/114 and 47/114. The four cards demonstrate how dramatically the new format changed familiar artwork presentation. The cost of both original Full Arts makes this a substantial goal despite its small size.",
+            difficulty: 48,
+          },
+          {
+            title: "Complete numbered collection",
+            description:
+              "Collect all 115 individually numbered cards, including Pikachu. The relatively compact checklist makes steady progress achievable, although securing all three premium cards and the original holo rares requires a meaningful budget.",
+            difficulty: 64,
+          },
+          {
+            title: "Complete booster-pack master set",
+            description:
+              "Assemble all 219 cards, including every eligible reverse holo. The 104 additional parallels nearly double the collection, and locating individual reverse holos in matching condition can require purchases from numerous sellers. The absence of large secret rare or supplementary subsets keeps the challenge manageable for dedicated collectors.",
+            difficulty: 79,
+          },
+        ],
+        product_notes:
+          "Black & White was a standard retail expansion sold in 10-card booster packs featuring four artwork designs depicting Reshiram, Zekrom, Zoroark and Zebstrika. Green Tornado, Red Frenzy and Blue Assault theme decks launched on April 6, 2011, ahead of the April 25 booster release. Each included a code to unlock its digital counterpart in Pokémon TCG Online’s Trainer Challenge.",
+      },
+      interesting_trivia: [
+        {
+          title: "The official checklist hides the surprise",
+          description:
+            "Pokémon’s original printable checklist ends with Zekrom at 114/114. The official Card-Dex continues onto a final page dedicated exclusively to secret rare Pikachu.",
+        },
+        {
+          title: "Every original Ability shares an illustrator",
+          description:
+            "Serperior 6/114, Emboar 20/114, Samurott 32/114, Reuniclus 57/114 and Klinklang 76/114 are the expansion’s five Ability-bearing Pokémon. Every one credits 5ban Graphics.",
+        },
+        {
+          title: "An unexpected booster-pack mascot",
+          description:
+            "Zebstrika appears alongside three holographic Pokémon on the four booster designs, despite receiving only an uncommon and a non-holographic rare in the standard set.",
+        },
+        {
+          title: "Pikachu appeared in both Japanese expansions",
+          description:
+            "The same secret rare Pikachu appeared as 056/053 in both Black Collection and White Collection. English collectors received a single numbered version when material from the two Japanese releases was combined.",
+        },
+      ],
+      collector_verdict:
+        "Black & White is particularly rewarding for Unova enthusiasts and collectors interested in the origins of modern Full Art cards. Its paired starter illustrations and compact regional roster offer substantial artistic depth at accessible entry points. Completing the numbered set requires a disproportionate investment in three cards, while the master set rewards collectors who enjoy tracking down older foil variants.",
+      related_expansions: [
+        {
+          name: "Black Collection (Japanese)",
+          reason:
+            "Released on December 17, 2010, this Japanese source expansion contains the original Reshiram Full Art at 055/053. Its Tornadus Full Art was held back from the English debut expansion and subsequently appeared in Emerging Powers.",
+        },
+        {
+          name: "White Collection (Japanese)",
+          reason:
+            "The companion Japanese release contains Zekrom at 055/053 and the original Thundurus Full Art. Collecting both Japanese dragons highlights a regional numbering difference, as their Full Arts exceed the Japanese set denominators but occupy regular numbered positions in English.",
+        },
+        {
+          name: "Black & White—Emerging Powers",
+          reason:
+            "The next English expansion introduced additional cards from the original Japanese releases, including Thundurus 97/98 and Tornadus 98/98. These two Full Arts complement the original dragon pair and document the early development of the format.",
+        },
+        {
+          name: "Celebrations",
+          reason:
+            "The 2021 Classic Collection revisited both original Full Art dragons using their original collector numbers. Its distinctive 25th-anniversary Pikachu emblem and different foil finish make the reprints easy to distinguish and offer an accessible way to display the iconic designs.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon TCG — Black & White Official Checklist and Parallel Cards",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/bw1_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon TCG — Black & White Card-Dex, Illustrators and Secret Rare",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/black_white.pdf",
+        },
+        {
+          title: "Pokémon TCG — Emerging Powers Official Checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/bw2_web_cardlist_en.pdf",
+        },
+        {
+          title: "Pokémon TCG — Celebrations and Classic Collection Checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/25th_web_cardlist_en.pdf",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 153,
     era: "Black & White",
     releaseYear: 2012,
   },
   "Burger King Promos": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Burger King Promos",
+        series: "Diamond & Pearl / Platinum",
+        release_date: "2008-07-07",
+        main_set_count: 24,
+        secret_rare_count: 0,
+        total_card_count: 24,
+        master_set_count: null,
+        key_features: [
+          "Diamond & Pearl Stamp",
+          "Platinum Stamp",
+          "Mirror Reverse Holos",
+          "Sinnoh Starters",
+          "Eeveelutions",
+          "Kids Meal Exclusives",
+        ],
+        summary: [
+          "Burger King Promos brings together two Pokémon TCG promotions distributed through Burger King Kids Meals during the Nintendo DS era. The collection captures the transition from Diamond & Pearl to Platinum through exclusive reverse holofoil reprints bearing distinctive expansion logos in the lower-right corner of their artwork.",
+          "The first 12 cards launched on July 7, 2008, followed by another 12 on June 1, 2009. Together, the 24 cards represent 20 Pokémon species across six original expansions. Every card retains its original collector number, making the promotional stamp essential for identification. There are no secret rares.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: [
+          {
+            name: "Burger King Collection 2008 — Diamond & Pearl",
+            card_count: 12,
+          },
+          {
+            name: "Burger King Collection 2009 — Platinum",
+            card_count: 12,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "Two generations of promotional stamps",
+          description:
+            "The 2008 cards carry the Diamond & Pearl logo, while the 2009 cards display the Platinum logo. Both combine these stamps with reflective reverse holofoil surfaces. The consistent treatment gives cards from otherwise unrelated expansions a recognizable visual identity when displayed together.",
+        },
+        {
+          title: "Six expansions behind 24 cards",
+          description:
+            "The 2008 collection draws ten cards from Diamond & Pearl and two from Mysterious Treasures. The 2009 collection contains seven from Majestic Dawn, two each from Great Encounters and Legends Awakened, and one from Stormfront. Despite their Platinum branding, all 12 cards from the second promotion originated in the Diamond & Pearl series.",
+        },
+        {
+          title: "A changing portrait of Sinnoh",
+          description:
+            "The first collection emphasizes Sinnoh's starter Pokémon and their intermediate evolutions. The second introduces Eevee's two Sinnoh evolutions alongside Dialga, Palkia and Giratina. Pikachu, Turtwig, Chimchar and Piplup appear in both collections with different illustrations, giving collectors four natural comparison pairs.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu",
+          number: "94/123",
+          description:
+            "Sumiyoshi Kizuki's woodland illustration rewards a closer look. A second Pikachu disappears into the trees on the right, echoing the card's Pokédex entry about Pikachu living together in forests. The 2008 Diamond & Pearl stamp makes this an especially distinctive addition to a Pikachu variant collection.",
+        },
+        {
+          name: "Giratina",
+          number: "4/146",
+          description:
+            "Kazuaki Aihara depicts Giratina in its six-legged Altered Forme against a lightning-filled sky. The Platinum stamp creates an interesting historical connection to the video game that introduced its Origin Forme. Together with the promotional Dialga and Palkia, it completes Sinnoh's legendary creation trio.",
+        },
+        {
+          name: "Glaceon",
+          number: "20/100",
+          description:
+            "Masakazu Fukuda's windswept, icy illustration comes from Majestic Dawn, the English expansion that introduced Glaceon to the TCG. This artwork also appeared as a Japanese Winter Challenge promo and an English Countdown Calendar exclusive, making the Platinum-stamped edition particularly rewarding for variant collectors.",
+        },
+        {
+          name: "Eevee",
+          number: "62/100",
+          description:
+            "Ken Sugimori's Eevee stands amid a densely colored field of pink and red flowers. Its warm palette provides a striking centerpiece between the snowy Glaceon and woodland Leafeon. All three share the same Platinum stamp and originated in Majestic Dawn, making them a particularly cohesive display.",
+        },
+        {
+          name: "Leafeon",
+          number: "24/100",
+          description:
+            "Masakazu Fukuda illustrates Leafeon bounding through a sunlit forest. Its movement and vegetation complement his Glaceon illustration while emphasizing their contrasting habitats. The two artworks originally appeared on consecutively numbered Japanese promotional cards, giving the pair a connection predating their Burger King release.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Pichu",
+          number: "45/100",
+          description:
+            "The collection's sole Stormfront reprint has an unexpected connection to the previous year's Pikachu. Its Baby Evolution Poké-Power allows Pikachu to evolve from Pichu, satisfying the condition required for the 2008 Pikachu's Electro Recycle power. The two cards form a functional pairing across separate promotions.",
+        },
+        {
+          name: "Happiny",
+          number: "52/123",
+          description:
+            "Yuka Morii's photographed clay sculpture gives Happiny a tactile quality that stands apart from the surrounding illustrations. The same artwork also received a gold snowflake stamp in the 2008 Pokémon Countdown Calendar, creating an appealing two-card comparison for collectors of Morii's work.",
+        },
+        {
+          name: "Meowth",
+          number: "106/146",
+          description:
+            "Atsuko Nishida captures Meowth with an exuberant expression and sparkling eyes. The illustration plays directly into its Pokédex description about becoming excited by shiny objects, a particularly fitting detail on a reflective promotional card. It is also the collection's only Pokémon outside the Pikachu evolutionary family originating in Kanto.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "A complete English collection consists of 24 stamped reverse holofoils, evenly divided between the two promotions. There is no independent Burger King numbering sequence. The 24 positions represent distinct inherited collector numbers, and a conventional booster-based master set is inapplicable.",
+          "The 2008 checklist comprises Lucario 6/130, Manaphy 9/130, Pachirisu 35/130, Grotle 49/130, Happiny 52/123, Monferno 56/130, Prinplup 58/130, Chimchar 76/130, Piplup 93/130, Pikachu 94/123, Shinx 98/130 and Turtwig 103/130.",
+          "The 2009 checklist comprises Giratina 4/146, Dialga 16/106, Glaceon 20/100, Leafeon 24/100, Palkia 26/106, Pichu 45/100, Chimchar 56/100, Eevee 62/100, Pikachu 70/100, Piplup 71/100, Turtwig 77/100 and Meowth 106/146.",
+        ],
+        variants: [
+          "2008 Diamond & Pearl stamped reverse holos feature the Diamond & Pearl logo inside the lower-right corner of the illustration.",
+          "2009 Platinum stamped reverse holos feature the Platinum logo in the same position. The original expansion symbol and collector number remain visible at the bottom of each card.",
+          "Standard reverse holos, theme deck holos and snowflake-stamped Countdown Calendar editions with matching artwork and numbers are separate printings. Confirm the promotional logo before purchasing.",
+          "Original expansion rarity symbols remain on the cards. They do not establish the relative distribution frequency of individual Burger King promos.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderately challenging for ungraded singles. The small checklist makes progress manageable, although limited promotional distribution, competition from individual Pokémon collectors and the difficulty of finding clean reflective surfaces increase the effort required. Inspect photographs under angled lighting for scratches, creases and surface wear. Check centering carefully, as left-shifted printing has been documented in both releases.",
+        suggested_goals: [
+          {
+            title: "Sinnoh Starter Trio",
+            description:
+              "Collect the 2009 Turtwig 77/100, Chimchar 56/100 and Piplup 71/100. All three originate in Majestic Dawn and share the Platinum stamp. Only three singles are required, and the selection avoids several of the collection's more expensive character cards.",
+            difficulty: 19,
+          },
+          {
+            title: "Sinnoh's Creation Trio",
+            description:
+              "Pair Dialga 16/106 and Palkia 26/106 with Giratina 4/146. Their shared Platinum branding brings the three legendary Pokémon together despite their different source expansions. Giratina's collector demand makes this a more demanding three-card project.",
+            difficulty: 34,
+          },
+          {
+            title: "Eevee and Its Sinnoh Evolutions",
+            description:
+              "Collect Eevee 62/100, Glaceon 20/100 and Leafeon 24/100. These three cards capture the introduction of Sinnoh's Eeveelutions through a coordinated selection of Majestic Dawn artwork. Dedicated Eevee and evolution collectors compete for these same stamped printings, increasing the acquisition difficulty.",
+            difficulty: 39,
+          },
+          {
+            title: "Nine-Card Sinnoh Starter Page",
+            description:
+              "Arrange both versions of each Sinnoh starter alongside its 2008 intermediate evolution. Turtwig and Grotle, Chimchar and Monferno, and Piplup and Prinplup each occupy one row of a nine-pocket binder page. Finding nine correctly stamped singles across two promotions requires patience, although the project avoids Pikachu and the legendary Pokémon.",
+            difficulty: 43,
+          },
+          {
+            title: "Complete 24-Card Collection",
+            description:
+              "Assemble all 12 Diamond & Pearl and 12 Platinum stamped cards. The checklist is compact, but completing it requires both Pikachu illustrations, all three Eevee-family cards and Giratina alongside less frequently listed supporting Pokémon. Accepting lightly played copies makes the project considerably more approachable.",
+            difficulty: 61,
+          },
+        ],
+        product_notes:
+          "Participating Burger King restaurants distributed one card and an accessory with each eligible Kids Meal in 2008. The 2009 promotion increased this to two cards and one of six accessories, including card holders, display frames and lenticular rockers. The second campaign ran for three weeks in the United States and Canada, with a subsequent South American rollout. Neither collection had dedicated retail booster boxes.",
+      },
+      interesting_trivia: [
+        {
+          title: "The checklist cover anticipated the following year",
+          description:
+            "Dialga and Palkia dominate the original 2008 promotional checklist cover, yet neither appeared among its 12 cards. Both subsequently became part of the 2009 collection.",
+        },
+        {
+          title: "Two different Giratina formes",
+          description:
+            "The 2009 Burger King checklist features Origin Forme Giratina on its cover, while the actual promotional card depicts Altered Forme Giratina. Keeping the original checklist alongside the card preserves this easily overlooked distinction.",
+        },
+        {
+          title: "Different rewards for matching Eeveelutions",
+          description:
+            "In Japan, Leafeon 069/DP-P was distributed to visitors attending Winter Challenge events, while Glaceon 070/DP-P was awarded to main tournament participants. Burger King's 2009 collection reunited both illustrations under the same promotional branding.",
+        },
+      ],
+      collector_verdict:
+        "Burger King Promos offers a compact record of the Sinnoh era through distinctive stamped printings, recognizable artwork and an unusually cohesive selection of Pokémon. Its strongest appeal lies with Nintendo DS-era nostalgia collectors, Eeveelution enthusiasts and specialists pursuing every printing of a favorite card. Budget-conscious collectors can build satisfying themed groups, while completionists face a meaningful challenge finding all 24 reflective cards in consistent condition. Collectors prioritizing exclusive illustrations will find less incentive because the artwork comes from existing releases.",
+      related_expansions: [
+        {
+          name: "Diamond & Pearl",
+          reason:
+            "The original expansion supplies ten of the 12 cards in the 2008 promotion, including all three Sinnoh starters and their intermediate evolutions. Its regular reverse holos provide direct comparisons with the stamped editions.",
+        },
+        {
+          name: "Diamond & Pearl—Mysterious Treasures",
+          reason:
+            "Pikachu 94/123 and Happiny 52/123 are the only 2008 promotional cards drawn from this expansion. Their shared denominator makes them particularly easy to distinguish from the ten Diamond & Pearl base-set reprints.",
+        },
+        {
+          name: "Diamond & Pearl—Majestic Dawn",
+          reason:
+            "Seven of the 12 Platinum-stamped cards originate here, including Eevee, Glaceon, Leafeon, Pikachu and all three Sinnoh starters. The expansion also contains alternative illustrations and LV.X versions of Glaceon and Leafeon, offering a natural extension to the promotional trio.",
+        },
+        {
+          name: "Diamond & Pearl—Legends Awakened",
+          reason:
+            "This expansion supplies Giratina 4/146 and Meowth 106/146. Giratina is especially interesting because collectors can compare its original holographic release with the later Platinum-stamped reverse holo while retaining identical artwork.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon USA and Burger King — 2008 Promotional Announcement",
+          url: "https://www.franchising.com/news/20080610_pokemon_usa_and_burger_king_corp_partner_for_globa.html",
+        },
+        {
+          title:
+            "The Pokémon Company International and Burger King — 2009 Promotional Announcement",
+          url: "https://www.awn.com/news/pokemon-starts-burger-king-promo-summer",
+        },
+        {
+          title:
+            "Bulbapedia — 2008 Burger King Card Checklist and Promotional Materials",
+          url: "https://bulbapedia.bulbagarden.net/wiki/2008_Burger_King_promotional_Pok%C3%A9mon_toys",
+        },
+        {
+          title:
+            "Bulbapedia — 2009 Burger King Card Checklist and Promotional Materials",
+          url: "https://bulbapedia.bulbagarden.net/wiki/2009_Burger_King_promotional_Pok%C3%A9mon_toys",
+        },
+      ],
+      errors: null,
+    },
     era: "Promo",
     releaseYear: 1999,
   },
   "BW Trainer Kit: Excadrill & Zoroark": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "BW Trainer Kit: Excadrill & Zoroark",
+        series: "Black & White",
+        release_date: "2011-09-12",
+        main_set_count: 60,
+        secret_rare_count: 0,
+        total_card_count: 60,
+        master_set_count: 60,
+        key_features: [
+          "Unova Pokémon",
+          "Exclusive Alternate Artwork",
+          "Dual Numbering",
+          "Numbered Basic Energy",
+          "Holofoil and Non-Holofoil Pairs",
+        ],
+        summary: [
+          "The Black & White Trainer Kit introduced players to the Pokémon TCG through a guided battle between Excadrill and Zoroark. Its two complementary decks capture the early Unova era, combining familiar cards from the first two Black & White expansions with exclusive illustrations of their featured Pokémon.",
+          "Released on September 12, 2011, the English kit contains 60 individually numbered cards across two 30-card half decks, with no secret rares. Each deck follows its own numbering sequence, allowing players to reconstruct the original tutorial battle. This gives even otherwise identical copies of basic Energy a distinct place in a complete collection.",
+        ],
+        expansion_type: "Trainer Kit",
+        subsets: [
+          {
+            name: "Excadrill Half Deck",
+            card_count: 30,
+          },
+          {
+            name: "Zoroark Half Deck",
+            card_count: 30,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "A checklist designed around a tutorial battle",
+          description:
+            "Both decks run from 1/30 through 30/30. The numbers preserve the intended card order for a guided battle covering setup through the eighth turn. Collectors who reconstruct both sequences effectively preserve the original teaching experience, giving the numbering a functional significance rarely found in conventional expansions.",
+        },
+        {
+          title: "Two distinctive set symbols",
+          description:
+            "An orange Excadrill silhouette and a dark Zoroark silhouette distinguish the respective half decks. English cards omit conventional rarity symbols, making the combination of deck emblem and collector number essential for identifying the correct printing.",
+        },
+        {
+          title: "Exclusive artwork within a reprint collection",
+          description:
+            "Every card draws its gameplay design from Black & White or Emerging Powers. The two featured Pokémon received new illustrations from their original artists, while the basic Energy cards omit the checkerboard details found on their Black & White counterparts. These differences give the kit a distinct visual identity despite its familiar card selection.",
+        },
+        {
+          title: "A deliberately contrasting matchup",
+          description:
+            "Both featured Stage 1 Pokémon have a three-Energy attack dealing 80 damage. Excadrill's Fighting typing exploits Zoroark's doubled Fighting Weakness, allowing Drill Run to deal 160 damage against its 100 HP opponent. The pairing provides a memorable demonstration of how type matchups can outweigh seemingly equivalent attack power.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Zoroark",
+          number: "30/30",
+          description:
+            "Shin Nagasawa's exclusive illustration captures Zoroark lunging forward, its extended red claws and sweeping mane cutting across a streaked blue-green background. The composition gives the holographic finish a strong sense of movement. Comparing it with Emerging Powers 67/98 reveals two distinctly different interpretations of the same card by the same illustrator, making this an especially rewarding addition to a Zoroark collection.",
+        },
+        {
+          name: "Excadrill",
+          number: "30/30",
+          description:
+            "5ban Graphics places Excadrill in a dramatic forward charge, with a prominent metallic claw and golden streaks emphasizing its tunnelling power. The illustration complements Metal Claw and Drill Run particularly well. Its holographic finish and exclusive composition distinguish it from Emerging Powers 56/98 while retaining the original artist and gameplay design.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Audino",
+          number: "12/30",
+          description:
+            "MAHOU's softly colored woodland illustration also appeared on Black & White 87/114 and the confetti-holo McDonald's Collection 2011 card 12/12. There is a particularly interesting printing detail between the English releases. The Trainer Kit prints the attack as 'Doubleslap', while the McDonald's card uses 'Double Slap'. The matching artwork and differing typography make an excellent comparison for print collectors.",
+        },
+        {
+          name: "Drilbur",
+          number: "13/30",
+          description:
+            "Illustrated by match, this Drilbur originally appeared as Emerging Powers 54/98 and later received a confetti-holo printing in McDonald's Collection 2012 as 8/12. Its rocky surroundings and oversized claws visually anticipate Excadrill's underground charge. It offers a particularly satisfying connection between three different distribution formats.",
+        },
+        {
+          name: "Zorua",
+          number: "13/30",
+          description:
+            "Kouki Saitou's bright woodland portrait originates from Black & White 70/114. Interestingly, the kit pairs this earlier Zorua with the Zoroark from Emerging Powers, despite that expansion having its own Zorua. Its matching collector number with Drilbur in the opposing deck also makes the two Basic Pokémon natural binder companions.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set, complete numbered set and master set each contain 60 cards. Across both decks there are 26 Pokémon cards, 10 Trainer cards and 24 basic Energy cards, representing just 23 distinct card names. Repeated names occupy separate numbered positions.",
+          "The Excadrill deck contains 12 Pokémon, six Trainers and 12 Fighting Energy. The Zoroark deck contains 14 Pokémon, four Trainers and 12 Darkness Energy. Basic Energy accounts for 40% of the complete collection, making its numbering particularly important when checking incomplete decks.",
+          "The kit has fixed contents, with 58 non-holographic cards and two holographic cards. Every complete retail kit originally supplied the entire numbered collection. Conventional booster pull rates therefore do not apply.",
+        ],
+        variants: [
+          "Excadrill and Zoroark each appear as a non-holographic 17/30 and a holographic 30/30. Both finishes share their respective kit-exclusive illustration, but their separate numbers make all four cards necessary for completion.",
+          "There is no additional reverse-holo parallel collection. The two holographic cards are already included within the 60 numbered positions.",
+          "Basic Energy cards carry individual collector numbers and the appropriate half-deck emblem. Their backgrounds lack the checkerboard detailing of the Black & White expansion Energy cards.",
+          "Repeated Pokémon and Trainer cards can share their artwork and gameplay text while carrying different numbers. For example, Audino occupies 12/30 and 18/30 in the Excadrill deck, while Zorua occupies 13/30 and 23/30 in the Zoroark deck.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Low to moderate for an English collection assembled from ungraded singles. Fixed distribution removes the uncertainty associated with rare booster pulls. The main challenge is locating correctly numbered copies of inexpensive cards, particularly basic Energy, and finding holographic cards without substantial surface wear. Checking photographs of the bottom-right corner can prevent unnecessary duplicate purchases.",
+        suggested_goals: [
+          {
+            title: "The two featured holographics",
+            description:
+              "Collect Excadrill 30/30 and Zoroark 30/30 to capture the original packaging's central pairing. Only two singles are required, and both were guaranteed inclusions in every kit, making this an accessible introduction to its exclusive artwork.",
+            difficulty: 8,
+          },
+          {
+            title: "Both evolution lines in matching positions",
+            description:
+              "Collect Drilbur and Zorua at 13/30, then both featured evolutions at 17/30 and 30/30. These six cards form two parallel evolution displays, showcasing the Basic Pokémon alongside both finishes of their evolutions. The modest difficulty comes from distinguishing the correct numbered printings.",
+            difficulty: 15,
+          },
+          {
+            title: "The complete numbered Energy collection",
+            description:
+              "Assemble all 12 Fighting Energy and 12 Darkness Energy cards. Eleven positions match across the two decks, with Fighting Energy 2/30 and Darkness Energy 24/30 completing their respective sequences. The cards are individually modest acquisitions, but sourcing 24 precise numbers requires careful checking.",
+            difficulty: 26,
+          },
+          {
+            title: "Reconstruct both original half decks",
+            description:
+              "Complete all 60 numbered positions and arrange each deck in tutorial order. This preserves the set's original educational design, including every repeated Pokémon, Trainer and Energy card. The limited checklist and guaranteed original distribution keep difficulty manageable, although sourcing specific older singles from multiple sellers adds time and expense.",
+            difficulty: 34,
+          },
+        ],
+        product_notes:
+          "The original two-player product included two 30-card decks, two guided game booklets, a playmat, damage counters, Special Condition markers, a coin, a deck box, an online code and a bonus booster pack. Cards from the separate booster fall outside the Trainer Kit checklist. Collectors interested in the complete historical product should also seek the original guides, which explain the significance of the numbered deck order.",
+      },
+      interesting_trivia: [
+        {
+          title: "A release delayed beyond Worlds",
+          description:
+            "The original Pokémon Company International sales sheet advertised August 3, 2011. A delay pushed the release into September, missing its intended availability for the 2011 World Championships.",
+        },
+        {
+          title: "Night Hunter",
+          description:
+            "Redeeming the included code in Pokémon TCG Online unlocked Night Hunter, a Theme Deck combining the two opposing half decks into a single 60-card deck for the Trainer Challenge.",
+        },
+        {
+          title: "Two generations shared an abbreviation",
+          description:
+            "The official 2012 World Championships deck registration sheet assigned the abbreviation TK to both the HeartGold & SoulSilver and Black & White Trainer Kits. Their separate Pokémon-shaped set symbols distinguished the four individual half decks.",
+        },
+        {
+          title: "A carefully mirrored evolution sequence",
+          description:
+            "Both featured Basic Pokémon occupy position 13, both non-holographic evolutions occupy position 17, and both holographic evolutions finish their respective checklists at position 30. This symmetry makes the two decks particularly effective when displayed side by side.",
+        },
+      ],
+      collector_verdict:
+        "The Black & White Trainer Kit is particularly rewarding for Unova enthusiasts, species collectors and collectors interested in unusual printing conventions. Its two exclusive illustrations provide an accessible collecting goal, while the individually numbered Energy cards give completionists a more substantial project than the small checklist initially suggests. The limited artwork diversity reduces its appeal for collectors seeking numerous unique illustrations, but its original tutorial design gives a complete collection considerable historical character.",
+      related_expansions: [
+        {
+          name: "Black & White—Emerging Powers",
+          reason:
+            "The most important companion expansion. Excadrill 56/98 and Zoroark 67/98 share their gameplay designs and illustrators with the featured Trainer Kit cards. Collecting the original illustrations alongside the kit's holographic and non-holographic versions creates two complementary three-card displays.",
+        },
+        {
+          name: "Black & White",
+          reason:
+            "The original expansion supplied numerous supporting Pokémon and Trainers, including Zorua 70/114, Lillipup 80/114 and Audino 87/114. Its basic Energy cards also provide a direct visual comparison with the kit's simplified backgrounds.",
+        },
+        {
+          name: "Black Collection",
+          reason:
+            "The Japanese source expansion for Drilbur 031/053 and Excadrill 032/053. Their consecutive numbering provides a natural Japanese evolution pair to display alongside the English Trainer Kit versions, particularly the alternate-art Excadrill.",
+        },
+        {
+          name: "Cobalion Battle Strength Deck",
+          reason:
+            "This Japanese preconstructed deck introduced the Zoroark card numbered 002/014 that subsequently appeared in Emerging Powers and received new artwork in the Trainer Kit. It documents the card's progression from a Japanese deck release to an English expansion and finally a dedicated teaching product.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Bulbapedia – Black & White Trainer Kit history and complete deck lists",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_Trainer_Kit_(TCG)",
+        },
+        {
+          title:
+            "The Pokémon Company International – Original Black & White Trainer Kit sales sheet",
+          url: "https://cdn.pidgi.net/images/1/17/BW_Trainer_Kit_sell_sheet.pdf",
+        },
+        {
+          title:
+            "Pokémon TCG – Emerging Powers official Card-Dex, pages 19 and 22",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/bw_emerging_powers.pdf#page=19",
+        },
+        {
+          title:
+            "Play! Pokémon – 2012 World Championships set symbols and abbreviations",
+          url: "https://assets.pokemon.com/assets/cms/pdf/op/tcg_champ_series/2011-2012/Worlds12_Decklist.pdf",
+        },
+      ],
+      errors: null,
+    },
     era: "Black & White",
     releaseYear: 2011,
   },

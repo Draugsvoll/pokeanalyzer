@@ -5,7 +5,10 @@ import "./SetCollectorGuide.scss";
 type GuideRecord = Record<string, unknown>;
 
 type SetCollectorGuideProps = {
+  activeSetName: string;
   guide: GuideRecord;
+  onViewModeChange: (mode: "collection" | "guide") => void;
+  viewMode: "collection" | "guide";
 };
 
 function isRecord(value: unknown): value is GuideRecord {
@@ -136,7 +139,46 @@ function SummaryCards({ items }: { items: unknown[] }) {
   );
 }
 
-function Snapshot({ snapshot }: { snapshot: GuideRecord }) {
+function SetViewToggle({
+  onViewModeChange,
+  viewMode,
+}: {
+  onViewModeChange: (mode: "collection" | "guide") => void;
+  viewMode: "collection" | "guide";
+}) {
+  return (
+    <div
+      aria-label="Set view"
+      className="set-collector-guide__view-toggle"
+      role="group"
+    >
+      <button
+        aria-pressed={viewMode === "collection"}
+        onClick={() => onViewModeChange("collection")}
+        type="button"
+      >
+        Collection
+      </button>
+      <button
+        aria-pressed={viewMode === "guide"}
+        onClick={() => onViewModeChange("guide")}
+        type="button"
+      >
+        Set Guide
+      </button>
+    </div>
+  );
+}
+
+function Snapshot({
+  onViewModeChange,
+  snapshot,
+  viewMode,
+}: {
+  onViewModeChange: (mode: "collection" | "guide") => void;
+  snapshot: GuideRecord;
+  viewMode: "collection" | "guide";
+}) {
   const metrics = [
     ["Main set", snapshot.main_set_count],
     ["Secret rares", snapshot.secret_rare_count],
@@ -217,6 +259,8 @@ function Snapshot({ snapshot }: { snapshot: GuideRecord }) {
           </ul>
         </div>
       )}
+
+      <SetViewToggle onViewModeChange={onViewModeChange} viewMode={viewMode} />
     </section>
   );
 }
@@ -324,7 +368,12 @@ function GenericValue({ value }: { value: unknown }): ReactNode {
   );
 }
 
-export function SetCollectorGuide({ guide }: SetCollectorGuideProps) {
+export function SetCollectorGuide({
+  activeSetName,
+  guide,
+  onViewModeChange,
+  viewMode,
+}: SetCollectorGuideProps) {
   const snapshot = isRecord(guide.set_snapshot) ? guide.set_snapshot : null;
   const notes = isRecord(guide.collecting_notes)
     ? guide.collecting_notes
@@ -352,53 +401,77 @@ export function SetCollectorGuide({ guide }: SetCollectorGuideProps) {
   );
 
   return (
-    <div className="set-collector-guide">
-      {snapshot && <Snapshot snapshot={snapshot} />}
-      {collectorVerdict && (
-        <GuideSection
-          title="Collector’s note"
-          className="set-collector-guide__collector-note"
-        >
-          <p>{collectorVerdict}</p>
-        </GuideSection>
+    <div
+      className={`set-collector-guide${viewMode === "collection" ? " set-collector-guide--collection" : ""}`}
+    >
+      {snapshot ? (
+        <Snapshot
+          onViewModeChange={onViewModeChange}
+          snapshot={snapshot}
+          viewMode={viewMode}
+        />
+      ) : (
+        <section className="set-collector-guide__snapshot">
+          <div className="set-collector-guide__snapshot-title">
+            <span className="set-collector-guide__eyebrow">Set guide</span>
+            <h3>{activeSetName}</h3>
+          </div>
+          <SetViewToggle
+            onViewModeChange={onViewModeChange}
+            viewMode={viewMode}
+          />
+        </section>
       )}
 
-      {sections.map(([key, title]) => {
-        const items = Array.isArray(guide[key])
-          ? (guide[key] as unknown[])
-          : [];
-        if (items.filter(hasContent).length === 0) return null;
-        return (
-          <GuideSection key={key} title={title}>
-            <SummaryCards items={items} />
-          </GuideSection>
-        );
-      })}
+      {viewMode === "guide" && (
+        <>
+          {collectorVerdict && (
+            <GuideSection
+              title="Collector’s note"
+              className="set-collector-guide__collector-note"
+            >
+              <p>{collectorVerdict}</p>
+            </GuideSection>
+          )}
 
-      {notes && <CollectingNotes notes={notes} />}
+          {sections.map(([key, title]) => {
+            const items = Array.isArray(guide[key])
+              ? (guide[key] as unknown[])
+              : [];
+            if (items.filter(hasContent).length === 0) return null;
+            return (
+              <GuideSection key={key} title={title}>
+                <SummaryCards items={items} />
+              </GuideSection>
+            );
+          })}
 
-      {Array.isArray(guide.related_expansions) &&
-        guide.related_expansions.filter(hasContent).length > 0 && (
-          <GuideSection title="Related expansions">
-            <SummaryCards items={guide.related_expansions} />
-          </GuideSection>
-        )}
+          {notes && <CollectingNotes notes={notes} />}
 
-      {Array.isArray(guide.sources) &&
-        guide.sources.filter(isRecord).length > 0 && (
-          <GuideSection
-            title="Sources"
-            className="set-collector-guide__sources"
-          >
-            <SourceList items={guide.sources} />
-          </GuideSection>
-        )}
+          {Array.isArray(guide.related_expansions) &&
+            guide.related_expansions.filter(hasContent).length > 0 && (
+              <GuideSection title="Related expansions">
+                <SummaryCards items={guide.related_expansions} />
+              </GuideSection>
+            )}
 
-      {extraEntries.map(([key, value]) => (
-        <GuideSection key={key} title={humanize(key)}>
-          <GenericValue value={value} />
-        </GuideSection>
-      ))}
+          {Array.isArray(guide.sources) &&
+            guide.sources.filter(isRecord).length > 0 && (
+              <GuideSection
+                title="Sources"
+                className="set-collector-guide__sources"
+              >
+                <SourceList items={guide.sources} />
+              </GuideSection>
+            )}
+
+          {extraEntries.map(([key, value]) => (
+            <GuideSection key={key} title={humanize(key)}>
+              <GenericValue value={value} />
+            </GuideSection>
+          ))}
+        </>
+      )}
     </div>
   );
 }
