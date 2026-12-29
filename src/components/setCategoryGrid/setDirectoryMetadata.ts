@@ -10120,119 +10120,4641 @@ const SET_DIRECTORY_METADATA_BY_NAME: Readonly<
     releaseYear: 2007,
   },
   "EX Ruby and Sapphire": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "EX Ruby & Sapphire",
+        series: "EX Series",
+        release_date: "2003-06-18",
+        main_set_count: 109,
+        secret_rare_count: 0,
+        total_card_count: 109,
+        master_set_count: 210,
+        key_features: [
+          "First Pokémon-ex",
+          "Generation III Debut",
+          "Hoenn Starters",
+          "Silver Holofoil Borders",
+          "e-Reader Compatibility",
+          "Reverse Holos",
+        ],
+        summary: [
+          "EX Ruby & Sapphire opened the EX Series and marked the transition from Wizards of the Coast to Nintendo's distribution of the English Pokémon TCG. Drawing from the Game Boy Advance adventures in Hoenn, it introduced more than 40 new Pokémon while reinventing familiar favorites through the original Pokémon-ex mechanic.",
+          "Released on June 18, 2003, the expansion contains 109 numbered cards, including 14 regular holographic rares and eight Pokémon-ex, with no secret rares. Its silver-bordered Pokémon-ex, transitional e-Reader design and first appearances of the Hoenn starter families make it a particularly rewarding snapshot of Pokémon's third generation.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The beginning of the Nintendo era",
+          description:
+            "Following Skyridge, the final Wizards of the Coast expansion, EX Ruby & Sapphire became the first English expansion distributed by Nintendo of America. For collectors following the game's publishing history, these consecutive releases capture a significant change in both production and card design.",
+        },
+        {
+          title: "The original Pokémon-ex mechanic",
+          description:
+            "Pokémon-ex offered increased power at the risk of surrendering two Prize cards when Knocked Out. Their distinctive silver holographic borders extended the foil treatment beyond the illustration. All eight inaugural Pokémon-ex are Basic Pokémon, making this a compact representation of the mechanic before evolved Pokémon-ex appeared in EX Sandstorm.",
+        },
+        {
+          title: "Two illustrated journeys through Hoenn",
+          description:
+            "Each of the nine Pokémon in the Treecko, Torchic and Mudkip evolution families receives two separately numbered cards. Ken Sugimori illustrates one complete version of all three families, while Midori Harada, Kouki Saitou and Mitsuhiro Arita each illustrate another complete family. This unusual consistency makes the expansion especially rewarding for illustrator-focused collections.",
+        },
+        {
+          title: "A transitional e-Reader design",
+          description:
+            "The redesigned English cards retained a thick bottom border for compatible e-Reader dot codes while restoring a narrower left border. Silver illustration frames, circular design elements and repositioned illustrator credits established a new visual identity. Compatible cards could be scanned to access Pokédex information, preserving a connection to the preceding e-Card era.",
+        },
+        {
+          title: "The introduction of 2-on-2 battles",
+          description:
+            "The expansion introduced a battle format allowing two Active Pokémon on each side. Attacks and abilities referring to multiple Active or Defending Pokémon preserve evidence of this experiment directly in the card text, providing an additional collecting theme for enthusiasts interested in the game's mechanical history.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Mewtwo ex",
+          number: "101/109",
+          description:
+            "Katsura Tabata depicts Mewtwo extending a glowing hand against a dark, swirling background, with the surrounding silver foil amplifying the illustration's sense of psychic energy. Energy Absorption and Psyburn give this inaugural Mewtwo ex a recognizable battle identity. Its combination of character popularity, historical significance and distinctive artwork makes it the expansion's defining chase.",
+        },
+        {
+          name: "Lapras ex",
+          number: "99/109",
+          description:
+            "Hikaru Koike's dramatically shaded Lapras emerges from a deep blue background filled with sparkling highlights. The dark silhouette creates a striking contrast with the silver holographic border. Its Japanese counterpart originated in the Mudkip Constructed Starter Deck, adding an interesting cross-regional collecting connection.",
+        },
+        {
+          name: "Scyther ex",
+          number: "102/109",
+          description:
+            "Ryo Ueda uses luminous green and white highlights against a dark background to emphasize Scyther's sweeping blades. The composition makes particularly effective use of the original ex foil treatment. Collectors of early Pokémon artwork can pair it with the Jungle Scyther to illustrate how dramatically card presentation evolved.",
+        },
+        {
+          name: "Blaziken",
+          number: "3/109",
+          description:
+            "Kouki Saitou's angular pose and explosive wrist flames capture the character of Torchic's final evolution. Its Firestarter Poké-Power also earned it lasting competitive significance, helping power the Blaziken deck that Chris Fulop took to second place at the 2004 World Championships.",
+        },
+        {
+          name: "Swampert",
+          number: "13/109",
+          description:
+            "Mitsuhiro Arita frames Swampert against a dramatic burst of water and dark rocks, giving the illustration an imposing sense of scale and movement. It completes an entirely Arita-illustrated evolution line beginning with Mudkip 59/109, making it especially appealing to collectors who appreciate cohesive artwork across multiple cards.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Wurmple",
+          number: "78/109",
+          description:
+            "Hajime Kusajima depicts Wurmple sheltering beneath a leaf as droplets fall around it. Its Signs of Evolution attack searches for either of its two evolutionary branches. Collecting Wurmple alongside Silcoon, Beautifly, Cascoon and Dustox creates a five-card illustration of one of Hoenn's most memorable evolutionary concepts.",
+        },
+        {
+          name: "Delcatty",
+          number: "5/109",
+          description:
+            "Atsuko Nishida surrounds Delcatty with delicate blue and white flowers, producing a softer composition than many of the expansion's battle-oriented holos. Its Energy Draw Poké-Power allowed players to discard an Energy and draw up to three cards, creating excellent synergy with Blaziken's Firestarter. Both appeared in Chris Fulop's 2004 World Championships deck.",
+        },
+        {
+          name: "Hariyama",
+          number: "8/109",
+          description:
+            "Naoyo Kimura's bold geometric shapes and contrasting colors give Hariyama an unusually graphic appearance. Its two attacks capture the expansion's innovations remarkably well. Super Slap Push damages each Defending Pokémon, while Mega Throw deals additional damage against Pokémon-ex. Few cards document both new mechanics so neatly.",
+        },
+        {
+          name: "Slakoth",
+          number: "45/109",
+          description:
+            "Kagemaru Himeno illustrates Slakoth reclining lazily among the foliage. The same artist depicts its evolution, Vigoroth 47/109, charging energetically through a forest. Placed together, these inexpensive uncommons turn the species' dramatic personality change into a particularly effective visual pairing.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The official checklist contains 109 numbered cards comprising 40 commons, 34 uncommons, 13 non-holographic rares, 14 holographic rares and eight Pokémon-ex. With no secret rares or separately numbered subsets, the main set and complete numbered set are identical.",
+          "The master set contains 210 cards when counting each official booster-pack finish. There are 109 standard versions and 101 reverse holos. This requires 24 nine-pocket binder pages, compared with 13 for the numbered set.",
+          "The principal collecting challenge is concentrated in the eight Pokémon-ex and the most popular Hoenn holographic rares. Completing the reverse holo collection introduces a different challenge, since even ordinary commons and basic Energy cards require individually sourced foil copies.",
+        ],
+        variants: [
+          "Cards 1–14 have regular holographic and reverse holographic versions. Regular holos emphasize the illustration, while reverse holos apply foil to the surrounding card surface.",
+          "Cards 15–95 and 104–109 have standard non-holographic and reverse holographic versions. All six numbered basic Energy cards are eligible for the master set.",
+          "Cards 96–103 are Pokémon-ex and have one official booster-pack finish, identifiable by their silver holographic borders.",
+          "Early EX Series reverse holos lack the prominent expansion-logo stamps associated with later EX Series releases.",
+          "Some non-holographic cards have different identification codes printed along the bottom. These represent an additional specialist collecting pursuit and are excluded from the 210-card finish-based master set.",
+          "Product-exclusive reprints, including EX Battle Stadium versions of Blaziken and Gardevoir, are excluded. Check the lower border, e-Reader branding and copyright information when purchasing cards that share the original collector number.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "High for the complete numbered set and very high for the master set. Mewtwo ex represents a particularly significant acquisition, while the other seven Pokémon-ex create substantial cumulative expense. Reverse holos nearly double the checklist and require careful condition assessment. Inspect reflective surfaces under angled lighting for scratches and horizontal print lines, particularly near the upper and lower borders. Nintendo confirmed the booster contents but did not publish specific Pokémon-ex insertion odds.",
+        suggested_goals: [
+          {
+            title: "Ken Sugimori's Hoenn starter page",
+            description:
+              "Collect Treecko 76, Grovyle 32, Sceptile 20, Torchic 73, Combusken 28, Blaziken 15, Mudkip 60, Marshtomp 41 and Swampert 23. These nine non-holographic cards fill a binder page with three complete evolution families illustrated by Ken Sugimori. The limited card count and absence of premium foils make this an accessible introduction to the expansion.",
+            difficulty: 19,
+          },
+          {
+            title: "The three alternative starter families",
+            description:
+              "Build a second nine-card page using Treecko 75, Grovyle 31 and Sceptile 11 by Midori Harada, Torchic 74, Combusken 27 and Blaziken 3 by Kouki Saitou, and Mudkip 59, Marshtomp 40 and Swampert 13 by Mitsuhiro Arita. The three desirable holographic final evolutions account for most of the difficulty and expense.",
+            difficulty: 48,
+          },
+          {
+            title: "The original eight Pokémon-ex",
+            description:
+              "Collect cards 96–103 to assemble the complete inaugural Pokémon-ex lineup. Display them around Hariyama 8/109 for a nine-pocket page featuring the new mechanic and an early counter to it. Despite the small checklist, the demand for Mewtwo ex, Lapras ex and Scyther ex makes this a substantial undertaking.",
+            difficulty: 73,
+          },
+          {
+            title: "Complete the 109-card numbered set",
+            description:
+              "Acquire one standard booster version of every numbered card. This captures every illustration and game mechanic in the expansion. Obtaining all eight Pokémon-ex and 14 holographic rares creates a significant financial hurdle, although the remaining cards are generally more manageable as ungraded singles.",
+            difficulty: 80,
+          },
+          {
+            title: "Complete the 210-card master set",
+            description:
+              "Add all 101 reverse holos to the numbered collection, including the six basic Energy cards. The combination of expensive Pokémon-ex, desirable starter reverses and individually scarce clean foil copies makes this a demanding long-term project. Maintaining consistent condition across both finishes increases the difficulty further.",
+            difficulty: 91,
+          },
+        ],
+        product_notes:
+          "The expansion was sold in nine-card booster packs, 36-pack booster boxes and Ruby and Sapphire theme decks. Nintendo's launch announcement specified five commons, two uncommons, one rare and one reverse holo per booster. Four English booster wrapper designs feature Sceptile, Mightyena, Lairon and Manectric. Collectors interested in sealed presentation can pursue all four artworks as a separate goal.",
+      },
+      interesting_trivia: [
+        {
+          title: "Hoenn's debut featured eight older Pokémon-ex",
+          description:
+            "Despite introducing Generation III to the TCG, the expansion's eight Pokémon-ex consist of seven Kanto species and one Johto species, Sneasel. The first Hoenn Pokémon-ex arrived in the following English expansion, EX Sandstorm.",
+        },
+        {
+          title: "The missing game mascots",
+          description:
+            "Neither Groudon nor Kyogre appears anywhere in the 109-card checklist, despite their prominence on the original video game covers. Their Pokémon-ex cards appeared separately as the first two Nintendo Black Star Promos, with Kyogre numbered 001 and Groudon numbered 002.",
+        },
+        {
+          title: "A Mudkip illustrator discrepancy",
+          description:
+            "The archived official Card-Dex reverses the illustrator credits for the two Mudkip cards. The printed cards identify Mitsuhiro Arita on 59/109 and Ken Sugimori on 60/109. This distinction matters when assembling complete evolution lines by artist.",
+        },
+        {
+          title: "One artist connects two very different cards",
+          description:
+            "Katsura Tabata illustrated both Mewtwo ex 101/109 and PokéNav 88/109. The inexpensive Trainer card offers an unexpected companion piece for collectors interested in the artist behind the expansion's most recognizable chase.",
+        },
+      ],
+      collector_verdict:
+        "EX Ruby & Sapphire combines the historical significance of Nintendo's first English expansion with the debut of Pokémon-ex and the nostalgia of Hoenn's original starter families. Its strongest collecting opportunity lies in the two complete sets of starter artwork, which accommodate considerably different budgets. The eight Pokémon-ex make full completion expensive, while the extensive reverse holo checklist rewards patient collectors who enjoy tracking down overlooked variants.",
+      related_expansions: [
+        {
+          name: "ADV Expansion Pack",
+          reason:
+            "The original Japanese expansion, released January 31, 2003, contains 55 cards. The English release incorporates additional material from Japanese starter decks, including Scyther ex from the Treecko deck, Magmar ex from the Torchic deck and Lapras ex from the Mudkip deck. Collectors comparing regional releases can trace how these separate products became one English checklist.",
+        },
+        {
+          name: "EX Sandstorm",
+          reason:
+            "The immediate successor introduced evolved Pokémon-ex, including Aggron ex, Gardevoir ex and Wailord ex. Each species already appeared as a regular holographic rare in EX Ruby & Sapphire, making the two expansions particularly satisfying to collect together.",
+        },
+        {
+          name: "EX Team Magma vs Team Aqua",
+          reason:
+            "This expansion gives all three fully evolved Hoenn starters their Pokémon-ex treatment through Blaziken ex 89/95, Sceptile ex 93/95 and Swampert ex 95/95. These cards provide a natural extension to the original starter collections.",
+        },
+        {
+          name: "EX Power Keepers",
+          reason:
+            "The final main EX Series expansion revisited several cards from its opening release. Blaziken 5/108 and Delcatty 8/108 retain their familiar Firestarter and Energy Draw abilities with new illustrations by Masakazu Fukuda. Pairing the originals with these later versions connects the beginning and end of the EX Series.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon – Official EX Ruby & Sapphire Checklist and Foil Variants",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/rubysapphire_checklist.pdf",
+        },
+        {
+          title: "Pokémon – EX Ruby & Sapphire Card-Dex",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/EX_Ruby_and_Sapphire.pdf",
+        },
+        {
+          title: "Nintendo of America – Original June 2003 Launch Announcement",
+          url: "https://nintendoworldreport.com/pr/8728/new-rubysapphire-pokemon-e-cards",
+        },
+        {
+          title: "PSA – Collecting the First Nintendo Pokémon Card Expansion",
+          url: "https://www.psacard.com/articles/articleview/9800/psa-set-registry-collecting-2003-poke-mon-ex-ruby-sapphire-first-nintendo-card-issue",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 109,
     era: "EX",
     releaseYear: 2003,
   },
   "EX Sandstorm": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "EX Sandstorm",
+        series: "EX Series",
+        release_date: "2003-09-18",
+        main_set_count: 100,
+        secret_rare_count: 0,
+        total_card_count: 100,
+        master_set_count: 193,
+        key_features: [
+          "Evolved Pokémon-ex",
+          "Hoenn Fossils",
+          "Eeveelutions",
+          "Rare Candy Debut",
+          "e-Reader Cards",
+          "Mirror Reverse Holos",
+        ],
+        summary: [
+          "EX Sandstorm is the second expansion of the EX Series, drawing inspiration from the deserts of Pokémon Ruby and Sapphire. Its expansion symbol combines the Claw Fossil and Root Fossil, two items players originally had to choose between in Hoenn. Collectors can reunite both Fossils and their complete evolution lines within a single set.",
+          "Released in English on September 18, 2003, EX Sandstorm contains 100 numbered cards and no secret rares. It introduced evolved Pokémon-ex, featured the first Pokémon card with 200 HP and debuted Rare Candy, a Trainer card that would influence competitive deck building for decades.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Pokémon-ex evolve for the first time",
+          description:
+            "All eight Pokémon-ex in EX Ruby & Sapphire were Basic Pokémon. Sandstorm introduced seven evolved Pokémon-ex, comprising three Stage 1 and four Stage 2 cards. They retained the two-Prize knockout rule while introducing additional strategic considerations through evolution requirements and multiple Weaknesses. Every one of these seven cards has its complete evolutionary pathway represented within the expansion.",
+        },
+        {
+          title: "A new approach to Fossil Pokémon",
+          description:
+            "Claw Fossil and Root Fossil joined the returning Mysterious Fossil as Trainer cards played like Basic Pokémon. Both newcomers have 40 HP and distinctive Poké-Bodies. Claw Fossil retaliates when damaged, while Root Fossil gradually heals itself. These differences give the Fossils individual identities before they evolve into Anorith and Lileep.",
+        },
+        {
+          title: "Pokémon designed to work together",
+          description:
+            "Lunatone and Solrock feature complementary Poké-Powers that activate when their counterpart is in play, allowing Lunatone to become Darkness-type and Solrock to become Fire-type. Both share Cosmic Draw and illustrator Hajime Kusajima. Their matching design makes them particularly rewarding companion cards.",
+        },
+        {
+          title: "The complete contemporary Eevee family",
+          description:
+            "Sandstorm includes Eevee and all five evolutions that existed in 2003. Flareon and Jolteon received traditional holos, while Vaporeon, Espeon and Umbreon appeared as non-holo rares. All six have reverse holo versions, creating an opportunity to assemble the entire family with a consistent foil treatment.",
+        },
+        {
+          title: "Evolution lines with distinct artistic identities",
+          description:
+            "Several evolutionary families feature multiple interpretations by different illustrators. Seedot, Nuzleaf and Shiftry each appear twice, forming two complete three-card sequences illustrated respectively by Atsuko Nishida and Ken Sugimori. These parallel interpretations make the expansion particularly interesting for artist-focused collections.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Raichu ex",
+          number: "98/100",
+          description:
+            "Ryo Ueda depicts Raichu crouching inside a luminous electrical sphere, with lightning cutting through the dark background. The silver holographic border reinforces the effect. As one of the earliest evolved Pokémon-ex, it also completes a Pichu and Pikachu family represented entirely within Sandstorm.",
+        },
+        {
+          name: "Gardevoir ex",
+          number: "96/100",
+          description:
+            "Hikaru Koike's luminous composition gives Gardevoir an almost ethereal appearance. This first Gardevoir ex also has genuine competitive pedigree. Its Psystorm attack exploited Energy across both players' fields, and it featured prominently in Kevin Nguyen's Team Rushdown deck at the 2004 World Championships.",
+        },
+        {
+          name: "Typhlosion ex",
+          number: "99/100",
+          description:
+            "Hikaru Koike uses a nearly black silhouette against an intense red background, illuminated by Typhlosion's flames. The dramatic composition and connection to the Johto starter family give it considerable appeal beyond Hoenn collectors. Its 160 HP also exceeded every other Pokémon in the expansion except Wailord ex.",
+        },
+        {
+          name: "Wailord ex",
+          number: "100/100",
+          description:
+            "The first Pokémon card to reach 200 HP and the first with a Retreat Cost of five. Ryo Ueda's low-angle underwater illustration emphasizes its immense size. Its Dwindling Wave attack becomes weaker as damage accumulates, giving the card a memorable mechanical identity alongside its historic statistics.",
+        },
+        {
+          name: "Umbreon",
+          number: "24/100",
+          description:
+            "Kagemaru Himeno places Umbreon against a warm, orange-lit landscape framed by dark tree silhouettes. The contrast makes its yellow markings especially striking. Its reverse holo is the only foil treatment available from Sandstorm boosters, making it an important target for Eeveelution and early EX-era collectors.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Ludicolo",
+          number: "7/100",
+          description:
+            "Look closely around the dancing Ludicolo and you can spot both Lotad and Lombre joining the scene. Tomokazu Komiya also illustrated Lotad 66/100 and Lombre 45/100. All three share the Rain Dish Poké-Body, creating an unusually cohesive evolution line through both artwork and gameplay.",
+        },
+        {
+          name: "Dunsparce",
+          number: "60/100",
+          description:
+            "This unassuming common illustrated by Mitsuhiro Arita was an exceptional competitive opening card. Strike and Run could establish three Basic Pokémon on the Bench for a single Energy and allow Dunsparce to switch out. Kevin Nguyen's 2004 World Championships deck included four copies.",
+        },
+        {
+          name: "Rare Candy",
+          number: "88/100",
+          description:
+            "The original English printing of one of the game's most enduring Trainer cards. Its historical wording allowed evolution into either Stage 1 or Stage 2, offering greater flexibility than the later revised effect. The reverse holo is particularly appealing for collectors documenting the history of competitive Trainers.",
+        },
+        {
+          name: "Pichu",
+          number: "20/100",
+          description:
+            "Naoyo Kimura's Pichu illustrates an important change in how Baby Pokémon were represented. Its Baby Evolution Poké-Power allows Pikachu to evolve from it while removing all damage counters. Displaying it alongside Pikachu 72/100 and Raichu ex 98/100 captures two distinct evolution mechanics in three cards.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 100-card checklist comprises 33 commons, 33 uncommons, 13 non-holo rares, 14 holo rares and seven Pokémon-ex. There are no secret rares or separately numbered subsets.",
+          "A conventional booster-pack master set contains 193 cards, consisting of all 100 standard printings and 93 reverse holos. This follows the official Pokémon checklist and excludes promotional releases, product exclusives and minor variations in printed identification codes.",
+          "A nine-pocket binder requires 12 page sides for the numbered set or 22 for the master set. Collectors pursuing both finishes should reserve adjacent spaces early, particularly for the 14 holo rares.",
+        ],
+        variants: [
+          "Cards 1–14 have traditional holo and reverse holo versions. Traditional holos feature foil within the illustration, while reverse holos have a reflective surface surrounding the artwork.",
+          "Cards 15–93 have standard non-holo and reverse holo versions. Sandstorm uses an unstamped, mirror-like reverse finish, unlike the expansion-logo stamps associated with later EX Series releases.",
+          "Cards 94–100 are holographic Pokémon-ex with silver borders. Each has a single booster-pack finish.",
+          "Certain English non-holo commons and uncommons have different identification codes printed near the lower-left corner. These are an optional specialist collecting pursuit beyond the official checklist.",
+          "Additional releases include Prerelease-stamped Armaldo, Cosmos Holo and Winner variants of Multi Energy, and selected EX Battle Stadium cards without their original e-Reader codes or logos. These are excluded from the 193-card master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "High for the numbered set and very high for a complete master set. The seven Pokémon-ex account for much of the acquisition cost, while popular Eeveelutions create additional competition across multiple rarities. Finding 93 reverse holos in consistent condition is particularly demanding because their large reflective surfaces readily reveal scratches. Difficulty estimates assume ungraded English singles in presentable binder condition.",
+        suggested_goals: [
+          {
+            title: "Two artists, one evolution line",
+            description:
+              "Collect Atsuko Nishida's Seedot 76, Nuzleaf 48 and Shiftry 12 alongside Ken Sugimori's Seedot 77, Nuzleaf 49 and Shiftry 22. Six cards demonstrate two distinct interpretations of the same family. Four readily accessible commons and uncommons keep the project manageable, with holographic Shiftry providing the main challenge.",
+            difficulty: 22,
+          },
+          {
+            title: "A nine-card Fossil display",
+            description:
+              "Build three rows using Claw Fossil 90, Anorith 27 and Armaldo 1, then Root Fossil 92, Lileep 42 and Cradily 3, followed by Mysterious Fossil 91, Omanyte 70 and Omastar 19. Each evolved pair shares an illustrator. Two holo rares provide most of the difficulty, while the remaining seven cards are relatively accessible.",
+            difficulty: 32,
+          },
+          {
+            title: "Every Eeveelution of 2003",
+            description:
+              "Collect Eevee 63, Flareon 5, Jolteon 6, Espeon 16, Umbreon 24 and Vaporeon 25 in their standard finishes. The six-card project is compact, although competition for the two holos and popular non-holo rares makes it considerably more expensive than most comparable evolution collections.",
+            difficulty: 49,
+          },
+          {
+            title: "Complete the numbered expansion",
+            description:
+              "Acquire the standard printing of every card from Armaldo 1/100 through Wailord ex 100/100. The absence of secret rares keeps the target clearly defined, but seven vintage Pokémon-ex and 14 traditional holos create substantial cost and condition challenges.",
+            difficulty: 78,
+          },
+          {
+            title: "Complete the 193-card master set",
+            description:
+              "Add all 93 reverse holos to the numbered collection. This preserves both original booster finishes wherever available. The combination of expensive Pokémon-ex, popular reverse holos and the difficulty of sourcing clean examples of obscure commons makes this a demanding long-term project.",
+            difficulty: 92,
+          },
+        ],
+        product_notes:
+          "EX Sandstorm was distributed in nine-card booster packs, with 36 packs per booster box. The four English wrapper designs feature Dusclops, Seviper, Shiftry and Zangoose. Caravan and Oasis were the accompanying theme decks. For collectors pursuing specific cards or finishes, purchasing singles provides considerably greater control over completion and condition.",
+      },
+      interesting_trivia: [
+        {
+          title: "A milestone for Prerelease collecting",
+          description:
+            "Armaldo 1/100 received the first affiliated Prerelease promotional printing of the Pokémon USA era. The stamped version marks an important transition in organized play following the Wizards of the Coast period.",
+        },
+        {
+          title: "Seven Pokémon-ex, just two illustrators",
+          description:
+            "Hikaru Koike illustrated Aerodactyl ex, Aggron ex, Gardevoir ex and Typhlosion ex. Ryo Ueda illustrated Kabutops ex, Raichu ex and Wailord ex. The entire seven-card group can therefore be divided into two compact artist collections.",
+        },
+        {
+          title: "Both sides of Hoenn's Fossil choice",
+          description:
+            "In Pokémon Ruby and Sapphire, selecting either Fossil on Route 111 causes the other to disappear into the sand. Sandstorm incorporates both into its expansion symbol and gives both resulting final evolutions holographic cards.",
+        },
+        {
+          title: "English cards arrived first",
+          description:
+            "Several Sandstorm cards appeared in English before their Japanese counterparts. Umbreon, Espeon and Kabutops ex are examples that subsequently appeared in Japan's Magma VS Aqua: Two Ambitions expansion in October 2003.",
+        },
+      ],
+      collector_verdict:
+        "EX Sandstorm rewards collectors who appreciate the transition from e-Reader cards to the original Pokémon-ex era. Its Fossil families, complete contemporary Eevee collection and coordinated illustrator sequences offer satisfying projects at several budgets. The numbered set remains a substantial undertaking because of its seven Pokémon-ex, while the master set demands particular patience with reverse holo condition. Its strongest appeal lies in how much of the expansion's identity can be captured through a handful of carefully chosen binder pages.",
+      related_expansions: [
+        {
+          name: "Miracle of the Desert",
+          reason:
+            "Released in Japan on April 18, 2003, this 53-card expansion is Sandstorm's principal Japanese counterpart. It contains five of the seven English Pokémon-ex and excludes the Eevee family, Aerodactyl ex and Kabutops ex. Its smaller checklist offers a distinct collecting experience.",
+        },
+        {
+          name: "Magma VS Aqua: Two Ambitions",
+          reason:
+            "This Japanese expansion contains several cards absent from Miracle of the Desert, including Sandstorm's Eeveelutions, Aerodactyl ex and Kabutops ex. It is essential for collectors matching English Sandstorm cards with their Japanese equivalents.",
+        },
+        {
+          name: "EX Ruby & Sapphire",
+          reason:
+            "The preceding expansion introduced Pokémon-ex exclusively as Basic Pokémon. Collecting its eight Pokémon-ex alongside Sandstorm's seven evolved examples documents the mechanic's earliest development. Its Gardevoir 7/109 also formed a historically significant competitive partnership with Sandstorm's Gardevoir ex.",
+        },
+        {
+          name: "Sun & Moon—Celestial Storm",
+          reason:
+            "This later Hoenn-themed expansion revisits several Sandstorm designs. Dunsparce 110/168 brings back Strike and Run with revised wording, while Wailord 40/168 reintroduces Dwindling Wave with substantially increased damage. Both make interesting comparisons across fifteen years of card design.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon — Official EX Sandstorm Checklist and Foil Variants",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/sandstorm_checklist.pdf#page=1",
+        },
+        {
+          title: "Pokémon — EX Sandstorm Card Text, Rarities and Illustrators",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/EX_Sandstorm.pdf",
+        },
+        {
+          title: "PSA — Collecting the 2003 Pokémon EX Sandstorm Card Set",
+          url: "https://www.psacard.com/articles/articleview/9905/psa-set-registry-collecting-2003-poke-mon-ex-sandstorm-card-conquering-hobby-elements",
+        },
+        {
+          title:
+            "Bulbapedia — EX Sandstorm Release History, Japanese Set Lists and Variants",
+          url: "https://bulbapedia.bulbagarden.net/wiki/EX_Sandstorm_(TCG)",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 100,
     era: "EX",
     releaseYear: 2003,
   },
   "EX Team Magma vs Team Aqua": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "EX Team Magma vs Team Aqua",
+        series: "EX Series",
+        release_date: "2004-03-15",
+        main_set_count: 95,
+        secret_rare_count: 2,
+        total_card_count: 97,
+        master_set_count: 185,
+        key_features: [
+          "Team Magma",
+          "Team Aqua",
+          "Dual-Type Pokémon Debut",
+          "Owner's Pokémon",
+          "Pokémon-ex",
+          "Final e-Reader Expansion",
+        ],
+        summary: [
+          "EX Team Magma vs Team Aqua brings the rival organizations of Pokémon Ruby and Sapphire into the fourth English EX Series expansion. Its 59 team-affiliated Pokémon feature distinctive computer-generated artwork, customized card frames and faction insignias, giving the set an unusually cohesive visual identity. It also introduced dual-type Pokémon to the TCG.",
+          "Released on March 15, 2004, the expansion contains 95 standard cards and two secret rares, Absol and Jirachi. Twelve team-affiliated holo rares and seven Pokémon-ex headline the checklist. The expansion also marks the end of e-Reader compatibility, capturing a significant transition in Pokémon card design.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The debut of dual-type Pokémon",
+          description:
+            "Thirteen Pokémon combine Darkness with another type, allowing their attacks to interact with Weakness and Resistance for either type. All twelve opening holo rares share this mechanic, alongside the uncommon Team Aqua's Cacnea. This makes the expansion an unusually manageable starting point for collecting the history of dual-type cards.",
+        },
+        {
+          title: "Two factions with distinct visual identities",
+          description:
+            "Team Aqua accounts for 30 Pokémon cards and Team Magma for 29. Aqua's illustrations have bubble-patterned frames, while Magma's feature rocky, angular detailing. Each faction also has its own type-symbol treatment and insignia. Even shared species such as Poochyena and Mightyena receive separate identities and evolution lines.",
+        },
+        {
+          title: "The return of Owner's Pokémon",
+          description:
+            "Team affiliation forms part of a Pokémon's name and determines which evolutions and support cards work together. The two teams receive corresponding Balls, Belts, Hideouts, Technical Machines and Special Energy cards. Collectors can recreate the rivalry through parallel groups of cards across several rarities.",
+        },
+        {
+          title: "The end of the e-Reader era",
+          description:
+            "This was the final English expansion to include e-Reader dot-code strips. Team-affiliated cards abandoned them, while selected unaffiliated cards retained the older layout. Comparing consecutive cards 12/95 and 13/95 reveals the transition within a single checklist.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Team Magma's Groudon",
+          number: "9/95",
+          description:
+            "Kazuo Yazawa's close-up of Groudon against an erupting volcanic backdrop captures the expansion's central conflict. Its historical importance is exceptional. Team Magma decks built around Groudon won all three age divisions at the 2004 World Championships, and the card was subsequently selected for Celebrations' Classic Collection.",
+        },
+        {
+          name: "Blaziken ex",
+          number: "89/95",
+          description:
+            "Hikaru Koike places Blaziken's fiery red silhouette against a contrasting blue-black background. Its Volcanic Ash attack could deal 100 damage to any opposing Pokémon, including Benched targets. Chris Fulop's 2004 World Championships runner-up deck featured two copies, giving collectors a direct counterpart to the victorious Groudon deck.",
+        },
+        {
+          name: "Suicune ex",
+          number: "94/95",
+          description:
+            "Ryo Ueda's dramatic perspective, flowing ribbons and reflected legs give Suicune a striking sense of movement across a dark, sparkling surface. It completes a coordinated trio with Entei ex and Raikou ex, all illustrated by Ueda and particularly appealing to Johto collectors.",
+        },
+        {
+          name: "Absol",
+          number: "96/95",
+          description:
+            "Mitsuhiro Arita depicts Absol surveying a cold, mountainous landscape, with its white coat blending beautifully into the surrounding scenery. This was the first conventionally sized secret-rare box topper in the Pokémon TCG, giving it a distinctive place in the history of sealed-product exclusives.",
+        },
+        {
+          name: "Jirachi",
+          number: "97/95",
+          description:
+            "Arita's luminous yellow Jirachi floats against a dark green and blue background, allowing the holographic pattern to resemble a field of stars. Originally a Japanese promotional illustration, it became the expansion's booster-exclusive secret rare and forms a particularly attractive artist pairing with Absol.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Team Aqua's Cacnea",
+          number: "24/95",
+          description:
+            "The only dual-type Pokémon outside the twelve opening holo rares. Its Grass/Darkness typing makes this inexpensive uncommon essential to a complete collection of the mechanic's debut. A separate prerelease-stamped version offers an additional collecting opportunity.",
+        },
+        {
+          name: "Team Magma's Camerupt",
+          number: "19/95",
+          description:
+            "Its Overheat Poké-Power contains a memorable printing oversight, referring to itself as Team Mamga's Camerupt. The card also helped power the 2004 world-winning strategy by recovering basic Energy from the discard pile for redistribution through Team Magma's Claydol.",
+        },
+        {
+          name: "Team Aqua's Manectric",
+          number: "4/95",
+          description:
+            "K. Utsunomiya's lightning-filled illustration surrounds Manectric with flashes of white against a dark background. Although Team Magma dominated the 2004 World Championships, this opposing faction's Pokémon appeared in Chris Fulop's runner-up Blaziken deck, giving both teams representation in the final.",
+        },
+        {
+          name: "Raichu",
+          number: "13/95",
+          description:
+            "Ken Sugimori's Raichu connects three collecting interests. Its artwork originated in a Japanese Meiji Chocolate promotion, its English printing retains e-Reader functionality, and its scannable Pokédex entry comes from Pokémon Sapphire. Displaying it alongside Pikachu 43/95 restores the matching promotional evolution line.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 95-card main set comprises 32 commons, 32 uncommons, 12 non-holo rares, 12 holo rares and seven Pokémon-ex. Absol 96/95 and Jirachi 97/95 bring the uniquely numbered checklist to 97 cards.",
+          "The master set contains 185 cards when counting every numbered card and all 88 reverse holos. Absol counts once because it occupies its own numbered position. A strictly booster-obtainable collection contains 184 cards because Absol was distributed separately inside booster boxes.",
+        ],
+        variants: [
+          "Cards 1–12 have regular holographic and reverse-holographic versions. Regular holos feature foil within the illustration, while reverse holos feature reflective surfaces surrounding the artwork.",
+          "Cards 13–88 are available in standard non-holo and reverse-holo finishes. These early EX Series reverses lack the expansion-logo stamps associated with many later EX releases.",
+          "The seven Pokémon-ex numbered 89–95 and both secret rares have no reverse-holo counterparts.",
+          "Non-holo versions of Team Aqua's Kyogre 3/95 and Team Magma's Groudon 9/95 originated in their respective theme decks. The prerelease-stamped Team Aqua's Cacnea 24/95 is another optional extra. These three variants fall outside the 185-card master set.",
+          "World Championships deck reproductions can share the original card numbers. Check for printed player signatures and commemorative card backs before purchasing singles. The Celebrations Groudon reprint also retains 9/95 but carries the 25th-anniversary logo.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "The seven Pokémon-ex account for much of the acquisition cost despite occupying only seven main-set positions. Completing the numbered checklist also requires sourcing the separately distributed Absol. The master set adds significant difficulty through 88 reverse holos, particularly popular Kanto Pokémon and team-affiliated rares. Request angled photographs of vintage foils to check for surface scratches, edge wear and silvering.",
+        suggested_goals: [
+          {
+            title: "The rival teams' equipment",
+            description:
+              "Collect cards 75–84 in their standard finishes. Each faction receives five corresponding Trainer cards, creating an immediately recognizable comparison. All ten are uncommons, keeping acquisition costs and scarcity relatively low.",
+            difficulty: 13,
+          },
+          {
+            title: "The nine Meiji illustrations",
+            description:
+              "Combine Raichu 13/95 with cards 39–46 to create a nine-pocket page of Ken Sugimori illustrations originating from Japan's February 2004 Meiji Chocolate promotion. Eight commons and one rare make this achievable, although Pikachu, Squirtle and Bulbasaur attract additional demand from species collectors.",
+            difficulty: 32,
+          },
+          {
+            title: "Two opposing nine-pocket pages",
+            description:
+              "Pair the six Team Aqua holos with Archie, Team Aqua Hideout and Aqua Energy. Mirror them with the six Team Magma holos, Maxie, Team Magma Hideout and Magma Energy. The twelve vintage holos, particularly Groudon, Kyogre and Houndoom, make consistent condition the main challenge.",
+            difficulty: 55,
+          },
+          {
+            title: "The final nine numbered cards",
+            description:
+              "Collect cards 89–97 for a single page containing all seven Pokémon-ex and both secret rares. Arrange the three fully evolved Hoenn starters together, followed by the three legendary beasts, with Cradily ex between Absol and Jirachi. Every position requires a premium vintage holographic card, making this a costly nine-card project.",
+            difficulty: 77,
+          },
+          {
+            title: "Complete numbered set",
+            description:
+              "Acquire one original copy of every card from 1/95 through 97/95. The seven Pokémon-ex and two secret rares create substantial cost barriers, while the remaining checklist requires patience when matching condition across older singles.",
+            difficulty: 85,
+          },
+          {
+            title: "Complete 185-card master set",
+            description:
+              "Add all 88 reverse holos to the numbered collection. Finding clean examples of individual reverse-holo commons can become disproportionately difficult, particularly for popular Kanto species. The combination of expensive Pokémon-ex, two secret rares and nearly a second checklist of vintage foils makes this a demanding long-term project.",
+            difficulty: 94,
+          },
+        ],
+        product_notes:
+          "English booster boxes contained 36 nine-card packs, with a reverse holo in each pack. Absol was packaged separately as the box topper, while Jirachi appeared inside booster packs. Four wrapper designs featured Aggron, Houndoom, Sharpedo and Walrein. Two corresponding theme decks were also released. Official rarity-specific pull odds could not be verified.",
+      },
+      interesting_trivia: [
+        {
+          title: "Three legendary beasts from three Japanese products",
+          description:
+            "The English expansion united Ryo Ueda's legendary beasts in one checklist. In Japan, Entei ex came from the Magma Deck Kit, Raikou ex from the Aqua Deck Kit and Suicune ex from Magma VS Aqua: Two Ambitions.",
+        },
+        {
+          title: "The missing Meiji evolution line",
+          description:
+            "Nine of Japan's twelve February 2004 Meiji Chocolate promotional illustrations appeared here. The remaining Charmander, Charmeleon and Charizard illustrations reached English collectors separately through EX FireRed & LeafGreen 113/112, EX Team Rocket Returns 110/109 and EX Power Keepers 6/108, respectively.",
+        },
+        {
+          title: "Both secret rares began as convenience-store promotions",
+          description:
+            "The Japanese versions of Arita's Absol and Jirachi were distributed through a 2003 beverage promotion at participating 7-Eleven stores. Jirachi was already marketed as a mystery card in that campaign, preceding its English secret-rare appearance.",
+        },
+        {
+          title: "A symmetrical opening checklist",
+          description:
+            "Team Aqua occupies positions 1–6 and Team Magma occupies 7–12. Each team's legendary Pokémon sits third within its respective group, making Kyogre and Groudon natural counterparts when displayed in parallel rows.",
+        },
+      ],
+      collector_verdict:
+        "EX Team Magma vs Team Aqua is especially rewarding for Hoenn enthusiasts, early EX Series collectors and anyone interested in the intersection of card design and competitive history. Its mirrored factions offer satisfying smaller collections without requiring the expensive Pokémon-ex lineup. The extensive use of early computer-generated artwork gives it a distinctive aesthetic, while the final e-Reader cards and pioneering dual types strengthen its historical appeal. Completionists face a substantially harder project once reverse holos enter the equation.",
+      related_expansions: [
+        {
+          name: "Magma VS Aqua: Two Ambitions",
+          reason:
+            "Released in Japan on October 24, 2003, this 80-card expansion supplied part of the English checklist. The English release also incorporated cards from separate Japanese deck kits and promotional campaigns. Japanese inclusions such as Aerodactyl ex, Kabutops ex and Golem ex appeared in other English expansions, making the two checklists meaningfully different.",
+        },
+        {
+          name: "Double Crisis",
+          reason:
+            "The 2015 expansion revisits the same Hoenn rivalry across 34 cards, including Team Aqua's Kyogre-EX and Team Magma's Groudon-EX. Its illustrated scenes featuring team members provide an appealing comparison with the original expansion's computer-generated portraits.",
+        },
+        {
+          name: "EX Team Rocket Returns",
+          reason:
+            "This later 2004 expansion develops the villainous-team theme and expands the use of Darkness-based dual typing through Dark Pokémon. Its secret-rare Charmeleon also continues the Japanese Meiji promotional artwork connection.",
+        },
+        {
+          name: "Celebrations",
+          reason:
+            "The 2021 Classic Collection recreates Team Magma's Groudon with its original 9/95 numbering, anniversary branding and textured holographic treatment. Displaying both versions documents the card's lasting competitive and historical recognition.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon — Official EX Team Magma vs Team Aqua checklist and foil variants",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/teammagmavsteamaqua_checklist.pdf",
+        },
+        {
+          title: "PSA — Collecting the 2004 EX Team Magma vs Team Aqua set",
+          url: "https://www.psacard.com/articles/articleview/10051/psa-set-registry-collecting-2004-poke-mon-ex-team-magma-vs-aqua",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — Official historical expansion chronology",
+          url: "https://www.pokemon-card.com/ex/25th/chronicle/",
+        },
+        {
+          title: "PSA — 2004 Japanese Meiji Chocolate promotional checklist",
+          url: "https://www.psacard.com/psasetregistry/tcg/company-sets/2004-pokemon-japanese-promo-meiji-chocolate/composition/17080",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 97,
     era: "EX",
     releaseYear: 2004,
   },
   "EX Team Rocket Returns": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "EX Team Rocket Returns",
+        series: "EX Series",
+        release_date: "2004-11-08",
+        main_set_count: 109,
+        secret_rare_count: 2,
+        total_card_count: 111,
+        master_set_count: 205,
+        key_features: [
+          "Gold Star Debut",
+          "Dark Pokémon",
+          "Rocket's Pokémon-ex",
+          "Stamped Reverse Holos",
+          "Hoenn Starters",
+          "Rocket's Secret Machines",
+        ],
+        summary: [
+          "EX Team Rocket Returns revisits the villainous theme of the original 2000 Team Rocket expansion, bringing Dark Pokémon into the EX era alongside a formidable lineup of Rocket's Pokémon-ex. Its greatest historical distinction is the introduction of Gold Star Pokémon, a collectible rarity that became synonymous with the era.",
+          "Released on November 8, 2004, this seventh EX Series expansion contains 109 main-set cards and two secret-numbered cards. Highlights include three Shiny Hoenn starters, 11 Rocket's Pokémon-ex and the debut of expansion-logo stamps on reverse holos, establishing a visual tradition that continued throughout the remaining EX Series.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: [
+          {
+            name: "Pokémon ☆ (Gold Star)",
+            card_count: 3,
+          },
+          {
+            name: "Rocket's Pokémon-ex",
+            card_count: 11,
+          },
+          {
+            name: "Dark Pokémon",
+            card_count: 29,
+          },
+          {
+            name: "Rocket's Secret Machines",
+            card_count: 5,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "The birth of Gold Stars",
+          description:
+            "Pokémon ☆ introduced Shiny Pokémon with gold stars beside their names, gold rarity symbols and illustrations extending beyond the artwork window. Players could include only one Pokémon ☆ in an entire deck. This combination of distinctive presentation and restricted gameplay established one of the EX era's most recognizable collecting traditions.",
+        },
+        {
+          title: "Dark Pokémon reinvented",
+          description:
+            "Many Dark Pokémon combine their conventional type with Darkness, expanding on the dual-type mechanic introduced in EX Team Magma vs Team Aqua. The two Dark Tyranitar cards illustrate the distinction particularly well. One is purely Darkness-type, while the other combines Fighting and Darkness. Their different illustrations, abilities and typing make them genuinely distinct collectibles.",
+        },
+        {
+          title: "A unified Rocket's Pokémon-ex lineup",
+          description:
+            "Every Pokémon-ex in the expansion belongs to Team Rocket. Spiked artwork frames, metallic borders and prominent red R emblems give the 11 cards a shared identity. Familiar Pokémon such as Articuno, Moltres and Zapdos appear as Darkness types, creating an unusually coherent alternative interpretation of the legendary birds.",
+        },
+        {
+          title: "The beginning of stamped reverse holos",
+          description:
+            "EX Team Rocket Returns introduced expansion-logo stamps inside the artwork of reverse holos. The treatment combines holographic Energy symbols with a recognizable set logo, while rare and holo rare reverses receive additional gold lettering. These design changes established the foundation for collecting stamped reverses across subsequent EX expansions.",
+        },
+        {
+          title: "Team Rocket's machinery",
+          description:
+            "Five Trainer cards carry the Rocket's Secret Machine designation. Rocket's Meowth, Rocket's Wobbuffet and Dark Slowking interact directly with these devices through their card effects. Together they form a small, mechanically connected collection that captures Team Rocket's reliance on elaborate inventions.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Torchic ☆",
+          number: "108/109",
+          description:
+            "Masakazu Fukuda depicts a bright yellow Shiny Torchic tumbling through floating feathers, with its crest and feet extending beyond the frame. Its playful composition contrasts sharply with the expansion's darker imagery. Torchic has historically been particularly challenging to obtain in exceptional condition, adding to its prominence among Gold Star collectors.",
+        },
+        {
+          name: "Mudkip ☆",
+          number: "107/109",
+          description:
+            "The first Gold Star in English collector-number order. Fukuda uses underwater reflections, bubbles and a prominent dorsal fin to create depth, with Mudkip's front feet resting across the artwork border. Its position at the beginning of the Gold Star checklist gives it particular historical appeal.",
+        },
+        {
+          name: "Treecko ☆",
+          number: "109/109",
+          description:
+            "Treecko's enormous yellow eyes, red tail and outstretched hand dominate Fukuda's sharply foreshortened composition. The fingers reaching into the card border demonstrate the new Gold Star treatment especially effectively. It completes both the debut trio and the regular numbered checklist.",
+        },
+        {
+          name: "Rocket's Mewtwo ex",
+          number: "99/109",
+          description:
+            "Mitsuhiro Arita positions Mewtwo against sweeping golden light, with its purple tail curving across the composition. The Darkness typing and Rocket branding reinforce Mewtwo's established association with the organization. Its Darkness Switch attack, which exchanges damage counters with the opposing Pokémon, adds a particularly fitting element of manipulation.",
+        },
+        {
+          name: "Rocket's Snorlax ex",
+          number: "104/109",
+          description:
+            "Arita depicts Snorlax eating against a dramatically illuminated pink and purple background, with an imposing shadow behind it. The familiar appetite remains intact despite its villainous affiliation. Its Dark Healer ability and self-induced sleep from Collapse preserve recognizable aspects of Snorlax's personality.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Rocket's Mission",
+          number: "88/109",
+          description:
+            "Look closely at the wanted poster on the left wall behind the two Rocket Grunts. Its three silhouettes resemble Treecko, Torchic and Mudkip, the very Pokémon selected for the expansion's debut Gold Stars. This subtle connection makes Ken Sugimori's otherwise inexpensive Supporter a particularly rewarding companion to the trio.",
+        },
+        {
+          name: "Togepi",
+          number: "50/109",
+          description:
+            "Sumiyoshi Kizuki's colorful landscape hides a Togetic-shaped silhouette near the lower-left corner of the stream. Kizuki also illustrated Togetic 14/109, creating an appealing evolutionary pairing through the shared landscape, geometric style and visual foreshadowing.",
+        },
+        {
+          name: "Dark Sandslash",
+          number: "18/109",
+          description:
+            "Gold Star illustrator Masakazu Fukuda uses exaggerated perspective to send Sandslash's enormous claws toward the viewer. The composition demonstrates the same interest in depth and movement found in his premium cards. Its stamped reverse holo adds gold lettering that complements the amber artwork.",
+        },
+        {
+          name: "Here Comes Team Rocket!",
+          number: "111/109",
+          description:
+            "Ken Sugimori revisited his original Team Rocket Trainer illustration with Jessie and James standing back-to-back. Meowth, normally present in the familiar composition, is absent. The card retains the original effect of revealing both players' Prize cards, now presented as a Supporter and the expansion's final secret-numbered card.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 109-card main set comprises 14 holo rares, 14 non-holo rares, 35 uncommons, 32 commons, 11 Pokémon-ex and three Gold Stars. All featured card groups are included within the regular numbering.",
+          "Charmeleon 110/109 and Here Comes Team Rocket! 111/109 bring the complete numbered collection to 111 cards. Charmeleon was distributed exclusively as a booster-box topper.",
+          "The booster-only master set contains 205 cards, comprising 110 pack-obtainable numbered cards and 95 reverse holos. Including the numbered Charmeleon box topper produces the commonly referenced 206-card collection.",
+        ],
+        variants: [
+          "Cards 1–14 have two holographic versions, a conventional holo and a stamped reverse holo.",
+          "Cards 15–95 have standard non-holo and stamped reverse holo versions. Together with cards 1–14, this creates 95 reverse holos.",
+          "Reverse holos feature the expansion logo in the lower-right corner of the artwork and a holographic Energy-symbol pattern. Rare and holo rare reverses also feature gold name lettering and a gold rarity symbol.",
+          "Cards 96–109, covering all Pokémon-ex and Gold Stars, have a single holographic version each. Neither secret-numbered card has a reverse holo.",
+          "The Jessie theme deck includes a Cosmos Holo Dark Tyranitar 20/109 and non-holo Dark Marowak 7/109. The James deck includes a Cosmos Holo Dark Dragonite 15/109 and non-holo Azumarill 1/109. These exclusive finishes fall outside the booster-only master set.",
+          "Dark Houndoom 37/109 also exists with a Prerelease stamp. This promotional printing is a separate collectible.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Exceptionally difficult. The three Gold Stars are required even for main-set completion, making the final three numbered positions a substantial financial obstacle. The 11 Rocket's Pokémon-ex create a second demanding collecting challenge. Master-set completion adds 95 stamped reverses, including desirable character cards whose clean holographic surfaces can be difficult to source. Inspect ungraded copies for scratching, edge whitening and creases before purchasing.",
+        suggested_goals: [
+          {
+            title: "Fukuda's Dark Pokémon",
+            description:
+              "Collect standard copies of Dark Sandslash 18/109, Dark Flaaffy 33/109 and Dark Golbat 34/109. These three illustrations showcase the debut Gold Star artist's range across action, atmosphere and movement. One non-holo rare and two uncommons make this an accessible introduction to his work.",
+            difficulty: 14,
+          },
+          {
+            title: "Team Rocket's gadget collection",
+            description:
+              "Collect Pokémon Retriever, Pow! Hand Extension, Surprise! Time Machine, Swoop! Teleporter and Venture Bomb alongside Rocket's Meowth and Rocket's Wobbuffet. All seven are available as non-holo uncommons, although the popularity of several historically useful Trainers makes assembling the group slightly more demanding.",
+            difficulty: 23,
+          },
+          {
+            title: "A nine-card Rock Lock page",
+            description:
+              "Combine both Larvitar, both Dark Pupitar and both Dark Tyranitar cards with Mareep, Dark Flaaffy and Dark Ampharos. The resulting nine-pocket page celebrates the influential 2005 Rock Lock strategy. Standard printings keep the goal manageable, with Dark Ampharos and the two Tyranitar rares accounting for most of the challenge.",
+            difficulty: 39,
+          },
+          {
+            title: "Rocket's legendary birds",
+            description:
+              "Collect Rocket's Articuno ex 96/109, Rocket's Moltres ex 100/109 and Rocket's Zapdos ex 106/109. Ryo Ueda illustrated all three, giving the Darkness-type trio a consistent visual identity. Their vintage Pokémon-ex rarity and substantial individual acquisition costs make this a challenging three-card project.",
+            difficulty: 78,
+          },
+          {
+            title: "The first Gold Star trio",
+            description:
+              "Complete Mudkip, Torchic and Treecko 107–109/109. Their shared illustrator, consecutive numbering and historical debut make them a self-contained collection. Even ungraded examples command substantial prices, and finding three authentic copies in consistent condition can take considerable time.",
+            difficulty: 94,
+          },
+          {
+            title: "Complete booster master set",
+            description:
+              "Assemble all 205 eligible booster printings. This combines the financial difficulty of acquiring every Gold Star and Rocket's Pokémon-ex with the lengthy search for 95 individual stamped reverses. Collectors wanting every printed collector number can add the Charmeleon box topper as a 206th card.",
+            difficulty: 99,
+          },
+        ],
+        product_notes:
+          "English booster boxes contained 36 nine-card packs. Four wrapper designs featured Gyarados, Mewtwo, Scyther and Tyranitar. The expansion also received Jessie and James theme decks. Charmeleon 110/109 was a sealed booster-box bonus, so opening individual packs cannot complete the numbered checklist.",
+      },
+      interesting_trivia: [
+        {
+          title: "Three starters with a shared comeback attack",
+          description:
+            "All three Gold Stars have 70 HP and the attack Spring Back. When the opponent has one Prize card remaining, its damage increases from 20 to 70. Mudkip also causes Sleep, Torchic causes Confusion and Treecko causes Poison.",
+        },
+        {
+          title: "Two Tyranitar from different Japanese products",
+          description:
+            "Dark Tyranitar 19/109 originated in Japan's Rocket Gang Strikes Back expansion, while Dark Tyranitar 20/109 came from the Japanese Black Deck Kit. Their adjacent English numbering brings two originally separate releases together.",
+        },
+        {
+          title: "A complete illustrator page",
+          description:
+            "Masakazu Fukuda illustrated six different cards in this expansion. Collecting his three Dark Pokémon in standard and reverse holo finishes alongside his three Gold Stars fills exactly one nine-pocket binder page.",
+        },
+        {
+          title: "The competitive Rock Lock connection",
+          description:
+            "Dark Tyranitar and Dark Ampharos formed the foundation of the successful 2005 Rock Lock archetype. Tyranitar could spread damage across opposing Pokémon, while Ampharos punished evolution. The combination made developing an opponent's board unusually costly.",
+        },
+      ],
+      collector_verdict:
+        "EX Team Rocket Returns combines the nostalgia of the original villain-themed expansion with two defining EX-era innovations, Gold Stars and stamped reverse holos. Its concentrated Rocket's Pokémon-ex lineup gives character collectors several coherent collecting projects, while the unusually rich selection of illustrated uncommons rewards smaller budgets. Full completion is exceptionally demanding because the three most consequential chase cards sit inside the regular numbered set.",
+      related_expansions: [
+        {
+          name: "Team Rocket",
+          reason:
+            "The original 2000 English expansion introduced Dark Pokémon and established the villain-themed identity revisited here. Comparing the two versions of Here Comes Team Rocket! reveals how Ken Sugimori reinterpreted the original illustration for the EX era.",
+        },
+        {
+          name: "Rocket Gang Strikes Back",
+          reason:
+            "The principal Japanese source expansion, released October 15, 2004, contains 85 cards including one secret card. Its Gold Stars appear throughout the type-based numbering. Rocket's Celebi 071/084 was omitted from the English release and remains an especially interesting Japanese-exclusive addition.",
+        },
+        {
+          name: "EX FireRed & LeafGreen",
+          reason:
+            "The preceding English expansion provides a direct collecting connection through its Charmander 113/112 box topper. Both Charmander and the subsequent Charmeleon topper feature Ken Sugimori artwork originally distributed through a Japanese Meiji chocolate promotion.",
+        },
+        {
+          name: "EX Deoxys",
+          reason:
+            "The following expansion continued the Gold Star series with Latias, Latios and Rayquaza. Its Rocket's Raikou ex 108/107 box topper also completes the legendary beast trio alongside Rocket's Entei ex and Rocket's Suicune ex from EX Team Rocket Returns.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon TCG – Official EX Team Rocket Returns Checklist",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/teamrocket_checklist.pdf",
+        },
+        {
+          title: "Pokémon TCG – Official EX Team Rocket Returns Card Dex",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/EX_Team_Rocket_Returns.pdf",
+        },
+        {
+          title: "Pokémon TCG – 2004 Launch Fact Sheet (Pojo Archive)",
+          url: "https://www.pojo.com/nintenopromo/EX%20Team%20Rocket%20Returns%20--%20Fact%20Sheet.htm",
+        },
+        {
+          title: "PSA Set Registry – EX Team Rocket Returns Collector Guide",
+          url: "https://www.psacard.com/articles/articleview/10153/psa-set-registry-2004-poke-mon-ex-team-rocket-returns-quest-gold-begins",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 111,
     era: "EX",
     releaseYear: 2004,
   },
   "EX Trainer Kit 1: Latias & Latios": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "EX Trainer Kit 1: Latias & Latios",
+        series: "EX Series",
+        release_date: null,
+        main_set_count: 20,
+        secret_rare_count: 0,
+        total_card_count: 20,
+        master_set_count: 20,
+        key_features: [
+          "First Trainer Kit",
+          "Latias & Latios Holos",
+          "Dual Numbering",
+          "Red & Blue Set Symbols",
+          "No Rarity Symbols",
+          "EX Era Reprints",
+        ],
+        summary: [
+          "Released in June 2004, the Pokémon TCG's first Trainer Kit paired Hoenn's Legendary Pokémon Latias and Latios in two beginner-friendly half decks. Each contained 30 cards, with Latias leading a Fire-focused deck and Latios leading a Lightning-focused counterpart. The product established a format that Pokémon would revisit across multiple generations.",
+          "The kit contains 20 distinct numbered cards across two independent 1/10–10/10 checklists, with no secret rares. Its two exclusive English holographic cards complement 18 reprinted cards from early EX expansions. Distinctive red and blue Pokémon silhouettes replace conventional expansion symbols, giving the collection an easily recognizable identity.",
+        ],
+        expansion_type: "Trainer Kit",
+        subsets: [
+          {
+            name: "Latias Half Deck",
+            card_count: 10,
+          },
+          {
+            name: "Latios Half Deck",
+            card_count: 10,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "The beginning of the Trainer Kit series",
+          description:
+            "This release established the Trainer Kit format, combining two ready-to-play half decks with simplified rules and additional material for learning the full game. Its original starter rules used three Prize cards per player, making games shorter. For collectors interested in Pokémon's product history, it marks the beginning of a long-running series of introductory sets.",
+        },
+        {
+          title: "Two independent checklists",
+          description:
+            "Each half deck has its own numbering sequence and Pokémon-shaped set symbol. Latias cards carry a red silhouette, while Latios cards carry a blue one. Neither deck uses conventional rarity symbols. Potion and Energy Search even share the same collector numbers across both decks, making the colored symbols essential for accurate identification.",
+        },
+        {
+          title: "Early EX artwork without the e-Reader borders",
+          description:
+            "The kit revisits cards from EX Ruby & Sapphire, EX Sandstorm and EX Dragon during the transition away from e-Reader compatibility. Reprints such as Pikachu, Numel and Bagon retain their earlier illustrations while losing the original Dot Code strips. These editions provide an interesting comparison for collectors documenting changes in Pokémon card design.",
+        },
+        {
+          title: "Deliberately balanced deck construction",
+          description:
+            "Both decks contain exactly 14 Pokémon, four Trainer cards and 12 Energy cards. Each includes two evolution lines, supported by Basic Pokémon and a single Legendary Pokémon. This symmetry makes reconstructing the original decks an unusually coherent collecting project.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Latias",
+          number: "4/10",
+          description:
+            "Nakaoka's illustration captures Latias banking through sweeping golden trails against a dark purple holographic background. The luminous curves emphasize its speed and create a striking contrast with its red-and-white body. This 70 HP Colorless Pokémon is the signature card of the Latias deck, with Dragon Dew combining damage and healing. Its artwork also appeared on the Japanese 061/PCG-P promotional card.",
+        },
+        {
+          name: "Latios",
+          number: "2/10",
+          description:
+            "Kyoko Koizumi depicts Latios approaching the viewer with outstretched wings and a glowing pink sphere against a dark, radiating background. The dramatic perspective complements the more fluid composition of Latias. Its Gather Energy attack reflects the deck's introductory emphasis on Energy management. Collecting both holos preserves one of the earliest dedicated Latias and Latios pairings in an English Pokémon TCG product.",
+        },
+        {
+          name: "Pikachu",
+          number: "6/10",
+          description:
+            "Mitsuhiro Arita's illustration places Pikachu against a softly colored, expansive landscape. Originally printed as EX Sandstorm 72/100, this edition replaces the e-Reader border with a conventional yellow frame and the blue Latios symbol. It is particularly appealing to Pikachu specialists who distinguish different English printings of the same artwork.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Numel",
+          number: "5/10",
+          description:
+            "Yuka Morii's photographed clay model stands against vivid green moss, giving Numel a tactile quality that distinguishes it from the surrounding illustrations. The artwork also appears on EX Dragon 69/97 and originated in Japan's Salamence Constructed Starter Deck. It makes an excellent addition to a collection dedicated to Morii's miniature sculptures.",
+        },
+        {
+          name: "Bagon",
+          number: "1/10",
+          description:
+            "Ken Sugimori's Bagon stands before a waterfall, with its clean character illustration set against a photographic background. The background has been traced to the Datacraft Sozaijiten Vol. 6 stock-image library. This small production detail makes the card especially interesting for collectors exploring how early Pokémon illustrations were assembled.",
+        },
+        {
+          name: "Electrike",
+          number: "1/10",
+          description:
+            "Electrike forms an unexpectedly precise counterpart to Bagon. Both occupy the first numbered position of their respective decks, both feature Ken Sugimori artwork and both have a 10-damage Headbutt attack. Displaying them together reveals a connection that is easy to overlook when collecting the decks separately.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set, complete numbered set and master set each contain 20 cards. There are 18 distinct card names because Potion and Energy Search appear in both half decks with different set symbols.",
+          "The original product contains 60 deck cards when duplicates are included. Each half deck contributes ten distinct printings, including its own numbered Basic Energy card. A complete numbered collection therefore requires only one-third of the physical deck cards.",
+          "Both holographic Pokémon were guaranteed inclusions, with one copy of each per kit. The remaining deck contents were also fixed. The separately packaged EX Series booster contributes no additional cards to the Trainer Kit checklist.",
+        ],
+        variants: [
+          "Latias 4/10 and Latios 2/10 are holographic. The other 18 numbered cards are non-holographic.",
+          "The kit has no conventional reverse-holo parallel set or secret rares.",
+          "Potion 8/10 and Energy Search 9/10 each exist with both red Latias and blue Latios symbols. All four printings are required for completion.",
+          "Fire Energy 10/10 and Lightning Energy 10/10 have their respective deck symbols. Ordinary EX Series Energy cards cannot substitute for these numbered printings.",
+          "English, French, German and Italian editions exist. Collecting additional languages is an optional extension beyond a single-language master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Relatively accessible for a 2004 release. Fixed distribution and a small checklist keep the overall challenge manageable. The two holos and Pikachu account for much of the acquisition cost, while correctly identified Trainer and Energy cards require attention when purchasing singles. Condition becomes a considerably greater challenge for collectors seeking pristine holographic surfaces and clean edges.",
+        suggested_goals: [
+          {
+            title: "Matching Sugimori opening cards",
+            description:
+              "Collect Bagon 1/10 and Electrike 1/10. These inexpensive non-holographic cards share an illustrator, collector number and attack. Both originally appeared twice per kit, making this a particularly approachable two-card project.",
+            difficulty: 5,
+          },
+          {
+            title: "The Legendary Eon Duo",
+            description:
+              "Collect Latias 4/10 and Latios 2/10 in matching condition. These two cards capture the product's identity and offer complementary artwork. Guaranteed original distribution supports availability, although their popularity and susceptibility to visible holo scratching increase the challenge.",
+            difficulty: 16,
+          },
+          {
+            title: "Complete 20-card master set",
+            description:
+              "Acquire one copy of every numbered printing across both decks, including both versions of each Trainer and the two numbered Energy cards. The modest checklist and absence of reverse holos keep costs contained, while the three most sought-after Pokémon and easily confused deck-specific printings add moderate difficulty.",
+            difficulty: 26,
+          },
+          {
+            title: "Reconstruct both original half decks",
+            description:
+              "Restore the complete 60-card configuration using the original quantities and correct deck symbols. This includes three Pikachu, twelve Fire Energy and twelve Lightning Energy. Finding sufficient matching copies of the numbered Energy cards and other duplicates makes this noticeably more demanding than completing the master set. The result recreates the original playable experience.",
+            difficulty: 38,
+          },
+        ],
+        product_notes:
+          "The original kit included two 30-card half decks, a Starter Rules Book, an Intermediate Level Rules Book, a playmat, damage and status counters, a custom coin and an EX Series booster pack. There were no dedicated EX Trainer Kit booster boxes. Collectors restoring an opened product should distinguish between complete deck contents and complete original packaging with accessories.",
+      },
+      interesting_trivia: [
+        {
+          title: "The Japanese counterparts arrived later",
+          description:
+            "Latias and Latios appeared in Japan as consecutive promotional cards 061/PCG-P and 062/PCG-P during an April 2005 Pokémon Card Gym lottery. The English Trainer Kit predates this distribution by approximately ten months. The Japanese promotional versions are non-holographic, creating an interesting international comparison.",
+        },
+        {
+          title: "A collecting lesson featuring an absent Pokémon",
+          description:
+            "The Dutch edition of the original starter booklet uses EX Ruby & Sapphire Mudkip 60/109 to explain collector numbers, expansion symbols and rarity markings. Mudkip appears in neither half deck, and the kit's own cards omit the very rarity symbols being explained.",
+        },
+        {
+          title: "Pikachu knows an unusual attack",
+          description:
+            "The Latios deck's Pikachu has Scratch as its first attack. Although Scratch is an established move in the Pokémon video games, Pikachu cannot normally learn it there. The unusual attack was carried over from its EX Sandstorm printing.",
+        },
+        {
+          title: "An unexpected numerical coincidence",
+          description:
+            "The two Legendary holos were distributed in exactly the same quantities as Combusken, Delcatty, Linoone and Magneton. Each appeared once per complete kit, illustrating how original distribution frequency and subsequent collector demand can differ.",
+        },
+      ],
+      collector_verdict:
+        "EX Trainer Kit 1 combines historical significance, distinctive deck symbols and two memorable Legendary holos in a manageable 20-card collection. It is particularly rewarding for Hoenn enthusiasts, Latias and Latios specialists and collectors documenting the transition away from e-Reader cards. Extensive artwork reuse limits its appeal for collectors seeking entirely original illustrations, but the absence of parallel rarities makes it an accessible introduction to completing an early EX Series release.",
+      related_expansions: [
+        {
+          name: "PCG-P Promotional Cards",
+          reason:
+            "The Japanese promotional series includes the matching Latias 061/PCG-P and Latios 062/PCG-P, distributed through an April 2005 Gym lottery. Their non-holographic finish and consecutive numbering make them natural companions to the English holographic pair.",
+        },
+        {
+          name: "EX Dragon",
+          reason:
+            "The original English source of several Trainer Kit illustrations, including Bagon 49/97, Magnemite 61/97, Numel 69/97 and Torchic 77/97. Pairing these cards with their Trainer Kit counterparts documents the removal of e-Reader Dot Code borders.",
+        },
+        {
+          name: "EX Trainer Kit 2: Plusle & Minun",
+          reason:
+            "Released in March 2006, the direct successor retained the paired introductory decks and separate colored set symbols while expanding each checklist to twelve numbered cards. Completing both EX Trainer Kits creates a compact collection of 44 distinct numbered printings.",
+        },
+        {
+          name: "XY Trainer Kit: Latias & Latios",
+          reason:
+            "Released on April 29, 2015, this later kit reunites the same Legendary Pokémon more than a decade after the original. Each deck numbers all 30 physical cards individually, allowing collectors to compare how the Trainer Kit format and its teaching methods evolved.",
+        },
+      ],
+      sources: [
+        {
+          title: "Bulbapedia – EX Trainer Kit history and complete deck lists",
+          url: "https://bulbapedia.bulbagarden.net/wiki/EX_Trainer_Kit_(TCG)",
+        },
+        {
+          title:
+            "Play! Pokémon – Official Trainer Kit symbols and reprint numbers",
+          url: "https://assets.pokemon.com/assets/cms/pdf/op/tournaments/2012/2012_modified_legal_reprints.pdf#page=8",
+        },
+        {
+          title:
+            "Pokémon USA – Original 2004 EX Trainer Kit starter rules, Dutch edition",
+          url: "https://cdn.pidgi.net/images/4/41/EX_Trainer_Kit_manual_NL.pdf",
+        },
+        {
+          title: "Bulbapedia – Japanese PCG-P promotional card distribution",
+          url: "https://bulbapedia.bulbagarden.net/wiki/PCG-P_Promotional_cards_(TCG)",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 20,
     era: "EX",
     releaseYear: 2004,
   },
   "EX Trainer Kit 2: Plusle & Minun": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "EX Trainer Kit 2: Plusle & Minun",
+        series: "EX Series",
+        release_date: "2006-03-01",
+        main_set_count: 24,
+        secret_rare_count: 0,
+        total_card_count: 24,
+        master_set_count: 24,
+        key_features: [
+          "Plusle & Minun",
+          "Two 30-Card Half Decks",
+          "Mirrored Holofoil Artwork",
+          "Dual Set Symbols",
+          "No Rarity Symbols",
+        ],
+        summary: [
+          "EX Trainer Kit 2 brought Hoenn's electric cheering duo together in a two-player introduction to the Pokémon TCG. Its greatest distinction is the English debut of two matching Plusle and Minun cards previously exclusive to a Japanese Mew starter deck, surrounded by specially numbered reprints from five earlier EX Series expansions.",
+          "Catalogued for release in the United States on March 1, 2006, the kit contains 24 distinct cards across two 30-card half decks. Each follows its own 1/12–12/12 numbering sequence, distinguished by a red Plusle or blue Minun silhouette. Both featured Pokémon occupy the holographic 6/12 position, with no secret rares.",
+        ],
+        expansion_type: "Trainer Kit",
+        subsets: [
+          {
+            name: "Plusle Half Deck",
+            card_count: 12,
+          },
+          {
+            name: "Minun Half Deck",
+            card_count: 12,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "Two parallel numbering systems",
+          description:
+            "Every collector number occurs twice, once under each mascot's set symbol. Neither deck uses conventional rarity symbols. This makes the small colored silhouette in the bottom-right corner essential for identifying individual printings, particularly when sorting loose Trainers and Energy cards.",
+        },
+        {
+          title: "A miniature archive of the EX era",
+          description:
+            "The 22 supporting cards draw from EX Hidden Legends, EX FireRed & LeafGreen, EX Team Rocket Returns, EX Deoxys and EX Emerald. Their original illustrations survive alongside new collection numbers and set symbols, giving species and illustrator collectors additional English printings to document.",
+        },
+        {
+          title: "Symmetrical deck construction",
+          description:
+            "Each half deck contains 14 Pokémon, four Trainers and 12 Energy cards, including duplicates. Plusle combines Psychic and Lightning Energy, while Minun combines Fire and Lightning. Each deck also contains two evolution pairs, reflecting the kit's structured introduction to gameplay.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Plusle",
+          number: "6/12",
+          description:
+            "Katsura Tabata depicts a smiling Plusle leaning sideways against a sparkling holographic background, with its red ears and positive cheek markings prominent. Originally numbered 003/016 in Japan, this English printing forms half of a deliberately complementary pair. Rear Spark deals 10 damage to the Active Pokémon and 20 to a Benched Pokémon.",
+        },
+        {
+          name: "Minun",
+          number: "6/12",
+          description:
+            "Tabata reverses the pose and introduces blue accents against a matching holographic backdrop. Minun's Front Spark also reverses Plusle's damage distribution, dealing 20 to the Active Pokémon and 10 to the Bench. The visual and mechanical symmetry makes displaying both cards together particularly rewarding.",
+        },
+        {
+          name: "Arcanine",
+          number: "1/12",
+          description:
+            "Ken Sugimori's imposing Arcanine stands against an open green landscape beneath a blue sky. The artwork originally appeared on EX FireRed & LeafGreen 18/112, a rare card. This printing removes the rarity star and adds Minun's blue silhouette, giving Arcanine specialists a distinctive comparison piece.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Charmeleon",
+          number: "3/12",
+          description:
+            "Kouki Saitou's dynamic illustration has an unexpected historical connection. The same artwork was selected to represent 2004 in the Japanese 25th Anniversary Creatures Corporate History Deck, distributed to illustrators and selected employees in 2021. The Minun printing offers an accessible way to collect that illustration.",
+        },
+        {
+          name: "Mareep",
+          number: "5/12",
+          description:
+            "Naoyo Kimura places Mareep in a dense meadow of tiny flowers. This pastoral illustration originally appeared on EX Team Rocket Returns 67/109, an unexpectedly gentle image from a villain-themed expansion. Its original stamped reverse holo and this blue-symbol printing make an interesting comparison.",
+        },
+        {
+          name: "Meowth",
+          number: "4/12",
+          description:
+            "Masakazu Fukuda uses an overhead perspective, curved cobblestones and a long shadow to give Meowth's playful stride a strong sense of movement. Pair it with the artist's Persian from EX FireRed & LeafGreen 44/112 for an evolution display contrasting two very different viewpoints.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main, complete and master checklists each contain 24 cards under a one-of-each-printing definition. These comprise 14 Pokémon, six Trainers and four Energy cards. There are only 21 distinct card names because Energy Search, Potion and Lightning Energy appear in both halves.",
+          "Recreating the original product requires 60 cards, including 36 additional copies beyond the numbered checklist. A practical binder arrangement uses two facing 12-pocket pages, keeping corresponding numbers aligned and both mascot holos in matching positions.",
+        ],
+        variants: [
+          "Plusle and Minun are holographic. The remaining 22 numbered cards are non-holographic. The kit has no corresponding reverse-holo parallel set.",
+          "Energy Search is 8/12 in Plusle and 9/12 in Minun. Potion is 9/12 in Plusle and 10/12 in Minun. Lightning Energy is 11/12 in Plusle and 12/12 in Minun. All six printings belong in a complete collection.",
+          "Earlier expansion printings share artwork with many kit cards. Check the colored mascot symbol, denominator of 12 and absence of a rarity symbol before purchasing.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Relatively low for an EX-era release when purchasing ungraded singles. Fixed distribution eliminates random rarity barriers, although both holos deserve close inspection for scratches and edge wear. Individually numbered Energy and Trainer cards are particularly easy to overlook when checking incomplete collections.",
+        suggested_goals: [
+          {
+            title: "Collect Sugimori's canine evolution pair",
+            description:
+              "Acquire Growlithe 4/12 and Arcanine 1/12 from the Minun deck. Their shared illustrator and contrasting sunset and daylight backgrounds create a cohesive two-card display. Both are non-holographic, keeping the acquisition challenge modest, although Arcanine came only once per kit.",
+            difficulty: 8,
+          },
+          {
+            title: "Complete the matching holofoil duo",
+            description:
+              "Collect both 6/12 cards and display them together to appreciate Tabata's mirrored compositions. Only two singles are required, but finding examples with similarly clean holographic surfaces adds difficulty.",
+            difficulty: 16,
+          },
+          {
+            title: "Complete all 24 numbered printings",
+            description:
+              "Build both 12-card checklists, including every separately numbered Trainer and Energy. The small set size and absence of reverse holos keep this achievable, while sourcing the two mascots and correctly identifying the shared card names requires additional care.",
+            difficulty: 24,
+          },
+          {
+            title: "Reconstruct both original half decks",
+            description:
+              "Assemble the exact 60-card configuration to preserve the original learning experience. This requires 36 extra copies, including eight Psychic Energy, eight Fire Energy and four Lightning Energy bearing each mascot's symbol. Matching the original quantities and printings increases the sourcing effort considerably.",
+            difficulty: 34,
+          },
+        ],
+        product_notes:
+          "The standalone kit included both preconstructed half decks, an EX Series booster pack, a rulebook, a playmat, damage and status counters, and a coin. The bonus booster belongs to its respective expansion and contributes nothing to the Trainer Kit checklist. Documented coin designs include Rayquaza and Energy symbols.",
+      },
+      interesting_trivia: [
+        {
+          title: "Minun's missing word",
+          description:
+            "The English Drawup Power attack reads 'and put into your hand', omitting the word 'it'. This documented grammatical error is visible on the regular Minun printing.",
+        },
+        {
+          title: "Their first attacks mirror each other too",
+          description:
+            "Plusle's Pickup Power retrieves Energy from the discard pile, while Minun's Drawup Power searches the deck. Both Pokémon have 60 HP, identical Weakness, Resistance and Retreat Cost, and complementary second attacks.",
+        },
+        {
+          title: "One number, two different Trainers",
+          description:
+            "The 9/12 position belongs to Potion in the Plusle deck and Energy Search in the Minun deck. Pokémon's official 2012 tournament reference distinguished these printings with R and B suffixes, although those letters do not form part of the printed collector numbers.",
+        },
+      ],
+      collector_verdict:
+        "EX Trainer Kit 2 has particular appeal for Hoenn nostalgia collectors, matching-art enthusiasts and collectors documenting every English printing of a favorite Pokémon. Its two coordinated holos provide the strongest standalone display, while the unusual numbering makes completing all 24 cards more interesting than the modest checklist suggests. Collectors seeking extensive original artwork or elaborate foil variants will find limited variety, but the fixed distribution makes this an approachable EX-era completion project.",
+      related_expansions: [
+        {
+          name: "Mirage's Mew Constructed Starter Deck",
+          reason:
+            "Released in Japan on June 30, 2005, this deck introduced Tabata's Plusle 003/016 and Minun 004/016 as non-holographic cards. The English kit upgraded both to holofoil and assigned them matching collector numbers, making the four printings a particularly meaningful international collection.",
+        },
+        {
+          name: "EX Legend Maker",
+          reason:
+            "The English counterpart to Japan's Mirage Forest incorporated cards from the associated Mew starter deck, including Mew 10/92 and Banette ex 85/92. Plusle and Minun were omitted from the expansion and instead received their English release through this Trainer Kit.",
+        },
+        {
+          name: "EX Trainer Kit: Latias & Latios",
+          reason:
+            "The original 2004 Trainer Kit established the paired half-deck format, separate mascot symbols and previously Japan-exclusive featured cards. Its two 10-card checklists combine with the second kit's 24 cards to create a 44-card collection covering both EX-era Trainer Kits.",
+        },
+        {
+          name: "EX FireRed & LeafGreen",
+          reason:
+            "The source of several recognizable reprints, including Arcanine 18/112, Charmeleon 31/112, Charmander 58/112, Growlithe 64/112 and Meowth 69/112. Comparing these originals with their Trainer Kit counterparts highlights how collector numbering and rarity treatment changed while the illustrations remained intact.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon – Official Trainer Kit set symbols and reprint numbers, page 8",
+          url: "https://assets.pokemon.com/assets/cms/pdf/op/tournaments/2012/2012_modified_legal_reprints.pdf#page=8",
+        },
+        {
+          title:
+            "Bulbapedia – EX Trainer Kit 2 contents, deck lists and release history",
+          url: "https://bulbapedia.bulbagarden.net/wiki/EX_Trainer_Kit_2_(TCG)",
+        },
+        {
+          title:
+            "Pokémon France – Minun half-deck checklist, illustrators and US release date",
+          url: "https://www.pokemon-france.com/en/sets/ex-trainer-kit-2-minun/",
+        },
+        {
+          title:
+            "CGC Grading – 25th Anniversary Creatures Corporate History Deck and Charmeleon artwork",
+          url: "https://www.cgcgrading.com/news/articles/pokemon-creatures-deck-cfEFuisVBCSpTJx8rgtz4/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 24,
     era: "EX",
     releaseYear: 2006,
   },
   "EX Unseen Forces": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "EX Unseen Forces",
+        series: "EX Series",
+        release_date: "2005-08-22",
+        main_set_count: 115,
+        secret_rare_count: 2,
+        total_card_count: 145,
+        master_set_count: 244,
+        key_features: [
+          "Johto",
+          "Pokémon-ex",
+          "Gold Star Legendary Beasts",
+          "28 Unown Forms",
+          "Eeveelutions",
+          "3D Poké Ball Reverse Holos",
+        ],
+        summary: [
+          "EX Unseen Forces is the tenth expansion of the EX Series and a celebration of Pokémon Gold, Silver and Crystal. Released during the third generation, it revisits Johto through familiar evolutionary families, legendary Pokémon and an unusually ambitious collection of all 28 Unown forms.",
+          "Released in English on August 22, 2005, the expansion contains 115 main-set cards, two secret rares and 28 separately numbered Unown, bringing the total to 145. Its 12 main-set Pokémon-ex, three Gold Stars and distinctive reverse holos made it the largest EX Series expansion at the time of release.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: [
+          {
+            name: "Unown",
+            card_count: 28,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "An entire Unown alphabet",
+          description:
+            "All 26 letters and both punctuation forms received individual holographic cards with their own numbering. Every form shares the Shuffle Poké-Power, which allows players to exchange one Unown for another from their deck, while Hidden Power produces different effects across the collection. The result is a particularly cohesive subset with its own collecting challenge.",
+        },
+        {
+          title: "Johto's three starter families",
+          description:
+            "Each starter family has a complete evolutionary line ending in both a conventional holo rare and a Pokémon-ex. The regular evolutionary lines also retain a single illustrator throughout. Atsuko Nishida illustrates the Chikorita family, Hajime Kusajima the Cyndaquil family and Masakazu Fukuda the Totodile family. Together, the nine regular cards make a remarkably cohesive binder page.",
+        },
+        {
+          title: "A complete generation of Eeveelutions",
+          description:
+            "The expansion includes Eevee and all five evolutions available when it was released. Flareon, Jolteon and Vaporeon appear as conventional holo rares, while Espeon and Umbreon receive Pokémon-ex cards. This division neatly reflects the two generations in which these evolutions originally appeared.",
+        },
+        {
+          title: "A coordinated Gold Star trio",
+          description:
+            "Entei, Raikou and Suicune occupy the final three main-set positions. Masakazu Fukuda depicts their Shiny forms extending beyond the illustration frames. All three have 80 HP, a switching attack dealing 20 damage and a 70-damage attack with a drawback when ahead on Prize cards. Their visual and mechanical consistency makes them an unusually well-matched trio.",
+        },
+        {
+          title: "Three-dimensional reverse holos",
+          description:
+            "The reverse holos feature a repeating Poké Ball pattern that appears to shift in depth when tilted under light. Combined with the expansion logo inside the illustration, this gives even common Pokémon and Trainer cards a recognizable visual identity specific to the set.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Lugia ex",
+          number: "105/115",
+          description:
+            "Hikaru Koike's dramatically foreshortened Lugia emerges from a dark, swirling background. Its Elemental Blast revisits the original Neo Genesis Lugia's three-type Energy requirement while increasing the damage from 90 to 200. It also featured in Hiroki Yano's winning 2006 World Championships deck in the 10-and-under division, giving it substantial competitive history.",
+        },
+        {
+          name: "Umbreon ex",
+          number: "112/115",
+          description:
+            "Ryo Ueda places Umbreon's luminous yellow markings against a deep crimson holographic background. The restrained composition gives the Pokémon an imposing presence. Its Darker Ring Poké-Power could bring an opposing Benched Pokémon into battle, contributing to its inclusion in Jimmy Ballard's 2006 World Championships finalist deck.",
+        },
+        {
+          name: "Suicune ☆",
+          number: "115/115",
+          description:
+            "Masakazu Fukuda uses Suicune's flowing ribbons and extended foreleg to break through the illustration frame. Its Shiny coloration and dark, wind-swept background distinguish it from conventional Suicune artwork. As the final main-set card and the mascot of Pokémon Crystal, it carries particular significance for Johto collectors.",
+        },
+        {
+          name: "Espeon ex",
+          number: "102/115",
+          description:
+            "Ryo Ueda's luminous pink Espeon, framed by a dark geometric background, makes a natural companion to Umbreon ex. Its Devo Flash Poké-Power could remove an opponent's highest Evolution card from a Benched Pokémon. Both cards appeared together in the 2006 World Championships Eeveelutions finalist deck.",
+        },
+        {
+          name: "Celebi ex",
+          number: "117/115",
+          description:
+            "Ryo Ueda surrounds Celebi with spiralling light and suspended leaves, creating a visual counterpart to its Spiral Leaf attack. The card originally appeared in Japan as the 006/PLAY promotional reward for Pokémon Players Club members. Its English secret-rare release gives collectors access to artwork originally tied to a Japanese membership program.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Mary's Request",
+          number: "86/115",
+          description:
+            "Ken Sugimori depicts Goldenrod's radio presenter Mary interviewing Olivine Gym Leader Jasmine alongside an Ampharos. The scene evokes Jasmine's role caring for the lighthouse Ampharos in the Johto games, making this uncommon Supporter a miniature piece of regional storytelling.",
+        },
+        {
+          name: "Professor Elm's Training Method",
+          number: "89/115",
+          description:
+            "Look closely at Ken Sugimori's illustration. Totodile has bitten Professor Elm's hand, while Chikorita and Cyndaquil peek into the scene from below. All three Johto starters share one humorous illustration, making this an excellent companion to their evolutionary lines.",
+        },
+        {
+          name: "Ho-Oh",
+          number: "27/115",
+          description:
+            "Kouki Saitou's lightning-filled illustration forms the upper-right section of a nine-card panorama originally released in Japan's PokéPark Blue Premium File. Its English counterparts were distributed across three different releases, giving this ordinary rare a collecting purpose that is easy to miss.",
+        },
+        {
+          name: "Unown ?",
+          number: "?/28",
+          description:
+            "The question-mark form made its TCG debut here. Its Hidden Power turns the punctuation into a guessing game, asking the opponent to identify the category of a concealed card. The effect recreates the premise of Blaine's Quiz #2 from Gym Challenge.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set contains 115 cards, including 12 Pokémon-ex and three Gold Stars. Rocket's Persian ex 116/115 and Celebi ex 117/115 are the two secret rares. Adding the 28 Unown produces 145 uniquely numbered cards.",
+          "There are 100 reverse holos. A collection containing every numbered card and every reverse holo therefore occupies 245 slots. Applying the product-exclusive exclusion removes Rocket's Persian ex, which was distributed as a booster-box topper, leaving 244 pack-obtainable cards for the master-set count.",
+          "The original official checklist omits both secret rares. Collectors using it should add those two positions manually when tracking the complete numbered collection.",
+        ],
+        variants: [
+          "Cards 1–19 have a regular holo and a stamped reverse holo. Cards 20–100 have a standard non-holo and a stamped reverse holo.",
+          "Reverse holos carry the EX Unseen Forces logo within the illustration and a three-dimensional Poké Ball foil pattern. Rare and holo rare reverses also feature gold lettering. Angled photographs are particularly useful when identifying the foil pattern.",
+          "Cards 101–115 and the 28 Unown have a single standard holographic treatment. Neither secret rare has a reverse-holo counterpart.",
+          "Exclusive variants include Cosmos Holo Ho-Oh 27/115 and Lugia 29/115 from the Golden Sky and Silvery Ocean theme decks, respectively. Other examples include non-holo deck printings of selected holo rares, the Pokémon Rocks America Lugia and the Prerelease Bayleef.",
+          "Several cards were reproduced in World Championships decks. Printed signatures and championship-specific card backs distinguish these reproductions from original expansion cards.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Very high. Even the 115-card main set requires three Gold Stars and 12 Pokémon-ex, including several heavily collected Pokémon. The complete numbered set adds 28 individual Unown holos and two secret rares with different distribution methods. A master set introduces another 100 condition-sensitive reverse holos, making surface quality and correct variant identification significant challenges.",
+        suggested_goals: [
+          {
+            title: "Johto's radio studio and research lab",
+            description:
+              "Collect the standard versions of Mary's Request and Professor Elm's Training Method. These two Ken Sugimori Supporters capture memorable characters and Pokémon from the games. Both are uncommons, keeping the project accessible without requiring premium foil variants.",
+            difficulty: 8,
+          },
+          {
+            title: "A nine-card Johto starter page",
+            description:
+              "Arrange Chikorita, Bayleef and Meganium alongside the complete Cyndaquil and Totodile families. Each row showcases a different illustrator. Six cards are commons or uncommons, while the three final-stage holo rares account for most of the acquisition difficulty.",
+            difficulty: 35,
+          },
+          {
+            title: "The complete Unown alphabet",
+            description:
+              "Collect all 28 holographic forms from A/28 through ?/28. The separate numbering makes this a self-contained project. Finding every individual symbol in comparable condition requires patience, and the cumulative cost of 28 vintage holos is substantial.",
+            difficulty: 66,
+          },
+          {
+            title: "The three Gold Star legendary beasts",
+            description:
+              "Assemble Entei 113/115, Raikou 114/115 and Suicune 115/115. Their consecutive numbering, shared illustrator and coordinated designs make them a compelling display. Despite requiring only three cards, their acquisition cost and the difficulty of finding clean ungraded copies make this an advanced project.",
+            difficulty: 87,
+          },
+          {
+            title: "Complete the numbered expansion and its reverse holos",
+            description:
+              "Build the 244-card booster-pack collection and add Rocket's Persian ex for all 245 numbered and reverse-holo positions. This combines the entire Gold Star trio, 14 Pokémon-ex including the secrets, every Unown and 100 reverse holos. Cost, vintage availability and the number of distinct foil surfaces make this an exceptionally demanding undertaking.",
+            difficulty: 97,
+          },
+        ],
+        product_notes:
+          "The expansion was sold in nine-card booster packs and two 60-card theme decks, Golden Sky and Silvery Ocean. Nintendo's original announcement confirms that holographic Unown occupied the same pack slot as reverse holos. Rocket's Persian ex was a booster-box topper, while Celebi ex was available inside booster packs. PSA records August 22, 2005 as the English release date, while Nintendo's announcement specified August 24 for US retail availability.",
+      },
+      interesting_trivia: [
+        {
+          title: "Three missing Japanese Unown",
+          description:
+            "The Japanese Golden Sky, Silvery Ocean expansion contains only 25 Unown forms. R, T and X were distributed through the Feraligatr, Typhlosion and Meganium Constructed Starter Decks, respectively. The English expansion reunited all 28.",
+        },
+        {
+          title: "A nine-card illustration across three releases",
+          description:
+            "Kouki Saitou's PokéPark Blue panorama can be reconstructed in English. The top row is Rayquaza, Raikou and Ho-Oh. The middle row is Lugia, Entei and Tauros. The bottom row is Suicune, Kyogre and Groudon. The necessary cards come from EX Emerald, POP Series 2 and EX Unseen Forces.",
+        },
+        {
+          title: "Gold and Silver hidden in the card text",
+          description:
+            "Ho-Oh ex has a Poké-Body named Golden Wing, while Lugia ex has Silver Sparkle. Their respective power names reference the video games for which they served as cover mascots.",
+        },
+        {
+          title: "A secret rare missing its evolution partner",
+          description:
+            "Rocket's Persian ex evolves specifically from Rocket's Meowth, which appears in EX Team Rocket Returns. Its Night Cry Poké-Power also searches for Pokémon with Dark or Rocket's in their names, making it a mechanical extension of that earlier expansion.",
+        },
+      ],
+      collector_verdict:
+        "EX Unseen Forces is particularly rewarding for Johto enthusiasts because its appeal extends from inexpensive character illustrations to complete evolutionary families, a dedicated Unown collection and three coordinated Gold Stars. The stamped reverse holos give collectors another reason to revisit familiar commons and uncommons. Full completion is financially demanding, but the set offers several satisfying smaller collections that preserve its distinctive character.",
+      related_expansions: [
+        {
+          name: "Golden Sky, Silvery Ocean",
+          reason:
+            "The principal Japanese source expansion, released April 8, 2005, contains 106 cards. The English release incorporates additional material from Japanese starter decks, promotional distributions and PokéPark Blue, including the three missing Unown forms and the Johto starter Pokémon-ex.",
+        },
+        {
+          name: "EX Team Rocket Returns",
+          reason:
+            "This expansion introduced Gold Star Pokémon to the English TCG and contains Rocket's Meowth 46/109, the evolution partner of Rocket's Persian ex. Collectors pursuing either Gold Stars or Team Rocket's original Pokémon-ex have a direct connection between the two sets.",
+        },
+        {
+          name: "EX Emerald",
+          reason:
+            "Rayquaza 9/106, Groudon 14/106 and Kyogre 15/106 supply three pieces of the PokéPark Blue illustration shared with Ho-Oh and Lugia from EX Unseen Forces.",
+        },
+        {
+          name: "POP Series 2",
+          reason:
+            "Entei 1/17, Raikou 3/17, Suicune 4/17 and Tauros 5/17 complete the remaining four pieces of the PokéPark Blue panorama. The legendary beasts also provide an interesting illustrated counterpart to their EX Unseen Forces Gold Stars.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon – Official EX Unseen Forces Checklist and Foil Variants",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/unseenforces_checklist.pdf",
+        },
+        {
+          title: "PSA CardFacts – EX Unseen Forces Release and Set Profile",
+          url: "https://www.psacard.com/cardfacts/non-sports-cards/2005-nintendo-pokemon-ex-unseen-forces/33784",
+        },
+        {
+          title:
+            "PSA Set Registry – EX Unseen Forces Holofoils and Secret Rares",
+          url: "https://www.psacard.com/psasetregistry/non-sports/company-sets/2005-pokemon-ex-unseen-forces-holofoils/composition/21570",
+        },
+        {
+          title:
+            "Nintendo of America – EX Unseen Forces Launch Announcement, Archived by LegendaryPKMN",
+          url: "https://legendarypkmn.net/2005/08/22/pokemon-tcg-ex-unseen-forces-press-release/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 145,
     era: "EX",
     releaseYear: 2005,
   },
   Expedition: {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Expedition",
+        series: "e-Card Series",
+        release_date: "2002-09-15",
+        main_set_count: 165,
+        secret_rare_count: 0,
+        total_card_count: 165,
+        master_set_count: 324,
+        key_features: [
+          "Nintendo e-Reader",
+          "32 Holo Rares",
+          "Mirror Reverse Holos",
+          "Poké-Powers & Poké-Bodies",
+          "Supporter Debut",
+          "Technical Machine Debut",
+        ],
+        summary: [
+          "Expedition opened the English e-Card Series and the final chapter of Wizards of the Coast's Pokémon TCG era. Featuring familiar Pokémon from Kanto and Johto, it paired striking new illustrations with oversized yellow borders designed to accommodate scannable data for Nintendo's Game Boy Advance e-Reader.",
+          "Released on September 15, 2002, Expedition introduced 165 numbered cards, including 32 holo rares and no secret rares. It was the largest English expansion at release and introduced Supporters, Technical Machines and the distinction between Poké-Powers and Poké-Bodies. Its extensive reverse holo lineup expands the master set to 324 cards.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Trading cards with playable content",
+          description:
+            "The wider left and bottom borders accommodated Dot Code strips that Nintendo's e-Reader could scan. Short strips supplied information such as Pokédex entries, while longer strips could contain animations, hidden attacks or pieces of minigames. Some experiences required several specific cards, giving collectors a reason to assemble otherwise unrelated Pokémon.",
+        },
+        {
+          title: "One illustration, four collectible versions",
+          description:
+            "Every holo rare has a separately numbered non-holo counterpart, and both numbers received reverse holo versions. Consequently, a single illustration can occupy four binder slots. Expedition also replaced Legendary Collection's fireworks-style reverse foil with a smoother, mirror-like finish that became characteristic of the e-Card era.",
+        },
+        {
+          title: "The foundations of modern Trainer cards",
+          description:
+            "Expedition introduced Supporters to English expansions, limiting players to one per turn. Its six original Supporters form a compact historical collection. Multi Technical Machine 01 also introduced Technical Machines, allowing a Pokémon to temporarily use an attack printed on an attached Trainer card.",
+        },
+        {
+          title: "A new language for Pokémon Powers",
+          description:
+            "Pokémon Powers were divided into activated Poké-Powers and continuously functioning Poké-Bodies. These distinct labels remained part of the game's design for years, making Expedition an important historical reference point for collectors tracing the development of modern Abilities.",
+        },
+        {
+          title: "The end of English First Edition collecting",
+          description:
+            "Expedition was the first English non-reprint expansion without a First Edition print run. Collectors can concentrate on numbered cards and foil treatments without pursuing a separate stamped edition, a significant departure from the preceding Neo expansions.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Charizard",
+          number: "6/165",
+          description:
+            "Hiromichi Sugiyama's airborne Charizard stretches its green wings across a dark holographic sky, leaving ample space for the foil to sparkle. Its Burning Energy Poké-Power also recalls the original Base Set Charizard's Energy conversion mechanic. The matching non-holo illustration appears on 40/165, while 39/165 features entirely different artwork.",
+        },
+        {
+          name: "Mew",
+          number: "19/165",
+          description:
+            "Hajime Kusajima's softly shaded pink Mew floats against a dark, star-filled holographic background. Expedition holds particular significance for Mew collectors as the only English Wizards of the Coast expansion to feature a conventional holo rare Mew obtainable from booster packs.",
+        },
+        {
+          name: "Gengar",
+          number: "13/165",
+          description:
+            "Yukiko Baba's Gengar stands squarely facing the viewer, with piercing red eyes and an exaggerated grin against a sparse nighttime landscape. Baba also illustrated Expedition's Gastly and Haunter, allowing collectors to build an unusually cohesive three-card evolution display around this holo.",
+        },
+        {
+          name: "Dragonite",
+          number: "9/165",
+          description:
+            "Kagemaru Himeno's close-up composition brings Dragonite's face and outstretched claw almost through the picture frame. Its warm orange coloring contrasts beautifully with the dark foil. Himeno illustrated the entire evolutionary family, making Dratini 107/165 and Dragonair 75/165 particularly rewarding companions.",
+        },
+        {
+          name: "Blastoise",
+          number: "4/165",
+          description:
+            "Kimiya Masago depicts Blastoise emerging through the water, with both cannons pointing toward the viewer. The horizontal waterline crossing its face gives the image unusual depth and tension. Its dramatic, almost cinematic presentation stands apart from earlier portrayals of the original Water-type starter.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Magikarp",
+          number: "118/165",
+          description:
+            "Tomokazu Komiya turns a simple waterfall into a small comedy. Look closely at the upper-right corner to spot Poliwhirl watching the struggling Magikarp. The standard card also contains part of the Kingler's Day e-Reader minigame, giving this common both artistic and interactive appeal.",
+        },
+        {
+          name: "Copycat",
+          number: "138/165",
+          description:
+            "Ken Sugimori illustrates Copycat impersonating several recognizable characters, including a Team Rocket Grunt, Blaine and a Pikachu-costumed figure. Its effect mirrors the opponent's hand size, making the illustration, character and gameplay unusually well matched. It is also one of the first six English Supporters.",
+        },
+        {
+          name: "Squirtle",
+          number: "132/165",
+          description:
+            "Kyoko Umemoto places Squirtle beneath stylized stars and curling white waves against a purple night sky. Display it beside Yuka Morii's clay-model Squirtle 131/165 for a particularly effective comparison of Expedition's artistic range across two consecutive commons.",
+        },
+        {
+          name: "Pichu",
+          number: "58/165",
+          description:
+            "Atsuko Nishida's cheerful Pichu tumbles through a sky of flowers. The standard non-holo printing carries something its more prestigious holo counterpart lacks, a scannable strip that combines with Hoppip 112/165 to unlock the Hold Down Hoppip minigame.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main and complete numbered sets both contain 165 cards. Numbers 1–32 are holo rares, followed by non-holo Pokémon, Trainers and Energy cards. There are no secret rares, lettered variants or separately numbered holo subsets.",
+          "The master set contains 324 cards, comprising all 165 standard printings and 159 reverse holos. Darkness Energy 158/165 and Metal Energy 159/165 have reverse versions, while the six basic Energy cards numbered 160–165 do not. The complete collection fills exactly 36 nine-pocket binder pages.",
+          "Collectors primarily interested in artwork can acquire the 133 standard non-holo cards numbered 33–165. This covers every holo rare's illustration through its non-holo counterpart, making it a particularly efficient way to experience the set's artwork.",
+        ],
+        variants: [
+          "Standard holo rares feature holographic backgrounds inside the illustration window, with striped borders replacing the scannable Dot Code pattern.",
+          "Standard non-holo Pokémon generally feature scannable Dot Code strips. Cards containing additional interactive content can also have a long strip down the left border.",
+          "Reverse holos feature reflective foil surrounding a non-holographic illustration. Their mirror-like surfaces make fine scratches particularly visible under angled light.",
+          "Reverse holos exist for both numbers of matching holo and non-holo pairs. For example, Pichu 22/165 and 58/165 each have a reverse version. Check the printed collector number before purchasing.",
+          "Promotional samples, oversized box toppers and other product-exclusive variants are excluded from the master set.",
+        ],
+        pull_rates: [
+          {
+            rarity: "Reverse Holo",
+            rate: "1 per nine-card booster pack.",
+          },
+          {
+            rarity: "Holo Rare",
+            rate: "Approximately 1 in 3 booster packs, replacing a common and appearing alongside the guaranteed reverse holo.",
+          },
+          {
+            rarity: "Non-Holo Rare",
+            rate: "1 per booster pack, according to Wizards of the Coast's published launch interview.",
+          },
+        ],
+        pull_rates_sources: [
+          {
+            title: "Wizards of the Coast via Pojo – Expedition Booster Odds",
+            url: "https://www.pojo.com/Features/Sept2002/090602-WOTCMTMQuestions.html",
+          },
+          {
+            title:
+              "Wizards of the Coast via Pojo – Expedition Product Fact Sheet",
+            url: "https://www.pojo.com/Features/Sept2002/WOTC%20-%20Pokemon%20Fact%20Sheet.html",
+          },
+        ],
+        completion_difficulty:
+          "Very high. The 32-card holo lineup creates a substantial financial hurdle even before reverse holos enter the picture. At the published pull rate, a 36-pack box would yield approximately 12 holo rares on average, before duplicates. Completing the master set adds 159 individually numbered reverse foils, including multiple versions of the most sought-after Pokémon. For ungraded singles, consistent surface condition is another significant challenge.",
+        suggested_goals: [
+          {
+            title: "The original six Supporters",
+            description:
+              "Collect Bill's Maintenance, Copycat, Mary's Impulse, Pokémon Nurse, Professor Elm's Training Method and Professor Oak's Research. These six non-holo Trainers document a major change in Pokémon TCG design. Their modest number and availability outside the holo rare lineup make this an accessible starting point.",
+            difficulty: 13,
+          },
+          {
+            title: "Three playable minigames on one binder page",
+            description:
+              "Collect the standard non-holo printings of Pichu 58 and Hoppip 112 for Hold Down Hoppip, Machop 117, Machoke 85 and Machamp 51 for Machop At Work, and Cloyster 42, Kingler 50, Goldeen 111 and Magikarp 118 for Kingler's Day. Nine cards complete the page. Several non-holo rares and the need for intact Dot Codes add modest difficulty.",
+            difficulty: 27,
+          },
+          {
+            title: "The complete non-holo artwork collection",
+            description:
+              "Collect numbers 33–165 in their standard non-holo finishes. The 133 cards represent every Pokémon illustration from the holo lineup alongside the remaining Pokémon, Trainers and Energy cards. Popular characters and several desirable commons still require a meaningful budget, but avoiding premium foil versions substantially improves accessibility.",
+            difficulty: 62,
+          },
+          {
+            title: "Complete the original 165-card checklist",
+            description:
+              "Acquire every numbered card in its original standard finish, including all 32 holo rares. This preserves Expedition's intended rarity structure and showcases its most distinctive artwork. Charizard, Gengar, Mew and Dragonite create substantial acquisition challenges even in ungraded condition.",
+            difficulty: 87,
+          },
+          {
+            title: "The 324-card master set",
+            description:
+              "Add all 159 reverse holos to the numbered collection. This captures every eligible foil treatment, including the separate reverse versions of matching holo and non-holo cards. The combination of vintage availability, repeated premium characters, surface scratching and extensive individual sourcing makes this an exceptionally demanding project.",
+            difficulty: 96,
+          },
+        ],
+        product_notes:
+          "Expedition was sold in nine-card boosters, 36-pack booster boxes and two theme decks, Echo and Electric Garden. Echo contains all six basic Energy types, making its deck contents a useful source for the final six numbered cards. Booster boxes also included one of four oversized box toppers featuring Alakazam, Feraligatr, Tyranitar or Venusaur, numbered 01/12 through 04/12 in a series spanning all three English e-Card expansions.",
+      },
+      interesting_trivia: [
+        {
+          title: "Charizard's incorrect evolution instruction",
+          description:
+            "Although Charizard 39/165 correctly identifies itself as a Stage 2 Pokémon evolving from Charmeleon, its printed instruction mistakenly tells players to place it on a Basic Pokémon. The discrepancy is visible along the top border.",
+        },
+        {
+          title: "Mew has a hidden second attack",
+          description:
+            "Scanning the long Dot Code on non-holo Mew 55/165 reveals Strange Wave, which can inflict Burn, Paralysis or Poison. Hidden e-Reader attacks were unavailable for tournament play.",
+        },
+        {
+          title: "A Technical Machine with two attack names",
+          description:
+            "Multi Technical Machine 01, numbered 144/165, calls its attack Paralyzing Gaze on the physical card. Its encoded e-Reader data identifies the same attack as Paralyzing Stare.",
+        },
+        {
+          title: "English cards with Japanese backs",
+          description:
+            "Early demonstration versions of Pichu 58/165 and Hoppip 112/165 appeared at E3 in 2002 with Japanese card backs. These promotional pieces belong to Expedition's development history and fall outside the regular set checklist.",
+        },
+      ],
+      collector_verdict:
+        "Expedition is especially rewarding for collectors who appreciate early Pokémon illustration, Nintendo hardware history and the experimental design of the final Wizards of the Coast era. Its separately numbered non-holo counterparts provide an unusually effective route to collecting the artwork on a smaller budget. Completionists face a considerably steeper challenge, particularly because the master set requires multiple visually similar reverse foils of already sought-after Pokémon.",
+      related_expansions: [
+        {
+          name: "Base Expansion Pack (Japan)",
+          reason:
+            "Released December 1, 2001, this 128-card expansion supplied Expedition's principal Japanese source material. The English release also incorporated the 29 numbered cards from Japan's Pokémon-e Starter Deck and eight Energy cards. Charizard 39/165, for example, originated as Starter Deck card 012/029, while holo Charizard 6/165 corresponds to Base Expansion Pack 103/128.",
+        },
+        {
+          name: "Legendary Collection",
+          reason:
+            "The immediately preceding English expansion introduced reverse holos with its distinctive fireworks pattern. Comparing the two sets illustrates the transition to Expedition's smoother reflective finish and the continued development of parallel foil collecting.",
+        },
+        {
+          name: "Aquapolis",
+          reason:
+            "The second English e-Card expansion introduced Crystal Pokémon and moved its 32 conventional holo rares into a separate H-numbered checklist. This change makes its variant structure particularly interesting alongside Expedition's independently numbered holo and non-holo pairs.",
+        },
+        {
+          name: "Skyridge",
+          reason:
+            "The final English e-Card expansion and the last produced by Wizards of the Coast completes the trilogy. It retains e-Reader functionality, expands the Crystal Pokémon lineup and finishes the shared 12-card oversized box topper collection.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Wizards of the Coast via Pojo – Expedition Launch Announcement",
+          url: "https://www.pojo.com/Features/Sept2002/WOTC%20Press%20Release%20-%208-26.htm",
+        },
+        {
+          title: "PSA – Collecting the 2002 Pokémon Expedition Set",
+          url: "https://www.psacard.com/articles/articleview/9581/psa-set-registry-collecting-2002-poke-mon-expedition-e-xciting-overlooked-card-issue",
+        },
+        {
+          title: "PSA Set Registry – Expedition Reverse Holofoil Checklist",
+          url: "https://www.psacard.com/psasetregistry/tcg/company-sets/2002-pokemon-expedition-reverse-holofoil/composition/16399",
+        },
+        {
+          title:
+            "Bulbapedia – Expedition History and English and Japanese Card Lists",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Expedition_(TCG)",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 165,
     era: "e-Card",
     releaseYear: 2002,
   },
   "First Partner Pack": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "First Partner Pack",
+        series: "Sword & Shield",
+        release_date: "2021-02-26",
+        main_set_count: 24,
+        secret_rare_count: 0,
+        total_card_count: 24,
+        master_set_count: null,
+        key_features: [
+          "25th Anniversary",
+          "Jumbo Cards",
+          "Regional Starters",
+          "Classic Artwork Reprints",
+          "Foil Pikachu Stamp",
+        ],
+        summary: [
+          "First Partner Pack celebrated Pokémon’s 25th anniversary by revisiting the starter Pokémon of all eight regions introduced through 2021. Released during the Sword & Shield era, the collection reproduced early English cards at oversized dimensions, preserving their original artwork, numbering and much of their historical card design.",
+          "The campaign launched on February 26, 2021, with a collector’s binder and exclusive Pikachu. Eight regional packs followed from March 5 through October 8, working backwards from Galar to Kanto. Together, they contain 24 distinct jumbo cards with no secret rares. Adding the binder’s Pikachu completes the anniversary collection of 25.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Eight generations in reverse",
+          description:
+            "The monthly release sequence followed Galar, Alola, Kalos, Unova, Sinnoh, Hoenn, Johto and Kanto. Arranging the cards in release order lets collectors watch Pokémon card design travel backwards through more than two decades of English-language TCG history.",
+        },
+        {
+          title: "A history of changing card design",
+          description:
+            "The first four generations draw from Base Set, Neo Genesis, EX Ruby & Sapphire and Diamond & Pearl. The remaining four reproduce the opening three Black Star Promos of their respective eras. Together, these cards document changes in borders, typography, illustration windows, attack descriptions and numbering conventions.",
+        },
+        {
+          title: "A shared anniversary identity",
+          description:
+            "Every jumbo carries a foil Pikachu-head emblem with the numbers 2 and 5 on its cheeks, positioned over the lower-right corner of the artwork. This consistent detail visually connects cards originally produced under several different design systems.",
+        },
+        {
+          title: "Guaranteed regional trios",
+          description:
+            "Each regional pack supplies all three corresponding starter Pokémon. The familiar Grass, Fire and Water grouping makes every release a self-contained collecting goal, while eliminating the need to open duplicate products to complete a region.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Bulbasaur",
+          number: "44/102",
+          description:
+            "Mitsuhiro Arita’s original Base Set illustration rewards enlargement. The dense flowers, textured foliage and tiny insect beside Bulbasaur’s front foot become particularly easy to appreciate. Its status as the first Pokémon in the National Pokédex also makes it a natural opening card for a generation-ordered collection.",
+        },
+        {
+          name: "Charmander",
+          number: "46/102",
+          description:
+            "Arita depicts Charmander glancing towards its burning tail against a landscape of grass, rocks and distant flames. The familiar Base Set composition gives Charizard evolution-line collectors a distinctive anniversary counterpart to the original English Charmander.",
+        },
+        {
+          name: "Scorbunny",
+          number: "SWSH002",
+          description:
+            "Hitoshi Ariga’s dramatic upward perspective sends Scorbunny’s feet towards the viewer against a blue sky. The oversized format accentuates the foreshortening. Originally released in the 2019 Galar Collection, this artwork also appeared in the 2021 McDonald’s promotion, offering an unusually rewarding comparison across formats.",
+        },
+        {
+          name: "Squirtle",
+          number: "63/102",
+          description:
+            "Arita’s bubble-filled waterside scene completes the original Kanto trio. All three Kanto cards share the same illustrator, making them an especially cohesive display of early Pokémon artwork and a companion collection to the three fully evolved Base Set starters revisited in Celebrations.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Mudkip",
+          number: "59/109",
+          description:
+            "Arita’s bright, almost photographic grass textures contrast beautifully with Mudkip’s smooth blue silhouette. Its original EX Ruby & Sapphire printing featured an e-Reader Dot Code strip, which disappears from the jumbo reproduction. Comparing the two reveals how the anniversary release adapted an obsolete physical card feature.",
+        },
+        {
+          name: "Chikorita",
+          number: "54/111",
+          description:
+            "Ken Sugimori’s cheerful Chikorita has a particularly appropriate history for a binder collection. Before appearing in English Neo Genesis, this artwork appeared in Japan’s 1999 Premium File, a nine-card promotional collection featuring the Johto starter evolution lines.",
+        },
+        {
+          name: "Rowlet",
+          number: "SM01",
+          description:
+            "Mitsuhiro Arita places Rowlet among intricately shaded branches and leaves, with its wings spread and one foot raised. Displaying it alongside his Base Set Bulbasaur and EX Ruby & Sapphire Mudkip reveals how the same illustrator approached starter Pokémon across three distinct eras.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The eight regional packs contain 24 uniquely identifiable jumbo cards. They inherit their source cards’ printed numbers, so there is no dedicated 1–24 numbering sequence. The separate First Partner Collector’s Binder supplied Pikachu 58/102, bringing the complete promotional campaign to 25 cards.",
+          "There are no secret rares or additional reverse-holo tiers. A conventional booster-based master-set count is inapplicable because the entire collection consists of product-exclusive promotional cards. The practical completion targets are 24 pack cards or all 25 anniversary jumbos.",
+          "Regional contents are predetermined. The two regular booster packs included with each regional product belong to other expansions and contribute nothing to First Partner Pack completion.",
+        ],
+        variants: [
+          "The English collection features one standard anniversary jumbo printing of each regional starter, identifiable by its oversized dimensions and foil Pikachu 25th Anniversary emblem.",
+          "Original standard-size cards can share the same artwork and printed collection number. Check both the physical dimensions and anniversary stamp before purchasing.",
+          "The standard-size McDonald’s Collection 2021 cards also carry anniversary stamps, but use their own numbering and have non-holographic and confetti holographic versions. Neither finish belongs to the First Partner Pack checklist.",
+          "Binder-exclusive Pikachu 58/102 reproduces the yellow-cheeked Base Set artwork. It is a separate companion promo and was never included in the regional packs.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Low. Fixed distribution, just 24 regional cards and the absence of scarce parallel finishes make completion relatively accessible through ungraded singles. Finding clean oversized copies, arranging protective storage and consolidating shipping can require more effort than locating particular Pokémon.",
+        suggested_goals: [
+          {
+            title: "Your original starter trio",
+            description:
+              "Collect the three starters from the region where you first played Pokémon. Each trio originally came together, keeping acquisition straightforward and giving even a small collection a complete personal theme.",
+            difficulty: 5,
+          },
+          {
+            title: "Mitsuhiro Arita across generations",
+            description:
+              "Combine Bulbasaur, Charmander, Squirtle, Mudkip and Rowlet. These five cards illustrate Arita’s evolving treatment of starter Pokémon across Kanto, Hoenn and Alola. Sourcing singles from three different regional releases adds a modest challenge.",
+            difficulty: 10,
+          },
+          {
+            title: "All eight regional trios",
+            description:
+              "Acquire all 24 regional jumbo cards and arrange them chronologically by generation. The manageable checklist and guaranteed original distribution keep costs relatively accessible, although completing eight separate groups and finding consistently clean copies requires some coordination.",
+            difficulty: 18,
+          },
+          {
+            title: "The complete 25th Anniversary collection",
+            description:
+              "Add the yellow-cheeked Pikachu 58/102 to the 24 regional starters. This completes the original 25-card concept and unites every featured Pokémon under the anniversary emblem. The additional challenge comes from Pikachu’s separate binder distribution and the need to verify its specific jumbo printing.",
+            difficulty: 22,
+          },
+        ],
+        product_notes:
+          "The First Partner Collector’s Binder and each of the eight regional packs originally carried a US retail price of $9.99. Every regional pack included three predetermined jumbo promos and two regular Pokémon TCG boosters. For collectors focused solely on the oversized cards, purchasing loose regional trios or singles avoids paying for unrelated booster contents. Use appropriately sized jumbo storage and inspect listings for bends, edge whitening and surface damage.",
+      },
+      interesting_trivia: [
+        {
+          title: "Two different number 76s",
+          description:
+            "Treecko is numbered 76/109 and Chimchar is 76/130. Their shared numerator demonstrates why recording the complete original card number matters when cataloguing this collection.",
+        },
+        {
+          title: "An old Bulbasaur error left behind",
+          description:
+            "Early English Base Set Bulbasaur cards mistakenly labelled the Pokémon’s weight as a second length measurement. The anniversary jumbo uses the corrected wording, identifying its weight as 15 lbs.",
+        },
+        {
+          title: "A missing historical copyright",
+          description:
+            "The Kanto jumbo reproductions retain the appearance of early English Base Set cards while omitting the original Wizards of the Coast copyright notice. This provides another visible distinction beyond the anniversary stamp.",
+        },
+        {
+          title: "The Kanto finale coincided with Celebrations",
+          description:
+            "The final regional pack arrived on October 8, 2021, the same day Celebrations launched. Collectors could acquire oversized reproductions of the three original Kanto starters alongside an anniversary expansion revisiting Venusaur, Charizard and Blastoise.",
+        },
+      ],
+      collector_verdict:
+        "First Partner Pack offers an unusually approachable way to collect eight generations of starter Pokémon while appreciating the evolution of Pokémon card illustration and design. Its fixed contents make it particularly rewarding for nostalgia collectors, illustrator enthusiasts and completionists working within a modest budget. Oversized storage requirements and the absence of newly commissioned artwork limit its appeal for collectors who prioritize conventional binders or original illustrations.",
+      related_expansions: [
+        {
+          name: "McDonald’s Collection 2021",
+          reason:
+            "Features the same 24 regional starters and Pikachu in a separately numbered, standard-size anniversary collection. Its non-holographic and confetti holographic finishes offer a complementary collecting project, with some shared illustrations such as the Galar trio.",
+        },
+        {
+          name: "Celebrations",
+          reason:
+            "The other major English 25th anniversary card collection shares the Pikachu anniversary emblem and historical reprint theme. Its Classic Collection includes Base Set Venusaur, Charizard and Blastoise, making them natural evolution-line companions to the Kanto jumbos.",
+        },
+        {
+          name: "Base Set",
+          reason:
+            "Supplied the artwork and original English numbering for Bulbasaur, Charmander, Squirtle and the binder-exclusive Pikachu. Their illustrations trace back to Japan’s 1996 Expansion Pack, connecting the anniversary collection directly to the beginning of the Pokémon TCG.",
+        },
+        {
+          name: "First Partner Illustration Collection—Series 1",
+          reason:
+            "The 2026 30th anniversary product revisits the regional starter concept through new illustration rare-style promotional artwork featuring Kanto, Sinnoh and Alola. It provides a five-year comparison between preserving historical card designs and commissioning contemporary interpretations of the same Pokémon.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International – First Partner Pack product information",
+          url: "https://press.pokemon.com/en/products/Pokemon-TCG-First-Partner-Pack",
+        },
+        {
+          title:
+            "The Pokémon Company International – First Partner Pack fact sheet and release schedule (archived PDF)",
+          url: "https://37-allgamesdelta.s-ul.eu/lO10nxln",
+        },
+        {
+          title:
+            "The Pokémon Company International – 25th anniversary announcement and First Partner Pack card images",
+          url: "https://press.pokemon.com/en/releases/POKEMON-CELEBRATES-25-YEARS-WITH-MASSIVE-MUSIC-PROGRAM-AND-ACTIVATIONS/",
+        },
+        {
+          title:
+            "Pokémon Trading Card Game – Celebrations official card checklist",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2-en-uk/pdf/trading-card-game/checklist/25th_web_cardlist_en.pdf",
+        },
+      ],
+      errors: null,
+    },
     era: "Sword & Shield",
     releaseYear: 2019,
   },
   Fossil: {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Fossil",
+        series: "Original Series",
+        release_date: "1999-10-10",
+        main_set_count: 62,
+        secret_rare_count: 0,
+        total_card_count: 62,
+        master_set_count: 171,
+        key_features: [
+          "Original 150 Pokémon",
+          "Fossil Pokémon",
+          "Mysterious Fossil",
+          "Legendary Birds",
+          "Paired Holo and Non-Holo Rares",
+          "1st Edition",
+          "Starlight Holofoil",
+        ],
+        summary: [
+          "Fossil was the third English Pokémon TCG expansion published by Wizards of the Coast. It introduced 36 previously unrepresented species, allowing collectors to assemble the original 150 Pokémon across Base Set, Jungle and Fossil. Mew remained exclusive to promotional distribution in English.",
+          "Released on October 10, 1999, Fossil contains 62 numbered cards and no secret rares. Its defining mechanic centers on Mysterious Fossil, a Trainer card with 10 HP that evolves into prehistoric Pokémon. The expansion also brought all three Legendary birds together and continued Jungle's practice of giving every holographic rare a separately numbered non-holographic counterpart.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Completing the original Pokédex",
+          description:
+            "Fossil contains 42 distinct Pokémon species, six of which previously appeared in Base Set. Its 36 newcomers filled the remaining gaps from Bulbasaur through Mewtwo, giving the first three English expansions a natural collecting endpoint that remains particularly rewarding for Generation I enthusiasts.",
+        },
+        {
+          title: "A Trainer card that evolves",
+          description:
+            "Mysterious Fossil functions as a Basic Pokémon once played and can evolve into Omanyte, Kabuto or Aerodactyl. Omanyte and Kabuto subsequently evolve into Omastar and Kabutops. This unusual structure translates fossil restoration from the video games into a branching evolutionary family that collectors can assemble entirely within one expansion.",
+        },
+        {
+          title: "Fifteen matched pairs",
+          description:
+            "Cards 1/62 through 15/62 are holographic rares. Adding 15 to any of those numbers identifies its non-holographic counterpart, featuring the same illustration and gameplay text. Consequently, the 62-card checklist contains 47 distinct card designs, making every illustration accessible without requiring a single holographic card.",
+        },
+        {
+          title: "The end of the original starry foil",
+          description:
+            "Fossil was the last English expansion to use the original star-shaped holographic pattern as its standard finish. Base Set 2 introduced the familiar Cosmos pattern with circular reflections. Displaying the expansions together makes this early production transition particularly easy to appreciate.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Dragonite",
+          number: "4/62",
+          description:
+            "Kagemaru Himeno's seated Dragonite against a rainbow-colored holographic background captures the gentle personality of an exceptionally powerful Pokémon. Its English TCG debut completes the evolutionary line begun by Base Set's Dratini and Dragonair. The expansive foil background also makes surface scratches particularly noticeable.",
+        },
+        {
+          name: "Gengar",
+          number: "5/62",
+          description:
+            "Keiji Kinebuchi's three-dimensional rendering gives Gengar a striking silhouette, glowing red eyes and a mischievous grin against dark, starry foil. Its arrival finally completed the Gastly evolutionary family in English. Fossil also contains its own Gastly and Haunter, enabling a complete three-card display from the same expansion.",
+        },
+        {
+          name: "Articuno",
+          number: "2/62",
+          description:
+            "Mitsuhiro Arita's pale blue Articuno stretches its wings across a deep blue holographic background, with its flowing tail framing the composition. This English debut is especially appealing alongside Moltres and Zapdos, both illustrated by Arita, forming a remarkably cohesive Legendary bird trio.",
+        },
+        {
+          name: "Aerodactyl",
+          number: "1/62",
+          description:
+            "Kagemaru Himeno depicts Aerodactyl diving directly toward the viewer with exposed fangs and outstretched wings. The expansion's opening card also embodies its central gameplay theme. After evolving from Mysterious Fossil, its Prehistoric Power prevents further Evolution cards from being played while active, potentially disrupting both players' strategies.",
+        },
+        {
+          name: "Zapdos",
+          number: "15/62",
+          description:
+            "Mitsuhiro Arita's angular yellow Zapdos contrasts sharply with its purple background. Its production history adds another collecting dimension. All 1st Edition copies and most Unlimited copies have missing foil where an Evolution box would normally appear. A later Unlimited printing corrected the mistake, creating a desirable comparison pair.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Slowpoke",
+          number: "55/62",
+          description:
+            "A tiny pink Slowpoke wanders through an almost empty green landscape beneath five clouds. The composition's simplicity makes Spacing Out a particularly fitting attack name. The original card incorrectly credits Miki Tanaka as Miki Takano, an error corrected when the artwork returned in Generations.",
+        },
+        {
+          name: "Mr. Fuji",
+          number: "58/62",
+          description:
+            "Ken Sugimori illustrates the kindly caretaker surrounded by Pokémon, including Pikachu, Cubone, Poliwag and Weedle. The gathering reflects his role caring for abandoned Pokémon in Lavender Town. It is also Fossil's only uncommon Trainer, making it an interesting addition to character-focused collections.",
+        },
+        {
+          name: "Recycle",
+          number: "61/62",
+          description:
+            "Keiji Kinebuchi depicts a bandaged, dejected Jigglypuff being retrieved by a mechanical claw against a repeating pattern of recycling symbols and bins. The unexpectedly expressive illustration turns a straightforward recovery effect into a memorable visual joke and an easily overlooked Jigglypuff cameo.",
+        },
+        {
+          name: "Omanyte",
+          number: "52/62",
+          description:
+            "Kagemaru Himeno places the bright green Omanyte among ruined columns beneath a glowing sunset, giving this common card an unusually atmospheric prehistoric setting. Its Clairvoyance Pokémon Power forced the opponent to reveal their hand, an unexpectedly influential ability for such an unassuming card.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 62-card numbered set comprises 15 holographic rares, 15 non-holographic rares, 16 uncommons and 16 commons. There are no secret rares, separately numbered subsets or reverse holos. A complete numbered collection therefore contains exactly 62 cards.",
+          "Collecting both 1st Edition and standard Unlimited produces a 124-card collection. Including the 47 documented Australian booster-exclusive copyright variations brings the English master set to 171 cards. This calculation treats manufacturing errors and corrections as optional specialist varieties and excludes promotional cards, product exclusives and undocumented booster distributions.",
+        ],
+        variants: [
+          "1st Edition — All 62 cards are available with a black Edition 1 stamp. On Pokémon cards, it appears immediately below the artwork on the left. Trainer cards carry the stamp near the lower-left corner.",
+          "Unlimited — All 62 cards appear without the Edition 1 stamp. Standard copies carry a 1999 Wizards copyright. Fossil has no Shadowless printing.",
+          "Australian Unlimited — All 47 non-holographic cards numbered 16/62 through 62/62 were released with a 1999–2000 Wizards copyright in Australian red-logo booster packs. Their packaging features red Pokémon lettering. The holographic cards from these packs retained the 1999 copyright.",
+          "Printing errors — Specialist collectors can pursue corrected and uncorrected Zapdos 15/62, the Haunter 6/62 ink stain and Krabby 51/62 with a visibly interrupted Fossil symbol.",
+          "Excluded releases — Prerelease-stamped Aerodactyl, gold W-stamped Kabuto and the Thunderstorm Gift Box's 1999–2000 Cosmos holo Zapdos fall outside the booster master set. Other documented Cosmos holo printings lack confirmed regular booster distribution.",
+        ],
+        pull_rates: [
+          {
+            rarity: "Holographic Rare",
+            rate: "Approximately 1 in 3 booster packs, or 33.3%. Wizards of the Coast published this distribution in its contemporary Pokémon TCG support sessions. A 36-pack box would average approximately 12 holos, with no guarantee of obtaining all 15 different holographic cards.",
+          },
+        ],
+        pull_rates_sources: [
+          {
+            title:
+              "Wizards of the Coast – February 3, 2000 booster odds Q&A, questions 12 and 35 (archived by Elite Fourum)",
+            url: "https://www.elitefourum.com/t/wotc-chat-logs-from-feb-2000-to-nov-2000-q-a-w-employees/16872",
+          },
+          {
+            title:
+              "PSA CardFacts – Fossil booster contents and holographic distribution",
+            url: "https://www.psacard.com/cardfacts/non-sports-cards/1999-nintendo-pokemon-fossil/32552",
+          },
+        ],
+        completion_difficulty:
+          "Fossil's compact checklist makes an Unlimited collection relatively approachable among vintage expansions. Dragonite and Gengar account for a substantial portion of the acquisition challenge, while the remaining non-holographic cards are generally easier to source. Inspect raw holos for surface scratches, exposed silver along the yellow borders and whitening on the reverse. Completing both editions substantially increases the financial commitment, and the Australian copyright variants introduce a separate challenge of regional availability and accurate identification.",
+        suggested_goals: [
+          {
+            title: "The six-card fossil family",
+            description:
+              "Collect Unlimited Mysterious Fossil, Omanyte, Omastar, Kabuto, non-holo Kabutops and non-holo Aerodactyl. Together they illustrate every branch of the expansion's defining evolution mechanic. Only two non-holographic rares are required, keeping acquisition costs and sourcing difficulty low.",
+            difficulty: 10,
+          },
+          {
+            title: "Every illustration without holos",
+            description:
+              "Collect Unlimited cards 16/62 through 62/62. These 47 cards represent every distinct design in the expansion. The 15 non-holographic rares require some targeted purchasing, particularly Dragonite and Gengar, but avoiding vintage foil premiums makes this a practical art-focused collection.",
+            difficulty: 26,
+          },
+          {
+            title: "The Legendary birds in both finishes",
+            description:
+              "Pair Articuno 2/62 and 17/62, Zapdos 15/62 and 30/62, and Moltres 12/62 and 27/62 in Unlimited. The six cards showcase Mitsuhiro Arita's interpretation of the trio across two finishes. Three popular vintage holos create a moderate challenge despite the small checklist.",
+            difficulty: 34,
+          },
+          {
+            title: "Complete Unlimited Fossil",
+            description:
+              "Acquire all 62 standard Unlimited cards. The 15 holographic rares create the main expense, particularly Dragonite and Gengar. Accepting lightly played singles makes completion considerably more accessible. Seven nine-pocket binder pages accommodate the entire set with one space remaining for a related promotional card.",
+            difficulty: 55,
+          },
+          {
+            title: "Complete 1st Edition Fossil",
+            description:
+              "Assemble all 62 cards bearing the original Edition 1 stamp. This preserves the complete first English printing as a unified historical collection. The limited printing and considerable premiums attached to popular 1st Edition holos make this a demanding project even when purchasing ungraded cards.",
+            difficulty: 77,
+          },
+          {
+            title: "English booster master set",
+            description:
+              "Collect all 62 1st Edition cards, 62 standard Unlimited cards and 47 Australian 1999–2000 non-holos. The resulting 171-card collection documents all three principal English booster printings. Expensive first-print holos and the difficulty of locating correctly identified Australian rares make this a specialist undertaking.",
+            difficulty: 89,
+          },
+        ],
+        product_notes:
+          "Fossil was distributed in 11-card boosters containing seven commons, three uncommons and one rare slot, with 36 packs per booster box. Aerodactyl, Lapras and Zapdos appeared on the three wrapper designs. The accompanying 60-card BodyGuard and LockDown theme decks featured Muk and Lapras respectively. Purchasing singles is the most predictable approach to completing a specific edition or filling missing numbered positions.",
+      },
+      interesting_trivia: [
+        {
+          title:
+            "The expansion begins and ends with the same evolutionary family",
+          description:
+            "Aerodactyl occupies 1/62, while the Trainer it evolves from occupies 62/62. The two ends of the numbered checklist form a complete evolutionary relationship.",
+        },
+        {
+          title: "Ditto could lose a battle without being attacked",
+          description:
+            "Fossil Ditto's Transform copies the opposing Active Pokémon's HP. Wizards illustrated the consequences with a Ditto carrying 80 damage while copying Charizard. When the opponent switched to a 40 HP Squirtle, Ditto was immediately Knocked Out.",
+        },
+        {
+          title: "Why English Fossil has 62 cards",
+          description:
+            "The Japanese expansion contained 48 cards, including Mew. Removing Mew and adding 15 non-holographic versions of the remaining holographic rares produced the English checklist of 62. Wizards confirmed that Mew was deliberately reserved for promotional distribution following discussions with the Japanese designers.",
+        },
+      ],
+      collector_verdict:
+        "Fossil combines the historical satisfaction of completing the original 150 Pokémon with a compact checklist and an unusually coherent prehistoric theme. Its paired rarities make it particularly rewarding for budget-conscious collectors who want every illustration, while Dragonite, Gengar and the Legendary birds give vintage holo collectors substantial targets. The limited number of distinct designs may leave collectors seeking artwork variety wanting more, although the Australian printing and documented production errors provide considerable depth for specialists.",
+      related_expansions: [
+        {
+          name: "Mystery of the Fossils",
+          reason:
+            "Released in Japan on June 21, 1997, this 48-card source expansion includes holographic Mew and lacks the additional non-holographic rare counterparts created for English Fossil. Its Cosmos holofoil provides a particularly interesting visual comparison with the English starry finish.",
+        },
+        {
+          name: "Base Set",
+          reason:
+            "Base Set supplies the earlier evolutionary stages for several important Fossil cards, including Dratini and Dragonair for Dragonite. Gastly, Haunter, Magmar, Magneton, Raichu and Zapdos appear in both expansions, offering direct comparisons of early artwork and card design.",
+        },
+        {
+          name: "Jungle",
+          reason:
+            "Jungle established the English convention of separately numbering holographic rares and their non-holographic counterparts. Its 16 matched pairs complement Fossil's 15, and collecting both alongside Base Set completes the original 150-species Pokédex.",
+        },
+        {
+          name: "Wizards Black Star Promos",
+          reason:
+            "The Mew omitted from English Fossil appeared through the Pokémon League as non-holographic promo 8 and holographic promo 9 in 2000. Either card provides a historically appropriate finishing touch to a 151-species collection built around the first three English expansions.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Wizards of the Coast – Official Fossil FAQ and card mechanics (archived)",
+          url: "https://web.archive.org/web/20030814044134/http://www.wizards.com/default.asp?x=pokemon/fossilfaq",
+        },
+        {
+          title:
+            "Wizards of the Coast – Official Fossil checklist and rarities (archived)",
+          url: "https://web.archive.org/web/20030726012247/http://www.wizards.com/default.asp?x=pokemon/fossilchecklists",
+        },
+        {
+          title:
+            "PSA – Collecting the 1999 Pokémon Fossil 1st Edition Card Set",
+          url: "https://www.psacard.com/Articles/ArticleView/9301/psa-set-registry-collecting-1999-poke-mon-fossil-1st-edition-card",
+        },
+        {
+          title:
+            "Bulbapedia – Fossil release history, regional variants and Japanese checklist",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Fossil_(TCG)",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 62,
     era: "Base",
     releaseYear: 1999,
   },
   Generations: {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Generations",
+        series: "XY",
+        release_date: "2016-02-22",
+        main_set_count: 83,
+        secret_rare_count: 0,
+        total_card_count: 117,
+        master_set_count: 184,
+        key_features: [
+          "20th Anniversary",
+          "Radiant Collection",
+          "Kanto Pokémon",
+          "Mega Evolution",
+          "Eeveelutions",
+          "Connected Artwork",
+        ],
+        summary: [
+          "Generations celebrated Pokémon’s 20th anniversary with a special XY Series expansion that paired Kanto nostalgia with some of the era’s most expressive illustrations. Familiar artwork from the original trading card game returned alongside contemporary Pokémon-EX and Mega Evolutions, while the Radiant Collection explored the everyday relationships between Pokémon and their Trainers.",
+          "Released on February 22, 2016, the expansion contains 83 main-set cards, 32 separately numbered Radiant Collection cards and no secret rares. Its 115 original booster cards were distributed exclusively through anniversary products. Two subsequent alternate-art releases bring the total number of distinct card numbers to 117.",
+        ],
+        expansion_type: "Special Expansion",
+        subsets: [
+          {
+            name: "Radiant Collection",
+            card_count: 32,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "A remarkably concentrated Kanto celebration",
+          description:
+            "Of the 58 Pokémon cards in the main set, 56 feature species introduced in Generation I. Leafeon-EX and Meowstic-EX are the only exceptions. Venusaur, Charizard and Blastoise each receive both Pokémon-EX and Mega Evolution cards, giving collectors six complementary representations of the original starter Pokémon’s final evolutions.",
+        },
+        {
+          title: "The return of the Radiant Collection",
+          description:
+            "Generations revived the separately numbered subset introduced in Legendary Treasures. Running from RC1/RC32 through RC32/RC32, it combines decorative foil treatments, intimate illustrations and five consecutive full-art cards at the end of its checklist. Its independent numbering makes it particularly rewarding to collect as a standalone series.",
+        },
+        {
+          title: "Decorations with hidden meanings",
+          description:
+            "The gemstone charms hanging beside Radiant Collection illustrations have specific meanings established by the Japanese PokéKyun Collection. Hearts represent friendship, ribbons convey cuteness, stars indicate battle prowess and books signify a story. Reading these symbols reveals connections between illustrations that are easy to overlook when sorting cards by rarity.",
+        },
+        {
+          title: "Growing up alongside Pokémon",
+          description:
+            "Akira Komayama’s Charmander, Charmeleon and Charizard illustrations follow a boy growing up with his Pokémon. Charmander steals his glasses, Charmeleon studies alongside him and Charizard eventually shelters him from the snow. The accompanying flavor text develops their friendship across all three cards, giving the anniversary theme a personal dimension.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Sylveon-EX",
+          number: "RC32/RC32",
+          description:
+            "Kanako Eo’s full-art illustration captures Eevee biting playfully on Sylveon’s ribbon against a colorful floral background. The final card of the Radiant Collection complements RC21, where Eevee approaches a sleepy Sylveon. Together they tell a charming story from Sylveon’s debut as a Pokémon-EX.",
+        },
+        {
+          name: "Flareon-EX",
+          number: "RC28/RC32",
+          description:
+            "Illustrator kirisAki places Flareon between Vaporeon and Jolteon in a tightly framed group portrait. All three original Eevee evolutions share the illustration, making this a natural centerpiece for an Eeveelution collection and a particularly fitting tribute to the franchise’s beginnings.",
+        },
+        {
+          name: "Pikachu",
+          number: "RC29/RC32",
+          description:
+            "Kagemaru Himeno fills the card with four playful Pikachu tumbling together above a flower-filled meadow. The overlapping expressions and oversized yellow silhouettes give the anniversary mascot an immediately recognizable full-art design. It is also the only non-EX Pokémon among the subset’s five closing full arts.",
+        },
+        {
+          name: "M Charizard-EX",
+          number: "12/83",
+          description:
+            "The black body and blue flames of Mega Charizard X dominate this 5ban Graphics illustration. Oversized Japanese attack lettering cuts diagonally across the artwork, capturing a defining visual characteristic of XY-era Mega Evolution cards. Its Fire typing also distinguishes it from the Dragon-type Mega Charizard X in Flashfire.",
+        },
+        {
+          name: "M Gardevoir-EX",
+          number: "RC31/RC32",
+          description:
+            "Megumi Mizutani depicts regular and Shiny Mega Gardevoir facing one another in a dramatic red-and-black composition. Its neighboring Gardevoir-EX, RC30, features Ralts and Kirlia alongside Gardevoir. Displayed together, the cards cover the evolutionary family and its contrasting Mega coloration.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Slowpoke",
+          number: "32/83",
+          description:
+            "Miki Tanaka’s wonderfully sparse illustration originally appeared on Fossil 55/62. Compare the illustrator credits closely. The English Fossil printing mistakenly credited Miki Takano, while Generations carries the correct name. The returning artwork and revised Scavenge attack make this common an especially interesting historical comparison.",
+        },
+        {
+          name: "Raichu",
+          number: "RC9/RC32",
+          description:
+            "Aya Kusube illustrates Raichu resting among flowers beside a partially woven garland. Compare the yellow, purple and white flowers with Floral Crown RC26, also illustrated by Kusube. Both cards carry matching pink book charms, providing a subtle clue to their shared visual story.",
+        },
+        {
+          name: "Imakuni?",
+          number: "63/83",
+          description:
+            "This eccentric Supporter deliberately Confuses your own Active Pokémon. Its origins reach back to a Japanese promotional card distributed alongside Surfing Pikachu in the September 1997 issue of CoroCoro Comic. Generations finally gave English-language collectors a physical printing of this unusual piece of early Pokémon history.",
+        },
+        {
+          name: "Diancie",
+          number: "RC22/RC32",
+          description:
+            "Mizue surrounds Diancie with three Flabébé carrying differently colored flowers, with a distant castle completing the fairytale setting. The tiny supporting Pokémon reward close inspection and make this uncommon particularly appealing to collectors who enjoy Pokémon cameos.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The original booster checklist consists of 83 main-set cards and 32 Radiant Collection cards, totaling 115. The two later alternate-art releases bring the numbered collection to 117 cards, filling exactly 13 nine-pocket binder sides.",
+          "A booster-only master set contains 184 cards. This comprises 83 main-set cards, 69 reverse holos and 32 Radiant Collection cards. Reserve 21 nine-pocket binder sides for this collection, with additional space if you intend to include promotional variants.",
+        ],
+        variants: [
+          "Reverse holos feature reflective foil surrounding the illustration, with a repeating Energy-type pattern on Pokémon cards. All nine numbered basic Energy cards are available in reverse holo, making them a visually cohesive miniature collection.",
+          "The 12 main-set Pokémon-EX, including Mega Evolutions, and the full-art Articuno 25/83 and Zapdos 29/83 have no reverse-holo counterparts. These 14 exceptions leave 69 eligible reverse holos.",
+          "Radiant Collection cards have their own decorative treatments and no separate booster-pack reverse-holo parallels.",
+          "Jolteon-EX 28a/83 came from the Mega Powers Collection, while Team Flare Grunt 73a/83 came from the Premium Trainer’s XY Collection. Both carry a yellow A symbol and count toward the numbered collection, but their product-exclusive distribution excludes them from the booster-only master set.",
+          "Additional collectibles include Toys R Us and 20th Anniversary stamped holos, plus a vertical-sheen Flareon-EX RC6 from the Elemental Evolution Tins. Check photographs carefully when purchasing RC6, since the product-exclusive printing shares its collector number with the booster version.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderately difficult for the main set and challenging for a complete master set. Acquisition costs are concentrated in the Radiant Collection full arts, popular Pokémon-EX and selected reverse holos. The original distribution through anniversary products limits opportunities to open packs economically. For ungraded collections, purchasing singles and inspecting foil surfaces for scratches offers greater control over completion costs and condition.",
+        suggested_goals: [
+          {
+            title: "Original artwork revisited",
+            description:
+              "Collect Slowpoke 32/83 and Tauros 57/83 alongside their original Fossil and Jungle counterparts. Four relatively accessible cards create a compact comparison of classic artwork, changing card layouts and updated attacks. Ordinary unlimited-edition copies keep the vintage component manageable.",
+            difficulty: 12,
+          },
+          {
+            title: "Charmander’s growing friendship",
+            description:
+              "Collect Charmander RC3, Charmeleon RC4 and Charizard RC5 as a three-card illustrated story. Only three cards are required, although Charizard’s popularity and demand for the complete sequence make this more challenging than their common and uncommon rarity symbols suggest.",
+            difficulty: 31,
+          },
+          {
+            title: "The 83-card anniversary collection",
+            description:
+              "Complete the main numbered set with one standard printing of every card. Most commons and Trainers are straightforward acquisitions, while the 12 Pokémon-EX, Gengar and the two full-art Legendary birds create meaningful completion hurdles. This goal captures the expansion’s Kanto focus.",
+            difficulty: 56,
+          },
+          {
+            title: "Complete Radiant Collection",
+            description:
+              "Collect all 32 RC-numbered cards to preserve the subset’s connected illustrations and decorative designs. Despite its modest size, the five closing full arts and both additional Eeveelution-EX cards concentrate substantial collector demand into just seven positions.",
+            difficulty: 72,
+          },
+          {
+            title: "Complete booster-only master set",
+            description:
+              "Assemble all 184 pack-available cards. This combines every major chase card with 69 additional reverse holos, including collectible Energy cards and popular species such as Pikachu, Gengar and Slowpoke. Finding consistently clean foil copies adds considerable difficulty to the final stages.",
+            difficulty: 84,
+          },
+        ],
+        product_notes:
+          "Generations received no conventional booster boxes. Its 11 Mythical Pokémon Collections contained two packs each, while the four Red & Blue Collections contained four packs each. The Generations Elite Trainer Box and Super Premium Collection: Mew & Mewtwo each supplied ten packs. Original ten-card boosters contained eight main-set cards and two Radiant Collection cards.",
+      },
+      interesting_trivia: [
+        {
+          title: "The missing Legendary bird",
+          description:
+            "Ryo Ueda illustrated complementary full-art Articuno and Zapdos cards, both featuring dramatic white outlines. Generations contains no Moltres, leaving this visually coordinated pair without a third member.",
+        },
+        {
+          title: "Charizard remembers its childhood",
+          description:
+            "Charizard RC5 has an attack called Recall that allows it to use an attack from a previous Evolution. The mechanic neatly reinforces the illustrated history shared with Charmander and Charmeleon.",
+        },
+        {
+          title: "Five Japanese secret cards became ordinary English numbers",
+          description:
+            "Blastoise-EX, M Blastoise-EX, Shellder, Cloyster and Krabby occupy positions 073/072 through 077/072 in Japan’s Starter Pack series. All five appear consecutively within the English main set at 17/83 through 21/83.",
+        },
+      ],
+      collector_verdict:
+        "Generations offers an unusually strong combination of original-generation nostalgia and character-driven artwork. Its connected illustrations make small, carefully selected collections rewarding even for collectors who cannot justify the entire Radiant Collection. Completionists face a substantial challenge concentrated in a relatively small number of desirable cards, while the absence of secret rares makes the checklist refreshingly clear.",
+      related_expansions: [
+        {
+          name: "PokéKyun Collection (CP3)",
+          reason:
+            "The Japanese source of all 32 Radiant Collection cards, released on January 29, 2016. Its original numbering differs from the English arrangement, with Pikachu 010/032 becoming RC29/RC32. Comparing corresponding printings is particularly rewarding for collectors interested in regional foil treatments.",
+        },
+        {
+          name: "XY BREAK Starter Pack (20th)",
+          reason:
+            "The principal Japanese source for the main set. The original randomized deck featured either Venusaur-EX or Charizard-EX with its Mega Evolution. A later Blastoise version introduced five additional numbered cards. English Generations also incorporated Japanese promotional cards, so the two checklists differ considerably.",
+        },
+        {
+          name: "Black & White—Legendary Treasures",
+          reason:
+            "Introduced the first English Radiant Collection in 2013 with 25 separately numbered cards. Together, the two Radiant Collections form a 57-card collection documenting the development of decorative artwork and character-focused storytelling across two TCG eras.",
+        },
+        {
+          name: "XY—Evolutions",
+          reason:
+            "Another 2016 anniversary expansion that revisited classic card designs and original Base Set artwork. Its secret rare Imakuni?’s Doduo 112/108 makes a particularly entertaining companion to the Generations Imakuni? Supporter.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — 20th Anniversary and Generations Release Announcement",
+          url: "https://press.pokemon.com/en/Pokemon-Celebrates-20-Years-with-Ad-in-Super-Bowl-50",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — PokéKyun Collection Design and Charm Meanings",
+          url: "https://www.pokemon-card.com/products/xy/cp3/cp3_000111.html",
+        },
+        {
+          title:
+            "Bulbapedia — Generations Card Lists, Product Exclusives and Japanese Differences",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Generations_(TCG)",
+        },
+        {
+          title:
+            "Heritage Auctions — Documented 184-Card Generations Master Set",
+          url: "https://comics.ha.com/itm/memorabilia/trading-cards/pokemon-generations-complete-master-set-of-184-with-8-psa-graded-the-pokemon-company-2016-raw-average-condition-lightly-pl/a/43226-78101.s?ic16=ViewItem-BrowseTabs-Auction-Preview-ThisAuction-120115",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 83,
     era: "XY",
     releaseYear: 2016,
   },
   "Generations: Radiant Collection": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Generations: Radiant Collection",
+        series: "XY",
+        release_date: "2016-02-22",
+        main_set_count: 32,
+        secret_rare_count: 0,
+        total_card_count: 32,
+        master_set_count: 32,
+        key_features: [
+          "20th Anniversary",
+          "Eeveelutions",
+          "Full Art Pokémon-EX",
+          "Decorative Charms",
+          "Connected Illustrations",
+          "Mega Evolution",
+        ],
+        summary: [
+          "Generations: Radiant Collection is a separately numbered subset of the XY-era Generations expansion, released to celebrate Pokémon’s 20th anniversary. Adapted from Japan’s PokéKyun Collection, it explores friendship, affection and everyday life through decorative card designs, expressive illustrations and miniature stories connecting multiple cards.",
+          "Released on February 22, 2016, the collection contains 32 cards numbered RC1/RC32 through RC32/RC32, with no secret rares. Six Pokémon-EX cards and five Full Arts headline the checklist. It was the second English Radiant Collection, following 2013’s Legendary Treasures, and introduced a distinctive system of illustrated charms.",
+        ],
+        expansion_type: "Special Expansion Subset",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Six charms with hidden meanings",
+          description:
+            "The decorative charms along the left edge communicate qualities of each illustration. Ribbons represent cuteness, hearts friendship, clovers purity, droplets sadness, stars elegant battling and books storytelling. These symbols provide an additional way to interpret the artwork and discover connections between cards.",
+        },
+        {
+          title: "Evolution through a Trainer’s lifetime",
+          description:
+            "Akira Komayama’s Charmander, Charmeleon and Charizard illustrations follow a boy growing into a young man alongside his Pokémon. Their accompanying flavor text develops from uncertainty about their friendship into a declaration of lasting companionship. Displaying RC3–RC5 together reveals the complete narrative.",
+        },
+        {
+          title: "Artwork extends beyond the illustration",
+          description:
+            "Individualized foil patterns and decorative silhouettes extend the visual themes into the attack boxes. Combined with unusually personal flavor text, these details give ordinary Pokémon cards much of the artistic character usually associated with higher rarities.",
+        },
+        {
+          title: "A second generation of Radiant Collection",
+          description:
+            "The subset revived the separately numbered format established by Legendary Treasures. Its 32-card checklist expanded the earlier collection’s decorative approach with storytelling charms, Fairy-type Pokémon and Mega Evolution, capturing several defining features of the XY era.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Sylveon-EX",
+          number: "RC32/RC32",
+          description:
+            "Kanako Eo depicts Sylveon embracing a delighted Eevee with its ribbonlike feelers. The colorful composition complements RC21, where Eevee approaches a sleepy Sylveon. Together they form an especially expressive pair from Sylveon’s Pokémon-EX debut.",
+        },
+        {
+          name: "Flareon-EX",
+          number: "RC28/RC32",
+          description:
+            "kirisAki brings Flareon, Vaporeon and Jolteon together in a tightly framed portrait. The contrasting colors and shared composition make this a particularly compelling single-card representation of all three original Eevee evolutions.",
+        },
+        {
+          name: "Pikachu",
+          number: "RC29/RC32",
+          description:
+            "Kagemaru Himeno fills the card with four playful Pikachu against a flower-filled landscape. Its yellow-bordered Full Art treatment and ordinary Basic Pokémon status distinguish it from the surrounding Pokémon-EX cards, giving Pikachu collectors an unusual anniversary piece.",
+        },
+        {
+          name: "M Gardevoir-EX",
+          number: "RC31/RC32",
+          description:
+            "Megumi Mizutani pairs regular and Shiny Mega Gardevoir in a dramatic composition divided by contrasting black and white forms. The two star charms and two hearts reinforce the combination of battle prowess and friendship. It is the collection’s only Mega Evolution.",
+        },
+        {
+          name: "Gardevoir-EX",
+          number: "RC30/RC32",
+          description:
+            "Mizue incorporates Ralts and Kirlia alongside Gardevoir, representing the entire evolutionary family within one illustration. Its soft pink palette creates an effective visual transition into the darker Mega Gardevoir immediately following it in numerical order.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Jirachi",
+          number: "RC13/RC32",
+          description:
+            "kirisAki draws a luminous heart across the night sky behind Jirachi, echoing its Heart Sign attack. A winding trail of stars continues through the text box, making this an excellent example of the collection’s integrated foil design.",
+        },
+        {
+          name: "Altaria",
+          number: "RC24/RC32",
+          description:
+            "Dedenne and Sylveon appear alongside Altaria among pastel clouds. The cameos complement its Fairy Friend attack, which deals additional damage when a Fairy-type Pokémon occupies the Bench. Sylveon collectors have a particularly good reason to seek out this uncommon.",
+        },
+        {
+          name: "Espurr",
+          number: "RC14/RC32",
+          description:
+            "Kanako Eo places the viewer in the position of someone dressing Espurr, complete with a hairbrush, miniature tiara and bows. Espurr’s bewildered expression gives this common a personality that rewards comparison with the artist’s elaborate Sylveon-EX.",
+        },
+        {
+          name: "Wally",
+          number: "RC27/RC32",
+          description:
+            "Megumi Mizutani depicts Wally holding Ralts, recalling the Pokémon he catches early in the Hoenn games. The same illustrator created M Gardevoir-EX RC31, making Wally a particularly meaningful companion piece for a Gardevoir-themed binder.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The Radiant Collection comprises 13 commons, 12 uncommons and seven ultra rares, including five Full Arts. All 32 positions belong to its own numbering sequence. The parent Generations expansion has another 83 standard numbered cards, bringing the original combined checklist to 115.",
+          "For the Radiant Collection alone, the numbered set, complete set and booster-only master set each contain 32 cards. The seven ultra rares account for most of the acquisition difficulty, although popular lower-rarity cards such as Charizard also warrant a separate budget.",
+        ],
+        variants: [
+          "Each RC number has one standard booster-pack printing. There is no additional parallel reverse-holo checklist to complete.",
+          "Flareon-EX RC6 and RC28, and Sylveon-EX RC21 and RC32, are separately numbered regular and Full Art illustrations. Both versions of each Pokémon are required for completion.",
+          "Flareon-EX RC6 received a vertical-sheen holofoil reprint in the 2018 Elemental Evolution Tins. Check the foil pattern under angled lighting when purchasing. This product-exclusive printing is excluded from the 32-card master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderately challenging to demanding. The compact checklist and absence of parallel variants simplify completion, but the concentration of popular Eeveelutions, Pikachu and Gardevoir creates substantial competition for the most desirable singles. For ungraded copies, inspect the foil surfaces for scratches and the dark card borders for whitening.",
+        suggested_goals: [
+          {
+            title: "Two sides of Saya Tsuruta",
+            description:
+              "Collect Yveltal RC16 and Flabébé RC17. Their consecutive numbering places an imposing Legendary Pokémon beside a delicate flower-dwelling Pokémon illustrated by the same artist. Both are lower-rarity singles, making this an accessible introduction to the set’s artistic range.",
+            difficulty: 7,
+          },
+          {
+            title: "Growing up with Charmander",
+            description:
+              "Complete RC3–RC5 and display them in a single horizontal row. Three cards tell the entire friendship story, keeping the project manageable. Charizard’s popularity and the cost of finding clean copies of all three raise the difficulty above a typical common-and-uncommon trio.",
+            difficulty: 23,
+          },
+          {
+            title: "Nine-pocket illustrator showcase",
+            description:
+              "Place Gardevoir-EX RC30 in the center. Arrange four same-artist pairs clockwise around it, beginning at the upper left with RC13 and RC28, followed by RC24 and RC29, RC14 and RC32, then RC27 and RC31. This showcases four illustrators across different rarities and requires all five sought-after Full Arts.",
+            difficulty: 54,
+          },
+          {
+            title: "Complete Radiant Collection",
+            description:
+              "Acquire all 32 English booster-pack cards, preserving the original numbering and artwork sequences. The five Full Arts, both regular Pokémon-EX and several popular uncommons make this a substantial singles project. The absence of secret rares and parallel variants keeps completion achievable compared with larger contemporary expansions.",
+            difficulty: 64,
+          },
+        ],
+        product_notes:
+          "Generations boosters were distributed through special 20th-anniversary products without a conventional booster-box release. Mythical Pokémon Collections contained two packs each, Red & Blue Collections contained four, and the Generations Elite Trainer Box contained ten. English Radiant Collection cards shared Generations boosters with the main expansion, making individual singles the most targeted route to completion.",
+      },
+      interesting_trivia: [
+        {
+          title: "Charizard remembers its childhood",
+          description:
+            "Charizard RC5 has an attack called Recall that lets it reuse attacks from its previous Evolutions. The mechanic mirrors the memories of growing up together depicted across its three-card illustration sequence.",
+        },
+        {
+          title: "The attack lettering changes languages",
+          description:
+            "The Japanese Mega Gardevoir artwork displays Brilliant Arrow in English lettering. The English RC31 printing reverses the convention by incorporating the Japanese katakana lettering into the illustration.",
+        },
+        {
+          title: "The same Pikachu in two collections",
+          description:
+            "Pikachu RC29 and Generations 26/83 share Nuzzle and Quick Attack. Their different illustrations come from separate Japanese releases, offering an interesting comparison between the two sources combined into Generations.",
+        },
+        {
+          title: "A story hidden in Sylveon’s jewelry",
+          description:
+            "The Japanese Pokémon Card Game’s official introduction specifically encouraged collectors to examine the book charm on Sylveon-EX and search for the illustration continuing its story.",
+        },
+      ],
+      collector_verdict:
+        "Radiant Collection remains especially rewarding for collectors interested in Pokémon relationships, illustrator styles and connected artwork. Its Commons and Uncommons offer meaningful collecting projects without requiring the most expensive Full Arts. Completionists benefit from a compact, clearly defined checklist, although the concentration of highly desirable characters makes the full set considerably more demanding than its size suggests.",
+      related_expansions: [
+        {
+          name: "PokéKyun Collection (CP3)",
+          reason:
+            "The Japanese source set was released on January 29, 2016, in four-card foil packs. All 32 cards were adapted into the English Radiant Collection with reordered numbering. For example, Japanese Pikachu 010/032 became RC29/RC32. Collectors can pair the two editions artwork by artwork.",
+        },
+        {
+          name: "Black & White—Legendary Treasures",
+          reason:
+            "Its 25-card Radiant Collection established the English RC numbering format in 2013. Collecting both releases creates a 57-card retrospective of the original Radiant Collections, with recurring subjects including Pikachu, Eevee and the Gardevoir family.",
+        },
+        {
+          name: "Generations",
+          reason:
+            "The parent expansion shares the anniversary release and booster products. Its Vaporeon-EX 24/83 and Jolteon-EX 28/83 complement the two Radiant Collection Flareon-EX cards, allowing collectors to assemble the original Eeveelution trio across both checklists.",
+        },
+        {
+          name: "XY—Primal Clash",
+          reason:
+            "Gardevoir-EX and M Gardevoir-EX originally appeared in Primal Clash. Their Radiant Collection counterparts retain the gameplay designs while introducing new illustrations, making both expansions particularly rewarding for collectors tracing Gardevoir’s Mega Evolution era.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — Generations Anniversary Release and Products",
+          url: "https://press.pokemon.com/en/Pokemon-Celebrates-20-Years-with-Ad-in-Super-Bowl-50",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — PokéKyun Collection Design and Charm Meanings",
+          url: "https://www.pokemon-card.com/products/xy/cp3/cp3_000111.html",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — PokéKyun Collection Artwork and Card Features",
+          url: "https://www.pokemon-card.com/products/xy/cp3/cp3_000112.html",
+        },
+        {
+          title:
+            "Pokémon TCG — Official English M Gardevoir-EX RC31 Card Image",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2/img/cards/web/G1/G1_EN_RC31.png",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 32,
     era: "XY",
     releaseYear: 2016,
   },
   "Great Encounters": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Great Encounters",
+        series: "Diamond & Pearl",
+        release_date: "2008-02-13",
+        main_set_count: 106,
+        secret_rare_count: 0,
+        total_card_count: 106,
+        master_set_count: 208,
+        key_features: [
+          "Pokémon LV.X",
+          "Darkrai Debut",
+          "Cresselia Debut",
+          "Dialga & Palkia",
+          "Hoenn Starters",
+          "Rotom Debut",
+        ],
+        summary: [
+          "Great Encounters is the fourth English Diamond & Pearl expansion, built around the confrontation between Dialga, Palkia and Darkrai. It introduced Darkrai and Cresselia to the English Pokémon TCG, bringing Sinnoh's contrasting themes of nightmares and pleasant dreams into both the artwork and card mechanics.",
+          "Released on February 13, 2008, the expansion contains 106 numbered cards, including 11 traditional holo rares and four Pokémon LV.X, with no secret rares. Its compact checklist combines several significant Generation IV debuts, complete evolution lines for all three Hoenn starters and one of the era's most influential competitive cards, Claydol.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The first English expansion with four Pokémon LV.X",
+          description:
+            "Great Encounters increased the LV.X lineup to four, following three in Diamond & Pearl, three in Mysterious Treasures and two in Secret Wonders. These silver-bordered cards were placed over matching Active Pokémon and retained access to their previous level's attacks and powers. Every LV.X here has a corresponding Basic Pokémon within the same expansion, making self-contained evolutionary displays possible.",
+        },
+        {
+          title: "An expansion designed around leveling up",
+          description:
+            "The supporting cards demonstrate how established the LV.X mechanic had become. Premier Ball could retrieve a Pokémon LV.X from the deck or discard pile, while Milotic's Marvel Scale protected it from opposing Pokémon LV.X attacks. Together they document both the mechanic's growing importance and the counterplay designed around it.",
+        },
+        {
+          title: "Complete Hoenn starter families",
+          description:
+            "Treecko, Torchic and Mudkip each receive their complete three-stage evolution line, culminating in holographic Sceptile, Blaziken and Swampert. The nine cards form a particularly satisfying binder page and give Generation III collectors a substantial reason to explore this Sinnoh-era release.",
+        },
+        {
+          title: "A competitive legacy beyond the highest rarity",
+          description:
+            "Claydol's Cosmic Power allowed players to return up to two cards from their hand to the bottom of their deck and draw until they held six. Its repeatable draw support made it a defining tournament card. Jason Klaczynski's 2008 World Championship-winning Masters deck included two copies.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Darkrai LV.X",
+          number: "104/106",
+          description:
+            "Shizurow's illustration pushes Darkrai's enormous claw beyond the artwork frame, emphasizing the dimensional effect of the LV.X design. Part of Darkrai's English debut, its Endless Darkness attack could knock out a sleeping opponent through two tails. The combination of character history, dramatic perspective and nightmare-themed gameplay makes this the expansion's signature chase.",
+        },
+        {
+          name: "Dialga LV.X",
+          number: "105/106",
+          description:
+            "Ryo Ueda contrasts Dialga's metallic blue armor with a radiant golden background. Its Time Skip Poké-Power translates the legendary Pokémon's control over time into a risky opportunity to end either player's turn prematurely. It is an especially compelling representation of the Diamond mascot.",
+        },
+        {
+          name: "Palkia LV.X",
+          number: "106/106",
+          description:
+            "Ryo Ueda's low-angle composition places Palkia against sweeping crimson and pink light. Its Restructure Poké-Power rearranges both players' battlefield positions, reflecting Palkia's association with space. Displayed beside Dialga LV.X, the contrasting backgrounds and opposing poses create a particularly effective pair.",
+        },
+        {
+          name: "Cresselia LV.X",
+          number: "103/106",
+          description:
+            "Shizurow brings Cresselia's luminous yellow crescent and pink ribbons into the foreground, creating a striking visual counterpart to Darkrai LV.X. Full Moon Dance redistributes damage counters, while Moon Skip awards an additional Prize for a knockout. Its debut status and distinctive mechanics give it considerable appeal beyond completing the quartet.",
+        },
+        {
+          name: "Darkrai",
+          number: "3/106",
+          description:
+            "Masakazu Fukuda depicts Darkrai emerging against turbulent streaks of purple and red. Darkness Pursuit explicitly targets Cresselia, doubling its base damage from 50 to 100 against that Pokémon. This unusually specific interaction makes the card especially rewarding for collectors interested in how Pokémon lore translates into gameplay.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Rotom",
+          number: "7/106",
+          description:
+            "Rotom's English TCG debut captures its original plasma form, with Daisuke Ito surrounding its small orange body with branching electrical energy. It provides a natural starting point for a collection tracing Rotom's subsequent appliance forms.",
+        },
+        {
+          name: "Wailord",
+          number: "30/106",
+          description:
+            "Mitsuhiro Arita uses a plunging wave and Wailord's enormous open mouth to convey scale. This ordinary rare carries an extraordinary 200 HP, twice that of Darkrai LV.X and Cresselia LV.X. Its Sleeping Pulse also turns sleep into a source of healing.",
+        },
+        {
+          name: "Unown H",
+          number: "29/106",
+          description:
+            "Its HEAL Poké-Power requires Unown H, E, A and L on the Bench, literally spelling the effect. Great Encounters supplies H and L, while E comes from Mysterious Treasures and A from Diamond & Pearl. Completing the word creates a small collecting project spanning three expansions.",
+        },
+        {
+          name: "Latias",
+          number: "22/106",
+          description:
+            "Daisuke Ito depicts Latias flying through brilliant orange sunlight. The adjacent Latios card, numbered 23/106, uses a cooler twilight palette and the opposite flight direction. Their consecutive numbering and complementary compositions make them particularly attractive displayed together.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The complete numbered collection contains 106 cards, comprising 38 commons, 33 uncommons, 21 non-holo rares, 11 holo rares and four Pokémon LV.X.",
+          "The English booster master set contains 208 cards. This includes all 106 numbered positions and 102 additional reverse holos. There are no separately numbered subsets or secret rares to extend the checklist.",
+        ],
+        variants: [
+          "Cards 1–11 have regular holographic and reverse-holographic versions. The regular holo concentrates the foil within the illustration, while the reverse holo places it across the surrounding card face.",
+          "Cards 12–102 appear in standard non-holographic and reverse-holographic finishes.",
+          "Cards 103–106 have one booster-pack finish each. The four LV.X cards have distinctive silver holographic borders and artwork extending beyond the conventional illustration frame.",
+          "The Eternal Time theme deck contains an exclusive non-holo Porygon-Z 6/106 and Cosmos Holo Dialga 16/106. Infinite Space contains Cosmos Holo Palkia 26/106. These product-exclusive finishes fall outside the booster master set.",
+          "Prerelease and Staff-stamped Porygon2 49/106, promotional reprints and other externally distributed variants are additional collecting targets excluded from the 208-card total.",
+          "The Spanish edition, Grandes Encuentros, lacks reverse holos. Its official checklist specifies a single finish for each numbered card, making regional completion requirements different.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderately difficult to demanding. The four LV.X cards concentrate much of the acquisition cost, particularly Darkrai, Dialga and Palkia. A master set adds the challenge of locating 102 individual reverse holos from a 2008 release. Inspect foil surfaces, silver borders and corners carefully, since scratches and edge wear become especially visible on these finishes.",
+        suggested_goals: [
+          {
+            title: "The four Unown",
+            description:
+              "Collect Unown F, G, H and L in their standard finishes. Their powers spell FAKE, GUARD, HEAL and LINK, showcasing four different interpretations of the alphabet mechanic. Only one is a rare, keeping this four-card project relatively accessible.",
+            difficulty: 12,
+          },
+          {
+            title: "The Hoenn starter page",
+            description:
+              "Collect all nine cards belonging to the Treecko, Torchic and Mudkip evolution lines. Six commons and uncommons provide an approachable foundation, while the three fully evolved holo rares add a meaningful challenge. Each family occupies one row of a nine-pocket page.",
+            difficulty: 34,
+          },
+          {
+            title: "The nine legendary and mythical cards",
+            description:
+              "Combine Cresselia, both regular Darkrai cards, Dialga and Palkia with their four LV.X counterparts. The resulting nine-card page captures the expansion's central theme. Acquiring all four original LV.X cards makes this a demanding project despite its small size.",
+            difficulty: 68,
+          },
+          {
+            title: "Complete numbered set",
+            description:
+              "Acquire one original booster version of every card from 1/106 through 106/106. The absence of secret rares makes the endpoint straightforward, although the four LV.X cards, eleven regular holos and numerous older rares require a meaningful budget and patience.",
+            difficulty: 76,
+          },
+          {
+            title: "English booster master set",
+            description:
+              "Complete all 208 eligible cards, including every reverse holo. The additional 102 finishes nearly double the collection, and individually sourcing clean reverse-holographic commons and uncommons can become time-consuming even after the major chase cards are secured.",
+            difficulty: 88,
+          },
+        ],
+        product_notes:
+          "Great Encounters was distributed through ten-card booster packs and three 60-card theme decks named Eternal Time, Infinite Space and Endless Night. The four English booster artworks feature Dialga, Palkia, Darkrai and Cresselia. Collectors purchasing LV.X singles should check the printed numbering carefully, since the contemporary DP17 Dialga, DP18 Palkia and DP19 Darkrai promotional cards feature different illustrations.",
+      },
+      interesting_trivia: [
+        {
+          title: "Two Darkrai cards, two Japanese origins",
+          description:
+            "Darkrai 3/106 originated in Japan's Moonlit Pursuit, while Darkrai 4/106 came from the earlier Shining Darkness expansion. Their consecutive English numbering brings together two distinct Japanese releases.",
+        },
+        {
+          title: "Three Prize cards from a single knockout",
+          description:
+            "Cresselia LV.X's Moon Skip could earn three Prize cards by knocking out an original Pokémon-ex. Those Pokémon already awarded two Prizes, and Moon Skip added another. Pokémon's Japanese rules archive explicitly confirms this interaction.",
+        },
+        {
+          title: "A stadium shared by opposing Pokémon",
+          description:
+            "Ryo Ueda illustrated Cresselia 2/106, Darkrai 4/106 and Moonlight Stadium 100/106. The Stadium eliminates retreat costs for both Psychic and Darkness Pokémon, directly supporting the two rivals represented in his artwork.",
+        },
+        {
+          title: "An ordinary rare honored for Pokémon's 25th anniversary",
+          description:
+            "Claydol 15/106 returned in the Celebrations Classic Collection in 2021. Its inclusion alongside historically significant cards gives collectors a direct comparison between the original competitive staple and its anniversary-stamped reprint.",
+        },
+      ],
+      collector_verdict:
+        "Great Encounters is particularly rewarding for Sinnoh collectors interested in Darkrai's debut and the development of Pokémon LV.X. Its complete Hoenn starter families, complementary illustrations and historically important competitive cards also support smaller collections with clear themes. The compact numbering makes the expansion easy to organize, although original LV.X cards and clean reverse holos make full completion a substantial undertaking.",
+      related_expansions: [
+        {
+          name: "Shining Darkness",
+          reason:
+            "This Japanese expansion supplied Darkrai LV.X, Dialga LV.X and Palkia LV.X. Although Shining Darkness primarily corresponds to the English Secret Wonders expansion, these three cards were reserved for Great Encounters, making it an important source for collectors comparing regional releases.",
+        },
+        {
+          name: "Moonlit Pursuit",
+          reason:
+            "The principal Japanese source expansion for Great Encounters, including Cresselia LV.X and Darkrai 3/106. Its original lineup also included Garchomp LV.X and Honchkrow LV.X, which appeared in different English expansions.",
+        },
+        {
+          name: "Majestic Dawn",
+          reason:
+            "The following English expansion draws primarily from Dawn Dash, the Japanese companion to Moonlit Pursuit. It includes Garchomp LV.X and Porygon-Z LV.X, the latter providing a natural continuation of the Porygon evolution line found in Great Encounters.",
+        },
+        {
+          name: "Celebrations",
+          reason:
+            "The 2021 Classic Collection revisited Great Encounters through Claydol 15/106. Collecting both versions illustrates how an influential non-holo rare was later recognized as part of the game's competitive history.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon — Great Encounters Official Card Checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/dp4_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon — Great Encounters Card Text and Illustrator Reference",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/DiamondPearl_GreatEncounters.pdf",
+        },
+        {
+          title: "Pokémon — Grandes Encuentros Spanish Card Checklist",
+          url: "https://assets.pokemon.com/assets/cms2-es-es/pdf/trading-card-game/checklist/dp4_web_cardlist_es.pdf",
+        },
+        {
+          title: "Pokémon Card Game Japan — Darkrai LV.X in Shining Darkness",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/3091/regu/DP",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 106,
     era: "Diamond & Pearl",
     releaseYear: 2008,
   },
   "Gym Challenge": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Gym Challenge",
+        series: "Gym",
+        release_date: "2000-10-16",
+        main_set_count: 132,
+        secret_rare_count: 0,
+        total_card_count: 132,
+        master_set_count: 266,
+        key_features: [
+          "Trainer's Pokémon",
+          "Kanto Gym Leaders",
+          "Team Rocket",
+          "Holographic Trainers",
+          "Gym Stadiums",
+          "1st Edition",
+        ],
+        summary: [
+          "Gym Challenge concludes the two-part Gym series and marks the final English expansion before Neo Genesis introduced the second generation. Published by Wizards of the Coast, it spotlights Blaine, Sabrina, Koga and Giovanni, pairing familiar Kanto Pokémon with their Trainers through distinctive portraits, ownership-specific evolutions and coordinated card abilities.",
+          "Released on October 16, 2000, the expansion contains 132 numbered cards, including 20 holographic rares and no secret rares. Its combination of complete evolution families, holographic Gym Leaders and location-specific Stadium cards makes it particularly rewarding to collect by character as well as by checklist number.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Ownership changes the evolution line",
+          description:
+            "Introduced in Gym Heroes, Trainer ownership forms part of a Pokémon's name and determines which cards can evolve together. Misty's Magikarp evolves into Misty's Gyarados, while Giovanni's Magikarp requires Giovanni's Gyarados. Both families appear here, offering a particularly clear illustration of how different Trainers shape the same species.",
+        },
+        {
+          title: "Four Gyms with distinct identities",
+          description:
+            "Each featured Gym Leader has a dedicated Stadium that supports their Pokémon. Cinnabar City Gym neutralizes Weakness against attacks from Water Pokémon for Blaine's team, while Viridian City Gym heals Giovanni's Pokémon when they evolve. Collecting these alongside their respective Trainers reveals the strategic identity behind each Gym.",
+        },
+        {
+          title: "A distinctive portrait-based layout",
+          description:
+            "The Pokémon cards replace traditional flavor text with a Trainer portrait framed by a distinctive emblem. Weakness, Resistance and Retreat Cost move to the lower left to accommodate it. These portraits provide an immediate visual connection between otherwise unrelated species and make Trainer-themed binder pages especially cohesive.",
+        },
+        {
+          title: "Holographic Trainers with separately numbered counterparts",
+          description:
+            "Blaine, Giovanni, Koga and Sabrina occupy holographic positions 17–20 and return as non-holographic rares at 100, 104, 106 and 110 respectively. Each pair shares artwork and game effects. All eight cards are required for a complete numbered set.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Blaine's Charizard",
+          number: "2/132",
+          description:
+            "Ken Sugimori depicts Charizard breathing fire across a dark holographic background, with Blaine's portrait reinforcing their shared Fire-type identity. Its appeal extends into printing history through the incorrect Fighting Energy symbol in Roaring Flames and the considerably scarcer corrected Unlimited printing.",
+        },
+        {
+          name: "Rocket's Mewtwo",
+          number: "14/132",
+          description:
+            "The first Pokémon card to feature three attacks. Shin-ichi Yoshida's illustration occupies an unusually shallow artwork window to accommodate the additional text. Juxtapose, which can exchange damage counters with the opposing Pokémon, adds a particularly memorable gameplay connection to Mewtwo's psychic abilities.",
+        },
+        {
+          name: "Sabrina's Gengar",
+          number: "29/132",
+          description:
+            "Sugimori frames Gengar's red eyes and enormous grin against a full moon. The dramatic composition makes this non-holographic rare one of the expansion's standout illustrations. It also provides a compelling companion to the distinctly different holographic Sabrina's Gengar from Gym Heroes.",
+        },
+        {
+          name: "Erika's Venusaur",
+          number: "4/132",
+          description:
+            "Venusaur occupies the right side of Sugimori's composition, leaving an unusually broad expanse of exposed holographic background. The card completes an entirely collectible Erika-owned starter family alongside Erika's Bulbasaur and Erika's Ivysaur, all three available within this expansion.",
+        },
+        {
+          name: "Rocket's Zapdos",
+          number: "15/132",
+          description:
+            "Shin-ichi Yoshida's luminous yellow Zapdos and branching lightning stand out against a dark holographic sky. Plasma could recover discarded Lightning Energy while dealing damage, creating a strong competitive identity. Its selection for the Celebrations Classic Collection further establishes its historical significance.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Koga's Kakuna",
+          number: "47/132",
+          description:
+            "Look closely at the top of Kakuna's shell. Beedrill's head and red eyes are already emerging. Sugimori illustrates the exact moment represented by its Pokémon Power, Emerge, which can evolve Kakuna directly into Koga's Beedrill from the deck.",
+        },
+        {
+          name: "Koga's Tangela",
+          number: "81/132",
+          description:
+            "Atsuko Nishida depicts Tangela grabbing a lock of Jynx's yellow hair with its vines. Only part of Jynx appears at the left edge, making this common an easily overlooked addition to a Jynx collection and a playful visual interpretation of Grasping Vine.",
+        },
+        {
+          name: "Erika's Kindness",
+          number: "103/132",
+          description:
+            "Erika shelters a Growlithe from the rain beneath an umbrella decorated with an Oddish silhouette. The scene carries through to the card's effect, which heals damaged Pokémon belonging to both players. It is an unusually thoughtful example of characterization through artwork and gameplay.",
+        },
+        {
+          name: "Sabrina's Gastly",
+          number: "96/132",
+          description:
+            "Sugimori places Gastly beside a brick wall bearing the shadow of Slowbro. Display it next to the consecutive 97/132 Gastly, illustrated by Atsuko Nishida in vivid pink and blue clouds, for an accessible comparison of two influential early Pokémon illustrators.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main and complete numbered sets both contain 132 cards. The checklist comprises 20 holographic rares, 21 non-holographic rares, 42 uncommons, 43 commons excluding Energy, and six basic Energy cards. There are no secret rares, separately numbered subsets or reverse holos.",
+          "Collecting all 132 positions in both 1st Edition and Unlimited produces 264 cards. The 266-card master count used here additionally includes the two documented corrected Unlimited booster printings of Blaine's Charizard and Rocket's Minefield Gym. Promotional cards, later anniversary reprints and incidental printing defects are excluded.",
+        ],
+        variants: [
+          "1st Edition cards carry a black Edition 1 stamp. It appears beneath the artwork on the left of Pokémon cards, near the lower left of Trainer cards and in the upper right of basic Energy cards. Unlimited copies lack this stamp.",
+          "Blaine's Charizard 2/132 has a Fighting Energy symbol in the opening line of Roaring Flames on 1st Edition and early Unlimited copies. Later Unlimited copies replace it with the correct Fire Energy symbol.",
+          "Rocket's Minefield Gym 119/132 originally omitted the number of damage counters placed after a failed coin flip. The corrected Unlimited version specifies two damage counters. Both corrected cards are scarcer than their original error printings.",
+          "The gold W-stamped Brock's Vulpix 37/132 was distributed through TopDeck magazine and falls outside the booster master checklist.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "The Unlimited checklist is the most accessible route to completion, although Blaine's Charizard, Rocket's Mewtwo and Sabrina's Gengar represent substantial acquisition hurdles. Inspect holographic surfaces under angled light for factory print lines and scratches. Collecting both editions increases costs considerably, and the corrected Unlimited printings introduce an additional scarcity challenge.",
+        suggested_goals: [
+          {
+            title: "Hidden Pokémon artwork trio",
+            description:
+              "Collect Koga's Kakuna, Koga's Tangela and Sabrina's Gastly 96/132 in Unlimited. Each illustration conceals another Pokémon. Two commons and one uncommon make this an inexpensive, straightforward introduction to the set's visual storytelling.",
+            difficulty: 8,
+          },
+          {
+            title: "Four Gym Leaders and their Stadiums",
+            description:
+              "Pair the four non-holographic Gym Leaders at 100, 104, 106 and 110 with Cinnabar, Viridian, Fuchsia and Saffron City Gym respectively. Four rares and four uncommons capture the expansion's central theme without requiring expensive holographic singles.",
+            difficulty: 20,
+          },
+          {
+            title: "Sabrina's nine-card binder page",
+            description:
+              "Combine both Abra cards, Kadabra, Alakazam, both Gastly cards, Haunter, Gengar and the non-holographic Sabrina. The resulting page showcases two complete evolution families and their Trainer. Sabrina's Gengar and holographic Alakazam account for most of the acquisition difficulty.",
+            difficulty: 48,
+          },
+          {
+            title: "Complete Unlimited set",
+            description:
+              "Acquire one Unlimited copy of every numbered position from 1/132 through 132/132, accepting either printing of the two corrected cards. The 20 vintage holographic rares and several desirable non-holographic cards make this a substantial long-term project, even when accepting lightly played singles.",
+            difficulty: 76,
+          },
+          {
+            title: "Complete booster master set",
+            description:
+              "Collect both editions of all 132 positions plus both additional corrected Unlimited printings. The requirement for 40 standard holographic cards across two editions, a third Blaine's Charizard printing and the elusive corrected Rocket's Minefield Gym makes this an exceptionally demanding vintage collection.",
+            difficulty: 95,
+          },
+        ],
+        product_notes:
+          "English booster boxes contained 36 packs of 11 cards, with four wrapper designs featuring Blaine, Giovanni, Koga and Sabrina. Their respective 60-card theme decks included Blaine's Arcanine, Giovanni's Persian, Koga's Beedrill and Sabrina's Alakazam. These four holographic Pokémon therefore had an additional distribution route through preconstructed decks.",
+      },
+      interesting_trivia: [
+        {
+          title: "The first printed attack above 100 damage",
+          description:
+            "Blaine's Arcanine 1/132 introduced Firestorm with a printed base damage of 120, the first Pokémon attack to exceed 100 base damage. Using it required discarding three Fire Energy cards.",
+        },
+        {
+          title: "The Gym symbols reverse their colors",
+          description:
+            "Gym Challenge uses an amphitheater symbol with a white central stage and black tiers. Gym Heroes reverses that arrangement. Both expansions contain 132 cards, making the symbol particularly useful when sorting mixed collections.",
+        },
+        {
+          title: "Two illustrations changed during localization",
+          description:
+            "The English Misty's Tears replaces the original Japanese illustration with Squirtle wiping away Misty's tears. Koga's Ninja Trick also replaces a traditional Japanese manji symbol in the background. Both cards offer identifiable regional artwork differences.",
+        },
+        {
+          title: "Blaine's quizzes span two expansions",
+          description:
+            "Blaine's Quiz #2 and #3 appear consecutively at 111/132 and 112/132. The first installment belongs to Gym Heroes. Together they form a three-card sequence of guessing games inspired by Blaine's quiz-master personality.",
+        },
+      ],
+      collector_verdict:
+        "Gym Challenge is particularly rewarding for collectors who remember Kanto's Gym Leaders or enjoy assembling connected evolution families. Its commons and uncommons offer considerable artistic depth, while the holographic lineup contains several historically important cards. A complete Unlimited collection remains a substantial undertaking, and pursuing both editions and corrected printings places the master set firmly in specialist territory.",
+      related_expansions: [
+        {
+          name: "Gym Heroes",
+          reason:
+            "The preceding English expansion spotlights Brock, Misty, Lt. Surge and Erika. Together the two 132-card sets cover all eight Kanto Gym Leaders and complete several cross-expansion collections, including Blaine's quizzes and the two distinct Sabrina's Gengar cards.",
+        },
+        {
+          name: "Challenge from the Darkness",
+          reason:
+            "Released in Japan on June 25, 1999, this 98-card expansion is the primary Japanese counterpart. Its contents were redistributed across the English Gym releases. Imakuni?'s Doduo and _____'s Chansey were omitted from both English Gym sets, while its holographic Sabrina's Gengar appeared in Gym Heroes.",
+        },
+        {
+          name: "Leaders' Stadium",
+          reason:
+            "Japan's first Gym expansion supplied several cards subsequently included in English Gym Challenge, including Misty's Gyarados and Misty's Tears. It is essential for collectors tracing the Japanese origins of the English checklist and comparing localized artwork.",
+        },
+        {
+          name: "Celebrations",
+          reason:
+            "The 2021 Classic Collection revisited Rocket's Zapdos using its original 15/132 numbering and artwork. The 25th Anniversary Pikachu logo distinguishes the reprint from the 2000 original and makes the pair an illuminating comparison across two decades of card production.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "PSA — Collecting the 2000 Pokémon Gym Challenge 1st Edition Card Set",
+          url: "https://www.psacard.com/Articles/ArticleView/9378/psa-set-registry-collecting-2000-poke-mon-gym-challenge-1st-edition-card",
+        },
+        {
+          title:
+            "Bulbapedia — Gym Challenge English and Japanese checklists, variants and release history",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Gym_Challenge_(TCG)",
+        },
+        {
+          title: "PkmnCards — Gym Challenge original card scans and card text",
+          url: "https://pkmncards.com/set/gym-challenge/",
+        },
+        {
+          title: "The Pokémon Company — Celebrations official card checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/25th_web_cardlist_en.pdf",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 132,
     era: "Gym",
     releaseYear: 2000,
   },
   "Gym Heroes": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Gym Heroes",
+        series: "Gym",
+        release_date: "2000-08-14",
+        main_set_count: 132,
+        secret_rare_count: 0,
+        total_card_count: 132,
+        master_set_count: 264,
+        key_features: [
+          "Kanto Gym Leaders",
+          "Trainer's Pokémon",
+          "First Stadium Cards",
+          "Team Rocket",
+          "Holographic Trainers",
+          "1st Edition",
+        ],
+        summary: [
+          "Gym Heroes brought Kanto's Gym Leaders into the spotlight by giving their Pokémon individual identities, distinctive attacks and miniature Trainer portraits. Released during the Wizards of the Coast era, it was the sixth English expansion and the first of two Gym sets, primarily celebrating Brock, Misty, Lt. Surge and Erika.",
+          "Released on August 14, 2000, Gym Heroes contained 132 numbered cards, including 19 holographic rares and no secret rares. It introduced Trainer's Pokémon and Stadium cards to the English game, while combining material from multiple Japanese releases into what was then the largest English Pokémon expansion.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Pokémon with individual Trainers",
+          description:
+            "The Trainer's name became part of the Pokémon's identity, influencing evolution and card interactions. Erika's Dragonair, for example, evolves specifically from Erika's Dratini. This creates self-contained collections around individual Gym Leaders, complete with compatible evolution lines and supporting Trainer cards.",
+        },
+        {
+          title: "A distinctive card layout",
+          description:
+            "Gym Leader portraits appeared against their respective Badge emblems in the lower-right corner, replacing traditional Pokédex flavor text and shifting battle information to the left. These portraits give even inexpensive commons a recognizable visual identity and make Trainer-themed binder pages especially cohesive.",
+        },
+        {
+          title: "The debut of Stadium cards",
+          description:
+            "Seven Stadium cards introduced persistent battlefield effects, with each new Stadium replacing the previous one. Pewter City Gym allows Brock's Pokémon to ignore Resistance, while Cerulean City Gym reduces retreat costs for Misty's Pokémon. The original illustrations by Keiji Kinebuchi form a fascinating collection documenting the beginnings of a lasting game mechanic.",
+        },
+        {
+          title: "Multiple interpretations of the same Pokémon",
+          description:
+            "Several Pokémon appear more than once under the same Trainer, with different illustrations, levels, attacks and rarities. Brock's Onix appears as both a rare and a common, while Erika's Gloom has two separate uncommon cards. Collecting by species reveals considerably more variety than a checklist of names suggests.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Sabrina's Gengar",
+          number: "14/132",
+          description:
+            "Ken Sugimori's grinning Gengar stands against an expansive holographic background. The original Japanese illustration featured a graveyard with tombstones and crosses that were removed for the English release. This striking regional difference makes the two versions especially rewarding to display together.",
+        },
+        {
+          name: "Erika's Dragonair",
+          number: "4/132",
+          description:
+            "Atsuko Nishida curls Dragonair into a graceful, almost figure-eight silhouette against a warm holographic background. Its luminous blue coloring and flowing composition make it a standout among early Dragon-type Pokémon illustrations, particularly for collectors familiar with the non-holographic Base Set Dragonair.",
+        },
+        {
+          name: "Blaine's Moltres",
+          number: "1/132",
+          description:
+            "Ken Sugimori positions a blazing Moltres against a deep, star-like background, leaving considerable space for the holographic pattern. Its Phoenix Flame attack was the first in the TCG to require five Energy, giving the expansion's opening card a noteworthy place in gameplay history.",
+        },
+        {
+          name: "Rocket's Moltres",
+          number: "12/132",
+          description:
+            "Bright yellow and crimson flames dominate Sugimori's second Moltres illustration in the set. Its Rebirth Pokémon Power allows it to return to the player's hand after being Knocked Out under certain conditions. Paired with Blaine's Moltres, it demonstrates how different affiliations could give the same Legendary Pokémon contrasting identities.",
+        },
+        {
+          name: "Misty",
+          number: "18/132",
+          description:
+            "Sugimori depicts Misty standing confidently against a blue holographic field and Cascade Badge motif. The card rewards attacks by Misty's own Pokémon, connecting the portrait directly to her team. Its separately numbered non-holographic counterpart features different artwork, making the pair particularly appealing to character collectors.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Rocket's Snorlax",
+          number: "33/132",
+          description:
+            "Shin-ichi Yoshida illustrates Snorlax sprawled face-down amid discarded containers and debris. The scene perfectly complements Collapse, which puts Snorlax to sleep, and Restless Sleep, which punishes opponents for damaging it while asleep. Few cards in the set connect illustration, personality and mechanics so effectively.",
+        },
+        {
+          name: "Sabrina's Haunter",
+          number: "58/132",
+          description:
+            "This Atsuko Nishida uncommon has a particularly fitting attack called Night Spirits. Its damage potential increases with the number of Sabrina's Gastly, Haunter and Gengar in play. Collecting all three evolutionary stages recreates the exact group referenced by the attack.",
+        },
+        {
+          name: "Blaine's Quiz #1",
+          number: "97/132",
+          description:
+            "The opponent must guess a Pokémon's printed length, with two cards awarded to the successful player. The mechanic recalls the quiz machines inside Blaine's Cinnabar Island Gym in the original video games. It also gives the otherwise decorative measurements on vintage Pokémon cards an actual gameplay purpose.",
+        },
+        {
+          name: "Narrow Gym",
+          number: "124/132",
+          description:
+            "Keiji Kinebuchi's overhead illustration shows a tiny battlefield enclosed by dark walls. The cramped setting translates directly into gameplay by limiting each player's Bench to four Pokémon. This common is an accessible example of how early Stadium artwork communicated a card's effect.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main and complete numbered sets both contain 132 cards. The checklist comprises 19 holographic rares, 23 non-holographic rares, 42 uncommons, 42 commons and six basic Energy cards. The holographic section contains 14 Pokémon and five Trainers.",
+          "A booster-pack master set contains 264 cards, covering all 132 positions in both 1st Edition and Unlimited. There are no reverse holos, secret rares or separately numbered subsets. Keep promotional printings outside this count.",
+          "Check collector numbers carefully when purchasing singles. The holographic and non-holographic versions of Brock, Erika, Lt. Surge and Misty occupy separate numbered positions, so both versions are required even for a single-edition complete set.",
+        ],
+        variants: [
+          "1st Edition cards carry a black Edition 1 stamp. On Pokémon cards it appears below the artwork on the left, on Trainer cards near the lower-left corner, and on basic Energy cards near the upper-right corner.",
+          "Unlimited cards lack the 1st Edition stamp. They provide the same numbered artwork checklist and generally offer a more accessible route to completion.",
+          "Misty's Seadra 9/132 also exists with a PRERELEASE stamp, while Misty's Psyduck 54/132 received a Wizards W-stamped Top Deck magazine printing. Both are promotional extras excluded from the 264-card master set.",
+        ],
+        pull_rates: [
+          {
+            rarity: "Holographic Rare",
+            rate: "Approximately 1 in 3 booster packs (33.3%), confirmed by Wizards of the Coast in its August 3, 2000 Pokémon TCG Q&A, question 67.",
+          },
+        ],
+        pull_rates_sources: [
+          {
+            title:
+              "Wizards of the Coast — August 3, 2000 Pokémon TCG Q&A, question 67 (archived by Elite Fourum)",
+            url: "https://www.elitefourum.com/t/wotc-chat-logs-from-feb-2000-to-nov-2000-q-a-w-employees/16872",
+          },
+        ],
+        completion_difficulty:
+          "Unlimited is achievable as a long-term vintage collection, although the 19 holos create a substantial cost barrier. At the published insertion rate, a 36-pack box would average approximately 12 holos before duplicates, considerably fewer than the 19 needed. Purchasing singles is therefore the practical route. When evaluating condition, request angled photographs of holographic surfaces and inspect the blue reverse borders for whitening, chipping and corner wear. Requiring consistently clean 1st Edition copies increases difficulty considerably.",
+        suggested_goals: [
+          {
+            title: "Collect the seven original Stadiums",
+            description:
+              "Gather cards 103, 104, 107, 108, 115, 120 and 124 in Unlimited. All seven were illustrated by Keiji Kinebuchi and document the introduction of Stadium cards. With two non-holographic rares, four uncommons and one common, this is a manageable historical collection without expensive holos.",
+            difficulty: 14,
+          },
+          {
+            title: "Build a nine-card Ken Sugimori evolution page",
+            description:
+              "Arrange Brock's Geodude, Graveler and Golem (66, 40, 20), Misty's Poliwag, Poliwhirl and Poliwrath (87, 53, 31), and Erika's Bellsprout, Weepinbell and Victreebel (76, 49, 26). These nine Unlimited cards form three complete evolution lines by the same illustrator. Only three non-holographic rares present meaningful acquisition hurdles.",
+            difficulty: 21,
+          },
+          {
+            title: "Complete the four Gym Leader portraits",
+            description:
+              "Pair Brock (15 and 98), Erika (16 and 100), Lt. Surge (17 and 101) and Misty (18 and 102). Each pairing showcases distinct holographic and non-holographic artwork. Eight Unlimited singles keep the project focused, although the four vintage holos raise the cost and condition requirements.",
+            difficulty: 41,
+          },
+          {
+            title: "Complete the Unlimited set",
+            description:
+              "Collect all 132 numbered Unlimited cards, including the six Energy cards. This captures every standard illustration and gameplay design without duplicating editions. The 19 holographic rares, particularly Sabrina's Gengar, Erika's Dragonair and both Moltres cards, account for much of the acquisition difficulty.",
+            difficulty: 72,
+          },
+          {
+            title: "Complete both English editions",
+            description:
+              "Collect all 264 booster-pack printings across Unlimited and 1st Edition. This requires 38 holographic cards, including stamped copies of every major chase card. The combination of acquisition cost, vintage condition issues and the smaller supply of desirable 1st Edition singles makes this a demanding completionist project.",
+            difficulty: 94,
+          },
+        ],
+        product_notes:
+          "Gym Heroes was distributed in 11-card booster packs, with 36 packs per booster box and four wrapper designs featuring Brock, Misty, Lt. Surge and Erika. Each Leader also received a 60-card theme deck. Their featured holographic Pokémon were Brock's Rhydon, Misty's Tentacruel, Lt. Surge's Magneton and Erika's Vileplume, respectively.",
+      },
+      interesting_trivia: [
+        {
+          title: "A different symbol from Japan",
+          description:
+            "Gym Heroes was the first English Pokémon expansion to use a different set symbol from its Japanese counterpart. Its black stage and white amphitheater tiers also help distinguish it from Gym Challenge.",
+        },
+        {
+          title: "Two Electabuzz cards with a shared opening attack",
+          description:
+            "Both Lt. Surge's Electabuzz cards, 6/132 and 27/132, feature Charge. The holographic version uses Discharge to convert accumulated Energy into potential damage, while the non-holographic version uses Electric Current to redistribute Energy to the Bench.",
+        },
+        {
+          title: "Sabrina's second artwork alteration",
+          description:
+            "Sabrina's Gaze 125/132 originally depicted Sabrina holding a Master Ball in a pose that could be interpreted as an offensive hand gesture. The English illustration instead shows her throwing a Poké Ball.",
+        },
+        {
+          title: "Rock-paper-scissors became an official card mechanic",
+          description:
+            "Misty's Duel 123/132 instructs the players to play rock-paper-scissors. The winner refreshes their hand with five cards, and the printed rules even provide a coin-flip alternative for anyone unfamiliar with the game.",
+        },
+      ],
+      collector_verdict:
+        "Gym Heroes is particularly rewarding for collectors who remember Kanto's characters as vividly as its Pokémon. Its matching Trainer portraits, evolution lines and Stadium illustrations make smaller themed collections unusually satisfying, even without the headline holos. Unlimited offers the most accessible way to appreciate the complete artwork, while collecting both editions requires a substantial commitment to vintage singles and careful condition assessment.",
+      related_expansions: [
+        {
+          name: "Gym Challenge",
+          reason:
+            "The direct English sequel focuses on Sabrina, Blaine, Koga and Giovanni while expanding teams introduced in Gym Heroes. It also contains Misty's Gyarados, a notable omission from Gym Heroes despite appearing in Japan's first Gym expansion.",
+        },
+        {
+          name: "Leaders' Stadium",
+          reason:
+            "Released in Japan on October 24, 1998, this 96-card expansion supplied much of Gym Heroes, including Erika's Dragonair and Rocket's Moltres. Its checklist differs substantially from the English release, making it valuable for collectors interested in original Japanese printings and regional distribution.",
+        },
+        {
+          name: "Challenge from the Darkness",
+          reason:
+            "Japan's second Gym expansion, released June 25, 1999, supplied additional cards for English Gym Heroes, including Blaine's Moltres and Sabrina's Gengar. The original graveyard artwork on Gengar makes this an especially compelling companion for collectors interested in localization differences.",
+        },
+        {
+          name: "Scarlet & Violet—Journey Together",
+          reason:
+            "The 2025 expansion revived Trainer's Pokémon with characters including N, Lillie, Iono and Hop. Its illustration rares and special illustration rares offer a modern interpretation of the Trainer-Pokémon relationships introduced to English collectors through Gym Heroes.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — Trainer's Pokémon and their Gym Heroes origins",
+          url: "https://press.pokemon.com/en/Globally-Popular-Pokemon-Trading-Card-Game-Available-Soon-in-Latin-Ame",
+        },
+        {
+          title:
+            "Pokémon Card Game — Official 25th anniversary Japanese release chronology",
+          url: "https://www.pokemon-card.com/ex/25th/chronicle/",
+        },
+        {
+          title:
+            "PSA Set Registry — Collecting the 2000 Pokémon Gym Heroes 1st Edition set",
+          url: "https://www.psacard.com/articles/articleview/9353/psa-set-registry-collecting-2000-poke-mon-gym-heroes-1st-edition-card",
+        },
+        {
+          title:
+            "Bulbapedia — Gym Heroes English and Japanese checklists, release history and card references",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Gym_Heroes_(TCG)",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 132,
     era: "Gym",
     releaseYear: 2000,
   },
   "HeartGold SoulSilver": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "HeartGold SoulSilver",
+        series: "HeartGold & SoulSilver",
+        release_date: "2010-02-10",
+        main_set_count: 123,
+        secret_rare_count: 1,
+        total_card_count: 124,
+        master_set_count: 229,
+        key_features: [
+          "Johto",
+          "Pokémon Prime",
+          "Pokémon LEGEND",
+          "Shiny Gyarados",
+          "Alph Lithograph",
+          "Silhouette Energy Cards",
+        ],
+        summary: [
+          "HeartGold & SoulSilver opened a new era of the English Pokémon TCG, revisiting Johto alongside the Nintendo DS remakes of Pokémon Gold and Silver. Its distinctive artwork extends beyond the headline cards, with evolution items hidden in illustrations and familiar Pokémon silhouetted against regional landmarks on basic Energy cards.",
+          "Released on February 10, 2010, the expansion introduced six Pokémon Prime and two Pokémon LEGEND, each spanning two cards. Its 123 numbered positions conclude with a red Gyarados, while a single secret rare, Alph Lithograph, brings the complete set to 124 cards.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: [
+          {
+            name: "Pokémon Prime",
+            card_count: 6,
+          },
+          {
+            name: "Pokémon LEGEND",
+            card_count: 4,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "The debut of Pokémon Prime",
+          description:
+            "Pokémon Prime introduced dramatic close-up portraits, gold lettering, reflective borders and jagged artwork frames. All six featured Pokémon also appear as conventional cards in this expansion, allowing collectors to compare two interpretations of each species. Prime cards follow normal evolution rules and retain their Pokémon's original name.",
+        },
+        {
+          title: "Two cards, one continuous illustration",
+          description:
+            "Pokémon LEGEND introduced panoramic artwork divided across two separately numbered, horizontally oriented cards. Both halves must enter play together and function as one Pokémon. These inaugural designs feature a single Legendary Pokémon per pair, while subsequent expansions introduced combinations of two different Pokémon.",
+        },
+        {
+          title: "Basic Energy as collectible artwork",
+          description:
+            "The eight basic Energy cards feature silhouettes of Celebi, Ho-Oh, Lugia, Ampharos, Espeon, Sudowoodo, Umbreon and Steelix. Several incorporate recognizable Johto landmarks, including the Bell Tower and Whirl Islands. Together they form a miniature illustrated tour of the region.",
+        },
+        {
+          title: "Evolution items hidden in the scenery",
+          description:
+            "Several illustrations incorporate the items required to evolve Pokémon in the video games. Raichu appears with a Thunder Stone, Ninetales with a Fire Stone and Clefable with a Moon Stone. These details reward collectors who examine ordinary card artwork closely.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Lugia LEGEND",
+          number: "114/123",
+          description:
+            "Shinji Higuchi's lower half captures Lugia plunging through turbulent water, with its head emerging between sweeping currents. When joined with 113/123, the composition becomes a dramatic underwater panorama. Elemental Blast also revisits Lugia's signature Neo Genesis attack, increasing its damage from 90 to 200.",
+        },
+        {
+          name: "Gyarados",
+          number: "123/123",
+          description:
+            "Wataru Kawahara's crimson Gyarados recalls the memorable Shiny encounter at Johto's Lake of Rage. Its inclusion alongside Mitsuhiro Arita's blue Gyarados at 4/123 creates a particularly rewarding comparison. Despite its unusual positioning after the Energy cards, it belongs to the numbered main set.",
+        },
+        {
+          name: "Ho-Oh LEGEND",
+          number: "111/123",
+          description:
+            "Shinji Higuchi surrounds Ho-Oh's golden crest and outstretched wings with explosive reds, greens and white highlights. The upper half contains the bird's face, making it especially striking individually. Adding 112/123 completes the fiery composition and creates a visual counterpart to Lugia's aquatic scene.",
+        },
+        {
+          name: "Alph Lithograph",
+          number: "ONE",
+          description:
+            "Milky Isobe transforms a Trainer card into an archaeological puzzle inspired by the Ruins of Alph. Its inscription uses Unown characters, with a translation key incorporated into the artwork. The decoded effect reveals the opponent's hand. This is the first of four distinct Alph Lithographs released across the series.",
+        },
+        {
+          name: "Typhlosion Prime",
+          number: "110/123",
+          description:
+            "Wataru Kawahara's tightly cropped portrait illuminates Typhlosion's face with its blazing collar. Its Afterburner Poké-Power recovers discarded Fire Energy, creating a useful interaction with this set's Ninetales, which discards Fire Energy to draw three cards. The combination gives the card appeal beyond its starter Pokémon status.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Unown",
+          number: "54/123",
+          description:
+            "The six Unown in Hideaki Hakozaki's illustration spell RETURN, the card's Poké-Power. Its golden background reflects its Japanese HeartGold Collection origin. Pair it with 55/123, whose silver-toned illustration spells FLASH. These were the first Unown cards to depict multiple forms together.",
+        },
+        {
+          name: "Exeggutor",
+          number: "18/123",
+          description:
+            "Miki Tanaka places a small Leaf Stone in the grass beside Exeggutor, referencing how Exeggcute evolves in the games. The same artist illustrated Exeggcute at 63/123, making the two cards a cohesive evolution pair with an easily overlooked storytelling detail.",
+        },
+        {
+          name: "Lightning Energy",
+          number: "118/123",
+          description:
+            "The silhouettes of Ampharos and Olivine Lighthouse recall Amphy, the Pokémon whose illness sends the player to Cianwood City for medicine. Few basic Energy cards communicate such a specific video game memory through background details alone.",
+        },
+        {
+          name: "Sunkern",
+          number: "85/123",
+          description:
+            "Yuka Morii's miniature clay Sunkern sits among real greenery, giving the tiny Pokémon a convincing sense of scale. Her Sunflora at 31/123 continues the photographic approach, creating an appealing two-card progression for collectors of sculptural Pokémon artwork.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set contains 123 cards, including all six Pokémon Prime, four LEGEND halves, eight basic Energy cards and the red Gyarados. Alph Lithograph ONE brings the uniquely numbered collection to 124. Pokémon's original checklist omits this secret rare, so reserve an additional binder slot.",
+          "A booster-only master set contains 229 cards, comprising the 124 unique cards and 105 reverse holos. Promotional cards, theme-deck-exclusive finishes and other product-specific variants are excluded.",
+        ],
+        variants: [
+          "Cards 1–13 and 123 have regular holo and reverse holo versions. The regular holo emphasizes the illustration, while the reverse treatment makes the surrounding card surface reflective.",
+          "Cards 14–104 have standard non-holo and reverse holo versions, including Double Colorless Energy and Rainbow Energy.",
+          "Cards 105–114 comprise six Pokémon Prime and four LEGEND halves. Each has one booster-pack finish.",
+          "Basic Energy cards 115–122 appear exclusively as non-holos within this expansion's boosters. Similar foil Energy cards from Call of Legends carry different collector numbers.",
+          "Alph Lithograph ONE has a single holo printing within the expansion.",
+          "Additional product variants include Cosmos Holo versions of Feraligatr 20/123, Meganium 26/123 and Typhlosion 32/123 from theme decks, alongside stamped prerelease versions of Pichu 28/123.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Challenging. The four LEGEND halves, red Gyarados and Alph Lithograph represent substantial individual acquisition hurdles. Completing the master set adds 105 reverse holos, including numerous commons and uncommons that require individual sourcing. Collectors seeking consistently clean copies should examine reflective surfaces carefully for scratches and edge wear.",
+        suggested_goals: [
+          {
+            title: "Johto's three starter families",
+            description:
+              "Build a nine-pocket page using Chikorita, Bayleef and Meganium (59, 35, 26), Cyndaquil, Quilava and Typhlosion (61, 49, 32), and Totodile, Croconaw and Feraligatr (86, 38, 20). Each family shares an illustrator across all three stages. Standard non-holo copies keep the nine-card project relatively accessible.",
+            difficulty: 18,
+          },
+          {
+            title: "The illustrated Energy collection",
+            description:
+              "Collect all eight basic Energy cards from 115/123 through 122/123 and place Rainbow Energy 104/123 in the center of a nine-pocket page. The small checklist limits the workload, although the distinctive artwork and popularity of several featured Pokémon make these more demanding than ordinary basic Energy cards.",
+            difficulty: 34,
+          },
+          {
+            title: "The original six Pokémon Prime",
+            description:
+              "Complete cards 105/123 through 110/123 to capture the debut of the Prime design. Six cards make this manageable, but the three fully evolved Johto starters increase acquisition costs. Check collector numbers carefully to distinguish the expansion cards from alternate-art promotional releases.",
+            difficulty: 52,
+          },
+          {
+            title: "Both complete Pokémon LEGEND illustrations",
+            description:
+              "Acquire all four cards numbered 111/123 through 114/123. Completing both panoramic illustrations requires four individually desirable foil cards, with Lugia presenting a particularly significant cost hurdle. Finding halves in comparable condition adds another layer of difficulty.",
+            difficulty: 68,
+          },
+          {
+            title: "Complete English master set",
+            description:
+              "Collect all 229 booster-obtainable cards and finishes. The expensive headline cards, secret rare and substantial reverse holo checklist make this a long-term project. Purchasing ungraded singles and accepting modest condition variation reduces the difficulty considerably.",
+            difficulty: 87,
+          },
+        ],
+        product_notes:
+          "Released through conventional booster packs and three accompanying theme decks, Growth Clash, Ember Spark and Mind Flood. The decks feature Meganium, Typhlosion and Feraligatr respectively. Their exclusive holo treatments are useful supplementary collectibles. The Spring 2010 Collector's Tins also introduced alternate-art starter Pokémon Prime promos with separate HGSS numbering.",
+      },
+      interesting_trivia: [
+        {
+          title: "The secret rare has a missing apostrophe",
+          description:
+            "Alph Lithograph ONE's Unown inscription spells OPPONENTS without an apostrophe. The Unown alphabet includes question and exclamation marks but has no apostrophe character.",
+        },
+        {
+          title: "An evolution mistake in the official rulebook",
+          description:
+            "Page 29 of the original rulebook suggests evolving Slowbro into Slowking. Both actually evolve directly from Slowpoke. Sumiyoshi Kizuki illustrated all three cards, making them an especially fitting trio to display together.",
+        },
+        {
+          title: "The illustrator behind the packaging",
+          description:
+            "The original rulebook credits kawayoo with the packaging illustrations. The same artist illustrated this expansion's entire conventional Totodile evolution family, connecting the sealed-product artwork with the cards inside.",
+        },
+        {
+          title: "Japan received different numbering for the red Gyarados",
+          description:
+            "The English expansion's final numbered card originated as Japanese promotional card 004/L-P, distributed through the Random Basic Pack. Collectors comparing the two languages must look beyond the Japanese expansion checklists to find its counterpart.",
+        },
+      ],
+      collector_verdict:
+        "HeartGold & SoulSilver has lasting appeal because its Johto references extend from elaborate LEGEND illustrations to inexpensive evolution families and basic Energy cards. Nostalgia collectors and illustration enthusiasts can build cohesive displays without pursuing every major chase card. Completionists face a considerably tougher project, particularly when sourcing matching LEGEND halves and clean reverse holos.",
+      related_expansions: [
+        {
+          name: "HeartGold Collection",
+          reason:
+            "One of the two Japanese source expansions, released October 9, 2009. It contains Ho-Oh LEGEND, the original printing of Alph Lithograph ONE as 071/070 and Japanese mirror-foil Pokémon Prime variants unavailable in English boosters.",
+        },
+        {
+          name: "SoulSilver Collection",
+          reason:
+            "The Japanese counterpart featuring Lugia LEGEND. Its own Alph Lithograph, also numbered 071/070, was held back for the English HS—Unleashed expansion as TWO. The Japanese checklist also includes Pokémon such as Crobat Prime and Ursaring Prime that were omitted from the English debut set.",
+        },
+        {
+          name: "HS—Unleashed",
+          reason:
+            "The immediate English successor continues Pokémon Prime and introduces LEGEND illustrations featuring paired Legendary Pokémon. It also contains Alph Lithograph TWO, making it the natural continuation for collectors pursuing the Unown-inscribed Trainer series.",
+        },
+        {
+          name: "Neo Genesis",
+          reason:
+            "The original English introduction to Johto provides a historical counterpart to this expansion. Lugia 9/111 and Lugia LEGEND share Elemental Blast and its distinctive Fire, Water and Lightning Energy requirements, offering a particularly revealing comparison across generations.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon – HeartGold & SoulSilver Expansion Overview",
+          url: "https://www.pokemon.com/uk/pokemon-tcg/heartgold-amp-soulsilver",
+        },
+        {
+          title: "Pokémon – Official Card and Foil Variant Checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/hgss1_web_cardlist_en.pdf",
+        },
+        {
+          title: "Pokémon – HeartGold & SoulSilver Card-Dex",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/heartgoldsoulsilver.pdf",
+        },
+        {
+          title: "Pokémon – Original Rulebook and Theme Deck Guide",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/rulebooks/HeartGold_SoulSilver_Rulebook.pdf",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 124,
     era: "HeartGold & SoulSilver",
     releaseYear: 2010,
   },
   "HGSS Promos": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "HGSS Promos",
+        series: "HeartGold & SoulSilver",
+        release_date: "2010-02-10",
+        main_set_count: 25,
+        secret_rare_count: 0,
+        total_card_count: 25,
+        master_set_count: null,
+        key_features: [
+          "Johto Legendaries",
+          "Alternate-Art Pokémon Prime",
+          "Shiny Legendary Beasts",
+          "Cosmos & Cracked Ice Holos",
+          "2010 World Championships",
+        ],
+        summary: [
+          "HGSS Black Star Promos captures the Pokémon TCG's return to Johto through 25 promotional cards distributed alongside the HeartGold & SoulSilver era. The HGSS numbering replaced the previous DP prefix, bringing together retail exclusives, alternate artwork and a World Championships commemorative card under one remarkably compact checklist.",
+          "The first English promos launched on February 10, 2010, with the final numbered cards arriving in February 2011. The sequence runs from HGSS01 to HGSS25, with no secret rares. Its defining attractions are three alternate-art Pokémon Prime and three Shiny Legendary beasts inspired by the era's movie-related video game distributions.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Exclusive artwork for the Johto starters",
+          description:
+            "Feraligatr, Meganium and Typhlosion Prime occupy HGSS07–HGSS09. Their dramatic close-ups, jagged illustration frames and metallic borders exemplify the Prime design. All three retain the gameplay of their HeartGold & SoulSilver expansion counterparts while introducing artwork exclusive to the international releases, making them particularly relevant to collectors who already own the original cards.",
+        },
+        {
+          title: "Shiny Pokémon with a movie connection",
+          description:
+            "The Fall 2010 tins introduced consecutive Shiny Raikou, Entei and Suicune promos. Their alternate coloration and attacks reference the special Pokémon distributed in connection with Zoroark: Master of Illusions. Each tin also included a regular-colored counterpart, creating an unusually deliberate comparison between the two appearances.",
+        },
+        {
+          title: "A checklist shaped by product releases",
+          description:
+            "Sixteen numbered cards originated in blisters, six in collector's tins, two in poster packs and one at the World Championships. This distribution explains the frequent pairs and trios throughout the numbering and gives collectors several coherent smaller projects within the set.",
+        },
+        {
+          title: "Promos with competitive relevance",
+          description:
+            "HGSS Black Star Promos were explicitly included in the official Modified tournament format alongside the main expansions. Cards such as the starter Pokémon Prime offered alternative printings of established competitive designs, giving the series historical interest beyond its illustrated collectibles.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Tropical Tidal Wave",
+          number: "HGSS18",
+          description:
+            "The collection's sole Trainer card commemorates the 2010 World Championships in Hawaii. Sumiyoshi Kizuki illustrates a surfing Pikachu alongside Hoppip and Marill, incorporating Johto characters into the event's tropical imagery. Its tournament-exclusive distribution and additional placement stamps make it the defining challenge for completionists.",
+        },
+        {
+          name: "Lugia",
+          number: "HGSS02",
+          description:
+            "Takashi Yamaguchi depicts Lugia bursting through illuminated ocean spray, with deep blue shadows emphasizing its enormous wings. The Water typing reinforces its maritime identity. Its Japanese counterpart was awarded through the 2010 World Championship qualification process, adding tournament history to an already distinctive depiction of SoulSilver's mascot.",
+        },
+        {
+          name: "Typhlosion",
+          number: "HGSS09",
+          description:
+            "Wataru Kawahara's alternate Prime illustration captures Typhlosion in an intensely angled close-up surrounded by explosive orange light. Its Afterburner Poké-Power recovers Fire Energy from the discard pile at the cost of a damage counter, connecting the card to one of the era's memorable Energy acceleration strategies.",
+        },
+        {
+          name: "Suicune",
+          number: "HGSS21",
+          description:
+            "Hideaki Hakozaki's illustration highlights Shiny Suicune's deep blue mane against a green landscape, with its white ribbons sweeping across the scene. The silver holographic border complements the cooler coloration. Its Sheer Cold attack also references the special movie-related Suicune distributed in the video games.",
+        },
+        {
+          name: "Pikachu",
+          number: "HGSS03",
+          description:
+            "Kanako Eo's bounding Pikachu stands out against a dark woodland backdrop scattered with leaves. The artwork originated as a Japanese Pokémon Daisuki Club Gold Rank reward requiring 1,200 Action Points. The English blister release offers collectors an accessible route to an illustration with a substantially different Japanese distribution history.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Hoothoot",
+          number: "HGSS05",
+          description:
+            "Masakazu Fukuda places Hoothoot beneath a crescent moon in a quiet blue forest. Its companion Noctowl HGSS06 shares the illustrator and originally came in the same blister. In Japan, Hoothoot rewarded participation in a Knockout Battle event, while obtaining Noctowl required winning a battle.",
+        },
+        {
+          name: "Minun",
+          number: "HGSS17",
+          description:
+            "Look behind Minun to spot Plusle following it through the landscape. The cameo extends into gameplay through Tag Team Boost, which gains 20 damage when Plusle is on the Bench. The original blister included both Pokémon in matching Cracked Ice foil, making the pair particularly satisfying to display together.",
+        },
+        {
+          name: "Porygon",
+          number: "HGSS22",
+          description:
+            "TOKIYA contrasts Porygon's sharp geometric surfaces with a dark digital environment. Compare it with the same artist's smoother, rounded Porygon2 on HGSS23. The attack Version Update searches the deck for Porygon2, reinforcing the software-upgrade theme through both artwork and gameplay.",
+        },
+        {
+          name: "Cleffa",
+          number: "HGSS12",
+          description:
+            "Masakazu Fukuda's cheerful illustration disguises an ingenious combination of effects. Cleffa can refresh its controller's hand to six cards without requiring Energy, then falls Asleep. Its Sweet Sleeping Face Poké-Body prevents attack damage while it sleeps, turning a normally disadvantageous condition into protection.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The numbered collection comprises 24 Pokémon and one Trainer. Collecting one English example of each number completes the 25-card sequence. There are no secret rares, separately numbered subsets or lettered additions.",
+          "A broader English variant checklist reaches 33 printings when counting the two additional Latias and Latios foil treatments and six additional Tropical Tidal Wave stamps. This is a promotional variant collection. A conventional booster-based master-set count is inapplicable because every numbered entry is itself promotional.",
+        ],
+        variants: [
+          "Latias HGSS10 and Latios HGSS11 each exist in Cosmos and Cracked Ice holofoil. Cosmos features scattered circular reflections, while Cracked Ice produces angular, shard-like reflections. Both finishes retain the same artwork and number.",
+          "The original Cosmos versions accompanied HS—Unleashed blisters in May 2010. The Cracked Ice versions appeared in the Call of Legends Knock Out Collection in April 2012, considerably later than the final numbered HGSS promos.",
+          "Tropical Tidal Wave HGSS18 has seven documented English versions, comprising the standard participation card and the Staff, Top Thirty-Two, Top Sixteen, Quarter Finalist, Semi-Finalist and Finalist stamps. The additional designation distinguishes the special award versions from the regular Worlds card.",
+          "Plusle HGSS16, Minun HGSS17, Hitmonchan HGSS24 and Hitmonlee HGSS25 were issued with Cracked Ice foil. Check their HGSS numbers carefully because the corresponding expansion cards share their illustrations.",
+          "There is no conventional reverse-holo parallel collection. Individual foil swirls and variations in holographic pattern placement do not constitute separate numbered editions.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderate for selected retail promos, challenging for the complete numbered collection and exceptionally difficult for every documented English variant. Tropical Tidal Wave creates the largest distribution barrier. Collectors seeking only numbered completion can select either foil finish for Latias and Latios and pursue the standard Worlds participation card.",
+        suggested_goals: [
+          {
+            title: "The nocturnal Johto pair",
+            description:
+              "Collect Hoothoot HGSS05 and Noctowl HGSS06. Two comparatively accessible retail promos recreate their original blister pairing and showcase Masakazu Fukuda's interpretation of an entire Johto evolutionary line. Neither requires an event-exclusive printing.",
+            difficulty: 14,
+          },
+          {
+            title: "The six collector's tin promos",
+            description:
+              "Combine the three spring Pokémon Prime, HGSS07–HGSS09, with the three autumn Shiny Legendary beasts, HGSS19–HGSS21. The two matching trios capture the era's most distinctive premium designs. Six desirable holographic singles require a meaningful budget, although all originated in retail products.",
+            difficulty: 48,
+          },
+          {
+            title: "All 24 retail Pokémon",
+            description:
+              "Collect every numbered Pokémon while leaving HGSS18 outside the goal. This covers the complete retail artwork selection without requiring a Worlds-exclusive card. Lugia, Ho-Oh, the Prime trio and the Shiny beasts account for much of the acquisition challenge.",
+            difficulty: 67,
+          },
+          {
+            title: "Complete the 25-card numbered sequence",
+            description:
+              "Add the standard English Tropical Tidal Wave to the retail collection. Its restricted tournament distribution sharply increases the difficulty despite adding only one card. Accepting either Latias and Latios finish keeps the objective focused on unique card numbers.",
+            difficulty: 85,
+          },
+          {
+            title: "All 33 documented English printings",
+            description:
+              "Acquire both foil treatments of each Eon Pokémon and all seven English versions of Tropical Tidal Wave. The later Cracked Ice releases add expense, while the highest placement stamps were reserved for extremely small groups of tournament competitors. Finding every version as an ungraded single presents an exceptional availability challenge.",
+            difficulty: 99,
+          },
+        ],
+        product_notes:
+          "There were no dedicated HGSS Promo booster packs or booster boxes. The cards accompanied sealed products or organized-play events. When buying singles, verify the printed HGSS number and request angled photographs of holographic cards to distinguish finishes and inspect scratches, edge wear and surface indentations.",
+      },
+      interesting_trivia: [
+        {
+          title: "The numbering begins out of chronological order",
+          description:
+            "Pikachu through Noctowl, HGSS03–HGSS06, accompanied the February 10, 2010 expansion launch. Ho-Oh and Lugia, numbered HGSS01 and HGSS02, followed in poster packs on February 24.",
+        },
+        {
+          title: "Pikachu retained an older Weakness mechanic",
+          description:
+            "HGSS03 carries a +10 Fighting Weakness, a remnant of the Diamond & Pearl era. It is the only card in the HeartGold & SoulSilver series with an additive Weakness, reflecting its origins as an earlier Japanese promotional card.",
+        },
+        {
+          title: "Seven languages, one numbering exception",
+          description:
+            "World Championships participants received Tropical Tidal Wave in seven languages within a nine-card commemorative collection. Six language versions carry HGSS18, while the Japanese edition is an unnumbered L-P promotional card.",
+        },
+        {
+          title: "Three attacks connect the cards to the games",
+          description:
+            "Raikou's Zap Cannon, Entei's Flare Blitz and Suicune's Sheer Cold match special moves known by their respective Shiny video game event counterparts. The connection makes the three tin promos particularly rewarding for collectors interested in Pokémon distribution history.",
+        },
+      ],
+      collector_verdict:
+        "HGSS Black Star Promos offers a concentrated collection of Johto imagery, distinctive Prime artwork and historically significant event cards. Its paired illustrations and consecutive trios make it particularly rewarding for collectors building themed binder pages on a limited budget. The small checklist can be deceptive, however, as completing the numbered sequence requires a genuine World Championships collectible, and pursuing every stamp enters the territory of specialist tournament collecting.",
+      related_expansions: [
+        {
+          name: "HeartGold & SoulSilver",
+          reason:
+            "The parent expansion contains Feraligatr Prime 108/123, Meganium Prime 109/123 and Typhlosion Prime 110/123. Pairing them with HGSS07–HGSS09 creates a six-card comparison of identical gameplay designs with different illustrations. Its two-piece Ho-Oh and Lugia LEGEND cards also complement the single-card mascot promos.",
+        },
+        {
+          name: "Call of Legends",
+          reason:
+            "The Shiny Entei SL3, Raikou SL9 and Suicune SL11 provide a second English trio with different illustrations. Call of Legends blisters also delivered the final HGSS numbers, Hitmonchan and Hitmonlee, while its later Knock Out Collection introduced the alternate Latias and Latios foil finishes.",
+        },
+        {
+          name: "L-P Promotional cards",
+          reason:
+            "Japan's LEGEND-era promotional series provides many original counterparts. Latias and Latios are 045/L-P and 046/L-P, while Lugia and Ho-Oh appear in reversed order as 047/L-P and 048/L-P. The three Shiny beasts originated in Japan's LEGEND Perfect Set. The alternate-art English starter Prime trio has no corresponding Japanese printing.",
+        },
+        {
+          name: "Diamond & Pearl—Secret Wonders",
+          reason:
+            "The Fall 2010 collector's tins paired each Shiny HGSS promo with a Cracked Ice reprint of its regular-colored Secret Wonders counterpart. Entei 4/132, Raikou 16/132 and Suicune 19/132 therefore allow collectors to reconstruct the three original tin pairings.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon Organized Play — HGSS Black Star Promo tournament eligibility",
+          url: "https://assets.pokemon.com/assets/cms/pdf/op/tournaments/2011/Pokemon_Official_Tournament_Formats.pdf#page=6",
+        },
+        {
+          title:
+            "Pokémon TCG — HeartGold & SoulSilver Card-Dex and Prime mechanics",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/heartgoldsoulsilver.pdf#page=33",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — 2010 World Championships Tropical Tidal Wave",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/26211/regu/all",
+        },
+        {
+          title: "Pokémon Card Game Japan — LEGEND Perfect Set Shiny Suicune",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/26180/regu/all",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 25,
     era: "HeartGold & SoulSilver",
     releaseYear: 2010,
   },
   "HGSS Trainer Kit: Gyarados & Raichu": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "HGSS Trainer Kit: Gyarados & Raichu",
+        series: "HeartGold & SoulSilver",
+        release_date: "2010-05-12",
+        main_set_count: 60,
+        secret_rare_count: 0,
+        total_card_count: 60,
+        master_set_count: 60,
+        key_features: [
+          "Gyarados & Raichu",
+          "Exclusive Alternate Artwork",
+          "Two 30-Card Half Decks",
+          "Individually Numbered Cards",
+          "No Rarity Symbols",
+        ],
+        summary: [
+          "The HGSS Trainer Kit paired Gyarados and Raichu in a two-player introduction to the HeartGold & SoulSilver era. Its Water and Lightning decks repurposed cards from the original expansion, giving both featured Pokémon exclusive illustrations. It also introduced a significant change to Trainer Kit collecting by assigning individual numbers to every card, including identical copies.",
+          "Catalogued for release on May 12, 2010, the kit contains 60 numbered cards across two independent 30-card checklists, with two guaranteed holographic cards and no secret rares. Its distinctive appeal comes from the exclusive artwork, unusual numbering system and complete preservation of an early Johto-era teaching product.",
+        ],
+        expansion_type: "Trainer Kit",
+        subsets: [
+          {
+            name: "Gyarados Half Deck",
+            card_count: 30,
+          },
+          {
+            name: "Raichu Half Deck",
+            card_count: 30,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "A turning point in Trainer Kit numbering",
+          description:
+            "Earlier Trainer Kits assigned identical copies the same collection number. Here, every position received its own number from 1/30 through 30/30. This established a numbering convention carried forward into later kits and makes reconstructing the original decks a distinct collecting challenge.",
+        },
+        {
+          title: "Two identities within one release",
+          description:
+            "Each half deck uses its featured Pokémon's silhouette as a set symbol. The cards omit conventional rarity symbols, making the combination of deck symbol and collector number essential for identification. Both decks independently contain cards numbered 1/30 through 30/30.",
+        },
+        {
+          title: "Established cards with exclusive illustrations",
+          description:
+            "The entire gameplay selection originates from HeartGold & SoulSilver. Gyarados and Raichu received new illustrations from their original artists, available in both holographic and non-holographic finishes. These illustrations give species and artist collectors a reason to explore the kit alongside the main expansion.",
+        },
+        {
+          title: "Basic Energy with a different design",
+          description:
+            "The kit's Water and Lightning Energy omit the Pokémon and location imagery associated with HeartGold & SoulSilver Energy cards. The main expansion featured Lugia and the Whirl Islands on Water Energy, and Ampharos and the Olivine Lighthouse on Lightning Energy. Comparing them reveals an easily overlooked design difference.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Gyarados",
+          number: "30/30",
+          description:
+            "Mitsuhiro Arita depicts Gyarados crashing through turbulent water, with its enormous open jaws surrounded by curling waves and white spray. The holographic background complements the chaotic scene. Arita also illustrated the original HeartGold & SoulSilver Gyarados and its subsequent Call of Legends printing, making this an important piece of a three-artwork sequence by the same illustrator.",
+        },
+        {
+          name: "Raichu",
+          number: "30/30",
+          description:
+            "Illustrator match captures Raichu charging forward against a dark, electrically illuminated background. A green Thunder Stone appears beside it, referencing Pikachu's evolution in the video games. The subtle storytelling and exclusive composition make this particularly appealing to collectors of the Pikachu evolutionary family.",
+        },
+        {
+          name: "Pikachu",
+          number: "16/30",
+          description:
+            "Pikachu crouches in the grass with a determined expression, its raised tail dominating the upper composition. Illustrated by match, it pairs naturally with the kit's Raichu. The same illustration appears at 2/30, giving dedicated Pikachu collectors two independently numbered printings to document.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Magikarp",
+          number: "19/30",
+          description:
+            "Mitsuhiro Arita illustrates Magikarp leaping from swirling water. Its placement immediately before the non-holographic Gyarados at 20/30 creates a particularly satisfying consecutive-number evolution pair, with the same artist and aquatic imagery connecting both cards.",
+        },
+        {
+          name: "Copycat",
+          number: "21/30",
+          description:
+            "Kanako Eo depicts Copycat impersonating Ethan, Professor Elm, Misty and a female Team Rocket Grunt. The costumes reference recognizable characters from the Johto games, rewarding collectors who appreciate character cameos and the visual storytelling found in older Supporter cards.",
+        },
+        {
+          name: "Pokémon Collector",
+          number: "27/30",
+          description:
+            "Masakazu Fukuda's illustration includes Pichu and Smoochum alongside a collector surrounded by Pokémon memorabilia. Look closely at the computer screen and the collection of Poké Balls on the desk. The Pichu appearance also creates a thematic connection to the Pikachu and Raichu cards in the same deck.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main, complete and master checklists each contain 60 cards. There are 20 Pokémon, 16 Trainer and Supporter cards, and 24 basic Energy cards. Together they represent just 21 distinct card names, illustrating how heavily the individually numbered duplicates influence completion.",
+          "Each deck contains 12 basic Energy cards, accounting for 40% of the combined checklist. Collectors purchasing singles should record the deck symbol and printed number for every acquisition. Two visually identical Energy cards can occupy different checklist positions.",
+          "Every original kit supplied the complete numbered selection. There are no randomized Trainer Kit packs, secret rares or additional reverse-holographic parallels to acquire. The separately included booster belongs to the regular HeartGold & SoulSilver expansion.",
+        ],
+        variants: [
+          "Gyarados 20/30 is non-holographic, while Gyarados 30/30 is holographic. Both feature the same exclusive Mitsuhiro Arita illustration.",
+          "Raichu 19/30 is non-holographic, while Raichu 30/30 is holographic. Both feature the same exclusive illustration by match.",
+          "Repeated cards such as Pikachu 2/30 and 16/30, Magikarp 12/30 and 19/30, and the individually numbered basic Energy cards are separate checklist entries.",
+          "Identify the Gyarados deck by its blue Gyarados symbol and the Raichu deck by its yellow Raichu symbol near the bottom-right corner. Neither deck uses standard rarity symbols.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderate for a complete ungraded collection. Fixed distribution removes pull-rate uncertainty, but the kit's age, condition-sensitive holographic cards and individually numbered duplicates complicate reconstruction. Low-value Energy and Trainer cards can require disproportionate searching because sellers may group identical-looking copies together. Purchasing substantial portions of the original decks can simplify completion.",
+        suggested_goals: [
+          {
+            title: "Exclusive artwork on a budget",
+            description:
+              "Collect non-holographic Gyarados 20/30 and Raichu 19/30. These two singles capture both exclusive illustrations while avoiding the additional expense and surface-condition concerns associated with the holographic copies. The small checklist keeps this relatively accessible.",
+            difficulty: 13,
+          },
+          {
+            title: "The two featured holographics",
+            description:
+              "Pair Gyarados 30/30 with Raichu 30/30 to recreate the original packaging's centerpiece. Only two cards are required, although Gyarados in particular increases the acquisition cost and finding clean holographic surfaces adds difficulty.",
+            difficulty: 23,
+          },
+          {
+            title: "Complete featured evolution lines",
+            description:
+              "Collect both numbered copies of Magikarp, Gyarados, Pikachu and Raichu for an eight-card display. This brings together Arita's Water evolution line and match's Lightning evolution line, including both holographics. Tracking down the exact Pikachu and Magikarp numbers adds expense and complexity.",
+            difficulty: 34,
+          },
+          {
+            title: "Reconstruct both original half decks",
+            description:
+              "Acquire all 60 numbered positions, preserving each deck's separate sequence. This recreates the complete teaching experience and documents the numbering change introduced by the kit. The 24 individually numbered Energy cards, duplicate Pokémon and two holographics make this substantially more demanding than the modest set size suggests.",
+            difficulty: 48,
+          },
+        ],
+        product_notes:
+          "The original English product included two fixed 30-card decks, two guided game booklets, a HeartGold & SoulSilver booster pack, a Pikachu coin, a playmat, damage and status counters, and an illustrated deck box. The guides take players through setup and the eighth turn of an example battle. Collectors seeking a complete original product should inventory these accessories separately from the 60-card master checklist.",
+      },
+      interesting_trivia: [
+        {
+          title: "Two cards share the final number",
+          description:
+            "Both holographic cards are numbered 30/30. Their respective Pokémon-shaped set symbols distinguish them, creating an unusually symmetrical pair for a binder display.",
+        },
+        {
+          title: "Matching positions teach different search mechanics",
+          description:
+            "Positions 22/30 and 27/30 contain Pokémon Communication in the Gyarados deck and Pokémon Collector in the Raichu deck. The former exchanges a Pokémon in hand for another from the deck, while the latter searches for up to three Basic Pokémon.",
+        },
+        {
+          title: "The tutorial matchup favors Raichu",
+          description:
+            "Gyarados has 130 HP and a double Lightning Weakness. Raichu's 100-damage Thunderbolt therefore delivers 200 damage against it before other effects, giving the introductory matchup a memorable demonstration of type Weakness.",
+        },
+        {
+          title: "Recognized at the World Championships",
+          description:
+            "The official 2012 World Championships deck registration sheet lists the HS Trainer Kit under the abbreviation TK and displays both half-deck symbols. These beginner-oriented cards were recognized within the competitive card pool of their era.",
+        },
+      ],
+      collector_verdict:
+        "The HGSS Trainer Kit offers particular value to Johto-era nostalgia collectors, Gyarados and Raichu specialists, and enthusiasts of exclusive illustrations. Its two non-holographic featured cards provide an accessible way to appreciate its distinctive artwork. Completionists face an unusual challenge in recovering individually numbered duplicates, while collectors seeking maximum artistic variety may find the 21 distinct card names limiting. Its lasting significance lies in the combination of exclusive artwork and a numbering innovation that shaped subsequent Trainer Kits.",
+      related_expansions: [
+        {
+          name: "HeartGold & SoulSilver",
+          reason:
+            "The direct source of every gameplay card in the kit. Comparing Gyarados 4/123 and Raichu 10/123 with their Trainer Kit counterparts reveals how the original illustrators revisited the same Pokémon while retaining their attacks and statistics.",
+        },
+        {
+          name: "SoulSilver Collection",
+          reason:
+            "The Japanese source expansion for Gyarados 023/070 and Raichu 033/070. Both supplied the original card designs later adapted for the English release. The Trainer Kit's alternate illustrations were exclusive to international releases, making them especially relevant to collectors comparing Japanese and international artwork.",
+        },
+        {
+          name: "Call of Legends",
+          reason:
+            "Gyarados 7/95 features another illustration by Mitsuhiro Arita with the same Hydro Splash and Hyper Beam attacks. Collecting all three compositions across HeartGold & SoulSilver, the Trainer Kit and Call of Legends creates a focused study of one artist revisiting the same card.",
+        },
+        {
+          name: "Diamond & Pearl Trainer Kit",
+          reason:
+            "The preceding Trainer Kit featured Lucario and Manaphy with alternate artwork. Its repeated cards shared collector numbers, making it a useful historical comparison for understanding the transition to individually numbered 30-card decks.",
+        },
+      ],
+      sources: [
+        {
+          title: "Bulbapedia – HS Trainer Kit and complete deck checklists",
+          url: "https://bulbapedia.bulbagarden.net/wiki/HS_Trainer_Kit_(TCG)",
+        },
+        {
+          title:
+            "PokéBeach – Original Gyarados and Raichu scans and product contents",
+          url: "https://www.pokebeach.com/2010/05/gyarados-and-raichu-from-the-hs-trainer-kit",
+        },
+        {
+          title: "Pokémon – Official HeartGold & SoulSilver Card-Dex",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/heartgoldsoulsilver.pdf",
+        },
+        {
+          title: "Play! Pokémon – 2012 World Championships set symbols",
+          url: "https://assets.pokemon.com/assets/cms/pdf/op/tcg_champ_series/2011-2012/Worlds12_Decklist.pdf",
+        },
+      ],
+      errors: [
+        {
+          title: "Release date discrepancy",
+          description:
+            "May 12, 2010 is the catalogued release date used here, consistent with Bulbapedia and multiple product catalogues. PokéBeach documented retail availability on May 4, 2010, indicating that copies were already circulating before the listed release date.",
+        },
+      ],
+    },
     era: "HeartGold & SoulSilver",
     releaseYear: 2010,
   },
   "Hidden Fates": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Hidden Fates",
+        series: "Sun & Moon",
+        release_date: "2019-08-23",
+        main_set_count: 68,
+        secret_rare_count: 1,
+        total_card_count: 163,
+        master_set_count: 219,
+        key_features: [
+          "Shiny Vault",
+          "Shiny Pokémon-GX",
+          "Eeveelutions",
+          "Kanto Nostalgia",
+          "First TAG TEAM Trio",
+          "Gold Tapu Guardians",
+        ],
+        summary: [
+          "Hidden Fates is a special Sun & Moon expansion pairing a nostalgic selection of Kanto Pokémon with an extensive collection of Shiny Pokémon from multiple generations. Its defining feature is the Shiny Vault, a separately numbered subset larger than the main expansion itself. The set also introduced the first TAG TEAM card featuring three Pokémon together.",
+          "Released on August 23, 2019, Hidden Fates contains 68 standard numbered cards, one Rainbow Rare beyond the printed set limit and 94 Shiny Vault cards. Together, these form a 163-card checklist, expanding to 219 cards when eligible reverse holos are included.",
+        ],
+        expansion_type: "Special Expansion",
+        subsets: [
+          {
+            name: "Shiny Vault",
+            card_count: 94,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "A Shiny Vault larger than the main expansion",
+          description:
+            "The Shiny Vault accounts for nearly 58% of all numbered cards. Its 94 positions comprise 45 regular Shiny Pokémon, 35 Shiny Pokémon-GX, six full-art Supporters, four gold Stadiums and four gold Tapu Pokémon-GX. This structure gives collectors several coherent collections to pursue independently.",
+        },
+        {
+          title: "Two distinct approaches to Shiny artwork",
+          description:
+            "Regular Shiny Pokémon received new illustrations against reflective backgrounds decorated with sparkling stars. Shiny Pokémon-GX generally reuse earlier full-art compositions with alternate coloration and embossed foil. Collectors can consequently compare original and Shiny releases while appreciating how changes in color and texture transform familiar artwork.",
+        },
+        {
+          title: "A concentrated return to Kanto",
+          description:
+            "Every Pokémon represented in the main numbered set belongs to the original 151. Familiar Gym Leaders, their signature Pokémon and Team Rocket reinforce this theme. Several Trainer cards explicitly interact with their associated Pokémon, giving themed binder arrangements connections that extend into the actual card mechanics.",
+        },
+        {
+          title: "The first three-Pokémon TAG TEAM",
+          description:
+            "Hidden Fates expanded the existing TAG TEAM concept by combining three Legendary Pokémon on one card. Its regular, full-art and rainbow treatments document the same historical milestone through three different visual presentations.",
+        },
+        {
+          title: "A blueprint for future Shiny expansions",
+          description:
+            "The Pokémon Company explicitly identified Hidden Fates as the inspiration for Shining Fates in 2021. The separately numbered Shiny collection became a recognizable format that carried into the Sword & Shield era.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Charizard-GX",
+          number: "SV49/SV94",
+          description:
+            "The signature chase of Hidden Fates. Its charcoal-black body, dark red wings and sparkling silver background make the Shiny coloration immediately recognizable. The 5ban Graphics composition originates from the earlier Charizard-GX full-art promotional artwork associated with Burning Shadows. Together with Shiny Charmander and Charmeleon, it completes an entire evolution line within the Vault.",
+        },
+        {
+          name: "Umbreon-GX",
+          number: "SV69/SV94",
+          description:
+            "Umbreon's electric-blue rings stand out against its nearly black silhouette and pale foil background. The uncluttered composition emphasizes one of the most recognizable Shiny color schemes. Its counterpart, Espeon-GX SV60, faces the opposite direction, making the two particularly effective displayed together.",
+        },
+        {
+          name: "Sylveon-GX",
+          number: "SV76/SV94",
+          description:
+            "Sylveon's Shiny form reverses its familiar pink-and-blue color balance, creating an especially distinctive full-art treatment. Its flowing ribbons fill the composition and give it a different visual character from the other four Shiny Eeveelution-GX cards. It also represents the now-discontinued Fairy type in the Pokémon TCG.",
+        },
+        {
+          name: "Cynthia",
+          number: "SV82/SV94",
+          description:
+            "Yusuke Ohmura depicts the Sinnoh Champion alongside Shiny Lucario and Garchomp. Both Pokémon have their own regular Shiny cards in this subset, and their abilities and attacks directly reward playing them together with Cynthia. Few Trainer cards connect artwork, character identity and gameplay this neatly.",
+        },
+        {
+          name: "Moltres & Zapdos & Articuno-GX",
+          number: "69/68",
+          description:
+            "The main set's sole over-numbered secret rare commemorates the first three-Pokémon TAG TEAM. Its rainbow foil transforms the individual elemental colors of the Legendary birds into one continuous spectrum. Collectors can pair it with the regular and full-art versions to show the complete progression of booster-pack treatments.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Ekans",
+          number: "26/68",
+          description:
+            "Look above Ekans's raised tail to find Articuno flying over a mountain. Masakazu Fukuda's illustration belongs to a wider group of Legendary bird cameos originating in Japan's Sky Legend. Dwebble 10/236 and Hoothoot 165/236 from Unified Minds feature Moltres and Zapdos respectively, completing an inexpensive cross-expansion trio.",
+        },
+        {
+          name: "Eevee",
+          number: "48/68",
+          description:
+            "Kagemaru Himeno surrounds Eevee with scattered Poké Balls, a foreground Voltorb, a flying Pidgey and a Grimer emerging from the right. The visual joke of Voltorb hiding among similarly colored objects rewards close inspection. This holo rare also offers a lively contrast to the minimalist Shiny Eevee SV41.",
+        },
+        {
+          name: "Weezing",
+          number: "29/68",
+          description:
+            "James appears in the lower-right corner of Hideki Ishikawa's illustration. The connection continues through Weezing's Surrender Now Ability, which can force an additional discard when Weezing is discarded using Jessie & James. Pair it with Arbok 27/68, whose artwork features Jessie and whose Rocket Tail attack also rewards using their Supporter card.",
+        },
+        {
+          name: "Garchomp",
+          number: "SV40/SV94",
+          description:
+            "Shin Nagasawa's dynamic illustration completes the consecutively numbered Shiny Gible evolution line. Garchomp's Royal Blades attack doubles from 100 to 200 damage after playing Cynthia that turn. Shiny Lucario SV22 can search for Cynthia whenever Garchomp is in play, creating a particularly satisfying three-card connection.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The standard checklist runs from 1/68 through 68/68. Adding the Rainbow Rare at 69/68 completes the main numbering sequence. The separately numbered SV1–SV94 collection brings the total to 163 distinct cards.",
+          "A booster-pack master set contains 219 cards, comprising 163 numbered cards and 56 reverse holos. The eight cards classified as Rare Secret within SV87–SV94 are already included in the Shiny Vault count.",
+          "The complete collection fits into 25 nine-pocket binder sides. Reserving 14 sides for the 125 main-set cards and their reverse holos, followed by 11 sides for the Shiny Vault, keeps the two numbering systems separate.",
+        ],
+        variants: [
+          "56 main-set positions have reverse holo variants. These feature reflective foil around the illustration, while the artwork itself remains non-holographic.",
+          "Six main-set holo rares also have reverse holo counterparts. Vaporeon, Zapdos, Eevee, Brock's Training, Jessie & James and Misty's Water Command each require both finishes for a master set.",
+          "The nine regular Pokémon-GX positions, three full-art cards and Rainbow Rare have no additional reverse holo versions. The 94 Shiny Vault cards likewise have one checklist finish each.",
+          "Repeated Pokémon names can represent separate numbered cards. Ekans 25/68 and 26/68, Clefairy 38/68 and 39/68, and Eevee 48/68 and 49/68 each require separate entries alongside their respective reverse holos.",
+          "The stained-glass Legendary birds promo SM210, collection-exclusive Shiny Pokémon-GX and stamped Battle Academy reprints fall outside the 219-card booster-pack master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderate for the main numbering sequence and very high for the complete Shiny Vault or master set. Charizard-GX and the five Shiny Eeveelution-GX cards concentrate much of the acquisition cost. Completing the reverse holos adds considerable sourcing and condition-checking work, although the principal financial challenge remains the Shiny Vault. Difficulty scores assume ungraded English singles.",
+        suggested_goals: [
+          {
+            title: "Kanto Gym Leaders and Team Rocket",
+            description:
+              "Build a nine-pocket page using Brock's Pewter City Gym, Brock's Training and Onix-GX, followed by Misty's Cerulean City Gym, Misty's Water Command and Starmie-GX. Finish with Arbok, Weezing and Jessie & James 58/68. Each row connects Trainers with their Pokémon, and the nine standard versions are relatively accessible singles.",
+            difficulty: 8,
+          },
+          {
+            title: "Three complete Shiny evolution lines",
+            description:
+              "Collect Magnemite through Magnezone (SV27–SV29), Gible through Garchomp (SV38–SV40), and Ralts through Gardevoir-GX (SV34, SV35 and SV75). These nine cards fill one binder page and demonstrate both Shiny illustration formats. Gardevoir-GX accounts for much of the difficulty.",
+            difficulty: 27,
+          },
+          {
+            title: "Complete the original numbering sequence",
+            description:
+              "Collect all 69 main-series positions, including the Rainbow Rare. This captures the complete Kanto theme, all three pack-issued Legendary bird treatments and both full-art Team Rocket Supporters. Most cards are straightforward to source, with the bird trio and full-art Jessie & James representing the main obstacles.",
+            difficulty: 39,
+          },
+          {
+            title: "Shiny Eevee and its five GX evolutions",
+            description:
+              "Collect Eevee SV41 alongside Leafeon-GX SV46, Glaceon-GX SV55, Espeon-GX SV60, Umbreon-GX SV69 and Sylveon-GX SV76. These six cards form a visually consistent family collection. Strong collector demand for Umbreon, Sylveon and Espeon makes this a substantial undertaking despite the small checklist.",
+            difficulty: 62,
+          },
+          {
+            title: "Complete the Shiny Vault",
+            description:
+              "Assemble all 94 SV-numbered cards, from Scyther through Tapu Lele-GX. This captures the expansion's defining artistic concept, including every Shiny Pokémon-GX, full-art Supporter and gold card. The combination of Charizard-GX, multiple expensive Eeveelutions and numerous individually collectible full arts makes completion demanding.",
+            difficulty: 83,
+          },
+          {
+            title: "Complete the 219-card master set",
+            description:
+              "Collect all 163 numbered cards and 56 reverse holos. The full Shiny Vault creates the greatest financial hurdle, while tracking down every parallel finish in consistent condition adds another layer of work. No promotional or collection-exclusive cards are required.",
+            difficulty: 87,
+          },
+        ],
+        product_notes:
+          "Hidden Fates was distributed through special products without a conventional English booster box. Pin Collections contained three packs, tins contained four and Elite Trainer Boxes contained ten. The Elite Trainer Box also supplied HYOGONOSUKE's stained-glass Moltres & Zapdos & Articuno-GX promo SM210. Other collections supplied Shiny Zoroark-GX, Metagross-GX and Rayquaza-GX as exclusive additional cards. Buying singles is the most predictable approach when targeting specific missing cards.",
+      },
+      interesting_trivia: [
+        {
+          title: "One illustrator breaks a 35-card pattern",
+          description:
+            "Of the 35 Shiny Pokémon-GX numbered SV46 through SV80, 34 credit 5ban Graphics. Reshiram-GX SV51/SV94 is the sole exception, illustrated by PLANETA Igarashi.",
+        },
+        {
+          title: "Seven Eeveelutions, one missing sibling",
+          description:
+            "Vaporeon and Jolteon appear in the main set, while Leafeon, Glaceon, Espeon, Umbreon and Sylveon appear as Shiny Pokémon-GX. Flareon is the only one of Eevee's eight evolutions absent from Hidden Fates.",
+        },
+        {
+          title: "Two Charizard-GX cards with different identities",
+          description:
+            "Both Charizard-GX cards have 250 HP, but they use different attacks. The main-set 9/68 features Flare Blitz-GX, while SV49/SV94 carries Crimson Storm and Raging Out-GX from the earlier Burning Shadows card design.",
+        },
+        {
+          title: "The Gym Stadiums mirror each other",
+          description:
+            "Brock's Pewter City Gym reduces damage taken by Onix-GX by 40, while Misty's Cerulean City Gym increases damage dealt by Starmie-GX by 40. The opposing defensive and offensive effects give these two inexpensive Stadiums an unusually deliberate thematic connection.",
+        },
+      ],
+      collector_verdict:
+        "Hidden Fates has enduring appeal because it combines an approachable Kanto collection with one of the Sun & Moon era's most extensive Shiny showcases. Nostalgia collectors can build satisfying themed pages relatively inexpensively, while illustration enthusiasts have numerous connected artworks and evolution lines to explore. Full completion requires a substantial budget, particularly for Charizard-GX and the Shiny Eeveelutions, making selective Shiny Vault collecting an especially rewarding middle ground.",
+      related_expansions: [
+        {
+          name: "GX Ultra Shiny (SM8b)",
+          reason:
+            "The principal Japanese source for the Shiny Vault, released in November 2018. Its 250-card checklist includes 100 secret cards. Japanese Shiny Charizard-GX 209/150 corresponds to English SV49/SV94. Shiny Rayquaza-GX, Metagross-GX and Zoroark-GX were included in the Japanese expansion but moved into separate collection products internationally.",
+        },
+        {
+          name: "Sky Legend (SM10b)",
+          reason:
+            "The Japanese source of the Legendary bird TAG TEAM and several Team Rocket cards. Its stained-glass bird trio 060/054 became the English Elite Trainer Box promo SM210, creating a meaningful regional distinction for collectors pursuing all four illustrations.",
+        },
+        {
+          name: "Unified Minds",
+          reason:
+            "This neighboring English expansion received other cards from Sky Legend. Its Dwebble 10/236 and Hoothoot 165/236 complete the Legendary bird background-cameo collection begun by Hidden Fates Ekans 26/68.",
+        },
+        {
+          name: "Shining Fates",
+          reason:
+            "The officially acknowledged successor to Hidden Fates expanded the Shiny Vault concept to 122 cards during the Sword & Shield era. Shiny Pokémon V and VMAX replaced the earlier GX format, with Charizard VMAX SV107 offering a direct collecting counterpart to Hidden Fates Charizard-GX.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon TCG — Official Hidden Fates checklist and parallel variants",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/sm115_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "The Pokémon Company International — Hidden Fates launch and first TAG TEAM trio",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-First-TAG-TEAM-Trio-Debuts-in-New-Pokemon-Trading-Card-Gam",
+        },
+        {
+          title:
+            "Pokémon TCG — Hidden Fates English card text, numbering and illustrator credits",
+          url: "https://assets.pokemon.com/assets/cms2-ru-ru/pdf/trading-card-game/tcg_sun_moon_11-5_card_translation.pdf",
+        },
+        {
+          title:
+            "The Pokémon Company International — Hidden Fates influence on Shining Fates",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Shining-Fates-Expansion-to-S",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 69,
     era: "Sun & Moon",
     releaseYear: 2019,
   },
   "Hidden Fates: Shiny Vault": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Hidden Fates: Shiny Vault",
+        series: "Sun & Moon",
+        release_date: "2019-08-23",
+        main_set_count: 94,
+        secret_rare_count: 8,
+        total_card_count: 94,
+        master_set_count: 94,
+        key_features: [
+          "Shiny Pokémon",
+          "Full-Art Shiny Pokémon-GX",
+          "Eeveelutions",
+          "Full-Art Supporters",
+          "Gold Stadiums",
+          "Gold Tapu Pokémon-GX",
+          "Yellow A Alternate Cards",
+        ],
+        summary: [
+          "Hidden Fates: Shiny Vault brought the appeal of Shiny hunting from the Pokémon video games into one of the Sun & Moon era’s most ambitious collectible subsets. Familiar Pokémon returned in their alternate colors, surrounded by sparkling foil backgrounds that gave the collection a remarkably consistent visual identity.",
+          "Released on August 23, 2019, alongside Hidden Fates, the Vault contains 94 separately numbered cards, including 45 regular Shiny Pokémon, 35 Shiny Pokémon-GX, six full-art Supporters and eight Secret Rares. Its popularity helped inspire the return of the Shiny Vault concept in 2021’s Shining Fates.",
+        ],
+        expansion_type: "Special Expansion Subset",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "An entire collection built around Shiny Pokémon",
+          description:
+            "The Vault expanded Shiny collecting beyond occasional premium cards by including everything from basic Pokémon to fully evolved favorites. Collectors could assemble entire Shiny evolution families, giving even relatively modest cards a meaningful place in a larger collection.",
+        },
+        {
+          title: "Two distinct approaches to Shiny artwork",
+          description:
+            "SV1–SV45 feature newly illustrated Pokémon within traditional yellow borders and sparkling backgrounds. SV46–SV80 reinterpret existing full-art Pokémon-GX designs in their Shiny colors. The shared visual treatment makes comparisons between generations, species and evolutionary stages particularly rewarding.",
+        },
+        {
+          title: "A numbering system with a competitive purpose",
+          description:
+            "Each card carries an SV collector number alongside the Yellow A Alternate marking and its original expansion symbol. This preserved the original card’s identity for tournament legality while allowing collectors to organize the Vault independently. Identifying the SV number is especially useful when distinguishing these cards from other Sun & Moon reprints.",
+        },
+        {
+          title: "A second opportunity within each booster",
+          description:
+            "Shiny Vault cards could occupy the reverse-holo slot, allowing a single booster to contain both a Vault card and a regular Hidden Fates Pokémon-GX. This separate distribution helped establish the appeal of collectible subsets alongside conventional expansion rarities.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Charizard-GX",
+          number: "SV49/SV94",
+          description:
+            "The defining chase card of Hidden Fates. Its charcoal-black body, vivid red wing membranes and turquoise outlines stand out against the pale, sparkling background. The 5ban Graphics illustration also connects directly to Burning Shadows’ Charizard-GX, making the two premium treatments especially compelling together.",
+        },
+        {
+          name: "Umbreon-GX",
+          number: "SV69/SV94",
+          description:
+            "Umbreon’s electric-blue rings create one of the most immediately recognizable Shiny transformations in the Vault. The restrained composition emphasizes its silhouette and yellow eyes. Displayed beside the bright green Espeon-GX, the two opposing profiles form a particularly effective pair.",
+        },
+        {
+          name: "Sylveon-GX",
+          number: "SV76/SV94",
+          description:
+            "Sylveon’s reversed pink-and-blue color scheme complements its flowing ribbons and playful expression. Its Fairy typing adds historical appeal for collectors documenting the discontinued TCG type, while its presence completes one of the Vault’s most desirable evolution groups.",
+        },
+        {
+          name: "Cynthia",
+          number: "SV82/SV94",
+          description:
+            "Yusuke Ohmura depicts the Sinnoh Champion alongside Shiny Lucario and Garchomp. Both Pokémon have their own cards in the Vault with abilities or attacks that connect them mechanically to Cynthia, giving this illustration unusual depth as the centerpiece of a three-card display.",
+        },
+        {
+          name: "Mewtwo-GX",
+          number: "SV59/SV94",
+          description:
+            "Mewtwo’s green tail gives its familiar silhouette a striking departure from the original purple coloration. Its association with the first generation and its connection to the earlier Shining Legends Mewtwo-GX make it particularly appealing to collectors tracing the character’s premium TCG appearances.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Lucario",
+          number: "SV22/SV94",
+          description:
+            "Kouki Saitou’s golden Shiny Lucario has a particularly clever connection to the rest of the Vault. Its Precognitive Aura Ability allows its player to search for any card when Garchomp is in play, potentially finding the Cynthia needed to strengthen Garchomp’s attack.",
+        },
+        {
+          name: "Garchomp",
+          number: "SV40/SV94",
+          description:
+            "Shin Nagasawa’s dynamic illustration rewards collectors who appreciate subtler Shiny color changes. Its Royal Blades attack increases from 100 to 200 damage after playing Cynthia, directly linking the card to the Champion featured in SV82.",
+        },
+        {
+          name: "Reshiram-GX",
+          number: "SV51/SV94",
+          description:
+            "The only card among the 35 Shiny Pokémon-GX illustrated by PLANETA Igarashi. Its delicate shading and gold neck rings distinguish the white dragon against an equally pale background, making it an especially interesting discovery for illustrator-focused collectors.",
+        },
+        {
+          name: "Swablu",
+          number: "SV42/SV94",
+          description:
+            "Shigenori Negishi’s golden Swablu pairs beautifully with both Shiny Altaria SV37 and Altaria-GX SV77. Together they demonstrate how three illustrators and two different card treatments interpret the same evolutionary family.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The Shiny Vault contains 94 unique numbered cards. SV87–SV94 are officially classified as Secret Rares and are already included in that total. One copy of every numbered card completes the standard 94-card Vault master set.",
+          "The parent Hidden Fates expansion contains 68 standard numbered cards and one additional Rainbow Rare. Combining its 69 cards with the Vault produces 163 unique numbered cards before accounting for the parent expansion’s reverse holos.",
+          "Collectors organizing the Vault numerically can fit SV1–SV45 into exactly five nine-pocket binder pages. The complete subset requires eleven nine-pocket pages, with the four gold Tapu Pokémon-GX occupying the final page.",
+        ],
+        variants: [
+          "Each SV number has one officially catalogued Shiny Vault foil treatment. There is no separate reverse-holo checklist for these cards.",
+          "SV1–SV45 have yellow borders and sparkling illustration backgrounds. SV46–SV80 feature full-art Shiny Pokémon-GX with textured surfaces.",
+          "SV81–SV86 are full-art Supporters. SV87–SV90 are gold Stadium cards, followed by four gold Tapu Pokémon-GX at SV91–SV94.",
+          "Shiny Zoroark-GX, Metagross-GX and Rayquaza-GX were distributed separately through Hidden Fates collection products. They are optional companion cards outside the numbered Vault.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "High. The Vault has a straightforward checklist, but acquisition costs are concentrated among Charizard-GX, several Eeveelutions and popular full-art Supporters. Purchasing ungraded singles makes completion considerably more predictable than opening sealed products. Collectors prioritizing condition should examine foil scratches, surface imperfections and edge whitening before buying.",
+        suggested_goals: [
+          {
+            title: "The Magnemite evolution line",
+            description:
+              "Collect Magnemite SV27, Magneton SV28 and Magnezone SV29. Three consecutive numbers form a complete Shiny evolution line illustrated by three different artists. The small checklist and comparatively accessible singles make this an excellent starting point.",
+            difficulty: 10,
+          },
+          {
+            title: "The four guardian deities",
+            description:
+              "Collect Tapu Bulu-GX, Tapu Fini-GX, Tapu Koko-GX and Tapu Lele-GX at SV91–SV94. Their coordinated gold treatment and consecutive numbering make a natural four-pocket display. All four are Secret Rares, although the limited number of purchases keeps the project manageable.",
+            difficulty: 32,
+          },
+          {
+            title: "Cynthia’s Sinnoh team",
+            description:
+              "Combine Lucario SV22, Garchomp SV40 and Cynthia SV82. Their artwork and card effects tell a connected story that rewards familiarity with both the games and the TCG. Cynthia accounts for most of the acquisition difficulty.",
+            difficulty: 40,
+          },
+          {
+            title: "All 45 traditional Shiny Pokémon",
+            description:
+              "Complete SV1–SV45 for five full nine-pocket pages showcasing the Vault’s yellow-bordered artwork. The number of individual purchases and demand for Eevee, Charmander and other favorites create a moderate challenge while avoiding the most expensive Pokémon-GX.",
+            difficulty: 49,
+          },
+          {
+            title: "Shiny Eevee and its five evolutions",
+            description:
+              "Collect Eevee SV41 alongside Leafeon-GX SV46, Glaceon-GX SV55, Espeon-GX SV60, Umbreon-GX SV69 and Sylveon-GX SV76. This six-card family captures five distinct Shiny color schemes. Strong demand for Umbreon, Sylveon and Espeon makes the project considerably more expensive than its size suggests.",
+            difficulty: 65,
+          },
+          {
+            title: "Complete the Shiny Vault",
+            description:
+              "Acquire all 94 numbered cards, including the six Supporters and eight gold Secret Rares. Charizard-GX and the Eeveelutions create substantial individual spending hurdles, while assembling the remaining cards in consistent condition requires patience. The absence of mandatory parallel variants keeps the challenge below that of many vintage master sets.",
+            difficulty: 83,
+          },
+        ],
+        product_notes:
+          "Hidden Fates was a special expansion without conventional booster boxes. Its English launch began with three-pack Mew and Mewtwo Pin Collections, followed by four-pack tins, ten-pack Elite Trainer Boxes and other collection products. Loose boosters originated from these products. Collectors pursuing specific Vault cards should account for the additional cost of sealed merchandise.",
+      },
+      interesting_trivia: [
+        {
+          title: "One illustrator dominates the premium cards",
+          description:
+            "5ban Graphics illustrated 34 of the 35 Shiny Pokémon-GX and all eight gold Secret Rares, accounting for 42 of the Vault’s 94 cards. By comparison, the opening 45 Shiny Pokémon feature 17 different illustrators.",
+        },
+        {
+          title: "Two Lycanroc forms, two different strategies",
+          description:
+            "The consecutive Lycanroc-GX cards depict Midnight Form at SV66 and Dusk Form at SV67. Their respective Bloodthirsty Eyes and Twilight Eyes Abilities also distinguish them mechanically.",
+        },
+        {
+          title: "Two Charizard-GX cards with different attacks",
+          description:
+            "Hidden Fates Charizard-GX 9/68 uses Flamethrower and Flare Blitz-GX. Shiny Charizard-GX SV49 retains the Burning Shadows design with Wing Attack, Crimson Storm and Raging Out-GX.",
+        },
+        {
+          title: "Five of Eevee’s eight evolutions",
+          description:
+            "Eevee SV41 explicitly references its eight possible evolutions in its Pokédex text. The Vault features five of them, leaving out the original Kanto trio of Vaporeon, Jolteon and Flareon.",
+        },
+      ],
+      collector_verdict:
+        "Hidden Fates: Shiny Vault remains a particularly rewarding collection for Shiny hunters, Eeveelution enthusiasts and collectors who enjoy building coordinated binder displays. Its smaller evolution families and traditional Shiny cards offer accessible entry points, while completing the full checklist requires a substantial budget. The consistent sparkling backgrounds give the collection exceptional visual cohesion, although collectors who prefer detailed environmental illustrations may find the repeated compositions less varied.",
+      related_expansions: [
+        {
+          name: "GX Ultra Shiny (SM8b)",
+          reason:
+            "The Japanese source expansion introduced many of the Shiny designs later adapted for Hidden Fates. Its Shiny cards use Japanese secret numbering beyond 150. Zoroark-GX 231/150 and Metagross-GX 234/150 are particularly interesting regional comparisons because their English counterparts became collection exclusives.",
+        },
+        {
+          name: "Sun & Moon—Burning Shadows",
+          reason:
+            "The original source of the Charizard-GX design used for SV49. Its Rainbow Rare Charizard-GX 150/147 provides a direct comparison between two of the Sun & Moon era’s most recognizable premium finishes.",
+        },
+        {
+          name: "Sun & Moon—Ultra Prism",
+          reason:
+            "Introduced the English Cynthia Supporter and the closely connected Lucario and Garchomp strategy. Comparing its full-art Cynthia 148/156 with SV82 reveals two different artistic interpretations of the same Champion.",
+        },
+        {
+          name: "Shining Fates: Shiny Vault",
+          reason:
+            "The direct successor, explicitly inspired by Hidden Fates. Its 122-card Vault expanded the concept into the Sword & Shield era with Shiny Pokémon V and VMAX, offering a natural continuation for collectors interested in alternate-color Pokémon.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon TCG — Official Hidden Fates and Shiny Vault Checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/sm115_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon TCG — Hidden Fates Card Text, Illustrators and Rarities",
+          url: "https://assets.pokemon.com/assets/cms2-ru-ru/pdf/trading-card-game/tcg_sun_moon_11-5_card_translation.pdf",
+        },
+        {
+          title:
+            "The Pokémon Company International — Hidden Fates Launch and Product Details",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-First-TAG-TEAM-Trio-Debuts-in-New-Pokemon-Trading-Card-Gam",
+        },
+        {
+          title:
+            "The Pokémon Company International — Shining Fates and the Hidden Fates Legacy",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Shining-Fates-Expansion-to-S",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 94,
     era: "Sun & Moon",
     releaseYear: 2019,
@@ -10248,24 +14770,858 @@ const SET_DIRECTORY_METADATA_BY_NAME: Readonly<
     era: "Promo",
   },
   Jungle: {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Jungle",
+        series: "Base",
+        release_date: "1999-06-16",
+        main_set_count: 64,
+        secret_rare_count: 0,
+        total_card_count: 64,
+        master_set_count: 128,
+        key_features: [
+          "Original Eeveelutions",
+          "Holo and Non-Holo Rare Pairs",
+          "1st Edition",
+          "No Symbol Errors",
+          "Kanto Pokémon",
+        ],
+        summary: [
+          "Jungle was the first expansion following Base Set, bringing 45 additional Pokémon species to the English Pokémon TCG. Its colorful wilderness artwork, original Eevee evolutions and recognizable flower symbol established a distinct identity during the earliest years of Wizards of the Coast's Pokémon releases.",
+          "Released on June 16, 1999, Jungle contains 64 numbered cards and no secret rares. Its defining innovation was giving all 16 holographic rares separately numbered non-holographic counterparts. This expanded the Japanese set's 48-card checklist and established a collecting format that continued into Fossil and Team Rocket.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The introduction of paired rares",
+          description:
+            "Every holographic rare numbered 1–16 has a non-holographic counterpart numbered exactly 16 positions higher. Both versions have identical gameplay effects. This makes Jungle particularly rewarding for side-by-side displays while giving collectors a more affordable way to acquire its rare Pokémon.",
+        },
+        {
+          title: "A landmark expansion for Kanto collectors",
+          description:
+            "Jungle introduced 45 Pokémon absent from Base Set, alongside new versions of Pikachu and Electrode. It also completed previously unfinished evolution families, including Base Set's Caterpie and Metapod through the addition of Butterfree. For collectors assembling an original-generation Pokédex, Jungle fills substantial gaps.",
+        },
+        {
+          title: "Eevee's branching evolution",
+          description:
+            "Jungle introduced Eevee and all three of its original evolutions together. A single Eevee could evolve into a Fire, Water or Lightning Pokémon, an unusual degree of flexibility at the time. Kagemaru Himeno illustrated the entire family, giving the four designs a particularly cohesive visual identity.",
+        },
+        {
+          title: "A Pokémon-focused checklist",
+          description:
+            "Of the 64 numbered cards, 63 are Pokémon. Poké Ball is the sole Trainer, and there are no Energy cards. Its coin-flip effect allows players to search their deck for a Basic Pokémon or Evolution card, introducing a familiar item that would return throughout the game's history.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Snorlax",
+          number: "11/64",
+          description:
+            "Ken Sugimori's relaxed, round-bellied Snorlax dominates the illustration against a sparkling blue background. Its first English TCG appearance also has a memorable gameplay contradiction. Thick Skinned prevents this famously sleepy Pokémon from falling Asleep while the power is active.",
+        },
+        {
+          name: "Flareon",
+          number: "3/64",
+          description:
+            "Kagemaru Himeno's sweeping yellow tail and fiery orange fur stand out against a richly colored holographic background. Flareon also appeared on Jungle booster wrappers, connecting its debut card directly to the expansion's original packaging.",
+        },
+        {
+          name: "Jolteon",
+          number: "4/64",
+          description:
+            "Himeno's angular composition emphasizes Jolteon's spiky silhouette, with its white collar and yellow fur appearing to radiate outward. Its Pin Missile attack could deliver up to 80 damage from four successful coin flips, giving the card a distinctive identity within the original Eeveelution trio.",
+        },
+        {
+          name: "Vaporeon",
+          number: "12/64",
+          description:
+            "Vaporeon's curled tail and pale blue fins create a softer composition than its two evolutionary counterparts. With 80 HP, it was also the most durable of Jungle's three Eeveelutions. Its association with the Water Blast theme deck adds another layer of nostalgia for early players.",
+        },
+        {
+          name: "Scyther",
+          number: "10/64",
+          description:
+            "Ken Sugimori's forward-leaning Scyther combines sharp white blades with a dark holographic background. Its competitive legacy strengthens its appeal. Free retreat, Fighting resistance and a Slash attack payable with any Energy type made it an exceptionally versatile Basic Pokémon in early competitive decks.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Cubone",
+          number: "50/64",
+          description:
+            "Mitsuhiro Arita depicts Cubone sitting alone beneath a star-filled sky, gazing upward from a rocky ledge. The quiet composition captures the loneliness central to Cubone's Pokédex lore, making this common one of Jungle's most emotionally expressive illustrations.",
+        },
+        {
+          name: "Gloom",
+          number: "37/64",
+          description:
+            "Keiji Kinebuchi's early computer-generated artwork places Gloom against a warm sunset. Collect it alongside his Oddish and Vileplume to appreciate an entire evolution family rendered in the distinctive early 3D style that became a hallmark of his Pokémon illustrations.",
+        },
+        {
+          name: "Exeggutor",
+          number: "35/64",
+          description:
+            "Kagemaru Himeno paints Exeggutor resting beside a tropical sunset, with a distant palm tree echoing its silhouette. Its Big Eggsplosion attack also rewards a closer look. The number of coin flips scales with attached Energy, with no printed upper damage limit.",
+        },
+        {
+          name: "Mankey",
+          number: "55/64",
+          description:
+            "This common carries an unusually informative Pokémon Power. Peek lets players inspect a Prize card, the top card of either deck or a random card from the opponent's hand. It is an accessible example of how experimental early Pokémon Powers could be.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "Jungle divides evenly into 16 holographic rares, 16 non-holographic rares, 16 uncommons and 16 commons. The numbered set and complete set both contain 64 cards, with no secret rares or separately numbered subsets.",
+          "The standard English master set contains 128 cards when collecting all 64 numbers in both 1st Edition and Unlimited. This count excludes printing errors, promotional cards and product-exclusive variations. Adding all 16 No Symbol holos creates a popular extended collection of 144 cards.",
+        ],
+        variants: [
+          "1st Edition cards carry a black Edition 1 stamp beneath the illustration on the left. Unlimited cards lack this stamp. Both editions normally display the Jungle flower symbol beneath the illustration on the right.",
+          "Holographic rares occupy numbers 1–16, while their non-holographic counterparts occupy 17–32. Jungle has no reverse holographic parallels.",
+          "No Symbol errors exist for all 16 Unlimited holographic rares. These cards lack the Jungle flower beneath the artwork but retain their original collector numbers ending in /64.",
+          "Every 1st Edition non-holographic Electrode 18/64 uses its Base Set illustration. Unlimited copies use the corrected Jungle artwork. This makes Electrode an especially interesting comparison between editions.",
+          "Some 1st Edition Butterfree 33/64 cards have an additional ink loop that makes the numeral 1 resemble a lowercase d. Collectors commonly call this the d Edition error.",
+          "Prerelease Clefable, gold-bordered Meowth, W-stamped Pikachu and the accidentally distributed 1st Edition Ivy Pikachu promo fall outside the standard master-set count.",
+        ],
+        pull_rates: [
+          {
+            rarity: "Holographic Rare",
+            rate: "Approximately 1 in 3 booster packs (33.3%). Original Wizards of the Coast packaging states approximately one premium card per 33 cards, with 11 cards per booster. Individual boxes can vary.",
+          },
+        ],
+        pull_rates_sources: [
+          {
+            title:
+              "Wizards of the Coast – Original Jungle blister packaging and printed odds",
+            url: "https://i.ebayimg.com/images/g/VHMAAeSwtZdpqm~Z/s-l1600.jpg",
+          },
+          {
+            title:
+              "PSA – Jungle booster composition and holographic insertion rates",
+            url: "https://www.psacard.com/Articles/ArticleView/9327/psa-set-registry-collecting-1999-poke-mon-jungle-1st-edition-card",
+          },
+        ],
+        completion_difficulty:
+          "Moderate for an Unlimited set in lightly played condition and substantially harder for both editions. The 16 holographic rares account for much of the expense and condition sensitivity. Inspect foil surfaces under angled light for scratches and check the yellow borders for exposed silver foil. A strict near-mint requirement considerably increases the challenge, particularly for 1st Edition holos.",
+        suggested_goals: [
+          {
+            title: "Three complete evolution families",
+            description:
+              "Fill a nine-pocket binder page with the Nidoran♀, Oddish and Bellsprout evolution families. Choose Unlimited non-holographic final evolutions. The nine cards include only three rares, making this an inexpensive way to showcase Jungle's original artwork and evolution design.",
+            difficulty: 12,
+          },
+          {
+            title: "The original Eevee family",
+            description:
+              "Collect Eevee 51/64 and both finishes of Flareon, Jolteon and Vaporeon in Unlimited. These seven cards form a cohesive Kagemaru Himeno collection. The three desirable holographic rares account for most of the difficulty despite the small checklist.",
+            difficulty: 35,
+          },
+          {
+            title: "Complete non-holographic Jungle",
+            description:
+              "Collect Unlimited cards 17–64. These 48 cards represent every Pokémon and Trainer design in the original Japanese checklist while avoiding the expense of vintage holos. The 16 non-holographic rares require the most searching, especially Snorlax and the Eeveelutions.",
+            difficulty: 30,
+          },
+          {
+            title: "Complete Unlimited set",
+            description:
+              "Acquire all 64 numbered Unlimited cards, including each matching rare pair. The compact checklist makes completion manageable, but finding 16 attractive vintage holos without distracting scratches or substantial whitening requires patience and a larger budget.",
+            difficulty: 55,
+          },
+          {
+            title: "Both-edition master set",
+            description:
+              "Collect all 128 standard 1st Edition and Unlimited cards. This allows direct comparison of every printing, including Electrode's artwork correction. Completing two sets of holographic rares and sourcing the scarcer stamped cards make this a demanding long-term project even when buying ungraded singles.",
+            difficulty: 82,
+          },
+        ],
+        product_notes:
+          "English Jungle was distributed in 11-card boosters, with 36 packs per booster box. Scyther, Flareon and Wigglytuff appeared on the three wrapper designs. The Power Reserve and Water Blast theme decks featured Kangaskhan and Vaporeon respectively, combining Jungle cards with Base Set cards and Energy. Both decks included a Vileplume coin.",
+      },
+      interesting_trivia: [
+        {
+          title: "Why the packaging advertised 48 cards",
+          description:
+            "Original Jungle packaging advertised 48 new cards despite the English checklist containing 64 numbers. Wizards counted the 45 newly represented Pokémon, two redesigned returning Pokémon and one Trainer before adding separate numbers for the 16 non-holographic rare counterparts.",
+        },
+        {
+          title: "An unexpectedly familiar Exeggutor",
+          description:
+            "The Japanese Pokémon Jungle booster box depicts an unusually long-necked Exeggutor resembling the Alolan form introduced nearly two decades later. The resemblance makes the original packaging particularly interesting to collectors of regional forms.",
+        },
+        {
+          title: "A promotional Pikachu inside boosters",
+          description:
+            "Some 1st Edition Jungle boosters accidentally contained the Ivy Pikachu Black Star Promo numbered 1. Its unusual distribution and 1st Edition stamp explain its association with Jungle despite its separate promotional numbering.",
+        },
+        {
+          title: "A ruling that rewarded clever use of Mankey",
+          description:
+            "Wizards of the Coast's 1999 Jungle FAQ confirmed that players could use Mankey's Peek, return it to their hand with Scoop Up, replay it and immediately use Peek again. This interaction illustrates the flexibility of early Pokémon Powers.",
+        },
+      ],
+      collector_verdict:
+        "Jungle offers an unusually accessible route into vintage Pokémon collecting because its 48 non-holographic cards cover every species and Trainer in the expansion. Its original Eeveelutions, expressive common-card artwork and early competitive staples give it appeal beyond nostalgia. The repeated rare designs limit visual variety across the full checklist, although they make Jungle particularly rewarding for collectors interested in printing differences, matching displays and production errors.",
+      related_expansions: [
+        {
+          name: "Pokémon Jungle (Japanese)",
+          reason:
+            "Released on March 5, 1997, the original Japanese expansion contains 48 cards. Its 16 rare Pokémon appeared exclusively as holographic cards within the set. The English release retained the same selection and added separately numbered non-holographic versions.",
+        },
+        {
+          name: "Base Set",
+          reason:
+            "Jungle expands the original Kanto roster and completes several evolution families. Base Set's Caterpie and Metapod lead into Jungle's Butterfree, while the male and female Nidoran families are divided between the two expansions.",
+        },
+        {
+          name: "Fossil",
+          reason:
+            "The next English expansion continued Jungle's paired-rarity format with 15 holographic rares and 15 matching non-holographic rares. Together with Base Set, these expansions form the foundation of an original-generation Pokémon collection.",
+        },
+        {
+          name: "Base Set 2",
+          reason:
+            "This English compilation reprinted selected Jungle cards, including Scyther, Snorlax and Nidoqueen, while omitting the original Eeveelutions. Its Cosmos holographic pattern makes overlapping holo cards particularly useful for comparing early English foil treatments.",
+        },
+      ],
+      sources: [
+        {
+          title: "Wizards of the Coast – Original Jungle expansion FAQ",
+          url: "https://web.archive.org/web/20030729212745/http://www.wizards.com/default.asp?x=pokemon/junglefaq",
+        },
+        {
+          title: "Wizards of the Coast – Official Jungle card checklist",
+          url: "https://web.archive.org/web/20030726012754/http://www.wizards.com/default.asp?x=pokemon/junglechecklists",
+        },
+        {
+          title: "PSA – Pokémon printing error identification guide",
+          url: "https://www.psacard.com/info/tcg/pokemon-error-guide",
+        },
+        {
+          title:
+            "Bulbapedia – Jungle release history, card lists and regional differences",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Jungle_(TCG)",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 64,
     era: "Base",
     releaseYear: 1999,
   },
   "Kalos Starter Set": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Kalos Starter Set",
+        series: "XY",
+        release_date: "2013-11-08",
+        main_set_count: 39,
+        secret_rare_count: 0,
+        total_card_count: 39,
+        master_set_count: 39,
+        key_features: [
+          "Fairy-type Debut",
+          "Basic Fairy Energy",
+          "Kalos Starter Evolutions",
+          "Fixed Theme Decks",
+          "Sheen Holofoils",
+        ],
+        summary: [
+          "The Kalos Starter Set opened the XY Series with three ready-to-play decks built around Chespin, Fennekin and Froakie. Arriving shortly after Pokémon X and Y, it introduced the starters' complete evolutionary families to the English Pokémon TCG and marked a major expansion of the game's type system.",
+          "Released on November 8, 2013, the set contains 39 numbered cards and no secret rares. Its defining milestone is the introduction of Fairy-type Pokémon and basic Fairy Energy, nearly three months before the first XY booster expansion. All 39 cards were distributed through fixed 60-card decks.",
+        ],
+        expansion_type: "Theme Deck Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The arrival of Fairy Pokémon",
+          description:
+            "Fairy became the eleventh Pokémon type in the TCG, accompanied by the ninth basic Energy type. Snubbull, Granbull and Swirlix occupy consecutive positions 22–24, all from the Chespin deck. Their distinctive pink card backgrounds document the beginning of a type that would disappear from new releases with the Sword & Shield Series.",
+        },
+        {
+          title: "Three decks forming one numbered collection",
+          description:
+            "Each deck contains 15 distinct numbered cards, of which 12 are exclusive to that deck. Only Poké Ball, Switch and Tierno appear in all three. This unusually balanced distribution means any two complete decks provide exactly 27 of the 39 numbered cards.",
+        },
+        {
+          title: "A coordinated introduction to Kalos",
+          description:
+            "5ban Graphics illustrated all nine cards across the three starter evolution lines. Forests, rocky landscapes and waterways give each family a consistent visual identity. Displaying the nine cards together reveals how the artwork reinforces each starter's evolution and elemental theme.",
+        },
+        {
+          title: "The transition to XY rules",
+          description:
+            "The release coincided with a rule change preventing the starting player from attacking on the first turn. Pokémon Catcher also received revised text requiring a successful coin flip, making the set a useful historical reference for collectors interested in changes to competitive play.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Snorlax",
+          number: "26/39",
+          description:
+            "Naoki Saito depicts Snorlax sleeping face-down among white flowers, with drifting leaves and filtered sunlight creating an unusually peaceful composition. The Chespin deck contained just one copy. Its distinctive artwork and limited distribution make this non-holo a particularly important card to locate when assembling the set.",
+        },
+        {
+          name: "Greninja",
+          number: "14/39",
+          description:
+            "Greninja's English TCG debut shows it poised on a rock amid rushing water. The 5ban Graphics illustration captures the agility associated with the character, while Mat Block connects directly to its video game moveset. The Sheen Holofoil version is especially appealing for a collection tracing Greninja's earliest appearances.",
+        },
+        {
+          name: "Delphox",
+          number: "10/39",
+          description:
+            "Delphox makes its TCG debut against towering rock formations, directing flames from its branch. The illustration completes a visual progression through Fennekin and Braixen. Its card design also provided the basis for a later promotional reprint featuring winning artwork from the Pokémon Art Academy Competition.",
+        },
+        {
+          name: "Chesnaught",
+          number: "5/39",
+          description:
+            "Chesnaught's debut illustration emphasizes its armored silhouette and outstretched claws against a woodland backdrop. Its 150 HP is the highest among the three final starter evolutions, reinforcing its defensive identity. The holofoil completes a historically significant trio of first appearances.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Miltank",
+          number: "27/39",
+          description:
+            "Akira Komayama illustrates Miltank reclining in a flowering meadow with a clover resting on its nose. Positioned immediately after Snorlax, it creates a charming pair of resting Pokémon. Both appeared once per Chespin deck, despite originating in different Japanese Beginning Set editions.",
+        },
+        {
+          name: "Furfrou",
+          number: "33/39",
+          description:
+            "This Heart Trim Furfrou shares its HP and attacks with the untrimmed Furfrou at 32/39. The two illustrations originally belonged to different Japanese starter products. Their consecutive English numbering preserves a clever reference to the customizable grooming mechanic in Pokémon X and Y.",
+        },
+        {
+          name: "Snubbull",
+          number: "22/39",
+          description:
+            "Previously represented as a Colorless Pokémon, Snubbull became one of the earliest Fairy-type cards. Naoki Saito's illustration places its pink figure against rolling green fields. Pairing it with an earlier Colorless printing makes the introduction of Fairy immediately visible.",
+        },
+        {
+          name: "Pokémon Catcher",
+          number: "36/39",
+          description:
+            "This printing incorporates the XY-era erratum that introduced a coin flip to a previously guaranteed switching effect. Displaying it beside the Emerging Powers original creates a compact visual record of one of the era's most consequential Trainer card changes.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set and complete numbered set both contain 39 cards, comprising 33 Pokémon and six Trainers. There are no secret rares, separately numbered subsets or lettered variants. The basic Energy cards included in the decks fall outside the numbered checklist.",
+          "The master set also totals 39 under a definition limited to numbered cards and eligible booster-pack variants. Collectors who include all nine additional starter holofoils can instead pursue a 48-card collection, expanding to 51 with the three Pokémon League promotional variants.",
+        ],
+        variants: [
+          "All nine starter evolution cards have non-holo and Sheen Holofoil versions. The English foil treatment produces diagonal reflections across the illustration when tilted under light.",
+          "Chesnaught 5/39, Delphox 10/39 and Greninja 14/39 were available as holofoils in the regular and deluxe decks. Holofoil Chespin, Quilladin, Fennekin, Braixen, Froakie and Frogadier were exclusive to the deluxe decks.",
+          "Crushing Hammer 34/39, Pokémon Catcher 36/39 and Tierno 39/39 received Pokémon League promotional holofoil printings in 2014. Look for the League logo to distinguish these from the regular deck cards.",
+          "There is no conventional set-wide reverse-holo collection. Both Furfrou illustrations are independently numbered cards required for numbered completion.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderate for a complete numbered collection. Fixed distribution eliminates pack-opening uncertainty, but individual cards from these older decks have uneven availability. Snorlax, Miltank, Skitty, Bidoof and both Furfrou cards appeared only once each across the three decks. Check these six positions first when evaluating incomplete collections, particularly Snorlax.",
+        suggested_goals: [
+          {
+            title: "The original Fairy trio",
+            description:
+              "Collect Snubbull, Granbull and Swirlix at 22–24/39. Three non-holo cards from a single deck capture a major historical milestone with a small acquisition burden. An original basic Fairy Energy makes a fitting optional companion.",
+            difficulty: 8,
+          },
+          {
+            title: "Nine Kalos starter evolutions",
+            description:
+              "Collect cards 3–5, 8–10 and 12–14 in non-holo form. Arrange each evolutionary family across one row of a nine-pocket binder page. The modest card count keeps this accessible, although Greninja and the remaining final evolutions require more attention than the Basic Pokémon.",
+            difficulty: 16,
+          },
+          {
+            title: "Complete starter holofoil page",
+            description:
+              "Assemble all nine starter evolution cards in Sheen Holofoil. Six originated exclusively in deluxe decks, increasing the difficulty of finding matching finishes in good condition. The result is a visually coordinated page featuring every stage of the three starter families.",
+            difficulty: 31,
+          },
+          {
+            title: "Complete numbered set",
+            description:
+              "Collect one example of every number from 1/39 through 39/39. The short checklist makes completion manageable, but sourcing the six single-copy Pokémon, particularly Snorlax, increases the cost and effort beyond what the set's size suggests.",
+            difficulty: 36,
+          },
+          {
+            title: "All 51 numbered and variant printings",
+            description:
+              "Combine the 39 non-holo cards, nine starter holofoils and three Pokémon League promotional printings. The additional distribution channels and need to verify foil finishes make this a more demanding project, particularly for collectors seeking consistently clean copies.",
+            difficulty: 49,
+          },
+        ],
+        product_notes:
+          "The Chespin, Fennekin and Froakie decks were sold individually in regular and deluxe editions. Each deluxe edition included a Black & White Series booster pack, which contributed no Kalos Starter Set cards. The set had no dedicated booster packs or booster boxes. Buying individual cards allows collectors to avoid the substantial duplication involved in acquiring three complete decks.",
+      },
+      interesting_trivia: [
+        {
+          title: "Two Japanese editions, six exclusive cards",
+          description:
+            "Japan's standard XY Beginning Set included Snorlax, Bidoof and untrimmed Furfrou. The Beginning Set for Girls included Miltank, Skitty and Heart Trim Furfrou. The English release incorporated all six across its three decks.",
+        },
+        {
+          title: "The unofficial XY zero",
+          description:
+            "Pokémon's official English checklist uses the filename xy0_web_cardlist_en.pdf. The subsequent XY booster expansion uses xy1, neatly documenting the starter set's unusual position before the first main expansion.",
+        },
+        {
+          title: "Delphox became a competition prize",
+          description:
+            "The 2015 Pokémon Art Academy Competition produced a promotional Delphox illustrated by winning artist Peegeray using the Kalos Starter Set card's attacks. Winners received 100 copies of their illustrated cards, making the competition print a separate collectible with a direct connection to this set.",
+        },
+        {
+          title: "The starters had already appeared",
+          description:
+            "Chespin, Fennekin and Froakie debuted as English XY Black Star Promos on October 12, 2013. Their Kalos Starter Set versions feature different artwork, while their evolved forms made their English TCG debuts in the starter decks.",
+        },
+      ],
+      collector_verdict:
+        "The Kalos Starter Set rewards collectors interested in Generation VI first appearances, Fairy-type history and the quieter illustrations often overlooked in introductory decks. Its nine starter evolutions make an accessible standalone collection, while Snorlax and the other single-copy Pokémon give full completion an unexpected challenge. Collectors seeking elaborate full-art cards will find fewer attractions here, but the compact checklist and meaningful regional differences give the set lasting historical interest.",
+      related_expansions: [
+        {
+          name: "XY Beginning Set and XY Beginning Set for Girls",
+          reason:
+            "The Japanese source products launched on November 8, 2013, each containing three 30-card half decks. Their shared numbering and six edition-exclusive Pokémon provide a rewarding comparison with the English release, which combined the exclusives into one checklist.",
+        },
+        {
+          name: "XY",
+          reason:
+            "The February 2014 booster expansion revisited all three starter evolution families with new cards, including Chesnaught 14/146, Delphox 26/146 and Greninja 41/146. It also expanded the Fairy-type roster and gave basic Fairy Energy a numbered printing at 140/146.",
+        },
+        {
+          name: "XY Black Star Promos",
+          reason:
+            "Chespin XY01, Fennekin XY02 and Froakie XY03 preceded the starter decks by nearly a month. Their alternative illustrations make them natural companions for collectors documenting the earliest English appearances of the Kalos starters.",
+        },
+        {
+          name: "McDonald's Collection 2014",
+          reason:
+            "This promotional collection reused several Kalos Starter Set illustrations, including all three Basic starters and untrimmed Furfrou, with distinctive Confetti Holofoil finishes. These separately numbered cards offer an alternative way to collect the original artwork.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International – XY launch and Fairy-type announcement",
+          url: "https://pokemon.gamespress.com/The-World-of-Pokemon-X-and-Pokemon-Y-is-Coming-to-Pokemon-TCG-Fans-Aro",
+        },
+        {
+          title:
+            "Pokémon – Official Kalos Starter Set checklist and deck distribution",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/xy0_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan – XY Beginning Set starter evolutions",
+          url: "https://www.pokemon-card.com/products/xy/hs/hs_000296.html",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan – Beginning Set contents and exclusive cards",
+          url: "https://www.pokemon-card.com/products/xy/hs/hs_000297.html",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 39,
     era: "XY",
     releaseYear: 2013,
   },
   "Kids WB Promos": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Kids WB Promos",
+        series: "EX Series",
+        release_date: null,
+        main_set_count: 5,
+        secret_rare_count: 0,
+        total_card_count: 5,
+        master_set_count: null,
+        key_features: [
+          "Poké Card Creator Contest",
+          "Fan-Illustrated Cards",
+          "Hoenn Starters",
+          "Kids’ WB! Logo",
+          "English Exclusives",
+          "Fixed Five-Card Packs",
+        ],
+        summary: [
+          "Kids WB Promos, officially released as the Poké Card Creator Pack, is a 2004 promotional collection from the EX Series. Approximately 35,000 children entered the American illustration contest, with Nintendo selecting five winning drawings to become official Pokémon cards bearing their creators’ names.",
+          "The winners were announced on July 27, 2004, although the exact distribution date remains unconfirmed. Each English-exclusive pack contained five Basic Pokémon, numbered 1/5 through 5/5, with no secret rares. The collection brings together all three Hoenn starters, Wurmple and Pikachu in one of the era’s most distinctive experiments in fan-created artwork.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Children became official Pokémon illustrators",
+          description:
+            "The contest invited American children aged 5–15 to submit original drawings between February 16 and April 10, 2004. Entrants could use traditional materials including crayons, pencils, markers and paint. The winning illustrations retain their distinctive hand-drawn qualities, giving each card an artistic identity rarely encountered in contemporary expansions.",
+        },
+        {
+          title: "A self-contained promotional checklist",
+          description:
+            "The five cards share their own numbering system and a purple Kids’ WB! logo beside the collector number. This makes them easy to distinguish from the broader Nintendo Black Star Promos series. All five illustrations were exclusive to the English release.",
+        },
+        {
+          title: "Designed specifically for collecting",
+          description:
+            "Every card carries a red NOT TOURNAMENT LEGAL notice along its lower-left edge. Despite featuring conventional attacks, Energy requirements and other gameplay elements, the cards were expressly excluded from sanctioned tournament play. Their historical significance rests primarily on the illustration contest.",
+        },
+        {
+          title: "A fixed promotional pack",
+          description:
+            "Every pack contained the same five cards. Each illustration therefore had equal representation within the prize packs, making differences in collector demand and surviving condition particularly important when comparing individual cards.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu",
+          number: "5/5",
+          description:
+            "Sylvia Forrest depicts Pikachu diving through a brilliant white electrical burst against a deep blue background. The diagonal composition and streaks of light give the illustration remarkable movement. Its combination of distinctive contest artwork, English exclusivity and Pikachu’s enduring popularity makes it the natural centerpiece of the collection.",
+        },
+        {
+          name: "Mudkip",
+          number: "4/5",
+          description:
+            "Rowan Laidlaw places Mudkip beside reeds and cattails, surrounded by an energetic splash of mud. The textured brown strokes, muddy splatters across Mudkip’s body and carefully observed wetland setting make this an especially rewarding illustration to examine closely. It is a standout for collectors of Hoenn starters and environmental Pokémon artwork.",
+        },
+        {
+          name: "Treecko",
+          number: "1/5",
+          description:
+            "Mark Kraus was just six years old when he won the contest, making him its youngest grand-prize winner. His Treecko features exaggerated proportions, bold outlines and brightly colored foliage. The illustration captures the childhood creativity behind the promotion particularly well, giving the opening card considerable historical appeal.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Wurmple",
+          number: "2/5",
+          description:
+            "Katie Gross draws Wurmple crawling over a forked tree branch, with part of its body visible beneath the wood. The unconventional perspective makes surprisingly effective use of the illustration window. Wurmple is also the only card in the collection with 50 HP and the only one whose attacks cannot inflict a Special Condition.",
+        },
+        {
+          name: "Torchic",
+          number: "3/5",
+          description:
+            "May Do depicts a contented, closed-eyed Torchic resting amid flames beneath a sunny blue sky. The peaceful expression makes an amusing companion to its Super Singe and Flamethrower attacks. A surviving newspaper clipping documenting the young artist’s victory adds an unusual historical connection for collectors interested in the people behind the artwork.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The numbered collection consists of five cards, with no secret rares, separate subsets or additional foil treatments. One copy of each completes the entire release. A conventional master-set count excluding promotional cards is inapplicable because the collection itself consists exclusively of promos.",
+          "The official contest rules allocated 50 packs to each of five grand-prize winners and one pack to each of 5,000 first-prize winners, totaling 5,250 prize packs. This figure describes the advertised prize allocation. An October 2005 Nintendo retailer letter also documents promotional samples, leaving the actual production quantity unconfirmed.",
+          "When evaluating ungraded singles, request clear photographs of both surfaces, particularly the yellow borders, corners and card backs. Compare the condition of available copies carefully, since replacing a damaged card can be difficult even with such a short checklist.",
+        ],
+        variants: [
+          "All five cards have a single documented standard non-holographic printing. There are no documented reverse-holo or holofoil parallels.",
+          "Look for the purple Kids’ WB! logo at the bottom right, the printed number out of five, the 2004 Pokémon/Nintendo copyright and the red tournament restriction at the bottom left.",
+          "The release was exclusive to English. There is no corresponding Japanese edition of these five contest illustrations.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Very difficult. The five-card checklist is straightforward, but restricted distribution, substantial acquisition costs and limited availability of ungraded copies make completion demanding. Pikachu attracts additional interest from dedicated species collectors. Accepting moderate cosmetic wear can make assembling the collection more achievable.",
+        suggested_goals: [
+          {
+            title: "Own a piece of the original contest",
+            description:
+              "Start with Wurmple 2/5. Its unusual composition and distinctive game statistics make it a rewarding standalone example of the promotion. Requiring only one card reduces the overall expense considerably, although the original distribution restrictions still make sourcing a suitable copy challenging.",
+            difficulty: 64,
+          },
+          {
+            title: "Complete the Hoenn starter trio",
+            description:
+              "Collect Treecko 1/5, Torchic 3/5 and Mudkip 4/5. Their contrasting approaches to forests, fire and wetlands create a cohesive three-card display. Finding three scarce EX-era promotional singles in comparable condition requires considerable patience and a substantial budget.",
+            difficulty: 84,
+          },
+          {
+            title: "Reassemble the complete Creator Pack",
+            description:
+              "Acquire all five numbered cards in ungraded condition. This recreates the exact assortment originally awarded to contest participants. The absence of parallel printings simplifies completion, but combining the three starters with Pikachu and Wurmple makes this an expensive undertaking with few readily available substitutes.",
+            difficulty: 92,
+          },
+        ],
+        product_notes:
+          "The original gold-and-orange foil wrapper features all five Pokémon and explains the contest on its reverse. Packs were distributed through the promotion, with later retailer samples also documented. There were no conventional retail booster boxes. Original prize letters, mailing envelopes and entry forms are meaningful companion collectibles, although none are required to complete the card checklist.",
+      },
+      interesting_trivia: [
+        {
+          title: "Five artists and 5,000 additional winners",
+          description:
+            "Nintendo judged the five grand-prize illustrations individually. The remaining first prizes were allocated through random drawings, with 1,000 winners per Pokémon category. Receiving a prize pack therefore did not necessarily mean the recipient’s artwork had been selected.",
+        },
+        {
+          title: "Treecko has a unique resistance",
+          description:
+            "Treecko is the only card in the collection with Resistance. Its Water Resistance of −30 creates a small but visible difference in the bottom section of its card layout.",
+        },
+        {
+          title: "Four different Special Conditions",
+          description:
+            "The three starters and Pikachu each represent a different Special Condition. Treecko inflicts Poison, Torchic inflicts Burn, Mudkip inflicts Sleep and Pikachu can cause Paralysis.",
+        },
+        {
+          title: "The surviving paperwork complicates the release timeline",
+          description:
+            "Although July 2004 is commonly catalogued as the release month, a surviving first-prize envelope bears an October 2004 postmark. The evidence distinguishes the announcement of the winning illustrations from the subsequent mailing of prizes.",
+        },
+      ],
+      collector_verdict:
+        "Kids WB Promos offers an unusually personal record of Pokémon collecting during the early EX era. Its five credited contest illustrations make it particularly rewarding for fan-art enthusiasts, Hoenn collectors and anyone nostalgic for Kids’ WB! television promotions. The short checklist disguises a substantial financial and sourcing challenge, making a favorite individual illustration a sensible alternative to pursuing all five.",
+      related_expansions: [
+        {
+          name: "EX Ruby & Sapphire",
+          reason:
+            "The 2003 expansion includes Treecko, Torchic, Mudkip and Wurmple. Its Ken Sugimori illustrations of Treecko 76/109, Torchic 73/109 and Mudkip 59/109 make especially interesting companions to the three contest-winning starter designs, allowing collectors to compare professional character artwork with children's interpretations.",
+        },
+        {
+          name: "Scarlet & Violet Black Star Promos",
+          reason:
+            "The 2024 Pokémon TCG Illustration Contest produced promotional cards featuring Feraligatr, Pikachu and Toxtricity ex. Kazuki Minami’s winning illustration of a yawning Pikachu makes a particularly meaningful companion to Sylvia Forrest’s electrically charged Pikachu, connecting two illustration competitions held twenty years apart.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Nintendo of America — 2004 Poké Card Creator winners announcement (archived)",
+          url: "https://sleevenocardbehind.com/wp-content/uploads/2026/11/poke-card-creator-contest-winners-webpage-874x1024.jpg",
+        },
+        {
+          title:
+            "Sleeve No Card Behind — Original contest rules, prize documents and Nintendo correspondence",
+          url: "https://sleevenocardbehind.com/wb-kids-promo-deep-dive/",
+        },
+        {
+          title:
+            "Bulbapedia — Poké Card Creator Pack checklist and illustration gallery",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9_Card_Creator_Pack_(TCG)",
+        },
+        {
+          title:
+            "Pokémon TCG Illustration Contest — Official 2024 winners and artwork",
+          url: "https://www.ptcgic-cr.com/2024/en/result/prize-winners/",
+        },
+      ],
+      errors: null,
+    },
     era: "Promo",
     releaseYear: 1999,
   },
   "League & Championship Cards": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "League & Championship Cards",
+        series: null,
+        release_date: null,
+        main_set_count: null,
+        secret_rare_count: null,
+        total_card_count: null,
+        master_set_count: null,
+        key_features: [
+          "Pokémon Organized Play",
+          "Championship Stamps",
+          "STAFF Variants",
+          "Placement Prizes",
+          "Crosshatch Holos",
+          "Alternate Artwork",
+        ],
+        summary: [
+          "League & Championship Cards brings together English Pokémon TCG promotional cards distributed through organized play, from weekly Pokémon League sessions to National Championships. Spanning multiple generations, these cards document the competitive game's history through distinctive foil patterns, tournament logos and stamps identifying participants, successful players and event staff.",
+          "The collection includes championship cards dating back to the 2003–2004 season alongside modern Play! Pokémon promotions. Most retain their original expansion numbers, meaning several collectible versions can share identical numbering and artwork. As an evolving promotional category, it has no single release date, fixed numbered checklist or conventional secret-rare structure.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Stamps that document competitive achievement",
+          description:
+            "Different markings reflect how players obtained their cards. League Challenge prizes historically carried 1st through 4th Place stamps, while League Cups offered participation promos and separate STAFF versions. These distinctions give otherwise identical cards different histories and collecting significance.",
+        },
+        {
+          title: "An evolving visual history of organized play",
+          description:
+            "The 2009–2010 Player Rewards Program introduced distinctive crosshatch foil cards bearing Pokémon Organized Play watermarks. The transition to Play! Pokémon branding in 2010 and subsequent changes to League and Championship Series logos make successive printings recognizable records of their respective eras.",
+        },
+        {
+          title: "Evolution families across tournament levels",
+          description:
+            "Several competitive seasons distributed related Pokémon across different events. Collectors can reconstruct entire evolutionary families by following the tournament calendar, giving these promos a thematic connection that extends beyond their original expansion checklists.",
+        },
+        {
+          title: "Exclusive illustrations and lettered variants",
+          description:
+            "Some League rewards received entirely new illustrations under the Yellow A Alternate system. Their lettered collector numbers distinguish them from ordinary expansion cards, while placement stamps create additional variations within the alternate artwork itself.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Charizard",
+          number: "100/97",
+          description:
+            "The 2004 National Championships printing features Mitsuhiro Arita's dramatic, fire-breathing Charizard against a dark background. Originally an EX Dragon secret rare, it completes a remarkable tournament progression that awarded Charmander at City Championships and Charmeleon at State Championships. The National Championships logo identifies this historically significant printing.",
+        },
+        {
+          name: "Umbreon",
+          number: "60/108",
+          description:
+            "The Spring Regional Championships STAFF printing combines TOKIYA's atmospheric blue illustration of Umbreon in Driftveil City with crosshatch foil and a gold STAFF stamp. Distributed to tournament personnel during the 2012–2013 season, it is a particularly compelling intersection of Eeveelution collecting, Unova artwork and competitive history.",
+        },
+        {
+          name: "Espeon",
+          number: "48/108",
+          description:
+            "Mizue's illustration places Espeon in a softly illuminated landscape, creating a natural visual companion to Umbreon's darker Regional Championships artwork. The National Championships STAFF edition connects the two Johto evolutions through different events from the same competitive season.",
+        },
+        {
+          name: "Scyther",
+          number: "4/108",
+          description:
+            "The 1st Place Pokémon League printing features Naoki Saito's dynamically posed Scyther against a purple background. Its crosshatch foil and placement stamp commemorate the opening seasons of League Challenges in 2013, giving this otherwise ordinary Dark Explorers card a distinctive place in organized-play history.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Acerola",
+          number: "112a/147",
+          description:
+            "Hideki Ishikawa's alternate illustration shows Acerola playfully startling two children. Awarded during the 2019 Team Up League Challenge season, this artwork appears with four different placement stamps. The small letter in its collector number is an important clue to an illustration absent from ordinary Burning Shadows boosters.",
+        },
+        {
+          name: "Chikorita",
+          number: "1/122",
+          description:
+            "Look closely at Akira Komayama's illustration and you'll discover Fennekin on the opposite side of a dimensional rift. The story continues in Fates Collide with Fennekin 10/124, where the two Pokémon finally play together. Both illustrations received Pokémon League printings, making an unusually charming matched pair.",
+        },
+        {
+          name: "Vaporeon",
+          number: "25/108",
+          description:
+            "This Dark Explorers card received separate crosshatch promotional editions for North American State•Province•Territory Championships and European Spring Regional Championships during the 2012–2013 season. Both also received STAFF versions, creating four event-related variants of Akira Komayama's underwater illustration.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "League & Championship Cards is a catalog grouping with no official expansion-wide numbering sequence. Individual cards retain numbers from their parent releases, and additional promotional versions can share the same number. A conventional main-set, complete-set or booster-based master-set count is therefore inapplicable.",
+          "Build a checklist recording the Pokémon or Trainer, original expansion, printed number, event, competitive season, foil treatment and exact stamp. This prevents ordinary reverse holos, participation cards and more restricted prize versions from being mistaken for one another.",
+        ],
+        variants: [
+          "Crosshatch holos feature intersecting diagonal foil lines. Look for the accompanying organized-play watermark or championship emblem to establish the specific printing.",
+          "Pokémon League and Play! Pokémon stamped cards can share artwork and numbering with ordinary reverse holos. Check the logo within the illustration or text area.",
+          "Placement promos carry 1st Place, 2nd Place, 3rd Place or 4th Place markings. Each represents a separate collectible printing.",
+          "STAFF editions have an additional marking identifying cards distributed to tournament personnel. Compare both the event logo and STAFF stamp when purchasing.",
+          "Yellow A Alternate cards use lettered numbering and replacement artwork. Some also exist with multiple tournament placement stamps.",
+          "Early championship holos retain their original expansion numbering and feature event-specific logos on the artwork. An unstamped copy with the same number is a different printing.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Individual modern League promos are accessible entry points. Completing older placement runs and matching participant and STAFF editions becomes substantially harder because distribution depended on tournament attendance, finishing position or staff eligibility. Collecting every historical printing is an exceptionally demanding, open-ended undertaking, particularly in consistently clean condition.",
+        suggested_goals: [
+          {
+            title: "2024 Year-End Celebration trio",
+            description:
+              "Collect the Play! Pokémon stamped Pidgey 016/165, Rescue Board 159/162 and Festival Grounds 149/167. These three foils commemorate the same friendly tournament promotion. Their recent distribution, modest acquisition costs and absence of placement requirements make this an accessible introduction.",
+            difficulty: 12,
+          },
+          {
+            title: "Chikorita and Fennekin's connected artwork",
+            description:
+              "Pair the Pokémon League versions of Chikorita 1/122 and Fennekin 10/124. The two cards tell a complete visual story across consecutive XY expansions. Only two singles are required, although finding the correct decade-old stamped versions takes more care than purchasing their regular equivalents.",
+            difficulty: 25,
+          },
+          {
+            title: "Acerola's four finishing positions",
+            description:
+              "Collect all four placement versions of Acerola 112a/147. The shared alternate artwork makes the differing prize stamps particularly effective displayed together. Limited tournament distribution and the need to locate each individual placing create a moderate challenge.",
+            difficulty: 43,
+          },
+          {
+            title: "The original League Challenge Scyther quartet",
+            description:
+              "Assemble all four placement stamps of Scyther 4/108. Together they document the early League Challenge prize structure. Their age, restricted distribution and higher acquisition costs make this considerably harder than completing more recent Trainer prize runs.",
+            difficulty: 73,
+          },
+          {
+            title: "EX Dragon championship evolution line",
+            description:
+              "Find City Championships Charmander 98/97, State Championships Charmeleon 99/97 and National Championships Charizard 100/97. All three share Mitsuhiro Arita's artwork and mirror progression through the tournament circuit. Their age, event-exclusive distribution and substantial acquisition costs, particularly for Charizard, make this an ambitious three-card collection.",
+            difficulty: 93,
+          },
+        ],
+        product_notes:
+          "There is no dedicated League & Championship Cards booster box. Distribution methods varied by season and event, including attendance rewards, tournament prizes and staff recognition. Modern Play! Pokémon Prize Packs have their own series checklists, so distinguish independently distributed event promos from cards obtained through those packs.",
+      },
+      interesting_trivia: [
+        {
+          title: "Charizard's parallel Japanese tournament history",
+          description:
+            "The artwork used for EX Dragon Charizard 100/97 also appeared in Japan as promotional card 002/PCG-P, distributed to participants in the Spring 2004 Battle Road tournaments. Collectors can pair two international organized-play releases featuring the same illustration.",
+        },
+        {
+          title: "A competitive season devoted to Eeveelutions",
+          description:
+            "The 2012–2013 season connected City Championships Eevee with Autumn Regional Jolteon, Winter Regional Flareon, Spring Regional Umbreon and National Championships Espeon. All five originated in Dark Explorers, creating a coherent tournament-themed collection within one expansion.",
+        },
+        {
+          title: "A fitting attack for a year-end gathering",
+          description:
+            "Pokémon's announcement for the 2024 Year-End Celebration highlighted Pidgey's fondness for family gatherings. The selected promotional card appropriately features the attack Call for Family, which searches the deck for up to two Basic Pokémon.",
+        },
+      ],
+      collector_verdict:
+        "League & Championship Cards is particularly rewarding for collectors interested in competitive history, scarce printing variations and Pokémon-specific collections. Modern participation promos offer inexpensive starting points, while early championship cards and STAFF editions provide demanding long-term pursuits. Its greatest strength is the ability to build meaningful collections around individual seasons, tournaments or evolutionary families without committing to an indefinite completion target.",
+      related_expansions: [
+        {
+          name: "EX Dragon",
+          reason:
+            "The original expansion contains the consecutive secret rares Charmander 98/97, Charmeleon 99/97 and Charizard 100/97. Their championship counterparts offer a parallel evolution line with event-specific historical significance.",
+        },
+        {
+          name: "Black & White—Dark Explorers",
+          reason:
+            "An especially rich source of championship variants, including Eevee, several Eeveelutions and the four placement versions of Scyther. Comparing these with their original expansion printings highlights the era's distinctive crosshatch foil treatments.",
+        },
+        {
+          name: "XY—BREAKpoint",
+          reason:
+            "Chikorita, Bayleef and Meganium received consecutive Pokémon League rewards, while Greninja 40/122 received placement variants. The expansion supports both evolution-focused and competitive prize collections.",
+        },
+        {
+          name: "XY—Fates Collide",
+          reason:
+            "Its League-stamped Fennekin, Braixen and Delphox form a companion evolution line to BREAKpoint's Grass-type starters. Fennekin 10/124 also resolves the illustrated encounter introduced on Chikorita 1/122.",
+        },
+      ],
+      sources: [
+        {
+          title: "Play! Pokémon – 2020 League Handbook and Promotional Prizes",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/play-pokemon/rules/play-pokemon-league-rules-handbook-03092020-en.pdf#page=12",
+        },
+        {
+          title: "PSA – EX Dragon Championship Printings",
+          url: "https://www.psacard.com/priceguide/non-sports-tcg-card-values/2003-poke-mon-ex-dragon/4011",
+        },
+        {
+          title: "PSA – Dark Explorers League and Championship Variants",
+          url: "https://www.psacard.com/priceguide/non-sports-tcg-card-values/2012-poke-mon-black-white-dark-explorers/3968",
+        },
+        {
+          title: "Pokémon – 2024 Year-End Celebration League Promos",
+          url: "https://www.pokemon.com/us/pokemon-news/attend-year-end-celebration-friendly-tournaments-at-pokemon-league",
+        },
+      ],
+      errors: null,
+    },
     era: "Promo",
   },
   "Legend Maker": {
@@ -10275,163 +15631,6039 @@ const SET_DIRECTORY_METADATA_BY_NAME: Readonly<
     releaseYear: 2006,
   },
   "Legendary Collection": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Legendary Collection",
+        series: "Legendary Collection Series",
+        release_date: "2002-05-24",
+        main_set_count: 110,
+        secret_rare_count: 0,
+        total_card_count: 110,
+        master_set_count: 220,
+        key_features: [
+          "Fireworks Reverse Holos",
+          "Kanto Pokémon",
+          "Classic Artwork",
+          "Dark Pokémon",
+          "English Exclusive",
+          "Box Toppers",
+        ],
+        summary: [
+          "Released by Wizards of the Coast between Neo Destiny and Expedition, Legendary Collection revisits the earliest years of the Pokémon TCG. It brings together familiar artwork from Base Set, Jungle, Fossil and Team Rocket, alongside a promotional Mewtwo, in an English-exclusive expansion celebrating the original generation of Pokémon.",
+          "Released on May 24, 2002, the set contains 110 numbered cards and no secret rares. Its defining innovation was the introduction of reverse holos to the English Pokémon TCG. Every card received a distinctive fireworks-patterned parallel, creating a 220-card master set and establishing a collecting tradition that continued across subsequent expansions.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The birth of English reverse holos",
+          description:
+            "Legendary Collection introduced a parallel foil version of every numbered card. Its explosive fireworks pattern covers the card face outside the illustration window, extending the visual treatment to commons, Trainers and Special Energy. This gave collectors a reason to pursue individual cards across every rarity and established the foundation for the modern reverse holo system.",
+        },
+        {
+          title: "A distinctly English retrospective",
+          description:
+            "The expansion has no direct Japanese counterpart and was issued exclusively in English without a 1st Edition printing. Its traditional yellow borders, familiar illustrations and small medal-shaped expansion symbol make it a particularly accessible way to explore early Pokémon card design across multiple original releases.",
+        },
+        {
+          title: "Reprints with different rarities",
+          description:
+            "Wizards reassigned several cards' rarities. Team Rocket's uncommon Dark Vaporeon and Dark Persian became holo rares, while Jungle's rare Snorlax became an uncommon. These changes create opportunities to compare identical illustrations across different foil treatments and demonstrate why original-set rarity can be misleading when collecting reprints.",
+        },
+        {
+          title: "Boosters designed around evolution",
+          description:
+            "Wizards deliberately grouped compatible Pokémon types and evolution stages within boosters to support sealed play. Packs could contain two copies of a Basic Pokémon alongside its evolution, making functional decks easier to assemble. This unusual distribution also makes complete evolution families a historically meaningful collecting theme.",
+        },
+        {
+          title: "The introduction of box toppers",
+          description:
+            "Legendary Collection introduced oversized reverse holo cards inside English Pokémon booster boxes. Four different designs were available, establishing a separate category of collectibles associated with sealed products and expanding the set's appeal beyond standard-sized cards.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Charizard",
+          number: "3/110",
+          description:
+            "Mitsuhiro Arita's original Base Set illustration combines Charizard's outstretched wings and fiery breath with the expansion's spectacular reverse foil. The contrast between the orange artwork and surrounding fireworks makes this the defining card of the set. Its regular holo, reverse holo, theme-deck non-holo and oversized box topper also form a distinctive four-print collection.",
+        },
+        {
+          name: "Gengar",
+          number: "11/110",
+          description:
+            "Keiji Kinebuchi's Fossil illustration captures Gengar's sinister grin, glowing eyes and exaggerated shadow. The reverse holo preserves the atmospheric artwork against a brilliant foil surround. Collectors can extend the display with the matching Gastly and Haunter reprints, completing the original Fossil evolution line.",
+        },
+        {
+          name: "Dark Blastoise",
+          number: "4/110",
+          description:
+            "Mitsuhiro Arita places Blastoise's cannon directly toward the viewer, using dramatic perspective and radiating streaks to emphasize its aggressive Team Rocket identity. The reverse foil complements that composition beautifully. Its inclusion alongside Base Set Charizard and Venusaur gives the familiar Kanto starter trio an unusual twist.",
+        },
+        {
+          name: "Snorlax",
+          number: "64/110",
+          description:
+            "Ken Sugimori's relaxed, seated Snorlax originally appeared as a Jungle rare. Its downgrade to uncommon makes the highly desirable reverse holo particularly interesting. The peaceful illustration contrasts with the energetic fireworks, and its collector appeal illustrates how little the printed rarity symbol reveals about demand for individual reverse holos.",
+        },
+        {
+          name: "Dark Raichu",
+          number: "7/110",
+          description:
+            "Originally numbered 83/82 in Team Rocket, Dark Raichu was the first secret rare in Pokémon TCG history. Legendary Collection brought Mitsuhiro Arita's airborne Raichu back as a conventionally numbered holo rare and reverse holo. Owning both expansions' versions documents an important milestone in the development of collectible rarity.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Mewtwo",
+          number: "29/110",
+          description:
+            "Christopher Rush's illustration depicts Mewtwo channeling psychic energy between its hands in a woodland setting. Originally distributed through Nintendo Power in April 2000 as Black Star Promo 12, this artwork has an unusual publishing history. Legendary Collection gave it a numbered expansion release and a spectacular reverse holo treatment.",
+        },
+        {
+          name: "Challenge!",
+          number: "106/110",
+          description:
+            "Kagemaru Himeno squeezes six Pokémon into this playful Trainer illustration. Hitmonlee's enormous foreground kick nearly obscures the gathering of Machamp, Arbok, Victreebel, Muk and Snorlax. Arbok and Victreebel have no individually numbered cards in the expansion, making this an especially rewarding discovery for cameo collectors.",
+        },
+        {
+          name: "Dark Vaporeon",
+          number: "9/110",
+          description:
+            "Mitsuhiro Arita's pale Vaporeon floats against a deep purple background that gains considerable depth from the regular holographic treatment. Originally an uncommon in Team Rocket, it joins Jungle's Flareon and Jolteon here as a holo rare, creating an unusual Eeveelution trio with two different artistic origins.",
+        },
+        {
+          name: "Mysterious Fossil",
+          number: "109/110",
+          description:
+            "Keiji Kinebuchi's fossil illustration contains recognizable prehistoric Pokémon remains. This 10 HP Trainer functions as a Basic Pokémon during play and provides the starting point for both the Kabuto and Omanyte evolution families. It makes a natural centerpiece for a five-card fossil display.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 110-card checklist comprises 19 holo rares, 19 non-holo rares, 36 uncommons and 36 commons. There are 99 Pokémon, nine Trainers and two Special Energy cards. With no secret rares or separately numbered subsets, the main and complete numbered sets are identical.",
+          "Every numbered card has a reverse holo counterpart, bringing the booster-based master set to 220 cards. Adding the three exclusive non-holo theme-deck variants produces a 223-card standard-sized collection. Including all four oversized box toppers brings a broader product-inclusive collection to 227 cards.",
+          "Condition deserves particular attention. Examine reverse holos under angled lighting for scratches, print lines and surface wear. Check regular holos for exposed silver foil along the borders, particularly the top and right edges. Request photographs from multiple angles when purchasing ungraded singles.",
+        ],
+        variants: [
+          "Regular holo rares (1/110–19/110) feature reflective foil within the illustration window and traditional yellow borders.",
+          "Standard non-holos (20/110–110/110) comprise the remaining 91 numbered cards, including non-holo rares, uncommons and commons.",
+          "Fireworks reverse holos exist for all 110 numbers. The reflective pattern surrounds the non-holographic illustration and extends across the text area and outer border. These cards retain their original collector numbers and rarity symbols.",
+          "Lava theme-deck Charizard (3/110), Turmoil theme-deck Dark Blastoise (4/110) and Turmoil theme-deck Dark Raichu (7/110) are exclusive non-holographic versions of normally holographic cards.",
+          "Oversized reverse holo box toppers comprise Charizard (S1), Dark Blastoise (S2), Dark Raichu (S3) and Mewtwo (S4). Their separate numbering and oversized dimensions distinguish them from booster cards.",
+          "The expansion was issued exclusively in English and Unlimited edition. There are no official 1st Edition Legendary Collection cards.",
+        ],
+        pull_rates: [
+          {
+            rarity: "Regular holo rare",
+            rate: "Approximately 1 in 3 booster packs (33.3%), according to Wizards of the Coast representatives.",
+          },
+          {
+            rarity: "Any reverse holo",
+            rate: "Almost every booster pack contained a reverse holo. Wizards representatives explicitly stated that inclusion was not guaranteed. A regular holo and reverse holo could appear together.",
+          },
+          {
+            rarity: "Specific reverse holo",
+            rate: "Approximately 1 in 110 booster packs (0.91%), according to the publisher's contemporary estimate. Individual reverse holos were described as having equal odds regardless of their standard rarity.",
+          },
+        ],
+        pull_rates_sources: [
+          {
+            title:
+              "Wizards of the Coast via Pojo – May 31, 2002 booster odds Q&A",
+            url: "https://www.pojo.com/Features/May2002/053102WotcChat.html",
+          },
+        ],
+        completion_difficulty:
+          "The standard set is challenging but manageable through ungraded singles, with most acquisition costs concentrated among the 19 holo rares. Completing the reverse holo collection is substantially harder because every individual card has similarly low original pull odds, including commons and Trainers. Popular Pokémon add further competition, while demanding consistently clean foil surfaces considerably increases the difficulty.",
+        suggested_goals: [
+          {
+            title: "The prehistoric evolution families",
+            description:
+              "Collect standard copies of Mysterious Fossil (109), Omanyte (57), Omastar (58), Kabuto (48) and Kabutops (27). These five cards illustrate how early fossil mechanics worked. Only Kabutops is a rare, and none requires a holographic purchase, making this an approachable vintage project.",
+            difficulty: 14,
+          },
+          {
+            title: "Jungle meets Team Rocket",
+            description:
+              "Collect Eevee (74), Dark Vaporeon (9), Flareon (10) and Jolteon (14) in their standard finishes. The four cards unite the original Eeveelutions across two source expansions. Three desirable vintage holo rares create a moderate financial challenge despite the small checklist.",
+            difficulty: 43,
+          },
+          {
+            title: "Giovanni's nine-card binder page",
+            description:
+              "Place The Boss's Way (105) at the center of a binder page surrounded by all eight Dark Pokémon, numbered 4–9, 38 and 39. The Trainer's ability to search for Dark Evolution cards gives the arrangement a gameplay connection. Six holo rares, including Dark Blastoise and Dark Dragonite, account for most of the difficulty.",
+            difficulty: 58,
+          },
+          {
+            title: "Complete the original 110",
+            description:
+              "Collect every numbered card in its standard booster finish. This preserves the intended rarity structure and showcases the full historical selection. The 91 non-holos are comparatively accessible, but completing all 19 holo rares in satisfactory condition requires substantial expenditure and patience.",
+            difficulty: 78,
+          },
+          {
+            title: "Complete the fireworks collection",
+            description:
+              "Acquire all 110 reverse holos, creating a complete display of the expansion's signature innovation. Equal original pull odds make even obscure cards meaningful acquisitions. The combination of expensive character favorites, numerous less frequently encountered singles and condition-sensitive foil surfaces makes this exceptionally demanding.",
+            difficulty: 95,
+          },
+          {
+            title: "The 220-card master set",
+            description:
+              "Pair every standard card with its reverse holo counterpart. This provides the clearest visual record of the expansion's printing innovation and changing rarity treatments. Completing both checklists requires all major vintage chase cards, every reverse holo and sustained searching for acceptable ungraded examples.",
+            difficulty: 97,
+          },
+        ],
+        product_notes:
+          "Booster boxes contained 36 eleven-card packs and one oversized reverse holo box topper. Four booster-wrapper designs featured groups of iconic Pokémon. The Lava and Turmoil theme decks supplied three exclusive non-holo variants. Collectors pursuing the booster-based master set can exclude both the deck exclusives and oversized cards.",
+      },
+      interesting_trivia: [
+        {
+          title: "A corrected secret rare",
+          description:
+            "The original Team Rocket Dark Raichu mistakenly instructed players to put Raichu on the Basic Pokémon. Legendary Collection corrected the evolution instruction to specify Dark Raichu, providing a subtle textual difference between the two releases.",
+        },
+        {
+          title: "The missing Horsea",
+          description:
+            "Seadra (63/110) explicitly evolves from Horsea, yet Horsea is absent from the expansion. This is particularly curious given the set's deliberate emphasis on grouping evolution stages. Fossil's Horsea (49/62) provides a historically appropriate companion.",
+        },
+        {
+          title: "One legendary bird breaks the pattern",
+          description:
+            "Articuno (2/110) and Moltres (30/110) reuse their Fossil cards, while Zapdos (19/110) comes from Base Set. Moltres is also the only member of the trio without a standard holo rare printing in Legendary Collection. Reverse holos allow all three to share a consistent finish.",
+        },
+        {
+          title: "Old illustrations, updated rules",
+          description:
+            "Charizard's Energy Burn originally listed Asleep, Confused and Paralyzed as conditions that disabled its Pokémon Power. Legendary Collection updated the wording to cover Special Conditions generally, reflecting changes in the game's rules while retaining the original artwork.",
+        },
+      ],
+      collector_verdict:
+        "Legendary Collection is especially rewarding for collectors who appreciate early Pokémon artwork and distinctive printing techniques. Its standard cards offer numerous approachable entry points, although familiar illustrations may provide less incentive for collectors who already own the originals. The fireworks reverse holos give the expansion its lasting identity, while the unusually demanding master set offers an ambitious long-term project for vintage completionists.",
+      related_expansions: [
+        {
+          name: "Base Set",
+          reason:
+            "Supplies many foundational illustrations, including Charizard, Venusaur, Alakazam and Gyarados. Comparing the original cards with their Legendary Collection reverse holos demonstrates how dramatically foil placement can transform familiar artwork. Base Set Blastoise is notably absent, with Dark Blastoise taking its place.",
+        },
+        {
+          name: "Jungle",
+          reason:
+            "Contributes Eevee, Flareon, Jolteon, Pikachu and Snorlax, among others. Jungle's separate holo and non-holo rare numbering provides an interesting contrast with Legendary Collection's same-number reverse parallels. Jungle Vaporeon was omitted in favor of Dark Vaporeon.",
+        },
+        {
+          name: "Fossil",
+          reason:
+            "Provides the complete Gastly evolution family, several prehistoric Pokémon and two legendary birds. Collectors can compare the original Fossil holo and non-holo Gengar cards with Legendary Collection's regular and reverse holo versions to create a four-card study of the same illustration.",
+        },
+        {
+          name: "Team Rocket",
+          reason:
+            "Supplies the expansion's eight Dark Pokémon and several Trainers. Dark Raichu is particularly significant because it debuted as an English-exclusive secret rare before appearing in Japan's Crossing the Ruins expansion. Legendary Collection subsequently returned it to standard numbering alongside newly holographic Dark Persian and Dark Vaporeon.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Wizards of the Coast – Original Legendary Collection checklist and rarities",
+          url: "https://web.archive.org/web/20030420193037/http://www.wizards.com/default.asp?x=pokemon/legendarycollectionchecklist",
+        },
+        {
+          title:
+            "Wizards of the Coast – Legendary Collection design and returning cards",
+          url: "https://web.archive.org/web/20030226171355/http://www.wizards.com/default.asp?x=pokemon/strategy/gs20020603",
+        },
+        {
+          title: "PSA – Collecting the 2002 Pokémon Legendary Collection",
+          url: "https://www.psacard.com/articles/articleview/9582/psa-set-registry-collecting-2002-poke-mon-legendary-collection",
+        },
+        {
+          title:
+            "Bulbapedia – Legendary Collection card list and exclusive variants",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Legendary_Collection_(TCG)",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 110,
     era: "Other",
     releaseYear: 2002,
   },
   "Legendary Treasures": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Legendary Treasures",
+        series: "Black & White",
+        release_date: "2013-11-06",
+        main_set_count: 113,
+        secret_rare_count: 2,
+        total_card_count: 140,
+        master_set_count: 241,
+        key_features: [
+          "Radiant Collection",
+          "Gold Full Art Pokémon",
+          "Pokémon-EX",
+          "Connected Artwork",
+          "Unova Legendaries",
+        ],
+        summary: [
+          "Legendary Treasures was the eleventh and final main expansion of the English Black & White Series. It revisited memorable cards from across the era through returning Pokémon-EX, newly illustrated reprints and elaborate foil treatments. Its two entirely gold Full Art Pokémon brought the series back to the legendary dragons that had introduced Full Art cards in its opening expansion.",
+          "Released on November 6, 2013, the expansion contains 113 main-set cards, two secret rares and the separately numbered 25-card Radiant Collection. Together, these 140 cards offer an unusually broad selection of collectible artwork, ranging from interconnected family portraits to decorative, character-focused Full Arts.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: [
+          {
+            name: "Radiant Collection",
+            card_count: 25,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "The original Radiant Collection",
+          description:
+            "Legendary Treasures introduced the first English Radiant Collection, numbered RC1/RC25 through RC25/RC25. Decorative coatings, distinctive foil patterns and playful illustrations give the subset a recognizable identity. Even commons and uncommons receive considerable artistic attention, while the final five cards are Full Art Ultra Rares. The concept returned in Generations in 2016.",
+        },
+        {
+          title: "The arrival of entirely gold Full Arts",
+          description:
+            "Earlier Black & White expansions featured secret rares with gold accents and borders. Legendary Treasures extended the gold treatment across the entire illustration and background of its two secret rares. The resulting monochromatic designs represent an important milestone in the development of collectible gold Pokémon cards.",
+        },
+        {
+          title: "A retrospective of the Pokémon-EX era",
+          description:
+            "The main set brought back ten Pokémon-EX, including Mewtwo-EX, Darkrai-EX and Keldeo-EX. It also introduced Chandelure-EX and Excadrill-EX, the first Pokémon-EX to depict evolved species while retaining Basic Pokémon status. Collectors can assemble a representative selection of the era's defining mechanic within one expansion.",
+        },
+        {
+          title: "Illustrations that reward collecting in groups",
+          description:
+            "Several cards tell stories across multiple illustrations. Some follow an evolutionary family, while others connect unrelated Pokémon found far apart in the checklist. These sequences give ordinary commons and rares a purpose in an art-focused collection and reward arranging cards by narrative rather than numerical order.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Zekrom",
+          number: "115/113",
+          description:
+            "5ban Graphics renders Zekrom's angular wings, claws and turbine-like tail entirely in gold. The design transforms the traditionally black dragon into a striking monochromatic illustration while retaining the Outrage and Bolt Strike attacks of its original Black & White counterpart. It occupies the final numbered position in the expansion and completes the historic gold pair.",
+        },
+        {
+          name: "Reshiram",
+          number: "114/113",
+          description:
+            "Reshiram's sweeping feathers and curved silhouette give its gold finish a distinctly different appearance from Zekrom's mechanical geometry. The two dragons face inward when displayed in numerical order. Collectors can also trace Reshiram's progression from the original 2011 Full Art through three different non-EX illustrations within Legendary Treasures itself.",
+        },
+        {
+          name: "Mew-EX",
+          number: "RC24/RC25",
+          description:
+            "MAHOU places a bright pink Mew against a multicolored, star-filled background, with its long tail framing the composition. The decorative foil complements the illustration particularly well. Its Versatile Ability, which lets Mew use attacks from any Pokémon in play with the required Energy, also gives this artistic reinterpretation of the Dragons Exalted card considerable character.",
+        },
+        {
+          name: "Reshiram",
+          number: "RC22/RC25",
+          description:
+            "Kagemaru Himeno surrounds Reshiram's white plumage with deep red roses and drifting petals. The floral composition provides an unusually elegant interpretation of a legendary dragon and demonstrates the artistic freedom of the Radiant Collection. It makes an especially compelling companion to the gold Reshiram and Aya Kusube's monochrome illustration at 28/113.",
+        },
+        {
+          name: "Charizard",
+          number: "19/113",
+          description:
+            "TOKIYA depicts Charizard diving forward through an intensely illuminated, fiery scene. This is another illustration of the card originally released in Boundaries Crossed and subsequently featured as a Shiny secret rare in Plasma Storm. Collecting all three provides a fascinating comparison of different artists interpreting the same underlying card.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Emboar",
+          number: "27/113",
+          description:
+            "Kanako Eo's illustration concludes a family story beginning with Tepig 25/113 and Pignite 26/113. The little boy holding Tepig grows into an adult with children of his own, while his parents age alongside their Pokémon. The three cards capture the passage of time through both human generations and Pokémon evolution.",
+        },
+        {
+          name: "Phione",
+          number: "36/113",
+          description:
+            "Look behind Phione to discover a startled Trubbish beside the water. This is the middle chapter of kawayoo's illustrated story, beginning with Trubbish 67/113 stranded among discarded rubbish and ending with Empoleon 35/113 carrying Trubbish across the sea alongside Phione. The unusual numbering makes the complete narrative easy to overlook.",
+        },
+        {
+          name: "Stunfisk",
+          number: "RC12/RC25",
+          description:
+            "Akira Komayama depicts an upside-down, puckering Stunfisk surrounded by pink hearts. Its first attack is Attract, making the illustration a particularly effective visual joke. The card captures the Radiant Collection's willingness to give unexpected Pokémon the same affectionate treatment as traditionally popular characters.",
+        },
+        {
+          name: "Sewaddle",
+          number: "9/113",
+          description:
+            "Yuka Morii's miniature clay Sewaddle sits among real foliage and delicate white flowers. Display it beside Mitsuhiro Arita's softly illustrated Sewaddle 10/113 for a direct comparison of sculptural photography and traditional illustration. Both are independently numbered commons, making them an accessible pairing for illustrator collectors.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main checklist contains 113 cards. Adding the two gold secret rares brings the numbered sequence to 115, and the 25 Radiant Collection cards increase the complete set to 140 unique cards.",
+          "A booster-exclusive master set contains 241 cards, comprising all 140 numbered cards and 101 reverse holos. The 12 main-set Pokémon-EX, two gold secret rares and 25 Radiant Collection cards have no additional reverse-holo versions.",
+          "For a nine-pocket binder, the master set requires 27 page sides. Reserving the final three sides for the 25 Radiant Collection cards and two gold secret rares creates an exact 27-card display.",
+        ],
+        variants: [
+          "Standard main-set cards include non-holos, regular holos and Pokémon-EX. The regular holographic rares feature foil within the illustration window.",
+          "Reverse holos feature reflective patterned foil across the card body surrounding the illustration. All 101 eligible main-set cards, including regular holographic rares, have a reverse-holo counterpart.",
+          "Radiant Collection cards are identifiable by their RC-prefixed collector numbers and decorative surface treatments. Each numbered position requires only one copy for a booster-exclusive master set.",
+          "The two gold secret rares are individually numbered 114/113 and 115/113. Reserve separate checklist positions for them because the official printed checklist omits both.",
+          "Additional product-exclusive variants include Cosmos Holo Charizard 19/113, Cosmos Holo Lucario 80/113 and the Build-A-Bear Workshop stamped Charmander 17/113. These are excluded from the 241-card master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "The main set is considerably more approachable than the complete expansion, although desirable holos and returning Pokémon-EX still require planning. The Radiant Collection concentrates substantial collecting difficulty into just 25 cards, particularly Mew-EX, Reshiram and Pikachu. The two gold secret rares create another significant acquisition hurdle. Completing all 101 reverse holos adds substantial sourcing work, especially when seeking consistently clean foil surfaces. No official expansion-specific pull-rate figures could be verified.",
+        suggested_goals: [
+          {
+            title: "Two illustrated stories",
+            description:
+              "Collect Tepig, Pignite and Emboar in order, followed by Trubbish, Phione and Empoleon in narrative order. These six cards form two complete stories without requiring Pokémon-EX or secret rares. Emboar is the principal acquisition challenge, while the remaining cards keep the project relatively accessible.",
+            difficulty: 17,
+          },
+          {
+            title: "The 12 main-set Pokémon-EX",
+            description:
+              "Assemble the ten returning Pokémon-EX alongside Chandelure-EX and Excadrill-EX for a compact retrospective of the mechanic. The limited number of cards makes this manageable, although Lugia-EX and popular returning characters introduce meaningful acquisition costs.",
+            difficulty: 43,
+          },
+          {
+            title: "Complete the 113-card main set",
+            description:
+              "Collect one standard copy of every card from Tangela through Double Colorless Energy. This captures the expansion's illustrated narratives, legendary Pokémon and twelve main-set Pokémon-EX. Charizard, Lugia-EX and several desirable holos account for much of the difficulty, while the gold cards and Radiant Collection remain optional.",
+            difficulty: 61,
+          },
+          {
+            title: "Complete the Radiant Collection",
+            description:
+              "Collect all 25 RC-numbered cards to preserve the original decorative subset as a standalone collection. The small checklist is deceptive. Five Full Arts, together with sought-after uncommons such as Pikachu and Eevee, make this a substantial singles project despite its compact size.",
+            difficulty: 68,
+          },
+          {
+            title: "Every numbered card",
+            description:
+              "Combine the 113 main-set cards, 25 Radiant Collection cards and both gold dragons. This 140-card goal captures every distinct numbered release and illustration. Acquiring the gold pair alongside the most desirable Radiant Collection cards creates a significant financial hurdle even with ungraded singles.",
+            difficulty: 83,
+          },
+          {
+            title: "The 241-card booster master set",
+            description:
+              "Add all 101 reverse holos to the complete numbered collection. Beyond the major chase cards, completion requires locating numerous individual foil variants, checking their condition and distinguishing booster prints from product exclusives. Even reverse-holo commons can become difficult final acquisitions.",
+            difficulty: 91,
+          },
+        ],
+        product_notes:
+          "Legendary Treasures was distributed in conventional ten-card booster packs and 36-pack booster boxes. Its four English booster artworks feature Mewtwo, Genesect, Reshiram and Zekrom. Radiant Collection cards were included within Legendary Treasures boosters, allowing collectors to pursue both checklists through the same product.",
+      },
+      interesting_trivia: [
+        {
+          title: "Three interpretations of the same Reshiram",
+          description:
+            "Reshiram 28/113, 114/113 and RC22/RC25 all share 130 HP, Outrage and Blue Flare. Aya Kusube, 5ban Graphics and Kagemaru Himeno interpret the same card through intricate black-and-white artwork, monochromatic gold and red roses respectively.",
+        },
+        {
+          title: "A Trainer card that tests Pokédex knowledge",
+          description:
+            "Cedric Juniper 110/113 asks the opponent to guess the printed height of a concealed Pokémon after hearing its name. A correct guess lets the opponent draw three cards, while an incorrect guess rewards the player who used the Supporter. It gives an ordinarily decorative detail on Pokémon cards a direct gameplay purpose.",
+        },
+        {
+          title: "Four cards for Meloetta",
+          description:
+            "Meloetta appears as a Psychic-type in its green-haired Aria Forme at 78/113 and a Fighting-type in its orange-haired Pirouette Forme at 86/113. The Radiant Collection adds two Meloetta-EX illustrations at RC11 and RC25, both by Eske Yoshinob.",
+        },
+      ],
+      collector_verdict:
+        "Legendary Treasures is particularly rewarding for collectors who appreciate illustration, experimental foil treatments and the history of the Black & White era. Its connected artwork offers meaningful collecting projects at modest entry costs, while the Radiant Collection and gold dragons provide ambitious long-term goals. Collectors seeking entirely new card designs may find the extensive reprints less compelling, but the variety of artistic interpretations gives the expansion a distinctive identity.",
+      related_expansions: [
+        {
+          name: "EX Battle Boost",
+          reason:
+            "The principal Japanese source for Legendary Treasures supplied its gold dragons and numerous alternate-art reprints. Its 99-card checklist also included Imakuni? and three Pokémon Enterprise cards that were omitted from Legendary Treasures, making these interesting additions for collectors comparing regional releases.",
+        },
+        {
+          name: "Shiny Collection",
+          reason:
+            "All 25 cards from this Japanese concept pack became the English Radiant Collection. The Japanese release numbered its five Full Arts 021/020 through 025/020 as secret cards, whereas the English release incorporated them into the regular RC1–RC25 sequence.",
+        },
+        {
+          name: "Black & White",
+          reason:
+            "The opening expansion of the series introduced Full Art Reshiram 113/114 and Zekrom 114/114. Pairing them with their gold Legendary Treasures counterparts creates a four-card display spanning the beginning and end of the English Black & White Series.",
+        },
+        {
+          name: "Generations",
+          reason:
+            "The 2016 anniversary expansion revived the Radiant Collection with 32 separately numbered cards originating from Japan's PokéKyun Collection. Together, the two English Radiant Collections form a 57-card project documenting the development of decorative, character-focused Pokémon artwork.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon — Legendary Treasures expansion overview",
+          url: "https://www.pokemon.com/uk/pokemon-tcg/black-white-legendary-treasures",
+        },
+        {
+          title: "Pokémon — Official card and parallel foil checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/bw11_web_cardlist_en.pdf",
+        },
+        {
+          title: "PSA Set Registry — Legendary Treasures numbered checklist",
+          url: "https://www.psacard.com/psasetregistry/tcg/company-sets/2013-pokemon-black-white-legendary-treasures/composition/13466",
+        },
+        {
+          title: "Pokémon — Original Radiant Collection Mew-EX artwork",
+          url: "https://assets.pokemon.com/assets/cms2/img/cards/web/BW11/BW11_EN_RC24.png",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 115,
     era: "Black & White",
     releaseYear: 2013,
   },
   "Legendary Treasures: Radiant Collection": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Legendary Treasures: Radiant Collection",
+        series: "Black & White",
+        release_date: "2013-11-06",
+        main_set_count: 25,
+        secret_rare_count: 0,
+        total_card_count: 25,
+        master_set_count: 25,
+        key_features: [
+          "Decorative Foil Patterns",
+          "Full Art Pokémon",
+          "Pokémon-EX",
+          "RC Numbering",
+          "Japanese Shiny Collection",
+        ],
+        summary: [
+          "Radiant Collection brought a playful, decorative approach to the final English expansion of the Black & White era. Incorporated into Legendary Treasures, it adapted Japan’s Shiny Collection into a separately numbered subset featuring affectionate Pokémon portraits, elaborate backgrounds and distinctive foil treatments.",
+          "Released on November 6, 2013, the collection contains 25 cards numbered RC1/RC25 through RC25/RC25, including five Full Arts and no secret rares. Its compact checklist, coordinated artwork and unusual finishes make it a particularly appealing standalone collecting project. The concept returned in 2016 with a second Radiant Collection in Generations.",
+        ],
+        expansion_type: "Special Subset",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Foil patterns tailored to the artwork",
+          description:
+            "Special surface coatings and decorative foil patterns extend the illustrations into the surrounding card design. Growlithe features flowers and paw prints, Pikachu has character silhouettes and hearts, and Purrloin incorporates chandeliers. These details give even lower-rarity cards a distinctive visual identity that becomes especially apparent when viewed under angled light.",
+        },
+        {
+          title: "A different artistic direction for Black & White",
+          description:
+            "The collection emphasizes personality, domestic scenes, fashion and decorative motifs. Several previously released cards received entirely new illustrations while retaining their original gameplay effects, giving collectors opportunities to compare different artistic interpretations of familiar cards.",
+        },
+        {
+          title: "Full Arts beyond Pokémon-EX",
+          description:
+            "The final five positions combine three Pokémon-EX with two ordinary Basic Pokémon presented as Full Arts. This makes the closing sequence particularly interesting historically, demonstrating how premium illustration treatments could accommodate a wider range of Pokémon.",
+        },
+        {
+          title: "An independently numbered collection",
+          description:
+            "The RC prefix and separate denominator establish a self-contained checklist within Legendary Treasures. Its 25 cards can be collected independently, and the numbering distinguishes them from both the parent expansion and the later Generations Radiant Collection.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Mew-EX",
+          number: "RC24/RC25",
+          description:
+            "MAHOU’s illustration frames Mew with its sweeping pink tail, rainbow-colored arcs and sparkling stars. The clean composition gives the artwork an immediately recognizable silhouette. It also preserves the Versatile Ability from Dragons Exalted, which allows Mew to use attacks belonging to other Pokémon in play, connecting the card’s gameplay to Mew’s extraordinary adaptability.",
+        },
+        {
+          name: "Reshiram",
+          number: "RC22/RC25",
+          description:
+            "Kagemaru Himeno surrounds Reshiram’s white plumage with deep red roses and falling petals. The elegant portrait offers a particularly striking comparison with the entirely gold Reshiram numbered 114/113 in Legendary Treasures. Both share the same attacks, making them an exceptional pairing for collectors interested in contrasting artwork.",
+        },
+        {
+          name: "Pikachu",
+          number: "RC7/RC25",
+          description:
+            "Illustrated by Atsuko Nishida, Pikachu’s original character designer, this card combines a bright pink star-filled background with decorative Pikachu silhouettes in the foil. Its designer connection and distinctive presentation give an otherwise uncommon card considerable appeal among dedicated Pikachu collectors.",
+        },
+        {
+          name: "Emolga",
+          number: "RC23/RC25",
+          description:
+            "Atsuko Nishida depicts a winking Emolga surrounded by overlapping pink hearts. Its expressive pose and uncluttered composition capture the collection’s aesthetic particularly well. Collectors can pair it with Tomokazu Komiya’s energetic interpretation at 49/113 in the parent expansion, which shares the same attacks.",
+        },
+        {
+          name: "Shaymin-EX",
+          number: "RC21/RC25",
+          description:
+            "Kanako Eo’s Sky Forme Shaymin bursts through a colorful arrangement of flowers and stars, with parts of the illustration extending across the card border. It opens the five-card Full Art sequence and provides a softer, more illustrative counterpart to the original Next Destinies Shaymin-EX.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Ursaring",
+          number: "RC16/RC25",
+          description:
+            "Sanosuke Sakuma depicts Ursaring resting beneath a tree with a sleeping Teddiursa nestled against its chest. The attack Picnic Weather reinforces the family theme by recovering a Teddiursa from the discard pile and attaching Energy to it. Few cards in the collection connect illustration and gameplay so directly.",
+        },
+        {
+          name: "Purrloin",
+          number: "RC13/RC25",
+          description:
+            "Mizue’s purple portrait is surrounded by luminous circular patterns, while ornate chandeliers and star-shaped decorations fill the dark foil beneath the illustration. The elaborate decoration makes this an especially rewarding card to examine in person and an excellent example of the subset’s distinctive production design.",
+        },
+        {
+          name: "Stunfisk",
+          number: "RC12/RC25",
+          description:
+            "Akira Komayama gives Stunfisk a half-closed eye, flushed cheeks and a background overflowing with hearts. Its attack Attract completes the visual joke. The unexpected choice of Pokémon makes this one of the collection’s most memorable interpretations of its romantic theme.",
+        },
+        {
+          name: "Kirlia",
+          number: "RC9/RC25",
+          description:
+            "Kagemaru Himeno places Kirlia among suspended gemstones and flowing pink ribbons. Its Tiptoe Step attack complements the dancing pose. Display it between Ralts and Gardevoir to appreciate how three different illustrators developed a coordinated visual theme across an entire evolutionary line.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The official checklist contains 10 commons, nine uncommons, one rare and five ultra rares. All 25 numbered cards are required for completion. The standard, complete and booster-pack master sets therefore each contain 25 cards.",
+          "The parent Legendary Treasures expansion contains 113 standard numbered cards, two secret rares and these 25 Radiant Collection cards, giving it 140 uniquely numbered cards overall. Its gold Reshiram and Zekrom are separate collecting objectives.",
+          "Three nine-pocket binder pages accommodate the entire subset with two spaces remaining. Filling those spaces with the parent expansion’s Reshiram 28/113 and Emolga 49/113 creates an additional artwork comparison.",
+        ],
+        variants: [
+          "The official checklist identifies 10 standard-set cards and 15 standard-set foil cards within Radiant Collection. Each numbered position has a single designated booster-pack finish.",
+          "There is no separately collectible reverse-holo parallel set. Decorative patterns appearing beneath the attack text are part of the original card design.",
+          "Meloetta-EX RC11/RC25 and RC25/RC25 are separately numbered illustrations of the same gameplay card. Both are required for completion.",
+          "Check the printed denominator when purchasing singles. Legendary Treasures uses RC25, while the later Generations collection uses RC32.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderate overall, with acquisition costs concentrated in a handful of desirable cards. Mew-EX, Reshiram and Pikachu are the principal budget considerations. The absence of additional reverse-holo variants simplifies completion considerably. Collectors seeking near-mint copies should examine angled photographs for surface scratches, foil wear and edge whitening. Difficulty scores assume purchases of ungraded English singles.",
+        suggested_goals: [
+          {
+            title: "Teddiursa and Ursaring family pair",
+            description:
+              "Collect RC15 and RC16 together for complementary scenes of Teddiursa enjoying honey and resting with Ursaring. Both are commons, and the two-card requirement keeps acquisition costs and search time relatively low.",
+            difficulty: 7,
+          },
+          {
+            title: "All four complete evolutionary families",
+            description:
+              "Collect Snivy through Serperior, Ralts through Gardevoir, Teddiursa through Ursaring and Minccino through Cinccino. These ten commons and uncommons showcase four distinct artistic themes while avoiding the expensive Full Arts. Gardevoir and Cinccino add some acquisition difficulty.",
+            difficulty: 19,
+          },
+          {
+            title: "Atsuko Nishida showcase",
+            description:
+              "Bring together Pikachu RC7, Gardevoir RC10 and Emolga RC23. The trio demonstrates Nishida’s approach to three different Pokémon and decorative compositions. Pikachu’s collector demand and Emolga’s Full Art status make this considerably more challenging than the small card count suggests.",
+            difficulty: 34,
+          },
+          {
+            title: "The five Full Arts",
+            description:
+              "Complete RC21 through RC25 to assemble the collection’s premium illustration sequence. The five cards share a decorative aesthetic while featuring four different illustrators. Mew-EX and Reshiram account for much of the financial challenge, particularly in excellent condition.",
+            difficulty: 51,
+          },
+          {
+            title: "Complete Radiant Collection master set",
+            description:
+              "Acquire all 25 numbered cards, including both Meloetta-EX illustrations. The compact checklist and lack of parallel variants make the goal manageable, although the five Full Arts and sought-after uncommons such as Pikachu and Eevee require a substantial combined budget.",
+            difficulty: 59,
+          },
+        ],
+        product_notes:
+          "English Radiant Collection cards were distributed inside ten-card Legendary Treasures booster packs. There was no dedicated English Radiant Collection booster product. Japan released the original Shiny Collection separately in four-card packs. Purchasing individual cards allows collectors to target the RC checklist directly.",
+      },
+      interesting_trivia: [
+        {
+          title: "Five Japanese secret rares became regular numbered cards",
+          description:
+            "Japan’s Shiny Collection numbered its five Full Arts 021/020 through 025/020. The English release incorporated all five into its stated 25-card total, explaining why the English subset has zero secret rares despite containing the same artwork.",
+        },
+        {
+          title: "Three artists, one evolutionary line",
+          description:
+            "Ralts, Kirlia and Gardevoir were illustrated by Mizue, Kagemaru Himeno and Atsuko Nishida respectively. Their consecutive numbering and shared jewelry-inspired imagery make the trio a particularly interesting example of visual continuity across different artists.",
+        },
+        {
+          title: "A returning pair of neighbors",
+          description:
+            "Emolga and Mew-EX originally occupied consecutive positions 45/124 and 46/124 in Dragons Exalted. Their new Full Art illustrations appear consecutively again at RC23/RC25 and RC24/RC25.",
+        },
+        {
+          title: "The collection’s only Trainer",
+          description:
+            "Elesa RC20/RC25 is the sole Trainer card among 24 Pokémon cards. The fashion-model Gym Leader appears in her Black 2 and White 2 outfit, fitting the collection’s emphasis on styling and decorative presentation.",
+        },
+      ],
+      collector_verdict:
+        "Radiant Collection remains especially rewarding for collectors who appreciate character-driven illustration, unusual foil treatments and the Black & White era’s early Full Arts. Its commons and uncommons offer several worthwhile themed projects for smaller budgets. Completing all 25 cards requires a more substantial commitment because demand extends beyond the highest printed rarities, particularly for Pikachu. The absence of parallel variants gives completionists a refreshingly clear finishing point.",
+      related_expansions: [
+        {
+          name: "Shiny Collection (Japanese BW)",
+          reason:
+            "Released on February 1, 2013, this Japanese concept pack supplied all 25 Radiant Collection cards. Its original numbering, Japanese card design and five over-numbered Full Arts make it the most direct companion collection.",
+        },
+        {
+          name: "Generations: Radiant Collection",
+          reason:
+            "The 2016 successor expanded the concept to 32 cards, adapting Japan’s PokéKyun Collection. Its decorative finishes, affectionate illustrations and Full Arts continue the original collection’s visual direction. Together, the two English Radiant Collections comprise 57 numbered cards.",
+        },
+        {
+          name: "Black & White—Dragons Exalted",
+          reason:
+            "The original English versions of Emolga and Mew-EX appeared here. Comparing their earlier illustrations with RC23 and RC24 demonstrates how dramatically the same gameplay cards could be reinterpreted through different art direction.",
+        },
+        {
+          name: "Black & White—Next Destinies",
+          reason:
+            "Pikachu 39/99 and Shaymin-EX 5/99 and 94/99 provide earlier illustrations of cards subsequently featured in Radiant Collection. The two Full Art Shaymin-EX designs make a particularly rewarding comparison between 5ban Graphics and Kanako Eo.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon — Legendary Treasures expansion overview",
+          url: "https://www.pokemon.com/uk/pokemon-tcg/black-white-legendary-treasures",
+        },
+        {
+          title:
+            "Pokémon — Legendary Treasures official card checklist and rarity guide",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/bw11_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — Shiny Collection Pikachu and original numbering",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/28622",
+        },
+        {
+          title: "Pokémon — Dragons Exalted official card checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/bw6_web_cardlist_en.pdf",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 25,
     era: "Black & White",
     releaseYear: 2013,
   },
   "Legends Awakened": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Legends Awakened",
+        series: "Diamond & Pearl",
+        release_date: "2008-08-20",
+        main_set_count: 146,
+        secret_rare_count: 0,
+        total_card_count: 146,
+        master_set_count: 285,
+        key_features: [
+          "Pokémon LV.X",
+          "Sinnoh Lake Guardians",
+          "Giratina Debut",
+          "Regigigas & Heatran",
+          "Four Deoxys Formes",
+          "Castform Weather Forms",
+        ],
+        summary: [
+          "Legends Awakened is the sixth English expansion in the Diamond & Pearl Series. Headlined by Regigigas and Heatran, it introduced Giratina to the Pokémon TCG and brought together legendary Pokémon from several generations. Its particularly distinctive treatment of Sinnoh's lake guardians gives each member both a Ken Sugimori portrait and a dramatic silver-bordered LV.X illustration by Shizurow.",
+          "Released on August 20, 2008, the expansion contains 146 numbered cards, including seven Pokémon LV.X and no secret rares. It also features all four Deoxys Formes, four versions of Castform and eight different Unown, creating several rewarding collections within the main checklist.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Seven Pokémon LV.X",
+          description:
+            "Legends Awakened featured more Pokémon LV.X than any preceding English expansion. These cards level up an existing Active Pokémon while retaining access to its previous attacks and Powers. Their silver borders and illustrations extending beyond the artwork frame give the final seven numbered cards a distinctive visual identity.",
+        },
+        {
+          title: "Two approaches to changing forms",
+          description:
+            "Deoxys uses Form Change and Castform uses Temperament to switch between versions of the same Pokémon from the deck while preserving attached cards and damage counters. Collecting both families reveals how the designers translated two different video game transformations into closely related card mechanics.",
+        },
+        {
+          title: "The lake guardians changed competitive play",
+          description:
+            "Uxie's Set Up replenished a player's hand to seven cards, Azelf's Time Walk provided access to Pokémon trapped among Prize cards, and Mesprit's Psychic Bind temporarily disabled opposing Poké-Powers. These ordinary rares became important competitive tools, giving their original prints considerable historical appeal.",
+        },
+        {
+          title: "Sinnoh's legendary locations",
+          description:
+            "Snowpoint Temple and Stark Mountain depict the locations associated with Regigigas and Heatran in Pokémon Diamond and Pearl. Both Stadium cards were illustrated by Ryo Ueda, making them natural visual companions to the expansion's headline Pokémon.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Rayquaza",
+          number: "14/146",
+          description:
+            "Kent Kanetsuna depicts Rayquaza lunging through a lightning-filled sky, its green body curling back into the storm. The dark background makes the original holographic treatment particularly effective. Its 150-damage Sky Judgment also captures the destructive character of Hoenn's legendary dragon.",
+        },
+        {
+          name: "Mewtwo LV.X",
+          number: "144/146",
+          description:
+            "Shizurow's illustration pushes Mewtwo's outstretched hand and glowing psychic energy beyond the artwork frame. Psybarrier protected it against attacks from unevolved Pokémon, giving it a memorable defensive identity. Collectors should distinguish this artwork from the alternative DP28 promotional printing.",
+        },
+        {
+          name: "Dragonite",
+          number: "2/146",
+          description:
+            "Mitsuhiro Arita presents Dragonite banking above a landscape framed by clouds. Its warm orange coloring stands out against the cool surroundings. The complete evolutionary family appears in this expansion, and all three stages subsequently received championship promotional versions.",
+        },
+        {
+          name: "Giratina",
+          number: "4/146",
+          description:
+            "Giratina's first English TCG appearance depicts its Altered Forme against a dark, electrically charged sky. Kazuaki Aihara emphasizes its enormous wings and imposing silhouette. This is a foundational card for species collectors tracing Giratina's history before the Platinum era.",
+        },
+        {
+          name: "Mesprit LV.X",
+          number: "143/146",
+          description:
+            "Shizurow's sweeping composition gives Mesprit an unusually dynamic presence. Its 200-damage Supreme Blast requires both Uxie LV.X and Azelf LV.X in play, making the relationship between the three lake guardians an explicit part of the card's design.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Energy Pickup",
+          number: "132/146",
+          description:
+            "Kent Kanetsuna illustrates an excited Pachirisu beside a glowing Lightning Energy symbol. Pachirisu has no individually numbered Pokémon card in this expansion, making this uncommon Trainer an easily overlooked addition to a species or cameo collection.",
+        },
+        {
+          name: "Ninjask",
+          number: "67/146",
+          description:
+            "Cast-off Shell allows a player evolving Ninjask to place Shedinja from their hand or discard pile onto an available Bench spot. It cleverly recreates Nincada's unusual video game evolution, in which its discarded shell becomes another Pokémon.",
+        },
+        {
+          name: "Unown ?",
+          number: "82/146",
+          description:
+            "The Poké-Power is literally named '?'. It asks the opponent to guess the type of a concealed Pokémon, rewarding an incorrect guess with a card draw. Pair it with Unown ! at 42/146 for a particularly fitting punctuation-themed display.",
+        },
+        {
+          name: "Dragonair",
+          number: "52/146",
+          description:
+            "Suwama Chiaki surrounds Dragonair with delicate blossoms and a softly colored background. The tranquil composition provides a striking transition between Dratini and Arita's airborne Dragonite, making the three-card evolutionary sequence especially attractive in a binder.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 146-card numbered set contains 17 standard holo rares, 28 non-holo rares, 46 uncommons, 48 commons and seven Pokémon LV.X. With no secret rares or separately numbered subsets, the main set and complete numbered set are identical.",
+          "The English booster-pack master set contains 285 cards, comprising all 146 standard printings and 139 reverse holos. A nine-pocket binder requires 17 page sides for the numbered collection or 32 for the master set.",
+          "Establish which finishes you intend to collect before purchasing singles. Several cards also exist in promotional and theme-deck treatments carrying their original expansion numbers.",
+        ],
+        variants: [
+          "Cards 1/146–17/146 exist as standard holo rares and reverse holos. Standard holos concentrate the foil inside the illustration, while reverse holos place the reflective treatment outside it.",
+          "Cards 18/146–139/146 have regular non-foil and reverse-holo versions, accounting for 122 additional master-set cards.",
+          "Cards 140/146–146/146 are silver-bordered Pokémon LV.X with one booster-pack finish each. They have no reverse-holo counterparts.",
+          "Theme-deck exclusives, championship stamps, prerelease cards and other promotional treatments fall outside the 285-card booster master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "High for the numbered set and very high for a clean master set. Rayquaza, Dragonite and Mewtwo contribute substantial acquisition difficulty alongside the seven LV.X cards. Completing the reverse-holo collection adds 139 separate purchases, with surface scratching and limited availability of individual older reverses complicating condition matching.",
+        suggested_goals: [
+          {
+            title: "Castform's four weather illustrations",
+            description:
+              "Collect 48/146 through 51/146 in their regular finishes. Four uncommon cards by four different illustrators capture Castform under contrasting weather conditions. Their consecutive numbers and modest rarity make this an accessible starting point.",
+            difficulty: 12,
+          },
+          {
+            title: "A nine-pocket transformation page",
+            description:
+              "Arrange the four Deoxys Formes at 1/146 and 24/146–26/146 alongside the four Castform cards, with Ditto at 27/146 in the center. The shared transformation theme makes a coherent display. Deoxys Normal Forme and Ditto account for much of the acquisition difficulty.",
+            difficulty: 43,
+          },
+          {
+            title: "The complete lake guardians page",
+            description:
+              "Collect Azelf, Mesprit and Uxie at 19/146, 34/146 and 43/146 in both regular and reverse-holo finishes, then add their LV.X cards at 140/146, 143/146 and 146/146. The nine cards showcase two illustrators and three finishes. Acquiring three older LV.X cards makes this a substantial project.",
+            difficulty: 64,
+          },
+          {
+            title: "Complete the 146-card numbered set",
+            description:
+              "Acquire one original standard printing of every numbered card. The absence of secret rares provides a clear finish line, although the seven LV.X cards and several highly sought-after traditional holos create significant expense.",
+            difficulty: 85,
+          },
+          {
+            title: "Complete the 285-card booster master set",
+            description:
+              "Add every eligible reverse holo to the standard numbered collection. Finding all 139 reverses in consistent condition, including popular Pokémon and less frequently listed commons, makes this a demanding long-term goal.",
+            difficulty: 95,
+          },
+        ],
+        product_notes:
+          "The expansion was released in ten-card booster packs alongside two 60-card theme decks, Metal Surge and Bombardment. Metal Surge included a Cosmos Holo Heatran at 30/146, while Bombardment included a Cosmos Holo Regigigas at 37/146. These deck-exclusive finishes are optional additions for variant collectors.",
+      },
+      interesting_trivia: [
+        {
+          title: "An evolutionary line spanning three championship levels",
+          description:
+            "During the 2008–2009 season, Dratini received a City Championships printing, Dragonair received a State, Province and Territory Championships printing, and Dragonite received a National Championships printing. The Pokémon's evolutionary progression mirrors the tournament hierarchy.",
+        },
+        {
+          title: "A missing letter on the official checklist",
+          description:
+            "The official English checklist identifies card 131 as Cynthia's Feeling. The printed card is named Cynthia's Feelings. The discrepancy is a checklist typo and does not represent a separate card variant.",
+        },
+        {
+          title: "Two different interpretations of Heatran",
+          description:
+            "Heatran appears as a Fire-type holo at 6/146 and a Metal-type rare at 30/146. Together they represent both halves of its Fire and Steel typing from the video games.",
+        },
+        {
+          title: "A regional difference for master-set collectors",
+          description:
+            "The Spanish release lacked reverse holos, unlike the English, German, French and Italian editions. Consequently, the English 285-card master-set calculation cannot be applied universally across languages.",
+        },
+      ],
+      collector_verdict:
+        "Legends Awakened is particularly rewarding for collectors interested in Sinnoh mythology, traditional holographic artwork and the distinctive LV.X era. Its interconnected Pokémon families and competitive history provide substantial collecting possibilities at the uncommon and rare levels. The cost of its leading holos and the extensive reverse-holo checklist make selective collecting especially attractive for smaller budgets.",
+      related_expansions: [
+        {
+          name: "Cry from the Mysterious",
+          reason:
+            "Released in Japan on March 14, 2008, this expansion supplied Heatran, Giratina, Rayquaza, the Dragonite evolutionary family and the Uxie and Mesprit LV.X cards. It offers a focused Japanese counterpart for collectors drawn to these illustrations.",
+        },
+        {
+          name: "Temple of Anger",
+          reason:
+            "The second Japanese source expansion supplied Regigigas, all four Deoxys Formes, Azelf LV.X and Magnezone LV.X. Its Porygon-Z LV.X artwork was omitted from Legends Awakened, making the Japanese printing particularly interesting for collectors comparing regional releases.",
+        },
+        {
+          name: "Majestic Dawn",
+          reason:
+            "The preceding English expansion contains Porygon-Z LV.X at 100/100 using artwork originally issued as a Japanese promotional card. Comparing it with Temple of Anger's alternative illustration reveals a notable difference between the Japanese and English release structures.",
+        },
+        {
+          name: "Stormfront",
+          reason:
+            "The following English expansion introduced Heatran LV.X at 97/100 and Regigigas LV.X at 100/100. These provide natural companions to the two headline legendary Pokémon from Legends Awakened and extend their collecting themes across consecutive releases.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon TCG — Official Legends Awakened checklist and foil variants",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/dp6_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon USA — Legends Awakened launch announcement archived by PocketMonsters.net",
+          url: "https://www.pocketmonsters.net/news/20",
+        },
+        {
+          title: "Pokémon — Treasured Pokémon TCG Cards from the Sinnoh Era",
+          url: "https://www.pokemon.com/us/pokemon-news/treasured-pokemon-tcg-cards-from-the-sinnoh-era/",
+        },
+        {
+          title: "Pokémon Card Game Japan — Temple of Anger Porygon-Z LV.X",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/17143/regu/DP",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 146,
     era: "Diamond & Pearl",
     releaseYear: 2008,
   },
   "Majestic Dawn": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Majestic Dawn",
+        series: "Diamond & Pearl",
+        release_date: "2008-05-21",
+        main_set_count: 100,
+        secret_rare_count: 0,
+        total_card_count: 100,
+        master_set_count: 196,
+        key_features: [
+          "Eeveelutions",
+          "Leafeon and Glaceon Debut",
+          "Pokémon LV.X",
+          "Fossil Pokémon",
+          "Connected Artwork",
+        ],
+        summary: [
+          "Majestic Dawn is the fifth expansion of the Diamond & Pearl Series and a landmark release for Eevee collectors. It introduced Leafeon and Glaceon to the English Pokémon TCG, bringing together all seven Eevee evolutions known at the time. Its artwork captures the transition between generations, placing familiar Kanto and Johto Pokémon alongside Sinnoh’s newest discoveries.",
+          "Released on May 21, 2008, the expansion contains 100 numbered cards, including four Pokémon LV.X and no secret rares. Its compact checklist accommodates 13 distinct Eevee-family cards, three fossil evolution lines and an especially rewarding selection of interconnected illustrations.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "A complete generation of Eeveelutions",
+          description:
+            "Two Eevee cards, nine Stage 1 evolutions and two LV.X cards give the family 13 numbered positions. The theme extends into gameplay. Eevee’s Call for Family fills the Bench with more Eevee, while Espeon’s Sunlight Veil increases the HP of its evolutions and Umbreon’s Moonlight Veil removes their Weakness and Retreat Cost.",
+        },
+        {
+          title: "The distinctive LV.X design",
+          description:
+            "Pokémon LV.X were placed onto an Active Pokémon of the same name and retained access to its previous attacks and abilities. Majestic Dawn closes with four consecutive LV.X cards, all illustrated by Ryo Ueda. Their silver borders and artwork extending beyond the illustration frame create a particularly cohesive display.",
+        },
+        {
+          title: "Reconstructing the original fossil families",
+          description:
+            "Dome Fossil, Helix Fossil and Old Amber reunite the three original Kanto fossil lines. Dome Fossil and Helix Fossil can evolve when the appropriate Energy is attached, while Old Amber protects itself from attack damage on the Bench. The expansion contains every corresponding evolution, making these cards a self-contained collection.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Glaceon LV.X",
+          number: "98/100",
+          description:
+            "Ryo Ueda’s Glaceon projects an icy blast across a purple background, with its ears and foreleg breaking through the frame. Part of Glaceon’s English TCG debut, it also carries the disruptive Chilly Breath Poké-Body, which prevents opposing Pokémon from using Poké-Powers while Glaceon is Active.",
+        },
+        {
+          name: "Leafeon LV.X",
+          number: "99/100",
+          description:
+            "Leafeon lunges out of a burst of pink and violet light, its green foliage creating a striking counterpart to Glaceon LV.X. Energy Forcing accelerates Energy attachment, directly strengthening Verdant Dance, whose damage increases with every Energy attached across your Pokémon.",
+        },
+        {
+          name: "Glaceon",
+          number: "5/100",
+          description:
+            "Atsuko Nishida depicts Glaceon bounding through deep snow beneath a softly colored winter sky. The pale blue palette and diagonal motion distinguish this debut holo from the more static mountain portrait on 20/100. The standard holo particularly complements the snowy setting.",
+        },
+        {
+          name: "Garchomp LV.X",
+          number: "97/100",
+          description:
+            "Ryo Ueda emphasizes Garchomp’s enormous claws against streaks of blue lightning. Its extraordinary zero-Energy Restore attack could return even a Stage 2 Pokémon from the discard pile directly to the Bench as a Basic Pokémon, making it a memorable example of the era’s experimental card design.",
+        },
+        {
+          name: "Porygon-Z LV.X",
+          number: "100/100",
+          description:
+            "The final numbered card features Porygon-Z floating against vivid yellow and green light. Unusually, it has two Poké-Powers and no printed attack of its own. Its artwork originated on Japanese promotional card 075/DP-P, distributed with an official Pokémon card visual guide.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Dawn Stadium",
+          number: "79/100",
+          description:
+            "Look closely at the sunrise and both Glaceon and Leafeon appear running through the grass. Ryo Ueda reinforces the illustration through the card’s effect, which heals Grass and Water Pokémon when Energy is attached from the hand. It makes an ideal centerpiece for an Eeveelution display.",
+        },
+        {
+          name: "Chimchar",
+          number: "57/100",
+          description:
+            "This is the middle panel of Naoyo Kimura’s three-card woodland illustration. Place Turtwig 78/100 on the left and Piplup 72/100 on the right to reveal the connected scene. Each starter also carries a different Berry that cures a specific Special Condition.",
+        },
+        {
+          name: "Eevee",
+          number: "63/100",
+          description:
+            "Kagemaru Himeno frames Eevee against golden sunlight filtering through a dark opening in the trees. The same illustration appeared on Japanese promo 067/DP-P, awarded for completing one line in a Toys “R” Us Pokémon bingo campaign in 2007.",
+        },
+        {
+          name: "Mom’s Kindness",
+          number: "83/100",
+          description:
+            "Ken Sugimori illustrates Dawn and her mother Johanna preparing supplies for an outing. The understated domestic scene gives Sinnoh collectors a glimpse of the characters’ lives away from battling, a subject easily overlooked among the expansion’s Pokémon artwork.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main and complete numbered sets both contain 100 cards, comprising 32 commons, 30 uncommons, 20 non-holo rares, 14 holo rares and four LV.X cards.",
+          "The booster-pack master set adds 96 reverse holos for 196 cards in total. That requires 22 nine-pocket binder pages, leaving two spare pockets. The Eevee family alone accounts for 24 eligible cards when reverse holos are included.",
+        ],
+        variants: [
+          "Cards 1–14 have standard holo and reverse holo versions. On standard holos, the reflective effect appears within the illustration. Reverse holos have a reflective card background surrounding the illustration.",
+          "Cards 15–96 have regular non-holo and reverse holo versions, including the Trainer and Special Energy cards.",
+          "Cards 97–100 are LV.X cards with one booster-pack foil version each.",
+          "Glaceon 20/100 and Leafeon 24/100 also received Cosmos Holo versions in the Polar Frost and Forest Force theme decks respectively. These have foil inside the artwork and are excluded from the booster master set.",
+          "Additional collectibles include Prerelease and Staff-stamped Mothim 42/100, gold snowflake-stamped Countdown Calendar cards and Platinum-stamped Burger King reverse holos. These are product or promotional exclusives.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "High for the numbered set and very high for the master set. The two Eeveelution LV.X cards represent substantial acquisition hurdles, while popular regular rares such as Umbreon can also command significant premiums. Completing the reverse holos requires tracking down 96 specific finishes, with surface scratches and edge wear making consistent condition particularly challenging.",
+        suggested_goals: [
+          {
+            title: "The Sinnoh starter panorama",
+            description:
+              "Collect Turtwig 78/100, Chimchar 57/100 and Piplup 72/100 in non-holo form. Three commons complete a connected illustration, keeping the project accessible. Check the numbers carefully because each species appears twice in the expansion.",
+            difficulty: 12,
+          },
+          {
+            title: "A nine-card fossil collection",
+            description:
+              "Combine Dome Fossil, Kabuto, Kabutops, Helix Fossil, Omanyte, Omastar, Old Amber, Aerodactyl and Fossil Excavator. The nine cards fill one binder page and reconstruct all three Kanto fossil lines. Holo Kabutops is the principal obstacle among otherwise relatively accessible singles.",
+            difficulty: 27,
+          },
+          {
+            title: "All seven Eeveelutions on one page",
+            description:
+              "Collect both Eevee cards alongside Espeon, Flareon, Glaceon 20/100, Jolteon, Leafeon 24/100, Umbreon and Vaporeon. All nine are available as non-holos. Umbreon and the other popular evolutions increase the cost, but the goal avoids the expensive LV.X and holo rares.",
+            difficulty: 43,
+          },
+          {
+            title: "The complete Leafeon and Glaceon debut",
+            description:
+              "Collect Glaceon 5/100, 20/100 and 98/100 alongside Leafeon 7/100, 24/100 and 99/100. These six cards show both Pokémon across three rarity treatments and four illustrators. The two LV.X cards and original holo rares make this a demanding project despite its small size.",
+            difficulty: 76,
+          },
+          {
+            title: "Complete numbered set",
+            description:
+              "Acquire all 100 cards in their standard booster finishes. The modest checklist helps, but securing all four LV.X cards, fourteen holo rares and the complete Eevee family in comparable condition requires a substantial budget.",
+            difficulty: 84,
+          },
+          {
+            title: "Booster-pack master set",
+            description:
+              "Complete all 196 eligible cards. The additional 96 reverse holos nearly double the checklist, including desirable Eeveelutions and less frequently listed Trainers and Energy cards. Finding clean copies of every reflective surface makes this a particularly challenging Diamond & Pearl collection.",
+            difficulty: 94,
+          },
+        ],
+        product_notes:
+          "Majestic Dawn was distributed in ten-card booster packs and two 60-card theme decks, Polar Frost and Forest Force. The four English booster artworks feature Darkrai, Empoleon, Garchomp and Hippowdon. Collectors seeking the deck-exclusive holos should verify both the collector number and foil placement before purchasing.",
+      },
+      interesting_trivia: [
+        {
+          title: "Two LV.X cards need partners from earlier sets",
+          description:
+            "Majestic Dawn contains no regular Garchomp or Porygon-Z. Collectors can pair their LV.X cards with Garchomp 9/123 from Mysterious Treasures and Porygon-Z 6/106 from Great Encounters to recreate playable level-up combinations.",
+        },
+        {
+          title: "Matching artwork with different Japanese distribution",
+          description:
+            "Masakazu Fukuda’s Leafeon 24/100 and Glaceon 20/100 originated as Japanese Winter Challenge promos 069/DP-P and 070/DP-P. Leafeon was awarded to visitors, while Glaceon required tournament participation.",
+        },
+        {
+          title: "Three starters, three different Berries",
+          description:
+            "The connected starter trio incorporates Held Items directly into the card design. Chimchar’s Cheri Berry cures Paralysis, Piplup’s Pecha Berry cures Poison and Turtwig’s Persim Berry cures Confusion.",
+        },
+        {
+          title: "A Supporter that completes Porygon-Z’s trick",
+          description:
+            "Porygon-Z LV.X can place any two selected cards on top of the deck with Decode. Playing Mom’s Kindness immediately afterward draws exactly those two cards, creating a neat interaction between the expansion’s final card and an unassuming uncommon.",
+        },
+      ],
+      collector_verdict:
+        "Majestic Dawn has enduring significance as the English debut of Leafeon and Glaceon and a particularly cohesive record of Eevee’s evolution family during Generation IV. Its connected starter artwork, fossil lines and illustrated Trainers offer rewarding projects at considerably different budgets. The compact checklist is appealing, although the concentration of desirable Eeveelutions and expensive LV.X cards makes full completion more demanding than its size suggests.",
+      related_expansions: [
+        {
+          name: "Dawn Dash",
+          reason:
+            "The principal Japanese source expansion, released in October 2007. It contains the original Leafeon and Glaceon holo and LV.X cards, alongside Dawn Stadium. Several additional English cards originated from separate Japanese promotional releases.",
+        },
+        {
+          name: "Moonlit Pursuit",
+          reason:
+            "Released alongside Dawn Dash in Japan, it supplied cards including Garchomp LV.X, Umbreon and Vaporeon. The English release brought together Eevee evolutions that Japanese collectors originally found across two expansions.",
+        },
+        {
+          name: "Great Encounters",
+          reason:
+            "The preceding English expansion contains much of the remaining Japanese Moonlit Pursuit material. Its Porygon-Z 6/106 complements Majestic Dawn’s LV.X, while Moonlight Stadium 100/106 provides a thematic counterpart to Dawn Stadium.",
+        },
+        {
+          name: "Mysterious Treasures",
+          reason:
+            "Its Garchomp 9/123 provides the Stage 2 Pokémon needed to use Majestic Dawn’s Garchomp LV.X. Together they form a historically appropriate display of Garchomp’s early English TCG appearances.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon TCG — Official Majestic Dawn checklist and foil variants",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/dp5_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon TCG — Majestic Dawn card text, rarities and illustrators",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/DiamondPearl_MajesticDawn.pdf",
+        },
+        {
+          title: "Pokémon Card Game Japan — Eevee 067/DP-P promotional release",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/8006",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — Porygon-Z LV.X 075/DP-P visual book promo",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/15042/regu/DP",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 100,
     era: "Diamond & Pearl",
     releaseYear: 2008,
   },
   "McDonald's 25th Anniversary Promos": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's 25th Anniversary Promos",
+        series: "McDonald's Collection",
+        release_date: "2021-02-09",
+        main_set_count: 25,
+        secret_rare_count: 0,
+        total_card_count: 25,
+        master_set_count: 50,
+        key_features: [
+          "25th Anniversary Stamp",
+          "Confetti Holofoils",
+          "All 24 First Partner Pokémon",
+          "Eight Generations",
+          "Happy Meal Exclusives",
+        ],
+        summary: [
+          "Released during the Sword & Shield era, McDonald's 25th Anniversary Promos celebrates Pokémon's first quarter-century through one of its most memorable traditions: choosing a first partner. The collection brings together all 24 starter Pokémon from Kanto through Galar alongside Pikachu, using illustrations originally published across four eras of the Pokémon TCG.",
+          "The promotion launched in the United States on February 9, 2021, through four-card Happy Meal booster packs. All 25 numbered cards feature the Pikachu-shaped anniversary stamp and exist in both non-holo and Confetti Holofoil versions. With no secret rares or separately numbered subsets, the complete master set comprises exactly 50 cards.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Eight generations of first partners",
+          description:
+            "Every conventional starter trio available in the main-series games at the time receives equal representation. Grass-types occupy numbers 1–8, Fire-types 9–16 and Water-types 17–24, with each group following regional chronology. Adding eight to a Grass-type's number identifies its regional Fire-type counterpart, and adding sixteen identifies its Water-type counterpart.",
+        },
+        {
+          title: "Four eras of card design",
+          description:
+            "Reprints retain their original Black & White, XY, Sun & Moon and Sword & Shield layouts while receiving new collection numbers and a shared anniversary stamp. Differences in typography, information placement and card frames make this compact collection a useful visual history of modern Pokémon card design.",
+        },
+        {
+          title: "A complete parallel holo collection",
+          description:
+            "Every illustration receives McDonald's distinctive Confetti Holofoil treatment alongside a standard print. The irregular reflective flecks give the collection a consistent visual identity and let collectors assemble an entirely holographic checklist without excluding any region or character.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu",
+          number: "25/25",
+          description:
+            "The signature chase, particularly in Confetti Holofoil. Sanosuke Sakuma's cheerful illustration places Pikachu inside a bakery, making its Meal Time attack especially fitting for a Happy Meal promotion. Its National Pokédex number, collector number and anniversary year all converge on 25.",
+        },
+        {
+          name: "Charmander",
+          number: "9/25",
+          description:
+            "Kagemaru Himeno's illustration from Burning Shadows 18/147 captures Charmander standing alone in pouring rain, its exposed tail flame still burning. The vulnerable expression recalls the abandoned Charmander from the original animated series and gives this familiar starter unusually emotional artwork.",
+        },
+        {
+          name: "Squirtle",
+          number: "17/25",
+          description:
+            "Originally printed in Unbroken Bonds as 33/214, tetsuya koizumi's underwater composition looks upward toward Squirtle and the sunlit surface. Bubbles, clouds and shafts of light make particularly effective use of the Confetti Holofoil finish.",
+        },
+        {
+          name: "Bulbasaur",
+          number: "1/25",
+          description:
+            "Mizue's tranquil Shining Legends illustration shows Bulbasaur beside reflective water. It opens both collections at number one, matching Bulbasaur's National Pokédex position. The artwork also appeared in the French 2019 McDonald's collection, creating an appealing cross-promotion pairing.",
+        },
+        {
+          name: "Mudkip",
+          number: "19/25",
+          description:
+            "Aya Kusube surrounds Mudkip with mossy stones, lily pads and pink water lilies. The softly textured pond scene originally appeared on XY38 and offers Hoenn collectors a particularly attractive alternative to the more familiar Kanto chases.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Piplup",
+          number: "20/25",
+          description:
+            "Look closely at the upper-right corner of Shibuzoh.'s icy landscape. A tiny Spheal floats between the ice formations behind the winking Piplup. The same illustration appeared on Ultra Prism 32/156 and a Toys R Us promotional printing, making it especially rewarding for cameo and stamped-card collectors.",
+        },
+        {
+          name: "Totodile",
+          number: "18/25",
+          description:
+            "Kagemaru Himeno places this Johto starter in a distinctly Kalos setting. The fountain and golden Horsea sculpture reference Route 4 from Pokémon X and Y. It is a particularly interesting example of an older-generation Pokémon illustrated within another region's recognizable scenery.",
+        },
+        {
+          name: "Turtwig",
+          number: "4/25",
+          description:
+            "OOYAMA's bold outlines, simplified shapes and storybook forest distinguish this illustration from the more naturalistic artwork surrounding it. Originally Ultra Prism 7/156, it showcases the distinctive style of one of the Pokémon TCG's original game designers, Kouichi Ooyama.",
+        },
+        {
+          name: "Sobble",
+          number: "24/25",
+          description:
+            "Mizue depicts Sobble sheltering beneath a large leaf, with raindrops overhead and a rainbow emerging in the distance. Displaying it beside the rainy Charmander creates an evocative two-card study of how different Pokémon experience the same weather.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The numbered checklist and complete unique-card checklist both contain 25 cards. A master set adds the 25 corresponding foil variants, bringing the total to 50 within a single language. Packaging and Happy Meal accessories are separate collectibles.",
+          "Each four-card pack contained one Confetti Holofoil and three non-holos. Completing the holographic collection through sealed packs therefore requires at least 25 packs even with perfect luck. Duplicate pulls make purchasing missing singles considerably more practical.",
+        ],
+        variants: [
+          "Non-holo — Standard artwork without the reflective confetti pattern. Every numbered card is available in this finish.",
+          "Confetti Holofoil — Irregular, multicolored reflective flecks appear across the illustration background. Tilt the card under direct light to distinguish the finish from its non-holo counterpart.",
+          "Both finishes share identical collector numbers and the Pikachu-shaped 25th anniversary stamp. There is no separate reverse-holo checklist.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Easy to moderate when purchasing ungraded singles. The small checklist and availability of both finishes make entry straightforward. Completing the holographic collection requires a larger budget, particularly for Pikachu, the Kanto starters and popular Water-types. Collectors seeking consistently clean foil surfaces face an additional condition challenge.",
+        suggested_goals: [
+          {
+            title: "Your eight first partners and Pikachu",
+            description:
+              "Choose your favorite starter from each generation and surround Pikachu with them on a nine-pocket binder page. Only nine cards are needed, and flexibility over characters and finishes keeps acquisition costs low.",
+            difficulty: 6,
+          },
+          {
+            title: "Complete numbered collection",
+            description:
+              "Collect all 25 Pokémon in either finish. This captures every illustration and regional trio, while the option to select non-holos avoids the premium attached to the most desirable foil cards.",
+            difficulty: 12,
+          },
+          {
+            title: "Kanto anniversary quartet in holo",
+            description:
+              "Collect Bulbasaur, Charmander, Squirtle and Pikachu in Confetti Holofoil to recreate the four characters featured on the booster wrapper. The small card count is offset by concentrated demand for these particular holos.",
+            difficulty: 16,
+          },
+          {
+            title: "Complete Confetti Holofoil collection",
+            description:
+              "Acquire all 25 numbered cards in the distinctive McDonald's foil finish. This creates a visually consistent anniversary collection, with greater expense and more condition checking than a mixed-finish checklist.",
+            difficulty: 25,
+          },
+          {
+            title: "50-card master set",
+            description:
+              "Pair every non-holo with its matching Confetti Holofoil. The additional 25 standard prints are generally accessible, making the full master set a manageable extension of the holographic collection despite doubling the number of cards.",
+            difficulty: 30,
+          },
+        ],
+        product_notes:
+          "Originally distributed through participating McDonald's restaurants in four-card Happy Meal booster packs accompanied by themed accessories, including stickers, card holders and deck boxes. There was no conventional retail booster box. International distribution was staggered, with the UK promotion beginning May 19 and Australia's beginning September 9, 2021.",
+      },
+      interesting_trivia: [
+        {
+          title: "Pikachu's bakery origins",
+          description:
+            "The illustration on Pikachu 25/25 debuted in Japan in December 2018 as Pokémon Bread promotional card 291/SM-P. It subsequently appeared in Unified Minds as 55/236 before returning to another food promotion through McDonald's.",
+        },
+        {
+          title: "Three cards carry a regulation mark",
+          description:
+            "Grookey 8/25, Scorbunny 16/25 and Sobble 24/25 are the only cards in this collection bearing the D regulation mark. Their original Sword & Shield promotional layouts preserve this distinguishing detail.",
+        },
+        {
+          title: "A miniature Ken Sugimori collection",
+          description:
+            "Snivy 5/25, Tepig 13/25 and Oshawott 21/25 all feature Ken Sugimori illustrations originally used for the first three English Black & White Black Star Promos, BW01 through BW03, released in 2011.",
+        },
+      ],
+      collector_verdict:
+        "This collection offers an unusually compact survey of eight generations of Pokémon, with enough illustration history and promotional connections to reward experienced collectors. Its 25-card checklist makes it approachable for nostalgic and budget-conscious collectors, while the complete Confetti Holofoil run provides a distinctive display goal. Collectors primarily interested in original artwork or elaborate rarity tiers will find less to pursue, since every illustration is a reprint.",
+      related_expansions: [
+        {
+          name: "Celebrations",
+          reason:
+            "The other major English-language 25th anniversary card release shares the Pikachu anniversary stamp and four-card pack format. Its 25-card main set and 25-card Classic Collection explore iconic Pokémon TCG history, complementing McDonald's focus on first partners.",
+        },
+        {
+          name: "First Partner Packs",
+          reason:
+            "The 2021 oversized anniversary collection covers the same eight regional starter trios. Several illustrations match directly, including the Unova and Galar trios, while others differ, making side-by-side comparisons particularly rewarding.",
+        },
+        {
+          name: "Sun & Moon—Ultra Prism",
+          reason:
+            "All three Sinnoh starters reuse illustrations from this expansion. Turtwig 7/156, Chimchar 21/156 and Piplup 32/156 correspond to McDonald's 4/25, 12/25 and 20/25 respectively. Each is the second of two numbered versions of its species in Ultra Prism.",
+        },
+        {
+          name: "McDonald's Collection 2019",
+          reason:
+            "The French edition featured 40 numbered cards in both standard and Confetti Holofoil finishes, including the same Bulbasaur artwork at 1/40. The English edition contained only 12 cards, making regional identification important when collecting earlier McDonald's releases.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon.com via PocketMonsters.net — Archived US launch announcement",
+          url: "https://pocketmonsters.net/news/4711",
+        },
+        {
+          title:
+            "McDonald's Australia — 25th anniversary Happy Meal announcement",
+          url: "https://mcdonalds.com.au/sites/mcdonalds.com.au/files/Happy%20Meal%20Pokemon_Media%20Alert_Sept2021_0.pdf",
+        },
+        {
+          title: "Pokémon Card Game Japan — Original Pikachu 291/SM-P",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/36133",
+        },
+        {
+          title:
+            "PocketMonsters.net — Anniversary card gallery and illustrator credits",
+          url: "https://pocketmonsters.net/tcg/viewset/181",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 25,
     era: "Other",
     releaseYear: 2021,
   },
   "McDonald's Promos 2011": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's Promos 2011",
+        series: "Black & White",
+        release_date: "2011-06-17",
+        main_set_count: 12,
+        secret_rare_count: 0,
+        total_card_count: 12,
+        master_set_count: 12,
+        key_features: [
+          "Unova First Partners",
+          "Confetti Holofoil",
+          "Ken Sugimori Artwork",
+          "Happy Meal Exclusives",
+          "Journey Partners",
+        ],
+        summary: [
+          "McDonald's Promos 2011 marked the beginning of Pokémon's North American McDonald's trading card promotions. Released during the launch year of Black & White internationally, the collection showcases twelve Unova Pokémon, including all three first partners. Nine cards feature Ken Sugimori illustrations originally released in Japan's Journey Partners collection.",
+          "Available in participating North American Happy Meals from June 17 to July 7, 2011, the set contains 12 numbered holographic cards and no secret rares. Its distinctive confetti foil, dedicated expansion symbol and compact checklist established a recognizable format for subsequent McDonald's collections.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The beginning of an international collecting tradition",
+          description:
+            "Although McDonald's had previously distributed Pokémon cards in Japan, 2011 introduced the partnership to North American collectors. Its dedicated numbering and expansion symbol give the collection an independent identity within the Black & White era.",
+        },
+        {
+          title: "Nine illustrations from Japan's earliest BW release",
+          description:
+            "Nine cards originate from the Japanese Journey Partners collection, released on September 18, 2010. Ken Sugimori illustrated all nine, representing one Pokémon from each of the nine TCG types available at the time. Together they form a particularly cohesive introduction to Generation V.",
+        },
+        {
+          title: "A distinctive holographic finish",
+          description:
+            "Every card features confetti holofoil, recognizable by the small, irregular reflective rectangles across the illustration background. The treatment gives even commonplace Pokémon a distinctive presentation and became a recurring feature of McDonald's promotional cards.",
+        },
+        {
+          title: "Three additions to the Japanese checklist",
+          description:
+            "Maractus, Alomomola and Audino expand the original nine-card selection to twelve. Their illustrations come from the English Black & White expansion, introducing three additional artists and providing direct comparisons between standard expansion prints and promotional holofoils.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Oshawott",
+          number: "4/12",
+          description:
+            "Ken Sugimori's front-facing Oshawott stands beside a white railing, with its scalchop prominently displayed. The outdoor setting distinguishes it from the abstract blue background of the BW03 Black Star Promo. Its appeal extends to collectors assembling different interpretations of the original Unova starters.",
+        },
+        {
+          name: "Zorua",
+          number: "9/12",
+          description:
+            "Sugimori's forward-moving Zorua features striking turquoise eyes and red markings against a dark woodland background. Originally the final card in Japan's Journey Partners collection, this illustration has particular significance for collectors of early Zorua cards and Japanese promotional artwork.",
+        },
+        {
+          name: "Snivy",
+          number: "1/12",
+          description:
+            "The opening card of both the English collection and its Japanese predecessor features Snivy's characteristic self-assured expression and curled silhouette. Its greenery and architectural background complement the confetti foil, making it an attractive starting point for a chronological collection of McDonald's Pokémon cards.",
+        },
+        {
+          name: "Tepig",
+          number: "3/12",
+          description:
+            "Sugimori depicts Tepig bounding past a building with an open-mouthed expression. The energetic pose contrasts nicely with the more composed Snivy and Oshawott illustrations. It completes the original Unova starter trio in a consistent outdoor setting and holographic treatment.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Maractus",
+          number: "2/12",
+          description:
+            "Kagemaru Himeno's cheerful desert illustration conceals a documented printing discrepancy. The McDonald's card lists Maractus's height as 3′07″ instead of the correct 3′03″ printed on Black & White 11/114. Displaying both versions together highlights an unusually specific difference beyond their foil finishes.",
+        },
+        {
+          name: "Klink",
+          number: "10/12",
+          description:
+            "Ken Sugimori's interlocking gears float before a background featuring Unova's Skyarrow Bridge. The industrial landmark is particularly appropriate for a mechanical Pokémon, and the card forms a subtle location-themed pairing with the following card in the checklist.",
+        },
+        {
+          name: "Pidove",
+          number: "11/12",
+          description:
+            "Skyarrow Bridge also appears behind Pidove. The shared landmark connects two otherwise unrelated Pokémon that originally belonged to different Japanese collection sheets. Their consecutive English numbering makes them a rewarding discovery for collectors interested in environmental storytelling.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set, complete numbered set and English master set each contain 12 cards. Every numbered position has one standard promotional holofoil printing, with no secret rares or separately numbered subsets.",
+          "The original distribution provided one card per participating Happy Meal. Completing the collection through distribution therefore required at least twelve meals, even without duplicates. Purchasing individual cards allows collectors to target missing numbers directly.",
+        ],
+        variants: [
+          "All 12 English cards feature confetti holofoil within the illustration area. There is no accompanying non-holo or reverse-holo parallel set.",
+          "Identify the 2011 printing by its numbered denominator of 12, 2011 copyright and small black-and-white hexagonal expansion symbol beside the collector number.",
+          "The collection also appeared in French, German, Italian, Spanish and Portuguese. These language editions are separate collecting goals and do not increase the English master-set count.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Relatively easy for collectors purchasing ungraded singles. The short checklist and single foil treatment keep completion manageable. Finding twelve consistently clean copies requires more patience because every card has a reflective illustration susceptible to visible scratching. Check photographs for surface wear, creases and edge whitening before purchasing.",
+        suggested_goals: [
+          {
+            title: "The Unova starter trio",
+            description:
+              "Collect Snivy 1/12, Tepig 3/12 and Oshawott 4/12. Three purchases capture the central theme of the promotion, although their enduring character appeal makes them relatively more sought after than many supporting Pokémon.",
+            difficulty: 12,
+          },
+          {
+            title: "Recreate the Japanese Journey Partners sheets",
+            description:
+              "Arrange the nine Sugimori cards in three rows. Group Snivy with Munna and Klink, Tepig with Blitzle and Pidove, and Oshawott with Sandile and Zorua. This recreates the original Japanese groupings on a nine-pocket binder page. Acquiring nine older promotional singles, including the starters and Zorua, adds moderate effort.",
+            difficulty: 20,
+          },
+          {
+            title: "Complete the English master set",
+            description:
+              "Collect all twelve confetti holos, including the three Black & White reprints. The entire collection fits on one twelve-pocket binder page. Its limited distribution and age add some difficulty, but the absence of parallel finishes and higher rarity tiers keeps completion accessible.",
+            difficulty: 25,
+          },
+        ],
+        product_notes:
+          "The North American promotion paired one of twelve cards with one of eight Pokémon figures in participating Happy Meals. There were no conventional booster boxes for this release. The promotional announcement establishes the number of cards distributed per meal but provides no individual-card probabilities.",
+      },
+      interesting_trivia: [
+        {
+          title: "Pikachu was a toy exclusive",
+          description:
+            "Pikachu, Reshiram, Zekrom and Zoroark appeared in the North American figure assortment but received no cards in the collection. All twelve cards depict Pokémon introduced in Generation V.",
+        },
+        {
+          title: "A connection to the Japanese games' launch day",
+          description:
+            "The original Journey Partners sheets arrived in Japan on September 18, 2010, the same day as Pokémon Black and White for Nintendo DS. Nine illustrations in this collection therefore trace directly to the beginning of the Japanese BW era.",
+        },
+        {
+          title: "French cards arrived early in Québec",
+          description:
+            "Québec received the collection exclusively in French during the North American promotion, before the corresponding European distribution. This gives French-language collectors an interesting regional connection to the original release.",
+        },
+        {
+          title: "An official tournament abbreviation",
+          description:
+            "The 2012 Pokémon World Championships deck registration sheet lists the McDonald's Collection under the abbreviation MCD, alongside conventional expansions and Black Star Promos. The promotional cards had a recognized place in organized play.",
+        },
+      ],
+      collector_verdict:
+        "McDonald's Promos 2011 is an especially rewarding small collection for Unova enthusiasts, Ken Sugimori collectors and fans of promotional TCG history. Its strongest qualities are the early Japanese artwork, distinctive foil and significance as the first North American McDonald's collection. The limited roster offers little variety for collectors seeking elaborate rarity tiers, but its straightforward twelve-card checklist makes it an approachable completion project.",
+      related_expansions: [
+        {
+          name: "Collection Sheet Journey Partners",
+          reason:
+            "The Japanese source collection contained nine holographic cards divided among three starter-themed sheets. All nine illustrations appeared in the English McDonald's release, which added Maractus, Alomomola and Audino.",
+        },
+        {
+          name: "Black & White",
+          reason:
+            "Maractus 11/114, Alomomola 38/114 and Audino 87/114 supplied the three additional illustrations. Comparing these cards with their McDonald's counterparts reveals how the promotional foil and numbering distinguish otherwise familiar designs.",
+        },
+        {
+          name: "BW Black Star Promos",
+          reason:
+            "Snivy BW01, Tepig BW02 and Oshawott BW03 share their respective attacks and Sugimori character artwork with the McDonald's starters but feature different backgrounds. The six cards make a cohesive illustration-comparison collection.",
+        },
+        {
+          name: "McDonald's Promos 2012",
+          reason:
+            "The following year's twelve-card collection includes Servine, Pignite and Dewott, the middle evolutions of the 2011 starters, alongside Klang, Klink's evolution. Collectors can build four evolutionary pairs across consecutive promotions.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — 2011 Happy Meal Press Release via PocketMonsters.net",
+          url: "https://pocketmonsters.net/tcg/viewset/71",
+        },
+        {
+          title: "Pokémon Card Game Japan — Official TCG Historical Chronicle",
+          url: "https://www.pokemon-card.com/20th/chronicle/",
+        },
+        {
+          title:
+            "Play! Pokémon — 2012 World Championships Deck Registration Sheet",
+          url: "https://assets.pokemon.com/assets/cms/pdf/op/tcg_champ_series/2011-2012/Worlds12_Decklist.pdf",
+        },
+        {
+          title:
+            "Bulbapedia — McDonald's Collection Checklist and Japanese Origins",
+          url: "https://bulbapedia.bulbagarden.net/wiki/McDonald%27s_Collection_(TCG)",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 12,
     era: "Other",
     releaseYear: 2011,
   },
   "McDonald's Promos 2012": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's Promos 2012",
+        series: "Black & White",
+        release_date: "2012-06-15",
+        main_set_count: 12,
+        secret_rare_count: 0,
+        total_card_count: 12,
+        master_set_count: 12,
+        key_features: [
+          "Confetti Holofoil",
+          "McDonald's Golden Arches Stamp",
+          "Unova Pokémon",
+          "Starter Evolutions",
+          "Happy Meal Exclusives",
+        ],
+        summary: [
+          "McDonald's Promos 2012 was the second annual North American Pokémon Happy Meal card promotion of the Black & White era. Its twelve cards showcase Pokémon introduced in Unova, combining familiar illustrations from three earlier expansions with distinctive confetti holographic backgrounds and the McDonald's Golden Arches stamp.",
+          "Released on June 15, 2012, the promotion ran through July 5 while supplies lasted. Each participating Pokémon Happy Meal included one card and one of six figures. The collection contains twelve numbered holographic cards, no secret rares and no separate subsets. Four Pokémon continue evolution lines represented in the previous year's collection.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "A distinctive confetti holographic finish",
+          description:
+            "Every card features a reflective, confetti-like pattern across the illustration and a golden McDonald's logo in its lower-right corner. The treatment gives previously released artwork a recognizable promotional identity and makes the complete collection visually consistent despite contributions from six different illustrators.",
+        },
+        {
+          title: "A continuation of the 2011 collection",
+          description:
+            "All four Stage 1 Pokémon evolve from species included in the 2011 McDonald's collection. Servine, Pignite and Dewott continue the three Unova starter lines, while Klang follows Klink. Collectors can build four matching evolution pairs across consecutive promotions, a particularly rewarding connection between the two releases.",
+        },
+        {
+          title: "A compact survey of early Black & White",
+          description:
+            "Four cards originate from Black & White, six from Emerging Powers and two from Noble Victories. Together, the twelve cards represent all nine Pokémon types recognized in the English TCG at the time. The collection captures the game's type system immediately before the introduction of Dragon-type cards in Dragons Exalted.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Scraggy",
+          number: "10/12",
+          description:
+            "Masakazu Fukuda depicts Scraggy mid-stride, gripping its oversized skin against a dark forest backdrop. The expressive pose and vivid orange figure give the illustration considerable personality. Scraggy also occupies the same numbered position in the French 2013 McDonald's collection, creating an unusual opportunity to compare two consecutive promotional interpretations.",
+        },
+        {
+          name: "Emolga",
+          number: "6/12",
+          description:
+            "Kouki Saitou's airborne Emolga glides through an open sky framed by trees. The spacious background makes the confetti foil especially prominent. The same illustration appeared on Japanese promotional card 081/BW-P for the Summer Carnival in Tokyo Tower, giving collectors two distinct event-stamped versions of the artwork to pursue.",
+        },
+        {
+          name: "Dwebble",
+          number: "3/12",
+          description:
+            "MAHOU's symmetrical, front-facing composition places Dwebble's bright orange claws against its dark rocky shell. Illustrated sparkles already present on the original Noble Victories card interact beautifully with the added holographic pattern. It is the only MAHOU illustration in the collection and a particularly effective example of the promotional finish enhancing existing artwork.",
+        },
+        {
+          name: "Axew",
+          number: "12/12",
+          description:
+            "Atsuko Nishida surrounds Axew with a field of yellow flowers, giving the closing card a softer character than its eventual evolution into Haxorus might suggest. Its Colorless typing also makes it an interesting historical acquisition for Dragon Pokémon collectors, arriving just two months before the English TCG introduced a dedicated Dragon type.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Klang",
+          number: "11/12",
+          description:
+            "Kouki Saitou contrasts Klang's sharply defined metallic gears with a softly painted meadow. Its connection to Klink from the 2011 promotion makes it the easily overlooked fourth evolution pairing alongside the three starters. The illustration originally appeared in Japan's Cobalion Battle Strength Deck.",
+        },
+        {
+          name: "Purrloin",
+          number: "9/12",
+          description:
+            "Atsuko Nishida's playful Purrloin stretches across a luminous green background, creating a striking contrast with the Darkness-type card frame. The original Emerging Powers printing preceded its Japanese release, where it appeared as Gym Challenge promotional card 095/BW-P. Collecting all three versions reveals an unusual English-first release history.",
+        },
+        {
+          name: "Drilbur",
+          number: "8/12",
+          description:
+            "The collection's only illustration by match has a particularly interesting reprint history. This 70 HP Drilbur with Hone Claws and Scratch also appeared at two different numbered positions in the Black & White Trainer Kit's Excadrill half-deck. Those printings make an inexpensive-looking illustration surprisingly interesting for collectors who document individual artwork variants.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The English main set, complete numbered set and master set each contain twelve cards. Every numbered position has one documented promotional holofoil treatment, with no additional reverse holos, secret rares or lettered variants required.",
+          "The original promotion distributed cards individually and randomly alongside toys. Purchasing identified singles is the most direct way to complete the checklist today. Collectors seeking consistent condition should inspect the reflective artwork, corners and card backs carefully before purchasing.",
+        ],
+        variants: [
+          "The standard English promotional printing features confetti holofoil artwork, a golden McDonald's logo inside the illustration, a 2012 copyright line and a collector number ending in /12.",
+          "The original expansion printings have different collector numbers and lack the Golden Arches stamp. Their regular and reverse holo versions belong to their respective expansions.",
+          "Servine, Pignite and Dewott also received separate Cracked Ice holofoil printings in 2012 collection boxes. These are additional promotional collectibles outside the McDonald's checklist.",
+          "French-language copies were distributed in Québec, and Portuguese-language cards also exist. These can form separate language collections and are excluded from the English master set count.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Low to moderate for an ungraded English set. The twelve-card checklist and single finish per card keep the project manageable. The short original distribution window, age of the cards and individual packaging make assembling a uniformly clean collection more demanding. Scraggy and Dwebble warrant particular attention when budgeting for singles.",
+        suggested_goals: [
+          {
+            title: "Unova starter evolutions",
+            description:
+              "Collect Servine 1/12, Pignite 4/12 and Dewott 5/12. These three cards represent the middle stages of Unova's starter families and each received a corresponding Happy Meal figure. Only three singles are required, keeping acquisition costs and search time relatively modest.",
+            difficulty: 13,
+          },
+          {
+            title: "Nine types on one binder page",
+            description:
+              "Collect Servine, Pignite, Dewott, Emolga, Woobat, Drilbur, Purrloin, Klang and Axew. Together they represent every contemporary English TCG type and fill a nine-pocket page. The goal requires three-quarters of the set while allowing collectors to omit several comparatively expensive singles.",
+            difficulty: 22,
+          },
+          {
+            title: "Complete English promotional set",
+            description:
+              "Acquire all twelve numbered confetti holos, ideally in comparable condition. The small checklist and absence of parallel finishes make completion approachable, although sourcing clean copies of every card from a discontinued promotion requires patience and selective purchasing.",
+            difficulty: 29,
+          },
+          {
+            title: "Original artwork and promotional pairings",
+            description:
+              "Pair all twelve McDonald's cards with their corresponding regular expansion printings for a 24-card display. The original cards are predominantly accessible commons and uncommons, but matching the correct illustrations across three expansions adds research and sourcing work. The finished collection demonstrates exactly how the promotional foil changes each composition.",
+            difficulty: 35,
+          },
+        ],
+        product_notes:
+          "The North American promotion ran from June 15 through July 5, 2012, at participating McDonald's restaurants while supplies lasted. Each Pokémon Happy Meal included one randomly distributed card and one of six figures representing Pikachu, Axew, Dewott, Pignite, Servine or Woobat. There were no conventional retail booster boxes. The official promotional materials establish the contents of each meal without specifying individual card probabilities.",
+      },
+      interesting_trivia: [
+        {
+          title: "Pikachu received a toy but no card",
+          description:
+            "Pikachu was the only one of the six North American promotional figures without a corresponding card in the collection. All twelve cards feature Generation V Pokémon.",
+        },
+        {
+          title: "Scraggy repeated its collector number",
+          description:
+            "The French-exclusive 2013 collection also features Scraggy at 10/12. That version uses Kagemaru Himeno's Dark Explorers artwork, while the 2012 card uses Masakazu Fukuda's Black & White illustration. Checking the artist credit helps distinguish the two.",
+        },
+        {
+          title: "One illustrator contributed a third of the set",
+          description:
+            "Kouki Saitou illustrated Pansage, Pignite, Emolga and Klang. Masakazu Fukuda contributed three cards, Atsuko Nishida contributed two, and Kagemaru Himeno, MAHOU and match each illustrated one.",
+        },
+        {
+          title: "The French release requires careful identification",
+          description:
+            "The French-language edition of this particular checklist was distributed in Québec. France's 2012 McDonald's promotion instead corresponded to the earlier North American 2011 collection, making the year alone an unreliable identifier for French-language purchases.",
+        },
+      ],
+      collector_verdict:
+        "McDonald's Promos 2012 is especially rewarding for Unova enthusiasts, promotional-card collectors and anyone interested in alternative holographic treatments. Its twelve-card checklist offers a manageable completion project, while its connections to the 2011 promotion and Japanese releases provide considerable scope for more specialized collecting. The absence of exclusive illustrations limits its appeal for collectors seeking entirely new artwork, but the distinctive foil and coherent evolution pairings give it a lasting identity.",
+      related_expansions: [
+        {
+          name: "McDonald's Collection 2011",
+          reason:
+            "The strongest companion release. Snivy, Tepig, Oshawott and Klink evolve into four members of the 2012 collection. Collecting both sets creates a 24-card record of the first two annual North American Black & White Happy Meal promotions.",
+        },
+        {
+          name: "Black & White",
+          reason:
+            "Provides the original English printings of Servine 3/114, Pignite 17/114, Dewott 29/114 and Scraggy 68/114. The three starter evolutions also trace back to Japan's Beginning Set.",
+        },
+        {
+          name: "Emerging Powers",
+          reason:
+            "The source of exactly half the collection. Pansage 1/98, Emolga 32/98, Woobat 36/98, Drilbur 54/98, Purrloin 64/98 and Klang 75/98 provide six direct artwork comparisons. Their Japanese origins span expansion cards, introductory decks and promotional releases.",
+        },
+        {
+          name: "Noble Victories",
+          reason:
+            "Dwebble 6/101 and Axew 86/101 supply the remaining two illustrations. Both originated in Japan's Red Collection, where they were numbered 001/066 and 056/066 respectively, making them suitable for Japanese, English and McDonald's three-print comparisons.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — 2012 Happy Meal promotion announcement",
+          url: "https://www.franchising.com/news/20120529_pokeacutemonthemed_happy_meals_return_to_mcdonaldr.html",
+        },
+        {
+          title: "McDonald's — Official 2012 illustrated promotional checklist",
+          url: "https://archives.bulbagarden.net/media/upload/9/9d/McDonalds_2012_TCG_checklist.jpg",
+        },
+        {
+          title: "The Pokémon Company International — Emerging Powers Card-Dex",
+          url: "https://assets.pokemon.com/assets/cms/pdf/tcg/carddex/bw_emerging_powers.pdf",
+        },
+        {
+          title: "Pokémon Card Game Japan — Tokyo Tower Emolga 081/BW-P",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/27437",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 12,
     era: "Other",
     releaseYear: 2012,
   },
   "McDonald's Promos 2014": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's Promos 2014",
+        series: "XY",
+        release_date: "2014-05-23",
+        main_set_count: 12,
+        secret_rare_count: 0,
+        total_card_count: 12,
+        master_set_count: 12,
+        key_features: [
+          "Confetti Holofoil",
+          "Golden Arches Stamp",
+          "Kalos Starters",
+          "Early Fairy Types",
+          "Happy Meal Exclusives",
+        ],
+        summary: [
+          "McDonald's Promos 2014 brought the newly introduced Kalos region to Happy Meals during the opening months of the Pokémon TCG's XY era. Eleven cards reproduce artwork from the Kalos Starter Set, while Pikachu comes from the XY base expansion. Every card features distinctive confetti-patterned holographic foil and a Golden Arches stamp.",
+          "The U.S. promotion ran from May 23 through June 12, 2014, following an earlier French release on April 2. Its 12 numbered cards include all three Kalos starters and two representatives of the recently introduced Fairy type. There are no secret rares, separately numbered subsets or parallel finishes to complete.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "An entirely holographic checklist",
+          description:
+            "Every card received the McDonald's confetti holofoil treatment, recognizable by the small, reflective geometric fragments across the illustration. This gives even otherwise ordinary starter-deck Pokémon a distinctive collectible printing and creates a visually consistent set when displayed together.",
+        },
+        {
+          title: "A miniature collection of early Kalos artwork",
+          description:
+            "Nine of the twelve Pokémon debuted in Generation VI, and all nine feature illustrations by 5ban Graphics. The three returning species have individual artist credits. This unusually clean division makes the set particularly interesting for collectors exploring the visual identity of the early XY era.",
+        },
+        {
+          title: "An early showcase for Fairy-type cards",
+          description:
+            "Snubbull and Swirlix occupy consecutive positions at 8/12 and 9/12. Their pink card frames represent the Fairy type introduced to the TCG with the Kalos Starter Set in November 2013. Together they illustrate how the new type accommodated both an established Pokémon and a newly introduced species.",
+        },
+        {
+          title: "A collection built entirely around Basic Pokémon",
+          description:
+            "All twelve cards are Basic Pokémon. The promotion leaves out the starter evolutions, Trainer cards and Energy cards found in its source products, giving collectors a compact selection of individual characters without requiring additional cards to complete evolutionary lines.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu",
+          number: "5/12",
+          description:
+            "MAHOU depicts a cheerful Pikachu with raised arms against an explosive yellow electrical burst. The confetti foil catches the surrounding blue and green areas, giving the illustration considerable visual impact. As the only card sourced from the XY base expansion, it also has a distinctive printing history that includes a separate Cosmos Holofoil release associated with The LEGO Movie.",
+        },
+        {
+          name: "Froakie",
+          number: "4/12",
+          description:
+            "5ban Graphics depicts Froakie resting among broad green leaves with its eyes closed and one hand raised. The reflective background complements the water droplets and foliage particularly well. Its connection to Greninja and its reuse in the 2021 McDonald's anniversary collection make it a rewarding target for collectors tracing the evolution line or comparing promotional prints.",
+        },
+        {
+          name: "Fennekin",
+          number: "3/12",
+          description:
+            "Fennekin's bright yellow coat and oversized red ears stand out against a detailed outdoor setting. The warm Fire-type frame complements the illustration, while the confetti foil adds color throughout the background. It forms the visual centerpiece of the consecutively numbered Kalos starter trio.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Weedle",
+          number: "1/12",
+          description:
+            "Akira Komayama's close-up composition brings Weedle's oversized pink nose and pointed horn toward the viewer against dense woodland foliage. Its expressive perspective distinguishes it from the set's predominantly computer-rendered illustrations. It also retains the opening position of its original Kalos Starter Set printing, numbered 1/39.",
+        },
+        {
+          name: "Snubbull",
+          number: "8/12",
+          description:
+            "Naoki Saito captures Snubbull mid-stride with a determined scowl, one foot raised and a colorful landscape behind it. The illustration gains historical interest from Snubbull's transition into the Fairy type during Generation VI. This is also the only card in the collection illustrated by Saito.",
+        },
+        {
+          name: "Furfrou",
+          number: "12/12",
+          description:
+            "The final card depicts Furfrou in its natural, untrimmed appearance. Its artwork connects to an unusually interesting group of XY-era printings featuring the same attacks but different grooming styles, including Heart Trim in the Kalos Starter Set, Kabuki Trim in Flashfire and Star Trim in Phantom Forces. Collecting these together creates a miniature gallery of Furfrou's signature game mechanic.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set, complete numbered set and English master set each contain 12 cards. Every numbered position has one standard promotional finish, so a single copy of each card completes all three goals.",
+          "The short distribution window and original Happy Meal packaging make condition an important consideration. Collectors buying ungraded singles should examine the holographic surface under angled light and request photographs of the corners and reverse, particularly when assembling a consistently clean set.",
+        ],
+        variants: [
+          "Confetti Holofoil is the standard finish for all 12 English cards. Look for reflective geometric flecks within the illustration, a Golden Arches logo in its lower-right corner and a collector number ending in /12.",
+          "There is no separate non-holo or reverse-holo checklist for this release. Original Kalos Starter Set and XY printings belong to their respective expansions.",
+          "The 2021 McDonald's collection reused the three Kalos starter illustrations. Those cards carry a 25th Anniversary logo and numbers ending in /25, making them straightforward to distinguish from the 2014 editions.",
+          "French-language copies offer an additional collecting option and are excluded from the English master-set count.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Low to moderate for an ungraded English set. The small checklist and absence of parallel finishes simplify completion. Pikachu is the principal card to budget for, while finding twelve copies with similarly clean foil surfaces and edges can require additional patience. Individual card distribution probabilities have not been officially established.",
+        suggested_goals: [
+          {
+            title: "The early Fairy-type pair",
+            description:
+              "Collect Snubbull 8/12 and Swirlix 9/12 to showcase two early examples of the pink Fairy-type card design. Only two relatively accessible singles are required, making this a straightforward historical collecting project.",
+            difficulty: 9,
+          },
+          {
+            title: "The Kalos starter trio",
+            description:
+              "Collect Chespin 2/12, Fennekin 3/12 and Froakie 4/12. Their consecutive numbering, coordinated illustrations and contrasting Grass, Fire and Water frames make a natural three-card display. The modest card count keeps the goal accessible, although starter popularity and condition requirements add some difficulty.",
+            difficulty: 17,
+          },
+          {
+            title: "A nine-pocket Kalos gallery",
+            description:
+              "Collect Chespin, Fennekin, Froakie, Inkay, Honedge, Swirlix, Bunnelby, Fletchling and Furfrou. These nine Generation VI Pokémon fill a standard nine-pocket binder page and share the same illustrator credit. Sourcing nine matching-condition promotional cards takes some effort, but excluding Pikachu keeps the cost manageable.",
+            difficulty: 24,
+          },
+          {
+            title: "Complete English collection",
+            description:
+              "Assemble all twelve numbered confetti holos from Weedle through Furfrou. The absence of secret rares and additional finishes keeps the project manageable. The limited original distribution, Pikachu's stronger collector demand and the challenge of matching condition across older promotional cards justify the higher score.",
+            difficulty: 32,
+          },
+        ],
+        product_notes:
+          "The U.S. promotion paired each participating Pokémon Happy Meal toy with one randomly selected holographic card. The twelve toys and twelve cards had different character lineups, so purchasing a particular toy did not guarantee its corresponding Pokémon card. Canadian distribution began August 28, 2014, with two cards accompanying each toy. The collection had no conventional retail booster boxes.",
+      },
+      interesting_trivia: [
+        {
+          title: "The 2013 copyright can be misleading",
+          description:
+            "English cards such as Chespin, Froakie and Pikachu display a 2013 copyright despite their 2014 promotional release. The Golden Arches stamp, set symbol and /12 numbering provide more reliable identification than the copyright year alone.",
+        },
+        {
+          title: "Charizard was a toy but never a card",
+          description:
+            "Only four Pokémon appeared in both the U.S. toy lineup and the card checklist — Chespin, Fennekin, Froakie and Pikachu. Charizard, Blastoise, Venusaur, Mewtwo, Xerneas and Yveltal were among the available toys but had no cards in this collection.",
+        },
+        {
+          title: "An appearance on the World Championships deck sheet",
+          description:
+            "The official 2014 Pokémon World Championships deck registration sheet included the McDonald's Collection under the abbreviation MCD and displayed its recognized set symbols. This provides a useful contemporary reference for identifying the promotional cards.",
+        },
+        {
+          title: "Three artworks returned seven years later",
+          description:
+            "The 2021 McDonald's anniversary collection reused the same Kalos starter illustrations as Chespin 6/25, Fennekin 14/25 and Froakie 22/25. Unlike the 2014 collection, the anniversary release offered both holographic and non-holographic versions.",
+        },
+      ],
+      collector_verdict:
+        "McDonald's Promos 2014 is a particularly satisfying compact collection for Kalos enthusiasts, promotional-card collectors and fans of early Fairy-type designs. Its uniform holographic finish and manageable checklist make completion realistic without the expense of pursuing multiple rarity tiers. Collectors seeking exclusive illustrations may find the reliance on reprints limiting, while those interested in comparing artwork across different releases will find considerable depth in its twelve cards.",
+      related_expansions: [
+        {
+          name: "XY—Kalos Starter Set",
+          reason:
+            "The direct source of eleven of the twelve promotional cards. Comparing the original deck printings with their McDonald's counterparts highlights the effect of the confetti foil and promotional stamp. The three starters originally appeared as Chespin 3/39, Fennekin 8/39 and Froakie 12/39.",
+        },
+        {
+          name: "XY",
+          reason:
+            "Pikachu 42/146 supplied the collection's sole illustration outside the Kalos Starter Set. Its regular, reverse-holo and separately distributed Cosmos Holofoil printings offer an interesting comparison with the McDonald's confetti version.",
+        },
+        {
+          name: "XY Beginning Set",
+          reason:
+            "The Japanese counterpart to the Kalos Starter Set contains the original Japanese versions of eleven cards represented in the promotion. The remaining card, Pikachu, originated in the Japanese Collection X expansion as 022/060.",
+        },
+        {
+          name: "McDonald's Collection 2021",
+          reason:
+            "The Pokémon 25th Anniversary promotion revisited all three 2014 Kalos starter illustrations. Pairing the two editions provides a direct comparison of promotional logos, numbering, foil treatments and the evolution of McDonald's distribution formats.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon TCG — Official XY Kalos Starter Set checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/xy0_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon — Official 2014 World Championships deck registration and set symbols",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/play-pokemon/decklists/worlds_2014_blank_decksheet.pdf",
+        },
+        {
+          title:
+            "Pokumon — McDonald's Collection 2014 English card archive and printing histories",
+          url: "https://pokumon.com/promo_set/mcdonald-s-xy-2014/?language=english",
+        },
+        {
+          title:
+            "Bulbapedia — 2014 McDonald's promotional toys, card checklist and regional distribution",
+          url: "https://bulbapedia.bulbagarden.net/wiki/2014_McDonald%27s_promotional_Pok%C3%A9mon_toys",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 12,
     era: "Other",
     releaseYear: 2014,
   },
   "McDonald's Promos 2015": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's Promos 2015",
+        series: "XY",
+        release_date: "2015-11-27",
+        main_set_count: 12,
+        secret_rare_count: 0,
+        total_card_count: 12,
+        master_set_count: 12,
+        key_features: [
+          "Confetti Holofoil",
+          "Hoenn Starters",
+          "Happy Meal Exclusives",
+          "XY Era Reprints",
+        ],
+        summary: [
+          "McDonald's Promos 2015, also known as McDonald's Collection 2015, celebrates Pokémon Omega Ruby and Alpha Sapphire through a selection of familiar Pokémon led by Hoenn's three first partners. Its distinctive confetti holofoil transforms ordinary common cards into collectible promotional editions, giving artwork from the XY era a second life.",
+          "The English-language promotion launched on November 27, 2015, across the United States and Canada, following an earlier French release on October 14. The collection contains 12 numbered cards, comprising 11 Primal Clash reprints and one Roaring Skies reprint. Every card received the promotional holofoil treatment, with no secret rares or separate subsets.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Twelve commons transformed into holographic collectibles",
+          description:
+            "Every featured card originally appeared at common rarity in its English expansion. McDonald's supplied each illustration with a distinctive confetti holofoil pattern of reflective, multicolored squares. This gives collectors a way to enjoy familiar artwork in a finish unavailable through the original expansions' conventional reverse holos.",
+        },
+        {
+          title: "A concentrated celebration of Hoenn",
+          description:
+            "Eight of the twelve featured Pokémon debuted in Generation III, including Treecko, Torchic and Mudkip. The selection captures the smaller, everyday Pokémon of Hoenn during the Omega Ruby and Alpha Sapphire era, complementing the emphasis on Legendary Pokémon and Primal Reversion elsewhere in the XY series.",
+        },
+        {
+          title: "Ten illustrators across twelve cards",
+          description:
+            "The compact checklist accommodates strikingly different artistic approaches, from Yuka Morii's photographed clay models to Tomokazu Komiya's unconventional compositions. Only sui and Sumiyoshi Kizuki contribute two illustrations each, making the collection particularly rewarding for collectors interested in comparing individual artists.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu",
+          number: "6/12",
+          description:
+            "Naoki Saito depicts Pikachu bounding through a sunny café-lined street, with two tiny Fletchling perched together in the upper-left corner. The confetti foil adds movement to the surrounding trees and buildings. The illustration also appeared in a Japanese McDonald's promotion in 2014, giving this card an unusually interesting international collecting history.",
+        },
+        {
+          name: "Mudkip",
+          number: "5/12",
+          description:
+            "Aya Kusube places Mudkip beneath a wooden dock surrounded by lily pads and pink water lilies. The contrast between the shaded shelter and reflective pond makes particularly effective use of the confetti finish. Its intimate composition gives Mudkip collectors a memorable alternative to more conventional action-oriented starter artwork.",
+        },
+        {
+          name: "Torchic",
+          number: "3/12",
+          description:
+            "Illustrator sui captures Torchic running through a flower-filled meadow, with warm orange plumage set against a brilliant blue sky. The cheerful composition translates especially well to confetti foil. The same artwork returned in the 2016 McDonald's collection, creating a worthwhile pair for collectors of promotional printing differences.",
+        },
+        {
+          name: "Skitty",
+          number: "12/12",
+          description:
+            "Yuka Morii's miniature clay Skitty stands among vivid green moss, smiling with its eyes closed. The physical model and photographed surroundings give the illustration a tangible sense of scale. Its combination of recognizable sculptural artwork and McDonald's exclusive foil makes it especially appealing to illustrator-focused collectors.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Staryu",
+          number: "4/12",
+          description:
+            "Tomokazu Komiya depicts two Staryu in shallow water, with their angular bodies and red cores standing out against the surrounding rocks. The confetti pattern resembles sunlight breaking across the water, making the promotional finish feel unusually integrated into the original composition.",
+        },
+        {
+          name: "Meditite",
+          number: "9/12",
+          description:
+            "Meditite sits peacefully atop a rocky outcrop beneath a luminous sky. This is the second contribution from sui, whose energetic Torchic provides an interesting companion piece. Together, the cards demonstrate how the same illustrator conveys exuberance and stillness through posture, lighting and color.",
+        },
+        {
+          name: "Marill",
+          number: "10/12",
+          description:
+            "Shigenori Negishi surrounds a tumbling Marill with colorful flowers. Its pink Fairy-type frame makes it the collection's sole representative of that type. With Fairy-type Pokémon cards discontinued as a separate category beginning in the Sword & Shield era, it also preserves a distinctive period of TCG design.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set, complete numbered collection and single-language master set each contain 12 cards. The checklist runs from Treecko 1/12 through Skitty 12/12, with one documented promotional finish per position.",
+          "All twelve cards share the same foil treatment and lack conventional rarity symbols. Individual desirability depends largely on the Pokémon, illustrator, condition and appeal of the artwork. Collectors should distinguish aftermarket demand from documented distribution rarity.",
+        ],
+        variants: [
+          "Confetti Holofoil is the standard finish throughout the collection. Look for reflective, irregularly arranged squares across the illustration and the distinctive set symbol composed of three stacked zigzag bands beside the card number.",
+          "There is no separate regular non-holo or reverse-holo checklist for this promotion. Standard and reverse-holo copies from Primal Clash and Roaring Skies belong to their respective expansions.",
+          "English and French editions share the same twelve numbered positions. Collecting both languages produces a 24-card bilingual collection, separate from the single-language master set.",
+          "Pikachu requires particular care because both the 2015 and 2016 promotional editions share the same 6/12 numbering, artwork, confetti foil and 2015 copyright date. The 2015 edition carries three stacked zigzags, while the 2016 edition uses a rounded M-shaped symbol.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Low to moderate for ungraded singles. The twelve-card checklist and absence of parallel finishes keep completion manageable. Pikachu and the Hoenn starters deserve particular attention when budgeting, while finding consistently clean foil surfaces across the entire collection requires additional patience. Request angled photographs to check for scratches, dents and creases before purchasing higher-condition copies.",
+        suggested_goals: [
+          {
+            title: "The Hoenn starter trio",
+            description:
+              "Collect Treecko 1/12, Torchic 3/12 and Mudkip 5/12. These three cards capture the promotion's connection to Omega Ruby and Alpha Sapphire through three different illustrators. Only three singles are required, although their popularity and limited original distribution make the project slightly more demanding than collecting ordinary expansion commons.",
+            difficulty: 17,
+          },
+          {
+            title: "Four cards from two illustrators",
+            description:
+              "Pair sui's Torchic 3/12 and Meditite 9/12 with Sumiyoshi Kizuki's Electrike 7/12 and Zigzagoon 11/12. This compact project highlights the two artists who contributed multiple cards. Three less prominent Pokémon help keep the acquisition challenge modest, with Torchic likely to require the most attention.",
+            difficulty: 15,
+          },
+          {
+            title: "Complete English confetti collection",
+            description:
+              "Assemble all twelve numbered cards in English. The uniform foil finish creates a cohesive display, and every purchase advances the checklist without additional parallel variants. The limited distribution window, several popular characters and need to distinguish similar promotional printings raise the difficulty above a typical twelve-card selection of commons.",
+            difficulty: 31,
+          },
+          {
+            title: "English and French companion sets",
+            description:
+              "Build matching twelve-card collections in both languages and display corresponding illustrations together. The resulting 24-card project documents the promotion's two regional releases. Sourcing French singles alongside English copies, matching condition and acquiring both editions of the most desirable characters introduce meaningful additional difficulty.",
+            difficulty: 48,
+          },
+        ],
+        product_notes:
+          "Participating McDonald's restaurants in the United States and Canada distributed one of twelve cards alongside one of eight Pokémon figures with each qualifying Pokémon Happy Meal from November 27 through December 23, 2015. France began its promotion on October 14 with four different toys. There were no conventional booster boxes. The official announcement specified the number of cards included per meal without publishing individual card probabilities.",
+      },
+      interesting_trivia: [
+        {
+          title: "Pikachu's earlier Japanese McDonald's appearance",
+          description:
+            "Naoki Saito's Pikachu illustration appeared in Japan as 064/XY-P during a July 2014 McDonald's campaign, before its English Roaring Skies release. The Japanese promotional printing features the Golden Arches in the lower-left corner, providing a distinctive companion to the 2015 English foil.",
+        },
+        {
+          title: "Only one Pokémon appeared as both a card and a toy",
+          description:
+            "Pikachu was the sole overlap between the twelve-card checklist and eight North American figures. The toys included Primal Groudon, Primal Kyogre, Rayquaza and Hoopa, none of which received a card in this collection.",
+        },
+        {
+          title: "The promotion extended into the Nintendo 3DS games",
+          description:
+            "During the same promotional period, players visiting participating U.S. McDonald's restaurants could download Hoopa through Nintendo Zone for Pokémon X, Y, Omega Ruby and Alpha Sapphire. The cards therefore belong to a wider event connecting physical collectibles with Generation VI gameplay.",
+        },
+        {
+          title: "Two different generations of starter merchandise",
+          description:
+            "France distributed toys featuring Pikachu and the three Kalos starters, Chespin, Fennekin and Froakie, alongside the same card selection featuring Hoenn's starters. Collecting the French merchandise preserves an unusual overlap between two generations of first partner Pokémon.",
+        },
+      ],
+      collector_verdict:
+        "McDonald's Promos 2015 is particularly rewarding for Hoenn enthusiasts, illustrator collectors and anyone building a chronological history of Happy Meal cards. Its twelve-card size makes completion approachable, while the confetti finish gives familiar artwork a distinctive identity. Collectors seeking original illustrations or elaborate rarity hierarchies will find less to explore, but the regional editions and easily confused reprints provide meaningful depth for specialists.",
+      related_expansions: [
+        {
+          name: "XY—Primal Clash",
+          reason:
+            "Supplies eleven of the twelve promotional illustrations, originally drawn from Japan's Gaia Volcano and Tidal Storm expansions. Treecko 6/160, Torchic 25/160 and Mudkip 33/160 are particularly worthwhile comparisons with their McDonald's counterparts.",
+        },
+        {
+          name: "XY—Roaring Skies",
+          reason:
+            "Pikachu 20/108 is the collection's only source card outside Primal Clash. Its standard, reverse-holo, McDonald's and Build-A-Bear Workshop printings offer a distinctive collecting project centered on Naoki Saito's illustration.",
+        },
+        {
+          name: "McDonald's Collection 2016",
+          reason:
+            "The European promotion repeated both Pikachu and Torchic artwork. Pikachu retained its 6/12 numbering, while Torchic moved from 3/12 to 2/12. Comparing the set symbols is particularly useful for identifying correctly attributed singles.",
+        },
+        {
+          name: "McDonald's Collection 2021",
+          reason:
+            "The Pokémon 25th anniversary collection revisited all three Hoenn starters with different illustrations by the same respective artists. Treecko 3/25, Torchic 11/25 and Mudkip 19/25 form a natural companion trio, available in both non-holo and confetti holofoil editions.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International and McDonald's USA — 2015 Happy Meal press release archived by Bulbanews",
+          url: "https://bulbanews.bulbagarden.net/wiki/Omega_Ruby,_Alpha_Sapphire_Happy_Meals_to_be_available_in_US,_Canada",
+        },
+        {
+          title:
+            "Bulbapedia — McDonald's Collection 2015 checklist and regional releases",
+          url: "https://bulbapedia.bulbagarden.net/wiki/McDonald%27s_Collection_2015_(TCG)",
+        },
+        {
+          title:
+            "Pokellector — McDonald's Collection 2015 illustrated card gallery",
+          url: "https://www.pokellector.com/McDonalds-Collection-2015-Expansion/",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — Official Pikachu 064/XY-P McDonald's promotional card",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/30595/regu/all",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 12,
     era: "Other",
     releaseYear: 2015,
   },
   "McDonald's Promos 2016": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's Promos 2016",
+        series: "XY",
+        release_date: "2016-08-19",
+        main_set_count: 12,
+        secret_rare_count: 0,
+        total_card_count: 12,
+        master_set_count: null,
+        key_features: [
+          "Confetti Holofoil",
+          "European Happy Meal Exclusives",
+          "XY Reprints",
+          "Fairy-Type Pokémon",
+          "Pokémon 20th Anniversary Year",
+        ],
+        summary: [
+          "McDonald's Collection 2016 was the final McDonald's promotional set of the XY Series. Distributed exclusively through European Happy Meals during Pokémon's 20th anniversary year, it brought together familiar Pokémon from six generations, giving existing illustrations a distinctive confetti holographic finish.",
+          "The promotion began on August 19, 2016, in Poland and the Czech Republic, reaching other European markets through December. Its 12 numbered cards are all holographic reprints, with no secret rares or separate subsets. The combination of regional distribution, distinctive foil and familiar artwork makes it particularly interesting for collectors pursuing every printing of a favorite Pokémon.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Six expansions in twelve cards",
+          description:
+            "The collection draws from XY, Furious Fists, Phantom Forces, Primal Clash, Roaring Skies and Ancient Origins. Ancient Origins contributes three cards, Furious Fists contributes one and each remaining expansion contributes two. This makes the set a compact survey of early XY artwork, with an opportunity to compare six different expansions through a consistent foil treatment.",
+        },
+        {
+          title: "Confetti holographics throughout",
+          description:
+            "Every card features reflective, multicolored fragments across the illustration background. The treatment gives ordinary expansion artwork a substantially different appearance while preserving the original illustrations and attacks. Collectors can appreciate how the same artwork changes between standard, reverse-holographic and McDonald's printings.",
+        },
+        {
+          title: "A snapshot of the Fairy-type era",
+          description:
+            "Jigglypuff, Togepi and Dedenne occupy consecutive positions from 8/12 through 10/12. Together they represent a quarter of the collection. Their pink card frames are especially characteristic of the period, since new Fairy-type Pokémon cards disappeared from the TCG with the Sword & Shield Series.",
+        },
+        {
+          title: "European distribution and six languages",
+          description:
+            "The collection appeared in English, French, German, Italian, Spanish and Russian. Its European distribution distinguishes it from the preceding American McDonald's promotion and makes language an important consideration when comparing availability, prices and completion goals.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu",
+          number: "6/12",
+          description:
+            "Naoki Saito depicts Pikachu bounding past an outdoor café, with two tiny Fletchling perched in the upper-left tree. The illustration previously appeared in a Japanese McDonald's promotion, Roaring Skies and the 2015 McDonald's collection. Particularly fascinating for variant collectors, both consecutive McDonald's releases share the same artwork, numbering and copyright year.",
+        },
+        {
+          name: "Eevee",
+          number: "12/12",
+          description:
+            "Kouki Saitou's sunlit woodland illustration benefits from the confetti foil, which catches the light around Eevee's softly shaded fur. The artwork also appears in Ancient Origins, a Trainer Kit and a Build-A-Bear promotional printing, giving Eevee specialists several distinct versions of the same scene to pursue.",
+        },
+        {
+          name: "Magikarp",
+          number: "4/12",
+          description:
+            "Akira Komayama's airborne Magikarp stands out against a sparkling waterside backdrop. Its wonderfully unreliable Epic Splash attack deals 30 damage only when both coin flips are heads, a 25% success rate. The accompanying promotion also featured a golden Shiny Magikarp toy, making the ordinary red Magikarp card an especially appealing companion collectible.",
+        },
+        {
+          name: "Vulpix",
+          number: "1/12",
+          description:
+            "kirisAki's illustration captures Vulpix looking back toward its curled tails against a leafy background. The warm orange coloring contrasts beautifully with the green holographic surroundings. The same artwork appeared in Primal Clash and subsequently received a Build-A-Bear stamp, creating a particularly attractive three-print comparison.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Scraggy",
+          number: "7/12",
+          description:
+            "Tomokazu Komiya's dramatically tilted composition stretches Scraggy across the illustration at an unusual angle. Its exaggerated proportions and disorienting perspective make it the collection's most unconventional artwork. The confetti background amplifies the effect and gives collectors of Komiya's distinctive style an interesting alternative to Furious Fists 66/111.",
+        },
+        {
+          name: "Jigglypuff",
+          number: "8/12",
+          description:
+            "Kanako Eo depicts Jigglypuff performing with a yellow flower as a microphone, standing on a tree stump beneath shafts of light. The illustration connects directly with its Heartfelt Song attack. Its cheerful wink also makes it a natural companion to the same illustrator's Meowth later in the set.",
+        },
+        {
+          name: "Meowth",
+          number: "11/12",
+          description:
+            "Kanako Eo's relaxed, winking Meowth features Hoenn's Route 109 in the background. There is also a clever gameplay connection with Jigglypuff 8/12. Meowth's Act Tough gains 20 damage from attached Darkness Energy, exactly the Energy that Jigglypuff's Heartfelt Song can discard.",
+        },
+        {
+          name: "Totodile",
+          number: "5/12",
+          description:
+            "Kagemaru Himeno's playful swimming Totodile features Kalos Route 4. The same illustration returned in McDonald's 25th Anniversary collection in 2021, allowing collectors to compare two generations of confetti holographic printing alongside the original Phantom Forces card.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main and complete numbered collections both contain 12 cards, running from Vulpix 1/12 to Eevee 12/12. There are no additional secret rares, lettered cards or parallel reverse-holographic versions. A separate booster-based master-set count is inapplicable because the entire release consists of promotional cards.",
+          "Language and condition matter considerably when assembling this collection. English-language collectors should compare listings carefully, since European-language copies frequently appear alongside English examples. A complete checklist in one language provides a clear collecting objective.",
+          "Inspect the foil under angled lighting for scratches and check the card's flatness, corners and edges. The original distribution alongside plastic toys makes bends and handling damage particularly relevant when evaluating ungraded copies.",
+        ],
+        variants: [
+          "Confetti Holofoil is the standard finish for all 12 cards. Reflective fragments appear within the illustration, while the surrounding card frame retains its conventional finish.",
+          "The 2016 expansion symbol resembles a rounded lowercase m with a taller left arch, printed beside the card number at the bottom right. The 2015 symbol consists of stacked zigzag lines.",
+          "Check Pikachu especially carefully. Both the 2015 and 2016 versions are numbered 6/12 and carry a 2015 copyright date. The expansion symbol identifies the correct printing.",
+          "English, French, German, Italian, Spanish and Russian editions exist. These are separate language printings and do not increase the numbered set size.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderate for an English-language collection and more demanding in consistently near-mint condition. The short checklist keeps the project manageable, but limited regional distribution, condition-sensitive foil surfaces and competition from individual Pokémon collectors complicate completion. Official card-specific distribution odds are unavailable.",
+        suggested_goals: [
+          {
+            title: "The two Fire-type starters",
+            description:
+              "Collect Torchic 2/12 and Fennekin 3/12. These consecutive cards showcase contrasting approaches from sui and 5ban Graphics. Both have single-Energy attacks dealing 20 damage, although Torchic risks losing its Energy. Only two relatively accessible singles are required.",
+            difficulty: 12,
+          },
+          {
+            title: "Kanako Eo's winking pair",
+            description:
+              "Pair Jigglypuff 8/12 with Meowth 11/12 to showcase their shared illustrator, matching expressions and opposing Darkness Energy interactions. The small card count keeps the goal approachable, although sourcing clean English copies can require patience.",
+            difficulty: 24,
+          },
+          {
+            title: "Ancient Origins artwork comparison",
+            description:
+              "Collect Magikarp 4/12, Meowth 11/12 and Eevee 12/12 alongside their original Ancient Origins cards numbered 19/98, 61/98 and 63/98. The three original commons are relatively straightforward acquisitions, while the promotional Magikarp and Eevee account for much of the difficulty.",
+            difficulty: 37,
+          },
+          {
+            title: "Complete English confetti collection",
+            description:
+              "Acquire all 12 English-language holographics in lightly played or better condition. The entire collection fits on one 12-pocket binder page. Its manageable size is balanced by European distribution, inconsistent availability of individual singles and the need to verify recurring artwork against the correct set symbol.",
+            difficulty: 49,
+          },
+        ],
+        product_notes:
+          "The promotion offered 16 different Pokémon toys, each accompanied by one of the 12 trading cards. Distribution dates varied by country, with Italy's promotion running from December 2 through December 29, 2016. No conventional booster boxes or retail expansion packs were produced for this collection.",
+      },
+      interesting_trivia: [
+        {
+          title: "Four toys without matching cards",
+          description:
+            "Piplup, Snivy, Squirtle and Psyduck appeared in the 16-toy assortment but received no corresponding cards in the 12-card checklist. Collectors recreating the entire Happy Meal promotion therefore have four additional Pokémon to account for.",
+        },
+        {
+          title: "Pikachu's earlier McDonald's connection",
+          description:
+            "The illustration on Pikachu 6/12 originally appeared on Japanese promotional card 064/XY-P during a July 2014 McDonald's campaign. That edition features golden arches in the lower-left corner, predating both English McDonald's holographic releases.",
+        },
+        {
+          title: "Two returning cards, one numbering trap",
+          description:
+            "Torchic and Pikachu both carried their artwork over from the 2015 McDonald's collection. Torchic moved from 3/12 to 2/12, while Pikachu retained 6/12, making the latter particularly easy to misidentify.",
+        },
+        {
+          title: "The copyright dates predate the collection",
+          description:
+            "The cards retain copyright years associated with their earlier printings. Torchic and Jigglypuff display 2014, while Eevee and Magikarp display 2015. These dates are consistent with genuine 2016 promotional cards.",
+        },
+      ],
+      collector_verdict:
+        "McDonald's Promos 2016 offers a rewarding combination of European promotional history, expressive XY-era artwork and distinctive holographic finishes. Its strongest appeal lies with Pokémon species specialists, illustrator collectors and enthusiasts who enjoy comparing different printings of familiar cards. Budget-conscious collectors can build meaningful pairs, while completionists should expect the English collection to require more effort than its 12-card size suggests. Collectors seeking original artwork or exclusive gameplay mechanics will find less to pursue.",
+      related_expansions: [
+        {
+          name: "McDonald's Collection 2015",
+          reason:
+            "The closest companion release shares Torchic and Pikachu artwork with the 2016 collection. Comparing the two Pikachu cards provides a particularly useful lesson in identifying different promotional printings through expansion symbols.",
+        },
+        {
+          name: "XY—Ancient Origins",
+          reason:
+            "The largest individual source expansion contributed Magikarp, Meowth and Eevee. All three originated in Japan's Bandit Ring expansion and offer direct comparisons between ordinary commons and their European promotional holographics.",
+        },
+        {
+          name: "XY—Roaring Skies",
+          reason:
+            "Pikachu 20/108 and Togepi 43/108 supplied the artwork for two of the promotional cards. Their Japanese origins differ, with Pikachu coming from an XY-P promotional campaign and Togepi originating in Emerald Break.",
+        },
+        {
+          name: "McDonald's Collection 2021",
+          reason:
+            "The 25th Anniversary collection reused Totodile's Phantom Forces illustration and offered both holographic and non-holographic versions. Torchic also returned, although its 2021 artwork follows the earlier XY37 promotional illustration instead of the Primal Clash artwork used in 2016.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Bulbapedia – McDonald's Collection 2016 checklist and release history",
+          url: "https://bulbapedia.bulbagarden.net/wiki/McDonald%27s_Collection_2016_%28TCG%29",
+        },
+        {
+          title: "Nintendo Italy – Official 2016 Happy Meal promotion",
+          url: "https://www.nintendo.com/it-it/Notizie/Eventi/2016/I-Pokemon-invadono-l-Happy-Meal-di-McDonald-s-1163913.html",
+        },
+        {
+          title: "Pokémon Card Game Japan – McDonald's Pikachu 064/XY-P",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/30595",
+        },
+        {
+          title: "Pokémon TCG – Official XY Ancient Origins checklist",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy7_web_cardlist_en.pdf",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 12,
     era: "Other",
     releaseYear: 2016,
   },
   "McDonald's Promos 2017": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's Promos 2017",
+        series: "Sun & Moon",
+        release_date: "2017-11-07",
+        main_set_count: 12,
+        secret_rare_count: 0,
+        total_card_count: 12,
+        master_set_count: 12,
+        key_features: [
+          "Confetti Holofoil",
+          "Alola First Partners",
+          "Alolan Forms",
+          "Happy Meal Exclusives",
+          "Pikachu",
+        ],
+        summary: [
+          "McDonald's Promos 2017 brought the Pokémon of Alola to Happy Meals in the first McDonald's collection of the Sun & Moon era. Eleven cards reproduce commons from the Sun & Moon expansion, while Pikachu comes from the SM Black Star Promos. All twelve received a distinctive Confetti Holofoil finish.",
+          "The U.S. promotion ran from November 7 through December 4, 2017, following earlier releases in Australia and Europe. Each participating Happy Meal included a toy and one card. With 12 numbered cards, no secret rares and no parallel variants, the collection offers a compact introduction to Generation VII.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "An entirely holographic collection",
+          description:
+            "Every illustration features a Confetti Holofoil pattern of small, reflective squares. The treatment gives ordinary Sun & Moon commons a finish unavailable in their original booster packs, making this collection particularly rewarding for collectors who appreciate different printings of familiar artwork.",
+        },
+        {
+          title: "A miniature introduction to Alola",
+          description:
+            "All 12 cards are Basic Pokémon, representing ten different TCG types. The selection combines the three Alolan first partners, early-game encounters, two regional forms and Cosmog. Cutiefly even represents the Fairy type, giving this small checklist a distinctive connection to its era.",
+        },
+        {
+          title: "Alolan forms and zero-Energy attacks",
+          description:
+            "Alolan Meowth and Alolan Diglett showcase a characteristic design feature of early Sun & Moon regional forms. Their Furry Swipes and Spelunk attacks respectively require no Energy, indicated by a blank circle beside the attack name. Together, they preserve an interesting gameplay distinction from the generation.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu",
+          number: "5/12",
+          description:
+            "The collection's standout chase and its only card sourced from a Black Star Promo. kirisAki depicts Pikachu leaping through a sunlit forest, with its bright yellow silhouette standing out against the multicolored foil. The artwork originally appeared on SM04, distributed at Target's Pokémon Sun and Moon launch event in November 2016, giving this printing an additional connection to the games' debut.",
+        },
+        {
+          name: "Litten",
+          number: "3/12",
+          description:
+            "Akira Komayama's illustration places a watchful Litten on a rocky ledge, its black-and-red markings sharply contrasting with the reflective scenery. The same artwork appeared in the 2016 Alola Collection and later returned in McDonald's 2021 anniversary promotion, making this an excellent centerpiece for a collection of Litten's different holographic treatments.",
+        },
+        {
+          name: "Rowlet",
+          number: "1/12",
+          description:
+            "Megumi Mizutani's front-facing Rowlet perches on a branch surrounded by dense green foliage. The confetti pattern gives the forest a particularly effective dappled-light appearance. As the opening card and one of Alola's three first partners, it also makes a natural starting point for a Generation VII collection.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Cosmog",
+          number: "6/12",
+          description:
+            "Megumi Mizutani's star-speckled Cosmog floats against a dark background that makes excellent use of the reflective foil. Its modest Dust Gathering attack simply draws a card, an appealing contrast with its eventual evolution into Solgaleo or Lunala. Collectors can build an evolution display using the original Sun & Moon expansion.",
+        },
+        {
+          name: "Alolan Diglett",
+          number: "9/12",
+          description:
+            "Three golden whiskers and a Metal-type card frame distinguish this regional form. Its free Spelunk attack lets players rearrange the top three cards of their deck. The original Sun & Moon printing was even used in the official Pokémon TCG rulebook to demonstrate attacks with zero Energy cost.",
+        },
+        {
+          name: "Cutiefly",
+          number: "10/12",
+          description:
+            "Hitoshi Ariga's tiny, bright yellow Cutiefly hovers against shadowy woodland, where the confetti foil resembles scattered sunlight. Its pink Fairy-type frame and 30 HP are both unique within this collection, making it an especially distinctive choice for a type-themed binder.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set, complete numbered set and English master set each contain 12 cards. One Confetti Holofoil copy of every number from 1/12 through 12/12 completes the collection.",
+          "Pikachu and Litten deserve particular attention when budgeting. Together, they accounted for approximately 46% of the combined individual card prices displayed by TCG Collector in December 2026. Compare incomplete lots against the cost of acquiring these two separately.",
+        ],
+        variants: [
+          "All 12 cards have Confetti Holofoil illustrations. There are no standard non-holo or reverse-holo parallels within this release.",
+          "Identify the 2017 printing by its small expansion symbol and /12 collector number in the lower-left corner. The original Sun & Moon cards use /149 numbering, while the original Pikachu carries SM04.",
+          "Rowlet, Litten and Popplio returned with identical illustrations in McDonald's 2021 Collection. Those versions carry a 25th-anniversary logo and /25 numbering.",
+          "The collection was released in English, French, German, Italian and Spanish. Additional languages are separate collecting goals.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Relatively easy for collectors purchasing ungraded singles. The short checklist and single finish keep completion manageable, although Pikachu accounts for a disproportionate share of the cost. Collectors seeking consistently clean copies should inspect photographs for foil scratches, creases and edge wear.",
+        suggested_goals: [
+          {
+            title: "The Alolan regional forms",
+            description:
+              "Collect Alolan Meowth 8/12 and Alolan Diglett 9/12. These consecutive cards showcase regional redesigns and zero-Energy attacks. Only two comparatively inexpensive singles are required.",
+            difficulty: 6,
+          },
+          {
+            title: "Megumi Mizutani's Alola trio",
+            description:
+              "Pair Rowlet 1/12, Cosmog 6/12 and Alolan Diglett 9/12 to explore how one illustrator handles woodland, celestial and underground settings. All three are available as individual cards without requiring either of the two most expensive singles.",
+            difficulty: 9,
+          },
+          {
+            title: "The three Alola first partners",
+            description:
+              "Collect Rowlet 1/12, Litten 3/12 and Popplio 4/12. The trio recreates the starter selection from Pokémon Sun and Moon. Litten's higher acquisition cost makes this slightly more demanding than the other three-card goal.",
+            difficulty: 13,
+          },
+          {
+            title: "Complete English Confetti Holofoil set",
+            description:
+              "Acquire all 12 numbered cards, ideally in matching condition. The entire collection fits on one 12-pocket binder page. Pikachu, Litten and the need to source clean copies from a discontinued promotion account for most of the difficulty.",
+            difficulty: 24,
+          },
+        ],
+        product_notes:
+          "The original distribution paired one card with a Happy Meal toy. There were no conventional booster boxes or Elite Trainer Boxes. The release date listed here refers to the United States. Australia received the promotion during July and August 2017, while the UK received it from January 3 through February 6, 2018.",
+      },
+      interesting_trivia: [
+        {
+          title: "Four cards carry a 2016 copyright",
+          description:
+            "Rowlet, Litten, Popplio and Pikachu display a 2016 copyright despite belonging to the 2017 collection. All four had earlier promotional appearances. The expansion symbol and collector number are more reliable identifiers than the copyright year alone.",
+        },
+        {
+          title: "The original numbering hides a pattern",
+          description:
+            "Remove Pikachu and the remaining eleven cards follow their original Sun & Moon checklist order exactly. Their original numbers are 9, 13, 24, 39, 64, 72, 78, 86, 92, 106 and 109. This makes assembling a matching page of the original commons particularly straightforward.",
+        },
+        {
+          title: "Eight toys, twelve cards",
+          description:
+            "The U.S. promotion featured eight different toys. Solgaleo and Lunala appeared as toys but received no cards in the collection. Their shared evolutionary predecessor, Cosmog, occupies card 6/12.",
+        },
+      ],
+      collector_verdict:
+        "McDonald's Promos 2017 is particularly appealing to Alola enthusiasts, first-partner collectors and anyone interested in promotional foil treatments. Its manageable checklist makes it an approachable completion project, although Pikachu represents a substantial portion of the budget. Collectors seeking exclusive illustrations may find less to pursue, while those who enjoy comparing printings have several rewarding connections across the Sun & Moon era.",
+      related_expansions: [
+        {
+          name: "Sun & Moon",
+          reason:
+            "The source of eleven of the twelve cards. Collecting the original commons alongside their McDonald's counterparts creates a direct comparison between standard, reverse-holo and Confetti Holofoil treatments.",
+        },
+        {
+          name: "SM Black Star Promos",
+          reason:
+            "Pikachu SM04 supplied the artwork and attacks for 5/12. A separate Sequin Holofoil printing distributed through General Mills offers another variation for collectors specializing in this illustration.",
+        },
+        {
+          name: "Pikachu's New Friends",
+          reason:
+            "This Japanese four-card collection launched on November 18, 2016. Pikachu 004/004 shares kirisAki's artwork with the McDonald's printing, while its Rowlet, Litten and Popplio feature different illustrations. It offers an interesting comparison of the same four Pokémon at the beginning of the Sun & Moon era.",
+        },
+        {
+          name: "McDonald's Collection 2021",
+          reason:
+            "The 25th-anniversary collection reused the 2017 starter illustrations as Rowlet 7/25, Litten 15/25 and Popplio 23/25. Each received both non-holo and Confetti Holofoil versions, allowing collectors to assemble a nine-card display across the two promotions.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Bulbapedia — McDonald's Collection 2017 checklist and regional releases",
+          url: "https://bulbapedia.bulbagarden.net/wiki/McDonald%27s_Collection_2017_%28TCG%29",
+        },
+        {
+          title:
+            "TCG Collector — McDonald's Collection 2017 card gallery and market prices",
+          url: "https://www.tcgcollector.com/sets/11121/mcdonalds-collection-2017",
+        },
+        {
+          title:
+            "The Pokémon Company International — Official Sun & Moon card checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/sm1_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "The Pokémon Company — Pikachu's New Friends Japanese product gallery",
+          url: "https://www.pokemon-card.com/products/sm/sm0.html",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 12,
     era: "Other",
     releaseYear: 2017,
   },
   "McDonald's Promos 2018": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's Promos 2018",
+        series: "Sun & Moon",
+        release_date: "2018-10-16",
+        main_set_count: 12,
+        secret_rare_count: 0,
+        total_card_count: 12,
+        master_set_count: 12,
+        key_features: [
+          "Kanto Pokémon",
+          "Confetti Holofoil",
+          "Happy Meal Exclusives",
+          "Sun & Moon Reprints",
+        ],
+        summary: [
+          "McDonald's Promos 2018 brings together twelve original Kanto Pokémon in a compact collection of Sun & Moon-era reprints. Distributed through Happy Meals, each card received the distinctive McDonald's Confetti Holofoil treatment. The Kanto lineup coincided with the approaching release of Pokémon: Let's Go, Pikachu! and Let's Go, Eevee! on Nintendo Switch.",
+          "The U.S. promotion ran from October 16 through November 12, 2018. All twelve numbered cards are holographic, with no secret rares or additional subsets. An unusually important regional distinction makes this collection particularly interesting. France received a separate 40-card collection earlier that year.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Kanto through the eyes of Alola",
+          description:
+            "Every featured species originates from Generation I, although the illustrations come from the Sun & Moon era. Several retain recognizable Alolan locations, giving collectors an unusual combination of original-generation familiarity and seventh-generation visual storytelling.",
+        },
+        {
+          title: "Five expansions in twelve cards",
+          description:
+            "The collection draws four cards from Sun & Moon, three from Guardians Rising, two each from Burning Shadows and Crimson Invasion, and one from Ultra Prism. Every card is a Basic Pokémon, creating a cohesive character-focused collection across five otherwise distinct expansions.",
+        },
+        {
+          title: "Confetti Holofoil throughout",
+          description:
+            "The artwork windows feature reflective, irregularly shaped foil fragments. This treatment gives familiar illustrations a collectible finish distinct from their original expansion printings, particularly effective in scenes featuring water, foliage and colorful skies.",
+        },
+        {
+          title: "A significant regional divergence",
+          description:
+            "2018 marked the first time separate McDonald's Pokémon card collections were distributed in different countries during the same year. France received 40 numbered cards with two finishes each, making the regional distinction essential when completing or cataloguing the collection.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Psyduck",
+          number: "2/12",
+          description:
+            "Shibuzoh. depicts a bewildered Psyduck clutching its head amid colorful flowers and blue-green scenery. The dense confetti pattern complements the surrounding vegetation, while Confusion Wave amusingly leaves both Active Pokémon Confused. Its expressive artwork and strong secondary-market demand make it a priority acquisition.",
+        },
+        {
+          name: "Pikachu",
+          number: "4/12",
+          description:
+            "Shibuzoh.'s cheerful Pikachu stands between the player's house and Pokémon Center on Alola's Hau'oli Outskirts. Originally printed as Crimson Invasion 30/111, the illustration combines a recognizable game location with the franchise mascot. The confetti finish adds another distinctive printing for dedicated Pikachu collectors.",
+        },
+        {
+          name: "Eevee",
+          number: "11/12",
+          description:
+            "Shibuzoh.'s starry sky and grassy landscape provide an especially attractive backdrop for the reflective foil. The Energy Evolution Ability also gives this printing historical gameplay appeal, allowing Eevee to evolve directly from the deck when attached to a matching basic Energy. It pairs naturally with Pikachu as a tribute to the 2018 Let's Go games.",
+        },
+        {
+          name: "Slowpoke",
+          number: "5/12",
+          description:
+            "Mina Nakai illustrates Slowpoke reclining contentedly among flowers and dense greenery. Its uninterrupted pink silhouette stands out against the intricate foil background. The French collection also features this illustration, making it particularly rewarding for collectors comparing regional finishes.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Cubone",
+          number: "7/12",
+          description:
+            "Illustrator sui places Cubone in Alola's Vast Poni Canyon. Warm light falls across its face and body against a dark, expansive background, reinforcing the character's solitary nature. It offers one of the collection's strongest atmospheric illustrations.",
+        },
+        {
+          name: "Dratini",
+          number: "9/12",
+          description:
+            "Naoyo Kimura's underwater illustration surrounds Dratini with richly colored aquatic scenery. Its Signs of Evolution attack searches for Dratini, Dragonair and Dragonite together, making the card an appealing centerpiece for a collection dedicated to the entire evolutionary family.",
+        },
+        {
+          name: "Porygon",
+          number: "12/12",
+          description:
+            "Shin Nagasawa's angular Porygon projects a beam through a burst of vivid colors. The geometric foil fragments complement its digital appearance unusually well. Its Code Check attack, which reveals the opponent's face-down Prize cards to its user, adds a fitting technological detail.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The English main set, complete numbered set and master set each contain 12 cards. Collecting one Confetti Holofoil copy of every number from 1/12 through 12/12 completes the release.",
+          "Eight species appear in both regional collections, although Pikachu and Machop use different illustrations. Horsea, Cubone, Magnemite and Porygon are absent from France's 40-card checklist.",
+          "When purchasing singles, check the illustrated area for scratching, inspect the yellow borders for edge wear and confirm the printed set number. Angled photographs are particularly useful for evaluating the reflective surface.",
+        ],
+        variants: [
+          "English Confetti Holofoil — All 12 cards feature reflective confetti within the illustration window and carry numbering ending in /12.",
+          "The English collection has no standard non-holo or reverse-holo parallels.",
+          "France's separate /40 collection includes non-holo and Reverse Confetti Holofoil versions of every card, totaling 80 collectible combinations. These are excluded from the English master set.",
+          "French-language /12 cards also exist from French-speaking regions of Canada and Belgium. The printed denominator is therefore a more reliable identification method than language alone.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Low to moderate for ungraded singles. The short checklist and uniform foil treatment simplify completion, although Psyduck, Pikachu and other popular characters account for a disproportionate share of acquisition costs. Finding consistently clean foil surfaces adds difficulty for condition-conscious collectors.",
+        suggested_goals: [
+          {
+            title: "MAHOU's Pokémon pair",
+            description:
+              "Collect Growlithe 1/12 and Magnemite 8/12. Both feature MAHOU's distinctive outlined artwork against blue backgrounds. Only two singles are required, avoiding the collection's principal chase cards.",
+            difficulty: 8,
+          },
+          {
+            title: "The Let's Go partners",
+            description:
+              "Pair Pikachu 4/12 with Eevee 11/12. Their shared illustrator and association with the 2018 Nintendo Switch games give the pair a strong historical connection. Both attract dedicated character collectors, increasing the cost despite the small checklist.",
+            difficulty: 14,
+          },
+          {
+            title: "Complete Shibuzoh. trio",
+            description:
+              "Add Psyduck 2/12 to Pikachu and Eevee to collect every illustration by Shibuzoh. in the set. The contrasting landscapes make an attractive three-card display, although acquiring three particularly desirable singles increases the budget considerably.",
+            difficulty: 21,
+          },
+          {
+            title: "Complete English Confetti Holofoil collection",
+            description:
+              "Assemble all 12 cards in consistent, lightly played or better condition. The number of required singles is modest, but the discontinued distribution, popular characters and need to inspect older foil surfaces make completion a meaningful collecting project.",
+            difficulty: 30,
+          },
+        ],
+        product_notes:
+          "Participating U.S. McDonald's restaurants distributed one of twelve promotional cards alongside one of eight Legendary Pokémon toys in Happy Meals. There were no conventional booster boxes. Individual card distribution probabilities were not officially published, so equal odds should not be assumed.",
+      },
+      interesting_trivia: [
+        {
+          title: "Three characters, one illustrator",
+          description:
+            "Shibuzoh. illustrated Psyduck, Pikachu and Eevee, accounting for exactly one-quarter of the collection. Their original cards appeared across two different English expansions.",
+        },
+        {
+          title: "Two different McDonald's Pikachu illustrations",
+          description:
+            "The international Pikachu 4/12 uses Shibuzoh.'s Crimson Invasion artwork. France's Pikachu 17/40 instead uses Saya Tsuruta's illustration from Burning Shadows 40/147.",
+        },
+        {
+          title: "The two Machop cards are consecutive originals",
+          description:
+            "France's Machop 22/40 reprints Guardians Rising 62/145 by Kyoko Umemoto. The international Machop 6/12 reprints the immediately following card, Guardians Rising 63/145 by Masakazu Fukuda.",
+        },
+        {
+          title: "An Ability with much older roots",
+          description:
+            "Eevee's Energy Evolution concept originally appeared as a Pokémon Power in Neo Discovery, connecting this 2018 promotion to the early years of the English Pokémon TCG.",
+        },
+      ],
+      collector_verdict:
+        "McDonald's Promos 2018 is particularly rewarding for Kanto enthusiasts, illustrator collectors and fans of distinctive holographic treatments. Its twelve-card checklist makes completion approachable, although demand for several popular characters can make it more expensive than its size suggests. The absence of exclusive illustrations limits its appeal for collectors prioritizing original artwork, while the contrasting French edition offers considerable depth for regional specialists.",
+      related_expansions: [
+        {
+          name: "McDonald's Collection 2018 (France)",
+          reason:
+            "Released June 13, 2018, this separate collection contains 40 numbered cards and 80 combinations across non-holo and reverse-confetti finishes. Comparing its overlapping Pokémon with the international release reveals both artwork and foil differences.",
+        },
+        {
+          name: "Sun & Moon",
+          reason:
+            "The largest source expansion contributes Growlithe 21/149, Psyduck 28/149, Dratini 94/149 and Eevee 101/149. These originals provide a natural starting point for comparing standard expansion printings with McDonald's foil treatments.",
+        },
+        {
+          name: "Sun & Moon—Crimson Invasion",
+          reason:
+            "Supplies Pikachu 30/111 and Cubone 52/111. Both illustrations depict identifiable Alolan locations, connecting the collection's Kanto characters to the Sun & Moon games.",
+        },
+        {
+          name: "Ultradimensional Beasts",
+          reason:
+            "The Japanese SM4A expansion introduced Shibuzoh.'s Pikachu illustration as 015/050. Collecting it alongside Crimson Invasion 30/111 and McDonald's 4/12 traces the artwork across three distinct releases.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Bulbapedia — 2018 McDonald's regional checklists and distribution",
+          url: "https://bulbapedia.bulbagarden.net/wiki/McDonald%27s_Collection_2018_%28TCG%29",
+        },
+        {
+          title: "Pokumon — English McDonald's Collection 2018 card archive",
+          url: "https://pokumon.com/promo_set/mcdonald-s-collection-2018/?language=english",
+        },
+        {
+          title: "Pokémon Card Game Japan — Original Pikachu SM4A 015/050",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/34094",
+        },
+        {
+          title:
+            "The Pokémon Company — Let's Go, Pikachu! and Let's Go, Eevee! release announcement",
+          url: "https://press.pokemon.com/en/New-Information-Revealed-for-Pokemon-Lets-Go-Pikachu-and-Pokemon-Lets-",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 12,
     era: "Other",
     releaseYear: 2018,
   },
   "McDonald's Promos 2019": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's Promos 2019",
+        series: "Sun & Moon",
+        release_date: "2019-10-15",
+        main_set_count: 12,
+        secret_rare_count: 0,
+        total_card_count: 12,
+        master_set_count: 12,
+        key_features: [
+          "McDonald's Confetti Holofoil",
+          "Kanto Pokémon",
+          "Alolan Forms",
+          "Happy Meal Exclusives",
+        ],
+        summary: [
+          "McDonald's Promos 2019 brings together 12 Pokémon from the original Kanto roster, including four in their Alolan forms. Drawing artwork from eight Sun & Moon era expansions, the collection gives familiar cards a distinctive second life through McDonald's exclusive Confetti Holofoil treatment.",
+          "Released in the United States on October 15, 2019, the promotion paired each Pokémon-themed Happy Meal with a toy and one randomly selected holographic card. The English collection contains 12 numbered cards, no secret rares and no additional parallel finishes. Its compact checklist makes it particularly appealing to collectors of promotional cards, regional forms and alternative holofoil patterns.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "A distinctive holographic finish",
+          description:
+            "Every English card features the McDonald's Confetti Holofoil pattern, characterized by reflective, irregularly shaped flecks across the illustration background. The treatment gives even originally common Pokémon a premium presentation and provides a practical way to compare how different foil patterns transform identical artwork.",
+        },
+        {
+          title: "Kanto through an Alolan lens",
+          description:
+            "All 12 Pokémon belong to the original 151 species, but Alolan Exeggutor, Alolan Sandshrew, Alolan Meowth and Alolan Dugtrio represent their regional forms. Together, these four cards connect Generation I nostalgia with one of Generation VII's defining design innovations.",
+        },
+        {
+          title: "A miniature Sun & Moon retrospective",
+          description:
+            "The 12 cards draw from eight English expansions released during 2017 and 2018. Ultra Prism contributes four cards, Crimson Invasion contributes two, and six other expansions contribute one each. This variety makes the collection a compact showcase of different illustrators and visual styles from the era.",
+        },
+        {
+          title:
+            "The final English McDonald's collection before the 25th anniversary",
+          description:
+            "The 2019 release concludes the English McDonald's promotional run of the Sun & Moon era. The next collection arrived in 2021 with a substantially different format featuring 25 Pokémon, anniversary stamps and both holographic and non-holographic versions.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu",
+          number: "6/12",
+          description:
+            "Kagemaru Himeno depicts Pikachu sitting with its back partially turned, looking over its shoulder beneath a softly illuminated sky. The spacious background gives the confetti foil exceptional visibility. Originally released as Shining Legends 28/73, this illustration also exists with Water Web and Sequin holofoil treatments, making it particularly rewarding for Pikachu variant collectors.",
+        },
+        {
+          name: "Eevee",
+          number: "12/12",
+          description:
+            "Atsuko Nishida's overhead composition captures Eevee looking directly up from sunlit greenery. The reflective flecks complement the patches of light among the foliage. Originally printed as Ultra Prism 104/156, it offers Eevee collectors a distinctive alternative to the standard and reverse-holographic versions of the same artwork.",
+        },
+        {
+          name: "Gastly",
+          number: "7/12",
+          description:
+            "Shibuzoh. gives Gastly an exaggerated grin, angular eyes and a vivid cloud of purple gas surrounded by intricate patterns. The confetti foil intensifies the supernatural atmosphere. Its expressive illustration and connection to the Gengar evolutionary line give this Crimson Invasion reprint considerable appeal among Ghost-type collectors.",
+        },
+        {
+          name: "Lapras",
+          number: "5/12",
+          description:
+            "Saya Tsuruta illustrates Lapras rising through curling waves against a warm, luminous sky. The foil catches the open background and reinforces the impression of sunlight reflecting across the water. Its original Dragon Majesty printing, numbered 21/70, makes an attractive companion for collectors comparing photographic effects across different finishes.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Onix",
+          number: "9/12",
+          description:
+            "Mitsuhiro Arita's dramatic red cave illustration has roots in Neo Genesis 69/111 from 2000. The artwork returned in Celestial Storm 71/168 with updated gameplay statistics before receiving this McDonald's treatment. Displaying all three together reveals how a classic illustration travelled across nearly two decades of Pokémon TCG history.",
+        },
+        {
+          name: "Mankey",
+          number: "8/12",
+          description:
+            "Miki Tanaka's illustration references her earlier Machop artwork from Skyridge 74/144. Both Pokémon stand prominently beside a striking vertical waterfall in an open landscape. The visual connection creates an unexpected pairing between a 2003 e-Reader card and a modern Happy Meal promotional card.",
+        },
+        {
+          name: "Alolan Dugtrio",
+          number: "11/12",
+          description:
+            "Megumi Mizutani places the golden-haired trio near Sinnoh's Oreburgh Mine. Its Gold Rush attack requires no attached Energy and deals 30 damage for every Metal Energy discarded from the player's hand. The combination of regional geography, metallic foil and unconventional gameplay makes this an unusually layered promotional card.",
+        },
+        {
+          name: "Alolan Sandshrew",
+          number: "4/12",
+          description:
+            "Shin Nagasawa depicts the icy regional form against the snowy surroundings of Sinnoh's Snowpoint City. The holographic flecks resemble scattered ice crystals across the landscape. Together with Alolan Dugtrio, it forms a particularly interesting pair of Alolan Pokémon illustrated in recognizable Sinnoh locations.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The English main set, complete numbered set and master set each contain 12 cards. Collecting one copy of every number from 1/12 through 12/12 completes the release. There are no secret rares, separately numbered subsets or additional English parallel finishes.",
+          "France received a separate 40-card collection containing all 12 Pokémon from the English checklist alongside 28 additional Pokémon. Each French /40 card exists in both non-holographic and Confetti Holofoil versions, producing an independent 80-card master set.",
+          "When purchasing singles, prioritize clear photographs of the holographic surface, corners and card backs. The highly reflective illustrations can conceal scratches or indentations in straight-on photographs, making angled images particularly useful.",
+        ],
+        variants: [
+          "English Confetti Holofoil: The sole standard finish for all 12 cards. Look for reflective confetti-shaped fragments within the illustration, the McDonald's collection symbol, a denominator of 12 and the 2019 copyright date.",
+          "French 40-card edition: Available in non-holographic and Confetti Holofoil finishes. Its numbering follows a separate checklist, with Pikachu at 20/40 and Eevee at 40/40.",
+          "French-language 12-card edition: French-speaking regions of Canada and Belgium also received versions of the international 12-card collection. Check the printed denominator when distinguishing French-language editions.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Relatively easy for collectors purchasing ungraded singles. The 12-card checklist and single English finish keep completion manageable. Pikachu, Eevee and Gastly deserve early attention when budgeting. Assembling a consistently near-mint collection requires greater selectivity because every card has a holographic surface and the original distribution involved children's meals.",
+        suggested_goals: [
+          {
+            title: "Pikachu and Eevee promotional pair",
+            description:
+              "Collect Pikachu 6/12 and Eevee 12/12 to showcase two iconic Pokémon through contrasting illustrations by Kagemaru Himeno and Atsuko Nishida. Only two purchases are required, although both attract considerable interest from character collectors.",
+            difficulty: 9,
+          },
+          {
+            title: "The four Alolan forms",
+            description:
+              "Collect Alolan Exeggutor 2/12, Alolan Sandshrew 4/12, Alolan Meowth 10/12 and Alolan Dugtrio 11/12. The quartet represents four different TCG types and offers an affordable way to explore regional redesigns. The small checklist and absence of additional finishes keep the challenge modest.",
+            difficulty: 11,
+          },
+          {
+            title: "Complete English master set",
+            description:
+              "Acquire all 12 numbered holographic cards. The entire collection fits on a single 12-pocket binder page, creating a cohesive display. Its limited original distribution and the additional demand for several popular Pokémon introduce some difficulty, especially when matching condition across every card.",
+            difficulty: 21,
+          },
+          {
+            title: "Original artwork comparison collection",
+            description:
+              "Pair every McDonald's card with its corresponding English Sun & Moon expansion printing for a 24-card collection. This highlights the visual impact of the exclusive foil treatment. Most original printings are straightforward acquisitions, although sourcing cards from eight different expansions and matching the correct illustrations requires additional research.",
+            difficulty: 26,
+          },
+          {
+            title: "English and French master collections",
+            description:
+              "Combine the 12 English holographic cards with all 80 cards from France's separate 40-card release. The resulting 92-card collection captures both distribution formats. Regional availability, international sourcing and the need to obtain two finishes of every French card make this a substantially more demanding project.",
+            difficulty: 51,
+          },
+        ],
+        product_notes:
+          "The US promotion ran from October 15 through November 11, 2019, while supplies lasted. Each participating Pokémon-themed Happy Meal included one random holographic card and a toy. There were no conventional retail booster boxes. France instead distributed four-card mini booster packs containing two non-holographic and two holographic cards. The UK received the 12-card promotion from January 1 through January 28, 2020.",
+      },
+      interesting_trivia: [
+        {
+          title: "Pikachu received two food promotions in 2019",
+          description:
+            "The same Kagemaru Himeno illustration appeared earlier that year in General Mills Let's Go, Kanto! cereal mini packs with a Sequin Holofoil finish. The McDonald's version gives collectors a second food-exclusive treatment of the artwork.",
+        },
+        {
+          title: "Three Pokémon can attack without attached Energy",
+          description:
+            "Alolan Sandshrew's Fury Swipes, Alolan Meowth's Spoil the Fun and Alolan Dugtrio's Gold Rush all feature the zero-Energy attack symbol, a characteristic design feature of several Sun & Moon era Alolan Pokémon.",
+        },
+        {
+          title: "Only two Pokémon returned from 2018",
+          description:
+            "Pikachu and Eevee are the only species shared between the English 2018 and 2019 McDonald's collections. Both received different artwork and card numbers, making the four cards a natural miniature collection.",
+        },
+        {
+          title: "Two evolving Pokémon without their predecessors",
+          description:
+            "Alolan Exeggutor and Alolan Dugtrio are the English collection's only Stage 1 Pokémon. Neither Exeggcute nor Alolan Diglett appears in its checklist. France's larger edition includes Alolan Diglett at 33/40, immediately before Alolan Dugtrio at 34/40.",
+        },
+      ],
+      collector_verdict:
+        "McDonald's Promos 2019 offers an accessible route into collecting exclusive holofoil treatments, with a particularly strong combination of Kanto nostalgia and Alolan character designs. Its compact size rewards completionists, while the older artwork connections give experienced collectors worthwhile discoveries. Collectors seeking original illustrations or elaborate rarity hierarchies will find less variety, but the collection excels as a cohesive promotional display and a companion to Sun & Moon era binders.",
+      related_expansions: [
+        {
+          name: "McDonald's Collection 2019 (France)",
+          reason:
+            "The separate French edition expands the roster to 40 Pokémon and introduces two finishes per card. Its additional selections include Bulbasaur, Charmander, Moltres, Articuno and Zapdos, providing a substantially broader Kanto collection.",
+        },
+        {
+          name: "Sun & Moon—Ultra Prism",
+          reason:
+            "The largest source of artwork for this promotion, contributing Magmar 18/156, Alolan Sandshrew 28/156, Alolan Dugtrio 79/156 and Eevee 104/156. Their Japanese origins span Ultra Sun and Ultra Moon. These four cards provide a convenient starting point for comparing original and promotional finishes.",
+        },
+        {
+          name: "Shining Legends",
+          reason:
+            "The source of Pikachu 28/73, originally published in Japan as Shining Legends 029/072. Its subsequent Water Web, Sequin and McDonald's Confetti Holofoil treatments make this illustration especially interesting for collectors specializing in printing variants.",
+        },
+        {
+          name: "McDonald's Collection 2018",
+          reason:
+            "The preceding English promotion shares the 12-card Confetti Holofoil format and emphasis on original Kanto species. Comparing its Pikachu 4/12 and Eevee 11/12 with their 2019 counterparts highlights how successive McDonald's collections revisited popular characters through different artwork.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Bulbapedia — McDonald's Collection 2019 release details and regional checklists",
+          url: "https://bulbapedia.bulbagarden.net/wiki/McDonald%27s_Collection_2019_(TCG)",
+        },
+        {
+          title:
+            "Pokumon — English McDonald's Collection 2019 card gallery and printing history",
+          url: "https://pokumon.com/promo_set/mcdonald-s-collection-2019/?language=english",
+        },
+        {
+          title: "Pokémon TCG — Official Sun & Moon—Ultra Prism checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/sm5_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — Original Shining Legends Pikachu 029/072",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/34025/regu/all",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 12,
     era: "Other",
     releaseYear: 2019,
   },
   "McDonald's Promos 2022": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's Promos 2022",
+        series: "Sword & Shield",
+        release_date: "2022-08-03",
+        main_set_count: 15,
+        secret_rare_count: 0,
+        total_card_count: 15,
+        master_set_count: 15,
+        key_features: [
+          "Happy Meal Exclusives",
+          "Match Battle",
+          "Confetti Holofoil",
+          "Sword & Shield Reprints",
+        ],
+        summary: [
+          "McDonald's Promos 2022, also known as McDonald's Collection 2022, brought Pokémon cards back to Happy Meals with a new way to play. Its 15 Pokémon feature familiar Sword & Shield illustrations, but their newly assigned collector numbers double as playable statistics in Match Battle, a simplified game built around comparing information printed on the cards.",
+          "The English promotion debuted in the UK on August 3, 2022, followed by the US on August 16. The checklist runs from Ledyba 1/15 to Smeargle 15/15, comprising six confetti holos, nine nonholos and no secret rares. Every card has a single designated finish.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "A game hidden in the card details",
+          description:
+            "Match Battle uses a spinner to select HP, height, weight, Pokédex number or collector number. A coin flip determines whether the higher or lower value wins. This gives ordinarily overlooked information a purpose, with even Ledyba 1/15 capable of beating every other card when the lowest collector number wins.",
+        },
+        {
+          title: "Six dedicated confetti holos",
+          description:
+            "The distinctive McDonald's foil pattern scatters irregular reflective shapes across the illustration. Unlike the 2021 anniversary collection, which offered every card in two finishes, the 2022 release assigns each Pokémon a single finish. This substantially reduces the number of cards required for completion.",
+        },
+        {
+          title: "Five expansions in 15 cards",
+          description:
+            "Seven designs originate from Evolving Skies, three each from Chilling Reign and Fusion Strike, and one each from Darkness Ablaze and Vivid Voltage. The promotional finishes also change the original rarity hierarchy, giving several previously common cards an exclusive holographic treatment.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu",
+          number: "7/15",
+          description:
+            "Illustrator chibi depicts Pikachu standing on a rock surrounded by yellow flowers, with a mountainous landscape behind it. The confetti foil catches the light across the open sky, accentuating Pikachu's silhouette. Its mascot status and numerous alternative printings make it the collection's natural centerpiece. Compare it with Evolving Skies 049/203 and the pumpkin-stamped 2022 Trick or Trade edition.",
+        },
+        {
+          name: "Growlithe",
+          number: "4/15",
+          description:
+            "Narumi Sato captures Growlithe resting with its head held high, combining its playful appearance with a watchful expression. The dark foliage provides particularly strong contrast against the reflective confetti and cream-colored mane. Originally a common card in Fusion Strike, this printing gives a familiar Generation I favorite a distinctive display treatment.",
+        },
+        {
+          name: "Victini",
+          number: "5/15",
+          description:
+            "Teeziro's bright illustration surrounds the Victory Pokémon with warm, luminous colors that complement the confetti pattern. Victini is the collection's only Mythical Pokémon. Its original Evolving Skies printing was already a holo rare, making this an especially interesting comparison for collectors interested in alternative foil patterns.",
+        },
+        {
+          name: "Smeargle",
+          number: "15/15",
+          description:
+            "Kouki Saitou illustrates Smeargle running along a forest path, leaving green paint behind. The final numbered card opens a four-card visual narrative spanning two English expansions. Its Live Painting attack reinforces the artistic theme by rewarding players for revealing different basic Energy types.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Lapras",
+          number: "6/15",
+          description:
+            "Look above Lapras's shell on the right. Atsushi Furusawa has included Galar Gym Leader Melony standing on the ice. The cameo connects directly to Wintry Call, an attack that searches for up to two Melony cards. Pairing this nonholo with a Melony Supporter creates a small collection linking character artwork and gameplay.",
+        },
+        {
+          name: "Drampa",
+          number: "14/15",
+          description:
+            "Tomokazu Komiya's turquoise dragon twists through energetic streaks of orange, purple and blue. The expressive brushwork makes this the collection's most unconventional illustration. It is also the only Dragon-type card in the set, and the same artwork appears on Japan's stamped holographic promo 212/S-P, offering an interesting international pairing.",
+        },
+        {
+          name: "Tynamo",
+          number: "10/15",
+          description:
+            "Illustrator sowsow depicts the tiny Pokémon emerging from the water beside a flower-lined path. Its Levitate Ability removes its Retreat Cost when Energy is attached, echoing its video game Ability. The connection between the illustration, movement and card mechanics gives this easily overlooked nonholo considerable character.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set, complete numbered set and English master set each contain 15 cards. One copy of every number covers every available pack finish. The promotional accessories are optional collectibles outside the card checklist.",
+          "Six packs represent the theoretical minimum for obtaining all six holos. Even with perfect holo pulls, those packs would produce 18 nonholo cards for just nine distinct positions. Purchasing missing singles is consequently the more efficient route to completion.",
+        ],
+        variants: [
+          "Confetti Holofoil — Rowlet 2/15, Gossifleur 3/15, Growlithe 4/15, Victini 5/15, Pikachu 7/15 and Smeargle 15/15. Tilt the card under light to reveal irregular reflective flecks within the illustration.",
+          "Nonholo — Ledyba, Lapras, Chinchou, Flaaffy, Tynamo, Cutiefly, Bewear, Pangoro and Drampa. These nine cards have no corresponding holographic versions within this release.",
+          "There are no reverse holos or additional parallel finishes. Check the promotional set symbol and /15 numbering at the bottom left to distinguish these cards from their original expansion printings.",
+        ],
+        pull_rates: [
+          {
+            rarity: "Confetti Holofoil",
+            rate: "1 guaranteed per four-card booster pack (100% of packs). Pokémon has not published individual card probabilities.",
+          },
+          {
+            rarity: "Nonholo",
+            rate: "3 per four-card booster pack.",
+          },
+        ],
+        pull_rates_sources: [
+          {
+            title: "Pokémon — Official Match Battle booster contents",
+            url: "https://www.pokemon.com/us/news/mcdonald-s-and-pokemon-introduce-happy-meal-pokemon-tcg-match-battle",
+          },
+        ],
+        completion_difficulty:
+          "Very easy for collectors purchasing ungraded English singles. Pikachu represents the largest individual expense, while the remaining checklist is relatively inexpensive. The main practical consideration is condition, particularly surface scratches on the six holos. Compare complete-set offers against individual purchases including shipping.",
+        suggested_goals: [
+          {
+            title: "The six confetti holos",
+            description:
+              "Collect all six holographic Pokémon to capture the promotion's signature visual feature. Only six singles are required, with Pikachu accounting for much of the acquisition cost. The absence of additional foil variants keeps the goal highly accessible.",
+            difficulty: 7,
+          },
+          {
+            title: "The complete 15-card master set",
+            description:
+              "Add the nine nonholos to the six holographic cards. The additional cards are inexpensive and collectively fill one nine-pocket binder page. Finding clean copies of every card requires modest effort, with no secret rares or alternative finishes extending the checklist.",
+            difficulty: 10,
+          },
+          {
+            title: "Two binder pages and Smeargle's complete story",
+            description:
+              "Arrange all 15 cards numerically across two nine-pocket pages. Fill the remaining three pockets with Fusion Strike Meowth 199/264, Evolving Skies Eldegoss 016/203 and Fusion Strike Mawile 119/264, in that order. These complete Smeargle's illustrated forest narrative. The three additional cards are accessible, although sourcing specific printings across two expansions adds a little difficulty.",
+            difficulty: 13,
+          },
+        ],
+        product_notes:
+          "The promotion distributed four-card mini boosters through participating McDonald's restaurants. The US Match Battle package included a coin, spinner, instruction sheet and card box. UK customers could select a Pokémon handbook as an alternative to the toy. There were no conventional retail booster boxes. Collectors preserving the complete promotional experience can also pursue the original packaging and matching accessories.",
+      },
+      interesting_trivia: [
+        {
+          title: "The taller Pokémon weighs less",
+          description:
+            "Drampa measures 9 feet 10 inches and weighs 407.9 pounds. Lapras measures 8 feet 2 inches and weighs 485 pounds. In Match Battle, switching from height to weight reverses the winner whenever the higher value wins.",
+        },
+        {
+          title: "Two generations of regulation marks",
+          description:
+            "Rowlet 2/15 and Tynamo 10/15 retain the D regulation mark associated with their 2020 originals. The other 13 cards carry E. These small letters reveal the collection's mixed printing history despite every card bearing a 2022 copyright.",
+        },
+        {
+          title: "Three evolutions without their predecessors",
+          description:
+            "Flaaffy, Bewear and Pangoro are the only Stage 1 Pokémon included. Their corresponding Basic Pokémon, Mareep, Stufful and Pancham, are absent. Match Battle makes those evolution requirements irrelevant, allowing all 15 cards to participate independently.",
+        },
+      ],
+      collector_verdict:
+        "McDonald's Promos 2022 is particularly rewarding for budget-conscious completionists and collectors nostalgic for Happy Meal promotions. Its six confetti holos provide a recognizable visual identity, while the nonholos offer discoveries ranging from Trainer cameos to unusual illustrator choices. Collectors seeking exclusive illustrations will find its appeal more limited because all 15 artworks appeared in earlier releases.",
+      related_expansions: [
+        {
+          name: "McDonald's Collection 2021",
+          reason:
+            "The preceding anniversary collection featured 25 Pokémon, each available in nonholo and confetti holo finishes. Collecting both versions required 50 cards. Pikachu and Rowlet appear in both years, making them useful points of comparison between the two promotional formats.",
+        },
+        {
+          name: "Sword & Shield—Evolving Skies",
+          reason:
+            "Seven of the 15 cards originate from this expansion, including Pikachu 049/203, Victini 020/203 and Smeargle 128/203. Comparing the original cards with their promotional counterparts demonstrates how different foil treatments can change the presentation of identical artwork.",
+        },
+        {
+          name: "Sword & Shield—Fusion Strike",
+          reason:
+            "The original source of Growlithe, Bewear and Pangoro. It also contains Meowth 199/264 and Mawile 119/264, which supply the second and fourth illustrations in Smeargle's forest narrative.",
+        },
+        {
+          name: "Eevee Heroes",
+          reason:
+            "This Japanese subset originally brought together all four illustrations in Kouki Saitou's forest sequence. It also contains the original Japanese printings of Pikachu 026/069 and Smeargle 059/069, making it especially relevant to collectors comparing Japanese originals with international promotional editions.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon — Official 2022 Match Battle announcement",
+          url: "https://www.pokemon.com/us/news/mcdonald-s-and-pokemon-introduce-happy-meal-pokemon-tcg-match-battle",
+        },
+        {
+          title: "Pokellector — Match Battle card scans and numbered checklist",
+          url: "https://www.pokellector.com/McDonalds-Match-Battle-Expansion/",
+        },
+        {
+          title: "Pokémon — Official Evolving Skies checklist and rarities",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh7_web_cardlist_en.pdf",
+        },
+        {
+          title: "Pokémon Card Game Japan — Drampa promotional card 212/S-P",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/39918",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 15,
     era: "Other",
     releaseYear: 2022,
   },
   "McDonald's Promos 2023": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's Promos 2023",
+        series: "Scarlet & Violet",
+        release_date: "2023-07-27",
+        main_set_count: 15,
+        secret_rare_count: 0,
+        total_card_count: 15,
+        master_set_count: 15,
+        key_features: [
+          "Paldea Starters",
+          "Confetti Holos",
+          "Silver Borders",
+          "Match Battle",
+          "Happy Meal Exclusives",
+        ],
+        summary: [
+          "McDonald's Promos 2023 brought the Scarlet & Violet era to Happy Meals, introducing Paldea's three starter Pokémon to the restaurant's annual trading card promotion. It was the first McDonald's collection to feature the new silver borders, extending its distinctive confetti holofoil pattern beyond the illustration and onto the card frame.",
+          "The promotion debuted in Germany and Austria on July 27, 2023, followed by the UK on August 23 and the US on September 12. Its 15 numbered cards comprise six confetti holos and nine non-holos, with no secret rares. Each four-card pack supported the returning Match Battle minigame.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Confetti holofoil meets silver borders",
+          description:
+            "The Scarlet & Violet redesign replaced the familiar yellow borders of English Pokémon cards with silver ones. McDonald's distinctive confetti pattern now extends across both the illustration and outer frame, making the 2023 collection an important visual transition in the history of these promotions.",
+        },
+        {
+          title: "A miniature introduction to Paldea",
+          description:
+            "Eleven of the 15 featured Pokémon debuted in Generation IX. Fourteen cards reproduce artwork from the Scarlet & Violet base set, with the remaining illustration originating from Paldea Evolved. The selection captures the opening months of the generation in a compact, independently numbered collection.",
+        },
+        {
+          title: "Match Battle gives ordinary card details a purpose",
+          description:
+            "The returning minigame uses printed statistics including HP, height, weight, Pokédex number and collector number. A coin determines whether the higher or lower value wins. This makes even low-HP Pokémon useful and gives collectors a reason to preserve the accompanying game pieces.",
+        },
+        {
+          title: "A dedicated promotional identity",
+          description:
+            "Every card carries the M23 expansion code and its own three-digit collector number. Even non-holographic cards are distinguishable from their original expansion printings, giving collectors of individual Pokémon another identifiable edition to pursue.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu",
+          number: "006/015",
+          description:
+            "OKACHEKE depicts Pikachu bounding through a sunlit urban street, its bright yellow silhouette standing out against the detailed buildings. The confetti foil adds sparkle to the surrounding scenery. As the collection's only Paldea Evolved reprint and its leading singles-market attraction, it is the natural centerpiece for both Pikachu specialists and McDonald's collectors.",
+        },
+        {
+          name: "Sprigatito",
+          number: "001/015",
+          description:
+            "Saya Tsuruta's playful illustration places Sprigatito among flowers and greenery, with the confetti pattern creating a particularly effective impression of light filtering through foliage. Its position at the very beginning of the checklist also makes it a fitting introduction to Paldea's first McDonald's collection.",
+        },
+        {
+          name: "Fuecoco",
+          number: "002/015",
+          description:
+            "Akira Komayama captures Fuecoco sitting contentedly with its mouth wide open. The simple, expressive pose leaves considerable background space for the confetti foil to shine, while the warm orange card frame provides a strong contrast to the other two starters.",
+        },
+        {
+          name: "Quaxly",
+          number: "003/015",
+          description:
+            "Mizue places Quaxly between colorful flowers beside a lake, using a symmetrical composition that emphasizes its distinctive blue crest. The water and open sky complement the reflective treatment, completing a consecutive three-card starter display illustrated by three different artists.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Cetitan",
+          number: "005/015",
+          description:
+            "Anesaki Dynamic's dramatic low-angle composition sends Cetitan charging through a spray of snow. The scattered white particles suit the confetti foil particularly well. Pair it with Cetoddle 004/015 to showcase the collection's only complete evolutionary line.",
+        },
+        {
+          name: "Cyclizar",
+          number: "014/015",
+          description:
+            "Ryota Murayama's woodland scene uses shafts of sunlight and deep shadows to emphasize Cyclizar's movement. The original Scarlet & Violet 164/198 was a holographic rare, making this non-holographic printing an interesting example of how promotional releases can change an illustration's appearance.",
+        },
+        {
+          name: "Tandemaus",
+          number: "013/015",
+          description:
+            "Illustrator yuu depicts the two little mice together beneath a tree, surrounded by warm woodland colors. The pairing carries through to the card's Double Hit attack, which requires two coin flips. That connection between character design, illustration and gameplay gives this inexpensive non-holo unexpected charm.",
+        },
+        {
+          name: "Kirlia",
+          number: "015/015",
+          description:
+            "Kawayoo frames Kirlia with sweeping foliage and vivid blue-green light. Its position is also unusual. Despite being a Psychic-type Pokémon, it closes the checklist after three Colorless Pokémon, separated from the other Psychic-type card, Flittle 009/015.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set, complete numbered set and English master set each contain 15 cards. Every collector number has one designated finish, so collecting all six holos and nine non-holos completes the entire card release.",
+          "The six holographic cards account for 40% of the checklist. Completing them through sealed packs requires at least six packs even under perfect conditions, and duplicates can quickly make buying individual cards more economical.",
+        ],
+        variants: [
+          "Confetti Holofoil (6 cards) — Sprigatito 001/015, Fuecoco 002/015, Quaxly 003/015, Cetitan 005/015, Pikachu 006/015 and Klawf 011/015. Look for irregular reflective flecks across the illustration and silver border.",
+          "Non-Holofoil (9 cards) — Cetoddle, Pawmi, Kilowattrel, Flittle, Sandaconda, Blissey, Tandemaus, Cyclizar and Kirlia. The M23 expansion code and /015 numbering distinguish them from their original printings.",
+          "There are no separate reverse holos or alternate pack finishes to collect. Foreign-language editions, packaging and game accessories fall outside the 15-card English master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Very easy through ungraded singles. The small checklist and absence of parallel variants keep completion costs modest. Pikachu represents the largest individual expense, accounting for roughly half the combined card value in TCG Collector's price listing. Check whether it is included before comparing incomplete lots with complete sets.",
+        suggested_goals: [
+          {
+            title: "Cetoddle and Cetitan Evolution Pair",
+            description:
+              "Collect 004/015 and 005/015 together. Two inexpensive consecutive cards capture the transformation from a playful youngster to an enormous snow-dwelling Pokémon while demonstrating both available finishes.",
+            difficulty: 2,
+          },
+          {
+            title: "Paldea Starter Trio",
+            description:
+              "Collect Sprigatito, Fuecoco and Quaxly in positions 001–003. Their consecutive numbering, contrasting colors and matching confetti treatment make an attractive three-pocket display. All three are accessible singles, although they attract more collector interest than most supporting Pokémon.",
+            difficulty: 5,
+          },
+          {
+            title: "All Six Confetti Holos",
+            description:
+              "Assemble the three starters alongside Cetitan, Pikachu and Klawf. This captures the promotion's signature visual feature in six cards. Pikachu accounts for most of the acquisition challenge, while the remaining five are comparatively inexpensive.",
+            difficulty: 9,
+          },
+          {
+            title: "Complete 15-Card Master Set",
+            description:
+              "Collect every numbered card from 001/015 through 015/015. The nine additional non-holos are affordable, and there are no secret rares or parallel finishes to track down. The discontinued Happy Meal distribution adds some sourcing effort, but the complete run remains highly approachable through singles.",
+            difficulty: 12,
+          },
+        ],
+        product_notes:
+          "Participating McDonald's restaurants distributed four-card promotional packs through Happy Meals, containing one confetti holo and three non-holos. The Match Battle accessories included a coin and game instructions, with packaging varying by market. No conventional retail booster boxes were released. Official probabilities for individual cards could not be verified.",
+      },
+      interesting_trivia: [
+        {
+          title: "The wrapper leaves out two holos",
+          description:
+            "The English booster wrapper features Pikachu and the three Paldea starters. All four are holographic cards, but Cetitan and Klawf also received the confetti treatment despite being absent from the wrapper artwork.",
+        },
+        {
+          title: "One Pikachu illustration, several collectible editions",
+          description:
+            "OKACHEKE's Pikachu first appeared in Japan's Clay Burst as 017/071. Its English printings include Paldea Evolved 062/193, the McDonald's confetti holo and a 2023 Trick or Trade version carrying a Pikachu-shaped pumpkin stamp.",
+        },
+        {
+          title: "The weakest HP can win",
+          description:
+            "Flittle 009/015 has just 30 HP, while Cetitan 005/015 has 180 HP. In Match Battle, Flittle wins that comparison whenever the coin favors the lower value, reversing the usual advantage of a larger HP total.",
+        },
+        {
+          title: "Fourteen illustrations from one expansion",
+          description:
+            "Pikachu is the only card whose original English printing came from outside the Scarlet & Violet base set. Collectors assembling matching original and promotional printings need just two English source expansions.",
+        },
+      ],
+      collector_verdict:
+        "McDonald's Promos 2023 is particularly rewarding for collectors of Paldea's starters, Pikachu and unusual holofoil treatments. Its historical appeal comes from bringing silver borders to the long-running McDonald's promotional line, while the compact checklist makes it an excellent introductory master set. Collectors seeking exclusive illustrations may find less to pursue, since all 15 artworks appeared previously.",
+      related_expansions: [
+        {
+          name: "Scarlet & Violet",
+          reason:
+            "The source of 14 of the 15 illustrations, including Sprigatito 013/198, Fuecoco 036/198 and Quaxly 052/198. Comparing the originals with their M23 counterparts reveals how different foil treatments and numbering distinguish promotional editions.",
+        },
+        {
+          name: "Paldea Evolved",
+          reason:
+            "Pikachu 062/193 supplied the collection's only illustration from this expansion. Its standard and reverse-holographic editions complement the McDonald's confetti printing.",
+        },
+        {
+          name: "McDonald's Promos 2022",
+          reason:
+            "The preceding Match Battle collection also contained 15 cards and six confetti holos. Displaying its yellow-bordered Pikachu 7/15 alongside the silver-bordered 2023 Pikachu illustrates the transition between the Sword & Shield and Scarlet & Violet eras.",
+        },
+        {
+          name: "Clay Burst",
+          reason:
+            "This Japanese expansion introduced OKACHEKE's Pikachu 017/071. It provides the starting point for a cross-language collection tracing the illustration through its subsequent English expansion and promotional releases.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Bulbapedia — McDonald's Collection 2023 Checklist and Distribution",
+          url: "https://bulbapedia.bulbagarden.net/wiki/McDonald%27s_Collection_2023_(TCG)",
+        },
+        {
+          title:
+            "TCG Collector — McDonald's Match Battle 2023 Card Gallery and Prices",
+          url: "https://www.tcgcollector.com/sets/11582/mcdonalds-match-battle-2023",
+        },
+        {
+          title:
+            "The Pokémon Company International — Official Scarlet & Violet Card Checklist",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+        },
+        {
+          title: "Pokémon Card Game Japan — Clay Burst Pikachu 017/071",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/43153",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 15,
     era: "Other",
     releaseYear: 2023,
   },
   "McDonald's Promos 2024": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "McDonald's Promos 2024",
+        series: "McDonald's Collection",
+        release_date: "2024-12-04",
+        main_set_count: 15,
+        secret_rare_count: 0,
+        total_card_count: 15,
+        master_set_count: 15,
+        key_features: [
+          "Dragon Discovery",
+          "Confetti Holofoil",
+          "Happy Meal Exclusives",
+          "Cross-Era Reprints",
+          "Yellow and Silver Borders",
+        ],
+        summary: [
+          "McDonald's Promos 2024, marketed as Dragon Discovery, is a Scarlet & Violet-era promotional collection celebrating dragon-themed Pokémon. Its 15 cards revisit illustrations from two generations of the Pokémon TCG, bringing together familiar favorites and Paldea's legendary Pokémon in a compact, individually numbered collection.",
+          "The promotion debuted in France on December 4, 2024, and reached the United States on January 21, 2025. Distributed through four-card Happy Meal packs, the set contains seven confetti holofoils and eight non-holos, with no secret rares. Its distinctive combination of yellow and silver borders makes the transition between TCG design eras especially visible.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Two generations of card design",
+          description:
+            "The eight Sword & Shield-era reprints retain their yellow borders, while all seven Scarlet & Violet-era cards feature silver borders and confetti holofoil. This unusually clear division makes the collection a miniature showcase of the visual changes introduced with Scarlet & Violet.",
+        },
+        {
+          title: "Dragon Pokémon across different TCG types",
+          description:
+            "Only Dragonite carries the Dragon-type symbol. Several other Pokémon classified as Dragon-type in the video games appear under different TCG types, including Psychic-type Dragapult, Darkness-type Hydreigon and Colorless-type Rayquaza. The selection illustrates how the TCG interprets Pokémon with multiple types.",
+        },
+        {
+          title: "McDonald's distinctive foil treatment",
+          description:
+            "The promotional holofoils feature reflective, irregular confetti-like shapes across the illustration and silver border. Existing artwork gains a noticeably different appearance under changing light, giving collectors a reason to pursue these editions even when they own the original cards.",
+        },
+        {
+          title: "A change from Match Battle",
+          description:
+            "The preceding 2022 and 2023 McDonald's collections incorporated a separate Match Battle game using coins and spinners. Dragon Discovery shifted the accompanying activity toward illustrated posters and stickers while retaining the compact 15-card format.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Dragonite",
+          number: "012/015",
+          description:
+            "Sanosuke Sakuma depicts Dragonite gliding above an island-dotted ocean with an unmistakably cheerful expression. The confetti foil catches the blue sky and white clouds particularly well. Originally featured in Scarlet & Violet—151, this illustration also represents the collection's only actual Dragon-type card.",
+        },
+        {
+          name: "Pikachu",
+          number: "002/015",
+          description:
+            "Naoyo Kimura's softly textured woodland illustration originally appeared as a common card in Scarlet & Violet—151. The McDonald's printing transforms its sunlit foliage into a sparkling backdrop, making it an especially appealing addition to collections documenting different finishes of the same Pikachu artwork.",
+        },
+        {
+          name: "Charizard",
+          number: "001/015",
+          description:
+            "Ryuta Fuse places Galar Champion Leon beside his roaring Charizard in a scene framed by flames. Their partnership extends into the card's mechanics, with Royal Blaze gaining 50 damage for each Leon card in the discard pile. Its opening checklist position and Vivid Voltage heritage give this non-holo considerable appeal.",
+        },
+        {
+          name: "Umbreon",
+          number: "009/015",
+          description:
+            "Souichirou Gunjima's moonlit shoreline scene captures Umbreon running through shallow water, its yellow rings illuminated against deep purple surroundings. Previously released in English as the Cosmos Holofoil SWSH129 promo, this non-holo edition offers Eeveelution collectors a distinctive alternative presentation.",
+        },
+        {
+          name: "Rayquaza",
+          number: "014/015",
+          description:
+            "Illustrator so-taro emphasizes Rayquaza's serpentine form through a sweeping aerial composition above the clouds. The artwork previously appeared on the SWSH029 promotional card in different Cosmos Holofoil treatments. Its McDonald's non-holo printing makes an interesting companion piece for collectors tracing those variations.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Dragapult",
+          number: "006/015",
+          description:
+            "Look closely at Teeziro's atmospheric forest illustration and two Dreepy are visible inside Dragapult's horns. Its Dragon Launcher attack recreates this biological detail by discarding Benched Dreepy to damage opposing Pokémon. The artwork, attack and Pokédex description all tell the same story.",
+        },
+        {
+          name: "Hydreigon",
+          number: "010/015",
+          description:
+            "Teeziro also illustrated this dramatic three-headed composition, with each mouth charging a glowing sphere of energy. Its Tri Howl Ability examines three cards from the deck, echoing Hydreigon's anatomy. Displaying it alongside Dragapult creates a particularly effective two-card illustrator collection spanning both border styles.",
+        },
+        {
+          name: "Quagsire",
+          number: "007/015",
+          description:
+            "Otumami's simplified shapes, warm sunset and sparkling water give Quagsire a wonderfully placid appearance. Its Fickle Impact attack humorously reinforces that personality, dealing 180 damage but doing absolutely nothing when its player has exactly two, four or six Prize cards remaining.",
+        },
+        {
+          name: "Hatenna",
+          number: "005/015",
+          description:
+            "Akira Komayama contrasts Hatenna's delighted expression with a shadowy, muted forest. This Champion's Path illustration also appeared in the 2022 Trick or Trade BOOster Bundle with a Pikachu pumpkin stamp, creating an inexpensive three-print collection connecting two very different promotional campaigns.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set, complete numbered set and single-language master set each contain 15 cards. Every numbered position has one designated finish, with no additional reverse holos, secret rares or lettered variants.",
+          "The seven holographic cards represent nearly half the checklist. Collectors opening packs may accumulate duplicate non-holos before completing the foil selection, making individual purchases or trades particularly useful for filling the final gaps.",
+        ],
+        variants: [
+          "Confetti Holofoil — Pikachu 002/015, Miraidon 003/015, Koraidon 008/015, Hydreigon 010/015, Roaring Moon 011/015, Dragonite 012/015 and Drampa 015/015.",
+          "Non-Holo — Charizard 001/015, Jigglypuff 004/015, Hatenna 005/015, Dragapult 006/015, Quagsire 007/015, Umbreon 009/015, Eevee 013/015 and Rayquaza 014/015.",
+          "English copies carry the M24 EN identifier near the lower-left corner and a collector number ending in /015. These details distinguish the promotional editions from earlier printings using identical artwork.",
+          "Different language editions and variations in the placement of individual foil reflections do not increase the standard master-set count.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Easy for collectors purchasing ungraded singles. The limited restaurant distribution makes sealed packs less convenient to obtain after the campaign, but the small checklist, fixed finishes and absence of premium rarity tiers keep completion accessible. Dragonite, Pikachu and Charizard merit particular attention when comparing the cost of singles with complete sets.",
+        suggested_goals: [
+          {
+            title: "Paldea's Legendary Pair",
+            description:
+              "Collect Miraidon 003/015 and Koraidon 008/015. Both feature artwork by Kouki Saitou and matching confetti finishes, contrasting lightning-filled skies with fiery terrain. Two readily obtainable singles make this an inexpensive introduction to the set.",
+            difficulty: 3,
+          },
+          {
+            title: "Eevee from Day to Night",
+            description:
+              "Pair Eevee 013/015 with Umbreon 009/015. Eevee's sunny countryside and Umbreon's moonlit shoreline create a visual progression that reflects Umbreon's nighttime evolution in the games. Both are non-holos, although Umbreon's collector demand adds modest difficulty.",
+            difficulty: 5,
+          },
+          {
+            title: "The Four Happy Meal Box Designs",
+            description:
+              "Collect Charizard, Pikachu, Dragonite, Rayquaza and Roaring Moon to represent all five Pokémon featured across the four American Happy Meal box designs. The goal includes several of the set's most sought-after singles, but requires only five cards.",
+            difficulty: 10,
+          },
+          {
+            title: "Complete Confetti Collection",
+            description:
+              "Acquire all seven holographic cards to showcase the promotion's signature finish. Pikachu and Dragonite account for much of the challenge, while the remaining five cards are comparatively accessible. The fixed checklist removes uncertainty about additional foil variants.",
+            difficulty: 12,
+          },
+          {
+            title: "Complete M24 Master Set",
+            description:
+              "Collect all 15 numbered cards in one language. The limited promotional origin and demand for several popular Pokémon add some acquisition effort, but a single copy of each card completes the collection. Comparing complete-set listings with individual purchases can reduce shipping costs.",
+            difficulty: 16,
+          },
+        ],
+        product_notes:
+          "Participating McDonald's restaurants distributed four-card booster packs through Happy Meals. The American promotion included a poster and sticker sheet, with four different Happy Meal box designs. There were no conventional retail booster boxes or Elite Trainer Boxes. American listings frequently describe these cards as 2025 promos because of their local release date, although the cards retain the M24 identifier and 2024 copyright.",
+      },
+      interesting_trivia: [
+        {
+          title: "Five regulation marks in fifteen cards",
+          description:
+            "The collection includes regulation marks D, E, F, G and H. These letters preserve the different generations of the original card designs, allowing collectors to trace five successive regulation groups within one small promotional release.",
+        },
+        {
+          title: "The only complete evolution pairing",
+          description:
+            "Eevee and Umbreon form the collection's only self-contained evolution line. Charizard, Dragonite, Dragapult, Hydreigon and Quagsire all require earlier evolutionary stages absent from the checklist.",
+        },
+        {
+          title: "A physical and digital crossover",
+          description:
+            "Eligible American Happy Meal purchases through the McDonald's app also unlocked a Pokémon TCG Pocket reward of 24 Pack Hourglasses and 12 Wonder Hourglasses, connecting the physical promotion with the recently launched digital card game.",
+        },
+        {
+          title: "Two Pokémon return from the original 151",
+          description:
+            "Pikachu and Dragonite originally occupied positions 025/165 and 149/165 in Scarlet & Violet—151, matching their National Pokédex numbers. Dragon Discovery renumbered them 002/015 and 012/015 respectively, while preserving their illustrations and attacks.",
+        },
+      ],
+      collector_verdict:
+        "Dragon Discovery is particularly rewarding for collectors who appreciate distinctive foil treatments, familiar Pokémon and compact checklists. Its mixture of yellow and silver borders gives it a recognizable historical identity, while the shared artwork with earlier releases offers opportunities for side-by-side comparisons. Collectors seeking original illustrations may find its appeal limited, but budget-conscious completionists can assemble a cohesive master set without pursuing expensive rarity tiers.",
+      related_expansions: [
+        {
+          name: "Scarlet & Violet—151",
+          reason:
+            "The source of Pikachu 025/165 and Dragonite 149/165, both originally released in Japan's Pokémon Card 151 expansion. Comparing their standard, reverse-holo and McDonald's confetti editions demonstrates how different finishes change identical illustrations.",
+        },
+        {
+          name: "Sword & Shield—Vivid Voltage",
+          reason:
+            "Supplied the Charizard 025/185 and Quagsire 084/185 illustrations. Charizard originally appeared in Japan's Amazing Volt Tackle, while Quagsire came from Legendary Heartbeat, connecting two Japanese releases through their English reprints.",
+        },
+        {
+          name: "McDonald's Promos 2023",
+          reason:
+            "The immediately preceding McDonald's collection also contained 15 cards, including Pikachu, but featured six holographic cards and the Match Battle activity. Collecting both sets documents the transition toward Dragon Discovery's seven-card foil lineup and dragon-themed presentation.",
+        },
+        {
+          name: "McDonald's Happy Set 2025 (Japan)",
+          reason:
+            "Japan's August 2025 promotion featured a separate six-card selection, including an exclusive illustration of Pikachu enjoying a McDonald's meal. Its two-card distribution and McDonald's logo stamps distinguish it from the internationally distributed M24 collection despite overlapping release years.",
+        },
+      ],
+      sources: [
+        {
+          title: "McDonald's USA — Dragon-Type Pokémon Happy Meal Launch",
+          url: "https://corporate.mcdonalds.com/corpmcd/our-stories/article/pokemon-themed-happy-meal.html",
+        },
+        {
+          title:
+            "McDonald's — All 15 Official Card Images via Attractions Magazine",
+          url: "https://attractionsmagazine.com/pokemon-happy-meal-toys/",
+        },
+        {
+          title: "Pokémon — Scarlet & Violet—151 Official Card Checklist",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/mew_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "McDonald's Japan — 2025 Pokémon Happy Set and Promotional Cards",
+          url: "https://www.mcdonalds.co.jp/company/news/2025/0804a/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 15,
     era: "Other",
     releaseYear: 2024,
   },
   "ME: 30th Celebration": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "ME: 30th Celebration",
+        series: "Mega Evolution",
+        release_date: "2026-09-16",
+        main_set_count: 128,
+        secret_rare_count: 33,
+        total_card_count: 199,
+        master_set_count: 199,
+        key_features: [
+          "30th Anniversary",
+          "Pikachu Rares",
+          "Classic Collection",
+          "Futuristic Rares",
+          "RGB Mew",
+          "Day and Night Artwork",
+          "All-Foil Cards",
+        ],
+        summary: [
+          "30th Celebration commemorates three decades of Pokémon with an expansion spanning the game's earliest cards, contemporary illustration rares and experimental designs by Japanese artist YOSHIROTTEN. Released on September 16, 2026, it became the first Pokémon TCG expansion to launch simultaneously across participating markets worldwide.",
+          "The English release contains 128 main-set cards, 33 secret rares, 30 Classic Collection reprints and eight specially illustrated Basic Energy cards. Every card is foil, and every regular booster contains one of 30 individually illustrated Pikachu rares. A recurring day-and-night theme connects artwork throughout the expansion, rewarding collectors who arrange cards into complementary displays.",
+        ],
+        expansion_type: "Special Expansion",
+        subsets: [
+          {
+            name: "Pikachu Rares",
+            card_count: 30,
+          },
+          {
+            name: "Classic Collection",
+            card_count: 30,
+          },
+          {
+            name: "RGB Mew",
+            card_count: 3,
+          },
+          {
+            name: "30th Celebration Basic Energy",
+            card_count: 8,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "Thirty interpretations of Pikachu",
+          description:
+            "Thirty illustrators contributed individual Pikachu cards, each featuring distinct artwork and gameplay text. Numbered 023/128 through 052/128, they also carry secondary numbers from 01/30 to 30/30 and a distinctive fireworks foil treatment. The sequence offers an unusually focused opportunity to compare how different Pokémon artists interpret the same subject.",
+        },
+        {
+          title: "A collection built around daylight and darkness",
+          description:
+            "Complementary scenes run throughout the expansion, from the contrasting skies behind Ho-Oh and Lugia to the different surroundings of Espeon and Umbreon. The theme extends across ordinary cards, illustration rares and special illustration rares, giving even inexpensive main-set cards meaningful relationships with their counterparts.",
+        },
+        {
+          title: "Three decades of card design",
+          description:
+            "The Classic Collection revisits 30 historical cards spanning Base Set through Paldea Evolved. Original layouts, mechanics and collector numbers appear alongside glittering gold borders and anniversary stamps. Shining Pokémon, Crystal Pokémon, Pokémon LV.X, Pokémon LEGEND and TAG TEAM Pokémon-GX make the subset a compact visual history of the game's changing design.",
+        },
+        {
+          title: "A new visual language for Futuristic rares",
+          description:
+            "The debuting Futuristic rarity combines metallic-looking Pokémon, luminous gradients and three-dimensional Energy symbols. YOSHIROTTEN also designed the expansion's Basic Energy cards, allowing collectors to assemble a coordinated artist collection using cards from dramatically different rarity levels.",
+        },
+        {
+          title: "A coordinated worldwide release",
+          description:
+            "The simultaneous international launch represents a significant distribution milestone. Regional editions nevertheless retain different numbering systems and product allocations, making comparisons between English and Japanese collections particularly interesting.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Mew",
+          number: "B/RGB",
+          description:
+            "YOSHIROTTEN depicts a vivid green Mew against an intensely blue background with red lettering. Together with R/RGB and G/RGB, it forms a three-card experiment in primary colors that evokes Pokémon Red, Green and Blue. Its unconventional numbering and absence from the published checklist make it one of the expansion's defining discoveries.",
+        },
+        {
+          name: "Charizard",
+          number: "4/102",
+          description:
+            "The Classic Collection brings back Mitsuhiro Arita's original Base Set illustration with a glittering gold border and 30th anniversary stamp. Collectors can place it beside the original and the 2021 Celebrations reprint to compare three generations of presentation surrounding the same influential artwork.",
+        },
+        {
+          name: "Lugia",
+          number: "149/147",
+          description:
+            "Naoyo Kimura's Aquapolis illustration captures Lugia emerging above a stormy sea. The distinctive e-Card frame and Crystal Type Poké-Body preserve an especially memorable period of early card design. This anniversary printing offers an accessible route to artwork historically associated with one of the most sought-after Crystal Pokémon.",
+        },
+        {
+          name: "Mew ex",
+          number: "158/128",
+          description:
+            "A pearlescent Mew floats among spherical Energy symbols against a pale, iridescent background. Its luminous palette complements the darker Mewtwo ex 157/128. Together, the two cards represent the complete debut of the Futuristic rarity and form a particularly cohesive display.",
+        },
+        {
+          name: "Pikachu ex",
+          number: "150/128",
+          description:
+            "Kantaro's nighttime celebration surrounds Pikachu with fireworks and familiar faces including Gengar, Umbreon and Hisuian Zorua. Its daytime counterpart, 149/128, replaces much of the cast with complementary Pokémon. Comparing the two reveals numerous deliberate connections, including Gimmighoul and Gholdengo, Volbeat and Illumise, and Cosmog and Cosmoem.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Articuno",
+          number: "132/128",
+          description:
+            "The centerpiece of mashu's three-card Legendary bird panorama. Place Moltres 130/128 on the left and Zapdos 133/128 on the right to follow the transition from fire through ice into lightning. Their Abilities reinforce the artistic connection by requiring the other two birds to be in play.",
+        },
+        {
+          name: "Meowth",
+          number: "144/128",
+          description:
+            "OKUBO's sunlit apartment scene rewards close inspection. An Alolan Meowth hangs over a line near the top, while a Galarian Meowth rests near the lower-right corner. The artist revisits all three forms across 139/128, 141/128 and 144/128, creating a charming miniature collection spanning daylight, dusk and night.",
+        },
+        {
+          name: "Pikachu",
+          number: "028/128",
+          description:
+            "Sowsow illustrates Pikachu clutching a Friend Ball cushion among soft pillows, with one ear drooping. Its Lonely Gaze Ability reduces damage from opposing attacks, giving the vulnerable expression a corresponding defensive effect. This is the sixth card in the Pikachu sequence.",
+        },
+        {
+          name: "Gholdengo",
+          number: "142/128",
+          description:
+            "Toriyufu places Gholdengo beneath a glittering disco ball surrounded by flying coins. Its Celebration attack awards two Prize cards if the player holds exactly 30 cards, followed by shuffling their hand into their deck. The artwork and unusually specific condition turn the anniversary theme into a gameplay joke.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 128-card main set comprises 68 commons, 18 rares, 12 double rares and 30 Pikachu rares. The latter are already included in the main numbering and should only be counted once.",
+          "Cards 129/128 through 158/128 comprise 18 illustration rares, 10 special illustration rares and two Futuristic rares. Three additional secret Mew cards numbered R/RGB, G/RGB and B/RGB bring the expansion's own numbered collection to 161 cards.",
+          "Adding the 30 Classic Collection reprints produces 191 cards. Including the eight separately numbered anniversary Basic Energy cards, MEE 009–016, brings the complete booster collection to 199. The published English checklist contains 196 entries because it omits the three RGB Mew cards.",
+          "Every booster card has a single eligible foil treatment, so the complete and master-set counts coincide. A 199-card collection requires 23 nine-pocket binder sides. Promotional cards, retail stamps and product-exclusive parallel finishes are excluded.",
+        ],
+        variants: [
+          "Every regular booster card is foil. There is no additional reverse-holo collection available through ordinary booster packs.",
+          "Pikachu rares feature fireworks-pattern foil, an anniversary emblem behind the text and a secondary collector number out of 30.",
+          "Classic Collection cards retain their historical numbering and layouts. Look for the sparkling gold border and 30th anniversary Pikachu logo when distinguishing them from earlier printings.",
+          "Futuristic rares carry a teal star rarity symbol. The three RGB Mew cards instead use letter-based numbering and omit the anniversary stamp.",
+          "Excluded product variants include reverse holos from the Espeon ex and Umbreon ex Battle Decks, Cosmos Holofoil Eevee 116/128 and the retail-stamped Mewtwo 063/128.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "The main set is comparatively approachable through ungraded singles, particularly because every regular pack supplies a Pikachu rare and there are no booster-exclusive reverse holos to duplicate the checklist. Difficulty rises considerably with the Classic Collection and special illustration rares. The three exceptionally scarce RGB Mew cards account for the greatest obstacle to full completion. Pokémon confirms guaranteed pack contents but has not published physical booster odds for the individual chase rarities.",
+        suggested_goals: [
+          {
+            title: "Nine-pocket anniversary display",
+            description:
+              "Place Unown 072/128, whose artwork spells ANNIVERSARY, in the center of a binder page surrounded by YOSHIROTTEN's eight Basic Energy cards. All nine are readily obtainable singles, and the arrangement creates a complete anniversary-themed display at minimal cost.",
+            difficulty: 5,
+          },
+          {
+            title: "Legendary bird panorama",
+            description:
+              "Collect Moltres 130/128, Articuno 132/128 and Zapdos 133/128 in that order. Three illustration rares complete a coordinated composition, and their comparatively modest individual acquisition costs make this an approachable introduction to connected artwork.",
+            difficulty: 14,
+          },
+          {
+            title: "All 30 Pikachu rares",
+            description:
+              "Complete the secondary 01/30–30/30 sequence to build a survey of 30 illustrators. Guaranteed pack inclusion supports broad availability, although completing the sequence requires tracking many similar-looking listings and obtaining the more popular individual illustrations.",
+            difficulty: 22,
+          },
+          {
+            title: "Complete main set",
+            description:
+              "Collect 001/128 through 128/128. This captures the full Pikachu sequence, all 12 standard Pokémon ex and the expansion's ordinary day-and-night pairings. The number of individual cards creates most of the work, while the absence of secret rares and parallel finishes keeps costs manageable.",
+            difficulty: 32,
+          },
+          {
+            title: "Classic Collection retrospective",
+            description:
+              "Assemble all 30 historical reprints, including both halves of Darkrai & Cresselia LEGEND. The small checklist covers remarkably varied mechanics, but collector demand for Charizard, Lugia and several other vintage designs makes it substantially more expensive than its size suggests.",
+            difficulty: 65,
+          },
+          {
+            title: "Complete published checklist",
+            description:
+              "Finish the 196 cards listed on the English checklist, including all regularly numbered secret rares, Classic Collection cards and anniversary Energy cards. Multiple desirable illustration rares and historical reprints make this a substantial undertaking, while excluding the RGB trio establishes a realistic stopping point for dedicated collectors.",
+            difficulty: 76,
+          },
+          {
+            title: "Complete 199-card booster master set",
+            description:
+              "Add all three RGB Mew cards to the published checklist. Their exceptional scarcity, limited availability as ungraded singles and substantial acquisition costs place this goal among the most demanding modern Pokémon collections, despite the absence of parallel holofoil requirements.",
+            difficulty: 97,
+          },
+        ],
+        product_notes:
+          "English boosters were distributed through special products rather than conventional 36-pack booster boxes. Each regular pack contains five foil cards, including one guaranteed Pikachu rare, plus a foil Basic Energy and a Pokémon TCG Live code card. Booster Bundles contain six packs and standard Elite Trainer Boxes contain nine. The Day and Night Ultra-Premium Collections each include 29 regular boosters and a separate three-card Classic Collection pack. Classic Collection cards can also appear in regular boosters.",
+      },
+      interesting_trivia: [
+        {
+          title: "Nidorina hides several references to 30",
+          description:
+            "Nidorina is National Pokédex number 0030. Its Share Happiness Ability heals 30 damage, its Bite attack deals 30 damage, and Taiga Kasai's Elite Trainer Box promotional illustration contains 30 Nidorina.",
+        },
+        {
+          title: "A secret without a numerical collector number",
+          description:
+            "The three RGB Mew cards reuse the same composition while rotating red, green and blue between Mew, the background and the lettering. The letter before the slash identifies the background color. They share gameplay text with the ordinary Mew 065/128.",
+        },
+        {
+          title: "One illustration occupies two checklist positions",
+          description:
+            "Darkrai & Cresselia LEGEND 99/102 and 100/102 reproduce the two halves of the original Triumphant card. Together they form one oversized illustration, preserving the historical mechanic that required both halves to enter play together.",
+        },
+        {
+          title: "An anniversary message hidden in a common",
+          description:
+            "The individual Unown in mingo's illustration for 072/128 spell ANNIVERSARY. Its attack is appropriately named Mysterious Signal.",
+        },
+      ],
+      collector_verdict:
+        "30th Celebration offers unusually rewarding smaller collections, from the accessible Pikachu sequence to the interconnected illustration rares and historical reprints. Nostalgia collectors have a broader range of card eras to explore than in Celebrations, while art-focused collectors benefit from deliberate visual pairings across rarity levels. The RGB Mew trio creates an exceptional barrier to full completion, making the 196-card published checklist a particularly sensible goal for collectors seeking comprehensive coverage.",
+      related_expansions: [
+        {
+          name: "30th CELEBRATION (Japanese, M6a)",
+          reason:
+            "The Japanese counterpart uses a 103-card main numbering system and incorporates its historical reprints into the numbered expansion. The English release also draws from Japan's Espeon & Umbreon Premium Deck Set. Japanese illustration rare Nidorina 114/103 became English Black Star Promo MEP 101, making direct checklist matching impractical.",
+        },
+        {
+          name: "Celebrations",
+          reason:
+            "The 2021 anniversary expansion established the Classic Collection concept with 25 historical reprints. Base Set Charizard 4/102 appears in both anniversary collections, offering a particularly revealing comparison of anniversary stamps, borders and foil treatments.",
+        },
+        {
+          name: "Aquapolis",
+          reason:
+            "The original home of Crystal Lugia 149/147. Comparing the anniversary printing with its Aquapolis predecessor highlights the unusual e-Card layout and the Crystal Type mechanic, which temporarily changes Lugia's type according to the Basic Energy attached.",
+        },
+        {
+          name: "Jungle",
+          reason:
+            "Ken Sugimori's Pikachu 023/128, the first of the 30 Pikachu rares, revisits his artwork for Jungle Pikachu 60/64. The two make a meaningful cross-era illustrator pairing outside the formal Classic Collection.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — Official expansion announcement and booster contents",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-Pokemon-Unveils-New-Pokemon-Trading-Card-Game-30th-Celebra",
+        },
+        {
+          title:
+            "The Pokémon Company International — English card checklist (PDF hosted by TCG Album)",
+          url: "https://cdn.tcgalbum.com/images/checklists/30th/30th_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — 30th Celebration artwork and expansion features",
+          url: "https://www.30th.pokemon-card.com/product/m6a",
+        },
+        {
+          title:
+            "TCGplayer — Rarity breakdown, RGB Mew card images and product details",
+          url: "https://seller.tcgplayer.com/blog/30th-celebration-quick-facts",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 161,
     era: "Mega Evolution",
     releaseYear: 2026,
   },
   "ME: 30th Celebration Classic Collection": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "ME: 30th Celebration Classic Collection",
+        series: "Mega Evolution",
+        release_date: "2026-09-16",
+        main_set_count: 30,
+        secret_rare_count: 0,
+        total_card_count: 30,
+        master_set_count: 30,
+        key_features: [
+          "30th Anniversary",
+          "Historical Reprints",
+          "Gold Borders",
+          "Textured Confetti Holofoil",
+          "Crystal Pokémon",
+          "Pokémon LEGEND",
+          "Pokémon Prime",
+          "TAG TEAM Pokémon-GX",
+        ],
+        summary: [
+          "The 30th Celebration Classic Collection revisits three decades of Pokémon card design through 30 anniversary reprints drawn from 27 English expansions. From Base Set's familiar yellow-bordered designs to Paldea Evolved's intricate illustration rares, the collection preserves the distinctive artwork, mechanics and layouts that defined successive generations of the Pokémon TCG.",
+          "Released worldwide on September 16, 2026, alongside 30th Celebration, the subset contains 30 cards and no additional secret rares. Each English reprint retains its historical collector number while receiving a gold border, textured holofoil and anniversary logo. Together, they form a compact visual history of how Pokémon cards evolved.",
+        ],
+        expansion_type: "Special Expansion Subset",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Three decades of card design in 30 cards",
+          description:
+            "The selection spans 27 original English expansions, beginning with Base Set and ending with Paldea Evolved. Collectors can follow the transition from compact illustration windows and traditional Pokémon Powers to full-art compositions, oversized artwork and increasingly elaborate card frames.",
+        },
+        {
+          title: "A showcase of retired mechanics",
+          description:
+            "Crystal Pokémon, Delta Species, Pokémon LV.X, Pokémon Prime, LEGEND and BREAK all return alongside more recent mechanics such as TAG TEAM, VMAX and VSTAR. Many of these formats disappeared after relatively short periods, making the collection particularly rewarding for enthusiasts interested in the game's design history.",
+        },
+        {
+          title: "Historical identities with a unified finish",
+          description:
+            "English cards retain their original collector numbers, expansion symbols where applicable and historical rarity markings. Gold borders, textured confetti holofoil and a Pikachu anniversary logo visually connect cards originally produced under very different printing conventions.",
+        },
+        {
+          title: "An anniversary with a worldwide launch",
+          description:
+            "The parent expansion was the first Pokémon TCG expansion to launch simultaneously across participating markets worldwide. The Classic Collection shared that milestone while preserving regional differences in card numbering and presentation.",
+        },
+        {
+          title: "Historical gameplay preserved",
+          description:
+            "The reprints retain earlier gameplay rules and terminology. They remain ineligible for Standard play but can be used in formats permitting their original printings. This makes them especially interesting to collectors who also build historical decks.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Charizard",
+          number: "4/102",
+          description:
+            "Mitsuhiro Arita's fire-breathing Charizard returns with its original 120 HP, Energy Burn and Fire Spin. The defining Base Set illustration also appeared in the 25th anniversary Classic Collection, making this an exceptional opportunity to compare three generations of printing treatments using the same artwork.",
+        },
+        {
+          name: "Lugia",
+          number: "149/147",
+          description:
+            "Naoyo Kimura's luminous Lugia rises above a stormy ocean in one of Aquapolis's three original Crystal Pokémon secret rares. Its Crystal Type Poké-Body changes Lugia's type according to the Energy attached. The distinctive e-Card-era layout and short-lived mechanic make this one of the collection's most historically significant inclusions.",
+        },
+        {
+          name: "Magikarp",
+          number: "203/193",
+          description:
+            "Shinji Kanda's Paldea Evolved illustration surrounds a brilliantly colored Magikarp with cascading water and intricate vegetation. Look toward the upper right to discover Gyarados concealed within the scenery. Its inclusion demonstrates how contemporary illustration rares have earned recognition alongside much older collecting icons.",
+        },
+        {
+          name: "Gengar",
+          number: "94/102",
+          description:
+            "Takashi Yamaguchi's dramatic close-up places Gengar's glowing eyes and mischievous grin inside the jagged Pokémon Prime frame. Its Catastrophe Poké-Body and Hurl into Darkness attack both interact with the Lost Zone, giving this Triumphant reprint a distinctive competitive identity to complement its artwork.",
+        },
+        {
+          name: "Pikachu & Zekrom-GX",
+          number: "33/181",
+          description:
+            "Mitsuhiro Arita contrasts Pikachu's small, rounded silhouette with Zekrom's imposing dark armor. Originally released in Team Up, this card exemplifies the TAG TEAM era through its three-Prize risk and powerful Full Blitz attack. It also makes a particularly meaningful companion to Arita's Base Set Pikachu.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Metagross δ",
+          number: "11/113",
+          description:
+            "Masakazu Fukuda depicts Metagross emerging through tall grass beneath a tower struck by lightning. The environmental detail reinforces the unusual Lightning and Metal typing introduced through EX Delta Species, making this a particularly effective example of artwork communicating a set's central mechanic.",
+        },
+        {
+          name: "Raikou",
+          number: "050/185",
+          description:
+            "Hideki Ishikawa's rainbow-colored brushstrokes spill beyond the illustration frame, preserving the signature appearance of Vivid Voltage's Amazing Rare cards. Its Amazing Shot requires three different Energy types, connecting the multicolored artwork to the mechanic itself.",
+        },
+        {
+          name: "Delcatty",
+          number: "5/109",
+          description:
+            "Atsuko Nishida's soft floral illustration offers a quieter perspective on the early EX era. Originally released in EX Ruby & Sapphire, Delcatty also illustrates an important shift in card design through its silver frame and Energy Draw Poké-Power, which converts discarded Energy into fresh cards.",
+        },
+        {
+          name: "Crobat G",
+          number: "47/127",
+          description:
+            "The small portrait of Cyrus identifies this Crobat as one of Team Galactic's Pokémon SP. Despite Crobat normally being a Stage 2 Pokémon, this version is a Basic Pokémon whose Flash Bite Poké-Power places a damage counter when it enters the Bench. It captures a particularly inventive period of Trainer-associated card design.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The Classic Collection has 30 checklist entries, 30 distinct cards and a 30-card master set. Historical secret rares such as Lugia 149/147 and Shining Celebi 106/105 belong to the regular Classic Collection checklist and do not increase its secret-rare count.",
+          "Track cards using their complete printed numbers. Shining Celebi 106/105, Palkia LV.X 106/106 and M Gardevoir-EX 106/160 share the same numerator. Metagross δ and Genesect-EX likewise share number 11.",
+          "Darkrai & Cresselia LEGEND occupies two checklist positions, 99/102 and 100/102. Both halves are required for completion. The 30 Pikachu rare cards and Basic Energy cards from the parent expansion are separate collecting objectives.",
+        ],
+        variants: [
+          "All 30 cards have a gold border, textured confetti holofoil and the 30th anniversary Pikachu logo. The red numerals on Pikachu's cheeks distinguish this release from the 25th anniversary collection.",
+          "The official English checklist identifies one foil version per Classic Collection entry. No additional regular or reverse-holo parallels are required for the subset's master set.",
+          "Original vintage printings, earlier anniversary editions, foreign-language versions and separately distributed promotional cards are excluded from the 30-card master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderate overall, with the expense concentrated in a handful of cards. TCG Vault's December 29, 2026 snapshot of TCGplayer Near Mint market prices placed the complete English collection at approximately US$544 before shipping. Charizard, Lugia and Magikarp accounted for roughly 57% of that total, while 19 of the 30 cards were individually below US$10. Collectors purchasing ungraded singles can assemble much of the collection relatively inexpensively before approaching the three largest purchases.",
+        suggested_goals: [
+          {
+            title: "Sinnoh's Bench specialists",
+            description:
+              "Collect Uxie 43/146 and Crobat G 47/127. Their respective Set Up and Flash Bite Poké-Powers demonstrate how playing a Pokémon onto the Bench could immediately influence a game. Both cards were available for under US$3 each in the December 2026 pricing snapshot, making this an accessible two-card historical pairing.",
+            difficulty: 4,
+          },
+          {
+            title: "The complete Triumphant selection",
+            description:
+              "Collect Gengar 94/102 and both halves of Darkrai & Cresselia LEGEND, 99/102 and 100/102. These three cards capture two of the HeartGold & SoulSilver era's most distinctive visual formats. Their combined December 2026 market value was approximately US$63, with Gengar accounting for most of the expense.",
+            difficulty: 18,
+          },
+          {
+            title: "Mitsuhiro Arita across generations",
+            description:
+              "Pair Pikachu 58/102 and Charizard 4/102 with Pikachu & Zekrom-GX 33/181. The three illustrations trace Arita's progression from traditional Base Set compositions to the dramatic scale of TAG TEAM artwork. The small checklist is straightforward, although Charizard raises the combined acquisition cost to approximately US$166 at the December 2026 snapshot.",
+            difficulty: 32,
+          },
+          {
+            title: "Complete the 30-card historical collection",
+            description:
+              "Acquire one English anniversary printing of every checklist entry and arrange them by original release order. The absence of parallel finishes keeps the project manageable, but securing both LEGEND halves and absorbing the combined cost of the leading chase cards makes completion a meaningful financial commitment.",
+            difficulty: 52,
+          },
+        ],
+        product_notes:
+          "Classic Collection cards can appear in regular 30th Celebration booster packs. Each regular pack contains five foil cards, a foil Basic Energy and a code card, with one Pikachu rare guaranteed. The 30th Celebration Ultra-Premium Collection, released November 6, 2026, includes 29 regular boosters and a dedicated pack containing three etched Classic Collection cards. Purchasing individual cards becomes particularly practical when only specific checklist positions remain.",
+      },
+      interesting_trivia: [
+        {
+          title: "Only one exact returning selection from 2021",
+          description:
+            "Base Set Charizard 4/102 is the only original card represented in both the 25th and 30th anniversary Classic Collections. Collecting both complete subsets therefore produces 55 anniversary cards representing 54 distinct historical selections.",
+        },
+        {
+          title: "Lugia preserves an obsolete hardware design",
+          description:
+            "The anniversary Lugia retains the distinctive asymmetrical frame associated with Nintendo's e-Reader era, although the original e-Reader branding and identification code have been removed.",
+        },
+        {
+          title: "Two cards complete one illustration",
+          description:
+            "Darkrai & Cresselia LEGEND combines artwork credited to Shinji Higuchi and Noriko Takaya. Positioning the two landscape-format cards vertically, with 99/102 above 100/102, reveals the complete composition connecting Darkrai's shadowy surroundings with Cresselia's luminous colors.",
+        },
+        {
+          title: "The rarity symbol belongs on the checklist",
+          description:
+            "The Classic Collection star-and-C rarity designation appears in supplementary collecting materials. The English cards themselves preserve their historical rarity markings, including Raikou's multicolored Amazing Rare symbol and Shining Celebi's original rarity treatment.",
+        },
+      ],
+      collector_verdict:
+        "The Classic Collection is particularly rewarding for collectors who appreciate Pokémon's changing illustration styles, retired mechanics and historical card layouts. Its compact checklist and absence of parallel finishes make completion more approachable than many contemporary master sets, although Charizard and Lugia create a significant budget hurdle. Art-focused collectors can build compelling smaller collections around individual illustrators, forgotten mechanics or the connected LEGEND artwork without pursuing every expensive card.",
+      related_expansions: [
+        {
+          name: "ME: 30th Celebration",
+          reason:
+            "The parent expansion contains the booster packs from which these reprints can be obtained. Its 30 individually illustrated Pikachu rare cards and futuristic artwork provide a contemporary counterpart to the Classic Collection's historical designs.",
+        },
+        {
+          name: "Celebrations: Classic Collection",
+          reason:
+            "The 2021 predecessor introduced the anniversary Classic Collection format with 25 historical reprints. Its different card selections, anniversary stamp and foil presentation make the two collections natural companions, particularly for collectors comparing the shared Base Set Charizard.",
+        },
+        {
+          name: "30th CELEBRATION (Japanese M6a)",
+          reason:
+            "The Japanese expansion includes the same 30 historical selections under consecutive numbers 136/103 through 165/103. For example, English Lugia retains 149/147 while its Japanese anniversary counterpart is 142/103. These differences make bilingual comparison collections particularly interesting.",
+        },
+        {
+          name: "HeartGold & SoulSilver—Triumphant",
+          reason:
+            "Triumphant contributes three checklist entries through Gengar Prime and both halves of Darkrai & Cresselia LEGEND, more than any other individual source expansion. Its original printings offer a focused comparison of the Prime and LEGEND formats with their anniversary finishes.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — 30th Celebration announcement and booster contents",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-Pokemon-Unveils-New-Pokemon-Trading-Card-Game-30th-Celebra",
+        },
+        {
+          title:
+            "The Pokémon Company International — Official English 30th Celebration card checklist",
+          url: "https://gamestop.a.bigcontent.io/v1/static/P11221_30th_Celebration_Card_List_EN_HiRes",
+        },
+        {
+          title:
+            "Bulbapedia — Classic Collection printings and regional numbering",
+          url: "https://bulbapedia.bulbagarden.net/wiki/Classic_Collection_(TCG)",
+        },
+        {
+          title:
+            "TCG Vault — Complete Classic Collection card images and TCGplayer market prices",
+          url: "https://tcgvault.io/pokemon/sets/30th-celebration-classic-collection/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 30,
     era: "Mega Evolution",
     releaseYear: 2026,
   },
   "ME: Ascended Heroes": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "Ascended Heroes",
+        series: "Mega Evolution",
+        release_date: "2026-01-30",
+        main_set_count: 217,
+        secret_rare_count: 78,
+        total_card_count: 295,
+        master_set_count: 613,
+        key_features: [
+          "Mega Attack Rares",
+          "Mega Dragonite ex",
+          "Pokémon Legends: Z-A",
+          "Trainer’s Pokémon",
+          "Stellar Tera Pokémon ex",
+          "Poké Ball Pattern Holos",
+          "Energy Symbol Pattern Holos",
+          "Team Rocket Pattern Holos",
+        ],
+        summary: [
+          "Ascended Heroes is the first special expansion of the Mega Evolution series. Inspired by Pokémon Legends: Z-A, it brings newly discovered Mega Evolutions together with returning Trainer’s Pokémon and Stellar Tera Pokémon ex. Its defining innovation is the Mega Attack Rare, a striking full-art treatment that incorporates Japanese attack lettering into the illustration.",
+          "Released on January 30, 2026, the expansion contains 217 main-set cards and 78 secret rares. Its 295 numbered cards surpassed Fusion Strike’s previous English record of 284. With 33 Illustration Rares, 22 Special Illustration Rares and seven Mega Attack Rares, it offers an unusually extensive selection of collectible artwork.",
+        ],
+        expansion_type: "Special Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The debut of Mega Attack Rares",
+          description:
+            "Cards 265–271 introduce a rarity identifiable by paired pink and green stars. Oversized Japanese katakana, bold outlines and comic-inspired compositions bring back the visual language of the original XY-era Mega Evolution Pokémon-EX. Each of the seven featured Pokémon also receives a Special Illustration Rare, creating natural pairs for comparing how different artistic approaches portray the same Pokémon.",
+        },
+        {
+          title: "Two generations of card design in one expansion",
+          description:
+            "Ascended Heroes combines 13 main-set Mega Evolution Pokémon ex with six Tera Pokémon ex and 20 other Pokémon ex. Familiar characters from the Scarlet & Violet era receive new artwork alongside Pokémon introduced through Legends: Z-A. This makes the expansion particularly useful for collectors following individual Pokémon across successive generations of the TCG.",
+        },
+        {
+          title: "Reverse holos with individual identities",
+          description:
+            "Eligible Pokémon receive two patterned foil treatments, one featuring their type’s Energy symbol and another featuring an assigned Poké Ball design or Team Rocket emblem. Evolutionary families generally share their Ball pattern. This gives collectors a reason to examine ordinary cards closely and makes coordinated evolution displays possible without relying on expensive rarities.",
+        },
+        {
+          title: "An unusually large illustrated collection",
+          description:
+            "The 55 Illustration Rares and Special Illustration Rares account for nearly 19% of all numbered cards. Their subjects range from everyday Pokémon to major characters and Mega Evolutions. The breadth of the selection makes an illustration-focused collection substantial enough to stand independently.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Mega Gengar ex",
+          number: "284/217",
+          description:
+            "danciao surrounds Mega Gengar’s unmistakable grin with turbulent reds, purples and fluorescent green swirls. Its yellow third eye draws attention immediately, while the surrounding colors reward closer inspection. The sinister atmosphere gives this Special Illustration Rare a distinct identity alongside the more graphic Mega Attack Rare at 269/217.",
+        },
+        {
+          name: "Pikachu ex",
+          number: "276/217",
+          description:
+            "booota depicts Pikachu beside a tree in a softly illuminated woodland clearing. The filtered sunlight, curious expression and understated composition capture the appeal of encountering a wild Pikachu. Originally associated with Japan’s Start Deck 100 Battle Collection, this illustration offers a particularly nostalgic interpretation of the franchise mascot.",
+        },
+        {
+          name: "Mega Dragonite ex",
+          number: "290/217",
+          description:
+            "DOM places Mega Dragonite among pastel clouds, stars and illustrations of its earlier evolutionary stages. The composition celebrates the entire Dragonite family while introducing its new Mega Evolution. DOM also illustrated the Mega Attack Rare at 271/217, making the two cards an especially rewarding artist pairing.",
+        },
+        {
+          name: "Mega Charizard Y ex",
+          number: "294/217",
+          description:
+            "This Mega Hyper Rare uses a monochromatic gold treatment to emphasize Mega Charizard Y’s silhouette and distinctive wings. Its strongest collecting connection is the gold Mega Charizard X ex from Phantasmal Flames. Together, they present both Mega Evolutions of Charizard in matching rarity treatments across consecutive expansions.",
+        },
+        {
+          name: "Team Rocket’s Mewtwo ex",
+          number: "281/217",
+          description:
+            "Mitsuhiro Arita positions Mewtwo above Giovanni against a dramatically lit red and black background. The elevated perspective emphasizes the relationship between the two characters. Collectors of Arita’s work and Team Rocket memorabilia have an especially compelling reason to seek out this interpretation alongside the earlier Destined Rivals artwork.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Mawile",
+          number: "144/217",
+          description:
+            "This uncommon marks illustrator CHORISO’s Pokémon TCG debut. Bright crystalline fragments and sharply contrasting colors frame Mawile’s enormous jaws. Pairing it with sowsow’s atmospheric Illustration Rare at 246/217 creates an inexpensive comparison between two very different interpretations of the same Pokémon.",
+        },
+        {
+          name: "Drakloak",
+          number: "248/217",
+          description:
+            "Look closely above Drakloak’s eyes to spot Dreepy riding on its head. Illustrator Jerky uses angular scenery and warm blocks of color that complement Dreepy at 247/217. The same artist illustrated Dragapult ex at 165/131 in Prismatic Evolutions, allowing collectors to complete a stylistically consistent evolutionary trio across two expansions.",
+        },
+        {
+          name: "Team Rocket’s Dugtrio",
+          number: "239/217",
+          description:
+            "Whisker divides the scene diagonally between Dugtrio tunneling underground and Giovanni supervising two Team Rocket Grunts above the pavement. The cutaway perspective gives an otherwise ordinary Pokémon a memorable narrative role and makes this a particularly clever addition to a Team Rocket collection.",
+        },
+        {
+          name: "Erika’s Tangela",
+          number: "218/217",
+          description:
+            "Illustrator buchi frames Tangela’s wide eyes with dense flowers and Erika leaning affectionately over its vines. The artwork also reflects its Gathering of Blossoms Ability, which searches for Erika’s Pokémon. It is an especially fitting centerpiece for the seven Erika cards that open the main set.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set contains 217 cards, comprising 84 commons, 69 uncommons, 25 rares and 39 double rares. A complete numbered collection adds 78 secret rares, bringing the total to 295.",
+          "The secret rares comprise 33 Illustration Rares (218–250), 14 Ultra Rares (251–264), seven Mega Attack Rares (265–271), 22 Special Illustration Rares (272–293) and two Mega Hyper Rares (294–295).",
+          "A booster-exclusive master set contains 613 cards. The calculation is 295 numbered cards, 140 Energy Symbol Pattern holos, 140 Ball or Team Rocket pattern holos and 38 conventional reverse holos. Product-exclusive foil treatments, stamped cards and promotional cards are excluded.",
+          "A 360-pocket binder accommodates the complete numbered set. A master set requires at least 613 pockets, equivalent to 69 nine-pocket sides or 52 twelve-pocket sides.",
+        ],
+        variants: [
+          "Energy Symbol Pattern holos feature repeating symbols matching the Pokémon’s type. All 140 common, uncommon and rare Pokémon have this treatment.",
+          "The second patterned treatment is assigned individually. The expansion contains 34 Poké Ball, 23 Friend Ball, 25 Love Ball, 22 Quick Ball, 26 Dusk Ball and 10 Team Rocket emblem variants.",
+          "Each eligible Pokémon has one assigned Ball or Team Rocket pattern. For example, Chikorita and Bayleef use Friend Balls, while Wurmple and both of its evolutionary branches use Love Balls.",
+          "Team Rocket’s eligible Pokémon feature the distinctive R emblem in place of a Ball pattern. Their Energy Symbol Pattern versions remain separate collectibles.",
+          "The 36 main-set Trainer cards and two Special Energy cards receive conventional reverse holos. Double rares and cards numbered above 217 have no additional booster-pack parallels.",
+          "Product-exclusive foil versions can retain their original collector numbers. Check the foil pattern carefully when purchasing singles, particularly for Charmander, Gastly, Erika’s Tangela, Larry’s Komala and the three first partner Pokémon.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "The main set is relatively approachable through ungraded singles. Difficulty rises sharply above card 217, particularly because several highly sought-after Special Illustration Rares feature Gengar, Pikachu and Dragonite. The master set adds another 318 printings, making accurate variant identification and sourcing individual missing cards a substantial undertaking. Purchasing singles becomes increasingly practical as the number of missing cards decreases.",
+        suggested_goals: [
+          {
+            title: "Legends: Z-A first partner evolution page",
+            description:
+              "Collect Chikorita through Mega Meganium ex (008–010), Tepig through Mega Emboar ex (029–031) and Totodile through Mega Feraligatr ex (041–043). Use the Friend Ball versions of the six earlier stages for a coordinated nine-pocket display. Only three double rares are required, and the remaining six cards are inexpensive patterned singles.",
+            difficulty: 8,
+          },
+          {
+            title: "Team Rocket emblem collection",
+            description:
+              "Collect all 10 Pokémon bearing the Team Rocket reverse-holo pattern. The distinctive R emblem ties together four evolutionary pairs, Mimikyu and Meowth. The small card count keeps the goal accessible, although sellers must correctly distinguish the emblem versions from the Energy Symbol Pattern cards.",
+            difficulty: 12,
+          },
+          {
+            title: "All seven Mega Attack Rares",
+            description:
+              "Complete cards 265–271 to document the debut of the rarity in an English expansion. Seven cards make this a manageable project, although Mega Gengar ex and Mega Dragonite ex account for a disproportionate share of the acquisition cost.",
+            difficulty: 28,
+          },
+          {
+            title: "Complete the 217-card main set",
+            description:
+              "Collect one standard printing of every numbered card through Team Rocket’s Energy. This captures the expansion’s full main-set roster, including 39 double rares. Most individual cards are affordable, with the principal challenge coming from the number of different singles required.",
+            difficulty: 35,
+          },
+          {
+            title: "Complete the Illustration Rare gallery",
+            description:
+              "Collect all 33 Illustration Rares from Erika’s Tangela to Fan Rotom. The consecutive numbering makes this a cohesive miniature gallery. Several cards are inexpensive individually, although popular illustrations such as Psyduck and Team Rocket’s Mimikyu increase the overall cost.",
+            difficulty: 45,
+          },
+          {
+            title: "Complete all 295 numbered cards",
+            description:
+              "Acquire every distinct collector number, including all five categories of secret rare. The 22 Special Illustration Rares create the largest financial obstacle, with several individually demanding purchases. Both gold Mega Hyper Rares and the complete Mega Attack Rare selection add further difficulty.",
+            difficulty: 90,
+          },
+          {
+            title: "Complete the 613-card booster master set",
+            description:
+              "Add every eligible booster-pack foil variant to the numbered collection. This requires securing all major chase cards and tracking 318 additional printings. Individual reverse holos are generally accessible, but distinguishing similar listings and locating the final missing patterns makes completion exceptionally demanding.",
+            difficulty: 96,
+          },
+        ],
+        product_notes:
+          "As a special expansion, Ascended Heroes received no conventional 36-pack English booster box. Products were released in stages, beginning with Tech Sticker Collections on January 30, followed by Elite Trainer Boxes and Mini Tins on February 20, Premium Poster Collections on March 20 and six-pack Booster Bundles on April 24. The standard Elite Trainer Box includes nine packs and an N’s Zekrom promo. The Premium Poster Collections include Mega Gardevoir ex or Mega Lucario ex promos with Mega Attack Rare-style artwork. These promotional cards sit outside the numbered expansion.",
+      },
+      interesting_trivia: [
+        {
+          title: "The attack lettering switches languages",
+          description:
+            "English Mega Attack Rares display Japanese attack lettering, while their Japanese counterparts incorporate English lettering. Compare Mega Dragonite ex 271/217 with Japan’s 232/193, where the same illustration prominently displays RYUNO GLIDE.",
+        },
+        {
+          title: "Two consecutive Pikachu cards with different origins",
+          description:
+            "Pikachu ex 276/217 and 277/217 are both Special Illustration Rares, but they represent different gameplay cards. booota’s woodland Pikachu uses Thunderbolt, while James Turner’s brightly colored Tera Pikachu features Resolute Heart and Topaz Bolt. The latter shares its mechanics with the celebrated Pikachu ex from Surging Sparks.",
+        },
+        {
+          title: "Four Dragonite cards, two illustrators",
+          description:
+            "Mega Dragonite ex appears at 152/217, 271/217, 290/217 and 295/217. aky CG Works illustrated the standard and gold versions, while DOM created both illustrated secret rares. The four cards form a compact retrospective of the expansion’s different rarity treatments.",
+        },
+        {
+          title: "Wurmple’s branching evolution shares one pattern",
+          description:
+            "Wurmple, Silcoon, Beautifly, Cascoon and Dustox all receive Love Ball pattern holos. Adding the Illustration Rares of Beautifly and Dustox creates a seven-card display covering both evolutionary outcomes.",
+        },
+      ],
+      collector_verdict:
+        "Ascended Heroes has lasting appeal as the English debut of Mega Attack Rares and a substantial collection of artwork spanning two generations of Pokémon TCG design. Its patterned holos and accessible Illustration Rares make it particularly rewarding for collectors working with smaller budgets. Completionists face a demanding combination of expensive headline cards and exceptionally extensive parallel printing requirements.",
+      related_expansions: [
+        {
+          name: "MEGA Dream ex",
+          reason:
+            "The principal Japanese source expansion introduced Mega Attack Rares and the patterned foil treatments. Its 10 Mega Attack Rare designs were distributed differently in English. Seven appear in Ascended Heroes boosters, while Mega Charizard X ex, Mega Gardevoir ex and Mega Lucario ex became Black Star Promos MEP 023, 032 and 033 respectively.",
+        },
+        {
+          name: "Start Deck 100 Battle Collection",
+          reason:
+            "This Japanese deck collection supplied additional cards and exclusive artwork incorporated into Ascended Heroes. Notable examples include booota’s Pikachu ex 764/742 and gold Mega Charizard Y ex 766/742, released internationally as 276/217 and 294/217.",
+        },
+        {
+          name: "Mega Evolution—Phantasmal Flames",
+          reason:
+            "The preceding expansion contains Mega Charizard X ex 130/094, the gold counterpart to Ascended Heroes’ Mega Charizard Y ex 294/217. It also introduced the English Mega Gengar ex gameplay card that subsequently received new collectible treatments in Ascended Heroes.",
+        },
+        {
+          name: "Scarlet & Violet—Destined Rivals",
+          reason:
+            "Both expansions feature extensive Team Rocket collections. Iwamoto05’s Team Rocket’s Mewtwo ex 231/182 in Destined Rivals and Mitsuhiro Arita’s 281/217 in Ascended Heroes depict Giovanni and Mewtwo from contrasting perspectives, making them particularly effective companion pieces.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon — Official Ascended Heroes Card Checklist",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/asc_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "The Pokémon Company International — Ascended Heroes Announcement and Rarity Breakdown",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-Pokemon-Trading-Card-Game-Mega-EvolutionAscended-Heroes-La",
+        },
+        {
+          title:
+            "The Pokémon Company International — Ascended Heroes Release and Product Lineup",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-Pokemon-Trading-Card-Game-Mega-EvolutionAscended-Heroes-Av",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — MEGA Dream ex Artwork and Foil Treatments",
+          url: "https://www.pokemon-card.com/ex/m2a/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 295,
     era: "Mega Evolution",
     releaseYear: 2026,
   },
   "ME: Mega Evolution Promo": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "ME: Mega Evolution Promo",
+        series: "Mega Evolution",
+        release_date: "2025-09-13",
+        main_set_count: null,
+        secret_rare_count: null,
+        total_card_count: null,
+        master_set_count: null,
+        key_features: [
+          "MEP Black Star Promos",
+          "Mega Evolution Pokémon ex",
+          "Mega Attack Artwork",
+          "Pokémon Center Stamps",
+          "Prerelease Staff Promos",
+          "First Partner Illustrations",
+          "30th Anniversary",
+        ],
+        summary: [
+          "Mega Evolution Promo is the English Black Star promotional series accompanying the return of Mega Evolution to the Pokémon TCG. Identified by the MEP set code, it brings together alternate artwork, exclusive illustrations, tournament rewards and commemorative cards distributed throughout the era.",
+          "The first four promos debuted at prerelease events on September 13, 2025, ahead of the expansion’s September 26 retail launch. The ongoing series has no fixed main-set size or secret-rare tier. Its highlights include three-Prize Mega Evolution Pokémon ex, Japanese attack lettering and 27 interconnected first partner illustrations celebrating Pokémon’s 30th anniversary.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The return of Mega Evolution",
+          description:
+            "Mega Evolution Pokémon first appeared during the XY era. Their modern Pokémon ex counterparts retain the evolution stage of their ordinary forms and surrender three Prize cards when Knocked Out. Riolu 010 and Mega Lucario ex 012 consequently form a complete playable evolution line, making them particularly fitting binder companions.",
+        },
+        {
+          title: "Japanese attack lettering returns",
+          description:
+            "Several promos revive the oversized attack typography associated with XY-era Mega Evolutions. English cards display Japanese attack names across the illustration, while their Japanese counterparts use English lettering. Three of the ten Mega attack rare designs from Japan’s MEGA Dream ex became English MEP promos, with the remaining seven appearing in Ascended Heroes.",
+        },
+        {
+          title: "Nine regions in connected illustrations",
+          description:
+            "The First Partner Illustration Collection occupies numbers 037–063. Illustrator Saboteri created nine connected regional trios filled with landmarks, items and references to the original video games. The 27 cards fit exactly into three standard nine-pocket binder pages, with each horizontal row completing a scene.",
+        },
+        {
+          title: "Distribution becomes part of the collection",
+          description:
+            "The same numbered card can exist with different institutional or event stamps. Pokémon Center exclusives, prerelease staff copies and championship rewards preserve information about how each card entered circulation, giving collectors a second dimension to pursue beyond artwork and numbering.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Mega Charizard X ex",
+          number: "023",
+          description:
+            "Saboteri’s illustration combines blue flames, bold comic-book colors and enormous red Japanese lettering spelling Inferno X. Released in the Mega Charizard X ex Ultra-Premium Collection, it captures the visual identity of classic Mega Evolution cards. The separately numbered 029 tin promo uses different artwork.",
+        },
+        {
+          name: "Umbreon ex",
+          number: "110",
+          description:
+            "REND depicts Umbreon and Eevee overlooking a nighttime celebration illuminated by lanterns and fireworks. The illustration incorporates Pokémon from the corresponding Japanese Umbreon ex deck, including Mewtwo, Cresselia and Zoroark. Its complementary daytime Espeon ex illustration makes this an especially rewarding paired display.",
+        },
+        {
+          name: "Paradise Resort",
+          number: "092",
+          description:
+            "Naoki Saito’s 2026 World Championships illustration places Pikachu and other Pokémon on San Francisco’s winding Lombard Street. It continues the annual Paradise Resort tradition established in 2023. Its championship distribution, location-specific artwork and separately stamped competitive versions give it considerable historical interest.",
+        },
+        {
+          name: "Pokémon RUN Pikachu",
+          number: "131",
+          description:
+            "This commemorative Pikachu was distributed through Pokémon RUN 30 events, including those in the Philippines, Singapore and Malaysia. Pikachu wears running gear, and its Let’s Run Together! attack allows both players to draw a card. The event-specific design and regional distribution distinguish it from conventional retail promos.",
+        },
+        {
+          name: "Riolu",
+          number: "010",
+          description:
+            "GOSSAN’s dramatic overhead perspective places Riolu high above a densely detailed city on a bright red tower. Originally an art rare in Japan’s Mega Brave, the illustration became an English Mega Lucario Elite Trainer Box promo. The Pokémon Center-stamped edition adds a distinct variant for specialist collectors.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Oricorio ex",
+          number: "024",
+          description:
+            "Shinji Kanda surrounds Baile Style Oricorio with intricate, swirling patterns of red, gold and black. Packaged alongside Mega Charizard X ex 023, it also complements Charizard mechanically. Its Excited Turbo Ability accelerates Energy onto Benched Pokémon while a Mega Evolution Pokémon ex is in play, helping supply Inferno X.",
+        },
+        {
+          name: "Haunter",
+          number: "027",
+          description:
+            "Arai Kiriko’s bold outlines and densely patterned vegetation give this illustration a distinctive storybook quality. The full-art Haunter came in the Mega Gengar ex Mega Battle Deck, making an intermediate evolution one of the most visually interesting cards in a product marketed around its final evolution.",
+        },
+        {
+          name: "Rowlet",
+          number: "043",
+          description:
+            "Look closely for the Rotom Dex, Z-Crystals, Professor Kukui’s house and the island challenge amulet. The sun behind Rowlet complements the moon on Popplio 045, creating a reference to Pokémon Sun and Moon across the connected Alola trio.",
+        },
+        {
+          name: "Psyduck",
+          number: "007",
+          description:
+            "Jiro Sasumo’s floral pond illustration pairs beautifully with Golduck 008. Both originally appeared in English three-pack blisters before receiving matching-art reprints in Ascended Heroes. Their shared Damp Ability and consecutive numbering make them an unusually cohesive evolution pair.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "MEP is an ongoing promotional series with individually numbered cards and no printed set denominator. By December 29, 2026, at least 118 distinct English numbers had been distributed, including 001–117 and 131. Announced cards and gaps in the sequence make the highest known number an unreliable measure of completeness.",
+          "A practical numbered collection includes one standard-sized copy of each released MEP number. An extended collection can add stamps, alternate finishes and oversized editions. A conventional booster-only master-set count is inapplicable because the entire series consists of promotional releases.",
+        ],
+        variants: [
+          "Prerelease promos have regular and gold STAFF-stamped versions. The original quartet comprises Meganium 001, Inteleon 002, Alakazam 003 and Lunatone 004.",
+          "Selected Elite Trainer Box promos have Pokémon Center-stamped counterparts. On Alakazam 009 and Riolu 010, look for the Pokémon Center logo above the Retreat Cost.",
+          "Blister promos including Psyduck 007 and Golduck 008 feature Pixel Cosmos Holofoil. Their Ascended Heroes counterparts carry different set codes and collector numbers.",
+          "Pikachu 093 exists with World Championships, Play! Pokémon WINNER and Pokémon Game On! branding. These versions share a collector number but document different distributions.",
+          "Selected collection-box promos also exist in oversized formats. Track these separately if binder compatibility matters.",
+          "There is no universal reverse-holo parallel checklist across the MEP series.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Individual retail promos are generally approachable, while a comprehensive numbered collection becomes substantially harder once championship rewards and geographically restricted releases are included. Collecting every documented stamp is exceptionally demanding because some versions were reserved for event staff or competitive placements.",
+        suggested_goals: [
+          {
+            title: "Psyduck and Golduck evolution pair",
+            description:
+              "Collect 007 and 008 for their matching illustrator, aquatic setting and shared Ability. Both originated in ordinary retail blisters, and only two ungraded singles are required.",
+            difficulty: 6,
+          },
+          {
+            title: "The original prerelease quartet",
+            description:
+              "Collect regular copies of 001–004 to document the beginning of the Mega Evolution promotional series. Four widely distributed prerelease cards make this manageable, provided STAFF variants are excluded.",
+            difficulty: 12,
+          },
+          {
+            title: "The three Mega attack illustrations",
+            description:
+              "Combine Mega Charizard X ex 023, Mega Gardevoir ex 032 and Mega Lucario ex 033. These three promos complete the artwork missing from the English Ascended Heroes Mega attack rare lineup. Their separate premium-product origins and Charizard’s collector appeal increase the acquisition cost.",
+            difficulty: 25,
+          },
+          {
+            title: "All nine first partner panoramas",
+            description:
+              "Collect 037–063 and arrange the regional trios in numerical order. Completing 27 illustrations across three product waves requires more purchases and coordination, although the cards have retail distribution and require no competitive qualifications.",
+            difficulty: 43,
+          },
+          {
+            title: "The first 117 numbered promos",
+            description:
+              "Build a fixed collection covering 001–117 with one standard-sized copy per number. This captures the launch period through Delta Reign. Celebratory Fanfare 028 and Paradise Resort 092 create significant acquisition challenges even when optional stamped parallels are excluded.",
+            difficulty: 84,
+          },
+        ],
+        product_notes:
+          "There is no dedicated MEP booster box. Mega Evolution Build & Battle Boxes contain one of four prerelease promos, while Elite Trainer Boxes and premium collections generally identify their featured promo in advance. First Partner Illustration Collection products include a three-card promotional pack drawn from nine designs per series. Buying singles is especially practical when completing specific illustrations or avoiding duplicate regional trios.",
+      },
+      interesting_trivia: [
+        {
+          title: "Two Alakazam promos with identical gameplay",
+          description:
+            "Alakazam 003 features prerelease artwork by cochi8i, while 009 features a full-art illustration by Aya Kusube. Both retain Psychic Draw and Powerful Hand, offering two artistic interpretations of the same playable card within the opening ten promos.",
+        },
+        {
+          title: "Pikachu hides in Viridian Forest",
+          description:
+            "Bulbasaur 037 includes a Pikachu silhouette in Viridian Forest, a location where players could encounter it in the original games. Professor Oak’s laboratory, Route 1 and the first three Kanto Gym Badges also appear in the illustration.",
+        },
+        {
+          title: "A championship Stadium designed for Psyduck",
+          description:
+            "Paradise Resort 092 reduces the Retreat Cost of every Psyduck in play by one Colorless Energy. Its remarkably specific effect creates an unexpected connection to the comparatively accessible Psyduck 007 blister promo.",
+        },
+        {
+          title: "One artist connects two very different collecting themes",
+          description:
+            "Saboteri illustrated both the explosive Mega Charizard X ex 023 and the colorful first partner panoramas. Collecting these together demonstrates the artist’s range across action-driven typography and detailed video game nostalgia.",
+        },
+      ],
+      collector_verdict:
+        "MEP is particularly rewarding for collectors interested in Mega Evolution nostalgia, connected artwork and regional distribution history. The first partner illustrations offer a coherent, achievable collection, while the tournament cards provide considerably more demanding objectives. Its greatest limitation for completionists is the combination of expanding numbering, product exclusivity and restricted event distributions.",
+      related_expansions: [
+        {
+          name: "Mega Evolution",
+          reason:
+            "The opening expansion supplies the original prerelease quartet and the Alakazam and Riolu Elite Trainer Box illustrations. Comparing these promos with their standard expansion counterparts reveals how alternate artwork was distributed at the era’s launch.",
+        },
+        {
+          name: "MEGA Dream ex",
+          reason:
+            "The Japanese expansion contains the Mega attack rare counterparts of MEP 023, 032 and 033 as 223/193, 226/193 and 228/193 respectively. Their reversed lettering languages make particularly interesting bilingual display pairs.",
+        },
+        {
+          name: "Mega Evolution—Ascended Heroes",
+          reason:
+            "Its seven numbered Mega attack rares complement the three promotional designs. It also reprints the artwork of Psyduck 007 and Golduck 008 as 039/217 and 040/217, with additional reverse-holo treatments.",
+        },
+        {
+          name: "30th Celebration",
+          reason:
+            "The anniversary products contribute MEP 094–110, including the complementary Day and Night Ultra-Premium Collection exclusives. Espeon ex 108 and Umbreon ex 110 also connect directly to Japan’s 30th Celebration Premium Deck Set.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — Mega Evolution launch and prerelease dates",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-First-Expansion-of-New-Pokemon-Trading-Card-Game-Mega-Evol",
+        },
+        {
+          title:
+            "Bulbapedia — MEP Black Star Promo checklist and distribution history",
+          url: "https://bulbapedia.bulbagarden.net/wiki/MEP_Black_Star_Promos_(TCG)",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — MEGA Dream ex artwork and Mega attack rares",
+          url: "https://www.pokemon-card.com/ex/m2a/",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — 30th Anniversary first partner illustration gallery",
+          url: "https://www.30th.pokemon-card.com/product/cardset",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 89,
     era: "Mega Evolution",
     releaseYear: 2025,
   },
   "ME01: Mega Evolution": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "ME01: Mega Evolution",
+        series: "Mega Evolution",
+        release_date: "2025-09-26",
+        main_set_count: 132,
+        secret_rare_count: 56,
+        total_card_count: 188,
+        master_set_count: 310,
+        key_features: [
+          "Mega Evolution Pokémon ex",
+          "Mega Hyper Rares",
+          "Connected Illustrations",
+          "Full-Art Trainer Items",
+          "Mirror Reverse Holos",
+        ],
+        summary: [
+          "Mega Evolution opens a new Pokémon TCG era, bringing back the transformations first introduced during the XY Series. Its ten Mega Evolution Pokémon ex represent ten different Pokémon types, with Mega Lucario and Mega Gardevoir headlining an expansion that combines nostalgia with redesigned mechanics and distinctive new card treatments.",
+          "Released on September 26, 2025, the English expansion contains 132 main-set cards and 56 secret rares, bringing the numbered collection to 188 cards. Highlights include 22 illustration rares, ten special illustration rares and the debut of gold-etched Mega Hyper Rares. A complete booster-pack master set comprises 310 cards.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The reinvention of Mega Evolution",
+          description:
+            "During the XY era, Mega Evolution generally required evolving a Pokémon-EX and immediately ending the player's turn. The new cards follow their species' conventional Evolution stages. Mega Lucario ex evolves directly from Riolu, for example. Their considerable HP and attack power come with a three-Prize-card penalty when Knocked Out, giving this generation of Megas a distinct identity.",
+        },
+        {
+          title: "Two generations in one illustration",
+          description:
+            "The new ultra rare treatment incorporates silhouettes of Pokémon in their regular forms behind their Mega Evolutions. This emphasizes the physical transformation and gives collectors a particularly cohesive group of ten full-art cards, numbered 155/132 through 164/132.",
+        },
+        {
+          title: "The debut of Mega Hyper Rares",
+          description:
+            "The expansion introduces a new rarity featuring monochromatic gold artwork, etched surfaces and a distinctive outlined gold rarity symbol. Only two cards received this treatment in the inaugural set, establishing a visually recognizable category for collectors following the new series.",
+        },
+        {
+          title: "Full-art Trainer cards expand beyond Supporters",
+          description:
+            "Item, Stadium and Pokémon Tool cards make their debut at ultra rare rarity. Eight cards represent these categories, including Rare Candy, Air Balloon and Mystery Garden. The change gives collectors interested in iconic Trainer artwork a dedicated collecting opportunity outside Pokémon and human characters.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Mega Lucario ex",
+          number: "179/132",
+          description:
+            "Atsushi Furusawa captures Mega Lucario confronting Mega Venusaur above a city, with additional Mega Evolutions including Mega Latias and Mega Manectric scattered throughout the scene. The dramatic perspective and numerous cameos make this special illustration rare an unusually comprehensive visual representation of the expansion.",
+        },
+        {
+          name: "Mega Gardevoir ex",
+          number: "178/132",
+          description:
+            "Raita Kazama surrounds Mega Gardevoir with intricate stained-glass-like ornamentation and imagery of its earlier evolutionary forms. The composition connects Ralts, Kirlia and Gardevoir within a single illustration, giving collectors of the evolutionary family a particularly meaningful centerpiece.",
+        },
+        {
+          name: "Mega Lucario ex",
+          number: "188/132",
+          description:
+            "The final numbered card showcases a frontal portrait by 5ban Graphics against an intricately etched gold background. Its significance comes from being one of the first two Mega Hyper Rares, featuring a Pokémon closely associated with the original introduction of Mega Evolution.",
+        },
+        {
+          name: "Mega Gardevoir ex",
+          number: "187/132",
+          description:
+            "Gardevoir's sweeping gown and symmetrical pose complement the circular gold detailing of this Mega Hyper Rare. Together with Mega Lucario ex 188/132, it completes the inaugural gold pair and offers an especially striking two-card display.",
+        },
+        {
+          name: "Mega Venusaur ex",
+          number: "177/132",
+          description:
+            "Illustrator mashu uses saturated pinks, blues and greens to complete a continuous illustration beginning with Bulbasaur 133/132 and Ivysaur 134/132. Its appeal extends beyond the individual card because completing the three-piece artwork creates a cohesive tribute to the original Kanto Grass-type starter.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Ninjask",
+          number: "137/132",
+          description:
+            "Tetsu Kayama depicts Ninjask flying toward a brilliant opening in the forest canopy. Place it directly above Shedinja 144/132 to reveal a continuous vertical illustration. Its Cast-Off Shell Ability also recreates the unusual connection between these Pokémon by bringing Shedinja onto the Bench when Ninjask evolves.",
+        },
+        {
+          name: "Shedinja",
+          number: "144/132",
+          description:
+            "The shadowy lower half of Tetsu Kayama's connected forest scene contrasts beautifully with Ninjask's sunlit surroundings. Shedinja's Fragile Husk Ability prevents opponents from taking Prize cards when it is Knocked Out by attack damage from a Pokémon ex, an especially fitting effect in an expansion dominated by powerful Megas.",
+        },
+        {
+          name: "Mystery Garden",
+          number: "172/132",
+          description:
+            "AYUMI ODASHIMA's full-art Stadium contains a small Ralts near the upper-right corner of the moonlit garden. The subtle cameo makes this an appealing addition to a Gardevoir collection and rewards collectors who examine the expansion's Trainer artwork closely.",
+        },
+        {
+          name: "Meganium",
+          number: "010/132",
+          description:
+            "This ordinary holo rare revives Wild Growth, the signature Pokémon Power of Meganium 11/111 from Neo Genesis. Both versions effectively double the Grass Energy provided by attached basic Grass Energy cards, creating a particularly interesting comparison across approximately 25 years of TCG history.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 132-card main set comprises 67 commons, 43 uncommons, 12 rares and ten double rares. Every double rare is a Mega Evolution Pokémon ex.",
+          "The 56 secret rares comprise 22 illustration rares, 22 ultra rares, ten special illustration rares and two Mega Hyper Rares. The special illustration rares divide into six Pokémon and four Supporters.",
+          "Collecting all 188 numbered cards and the 122 eligible reverse holos produces a 310-card master set. A 360-pocket binder comfortably accommodates the collection with 50 pockets remaining.",
+        ],
+        variants: [
+          "All 67 commons and 43 uncommons have regular non-holo and reverse holo versions.",
+          "All 12 standard rares have regular holo and reverse holo versions. Regular holos feature reflective artwork, while reverse holos feature reflective surfaces surrounding the illustration.",
+          "The reverse holos use a smooth, mirror-like finish without the prominent repeating patterns associated with the Scarlet & Violet era. Look for the inverted light background behind the MEG expansion code when sorting copies.",
+          "The ten double rares and 56 secret rares have no additional reverse holo versions in standard booster packs.",
+          "Exclude stamped promotional versions, alternative product-exclusive finishes and Black Star Promos from the 310-card master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "The main set is relatively accessible through ungraded singles. Difficulty increases substantially beyond 132/132, particularly because the six special illustration rare Megas and two Mega Hyper Rares concentrate much of the collection's acquisition cost. The additional 122 reverse holos primarily increase the time spent sourcing, sorting and verifying individual finishes. Official rarity-specific pull rates are unavailable.",
+        suggested_goals: [
+          {
+            title: "Complete the connected forest illustration",
+            description:
+              "Collect Ninjask 137/132 and Shedinja 144/132. Two comparatively inexpensive illustration rares complete a vertically connected scene with a meaningful evolutionary relationship, making this an accessible introduction to the set's artwork.",
+            difficulty: 6,
+          },
+          {
+            title: "Collect all ten original Mega Pokémon ex",
+            description:
+              "Acquire the ten double rares from the main set, representing every Pokémon type featured in the expansion. Their relatively modest individual acquisition costs and limited number make this a manageable way to capture the set's central theme.",
+            difficulty: 13,
+          },
+          {
+            title: "Complete the 132-card main set",
+            description:
+              "Collect one standard version of every card from 001/132 through 132/132. Most positions are inexpensive commons and uncommons, with the ten Mega Pokémon ex providing the principal acquisition challenge. The number of individual cards requires some organization.",
+            difficulty: 24,
+          },
+          {
+            title: "Assemble Venusaur's three-card panorama",
+            description:
+              "Display Bulbasaur 133/132, Ivysaur 134/132 and Mega Venusaur ex 177/132 together in evolutionary order. The two illustration rares are relatively attainable, while the special illustration rare finale accounts for most of the difficulty and expense.",
+            difficulty: 39,
+          },
+          {
+            title:
+              "Build a nine-pocket Mega Lucario and Mega Gardevoir showcase",
+            description:
+              "Collect all four numbered versions of Mega Lucario ex and all four versions of Mega Gardevoir ex, with Mega Signal 171/132 in the center. This creates a symmetrical comparison of the four rarity treatments. Acquiring both special illustration rares and both Mega Hyper Rares makes this a demanding premium collection.",
+            difficulty: 68,
+          },
+          {
+            title: "Complete the 310-card booster master set",
+            description:
+              "Acquire every numbered card and all 122 reverse holos. The twelve highest-rarity cards create a substantial financial commitment, while tracking every parallel finish adds considerable organizational work. The standard retail distribution and exclusion of promotional variants keep completion achievable through singles.",
+            difficulty: 81,
+          },
+        ],
+        product_notes:
+          "Mega Evolution received conventional 36-pack booster displays, six-pack Booster Bundles, Elite Trainer Boxes and Build & Battle Boxes. Enhanced Booster Displays include a stamped Bulbasaur 133/132 as a box topper. The Mega Lucario and Mega Gardevoir Elite Trainer Boxes feature Riolu and Alakazam promos respectively. These product-exclusive cards are optional additions beyond the booster master set. European, Middle Eastern and African availability was delayed until October 2025.",
+      },
+      interesting_trivia: [
+        {
+          title: "The Japanese expansion names are printed on the cards",
+          description:
+            "Mega Lucario ex's Mega Brave attack and Mega Gardevoir ex's Mega Symphonia attack share their names with the respective Japanese expansions in which they debuted.",
+        },
+        {
+          title: "Ten Mega Evolutions occupy 28 numbered positions",
+          description:
+            "Every Mega receives a double rare and an ultra rare. Six also receive special illustration rares, while Lucario and Gardevoir receive a fourth version at Mega Hyper Rare rarity. Collecting every numbered Mega therefore requires 28 cards.",
+        },
+        {
+          title: "Four Megas have no special illustration rare",
+          description:
+            "Mega Camerupt, Mega Abomasnow, Mega Manectric and Mega Mawile receive only double rare and ultra rare versions in this expansion. Their ultra rares represent their highest available treatments within ME01.",
+        },
+        {
+          title: "A familiar Trainer effect returns",
+          description:
+            "Lt. Surge's Bargain revisits the concept of Lt. Surge's Treaty from Gym Heroes. The modern version allows both players to draw four cards when accepted, giving vintage Trainer collectors an interesting mechanical connection across eras.",
+        },
+      ],
+      collector_verdict:
+        "Mega Evolution has lasting historical appeal as the opening expansion of a new series and the return of one of the franchise's most recognizable transformations. Its connected illustrations, redesigned ultra rares and accessible main-set Megas give art enthusiasts and nostalgia collectors several rewarding collecting paths. Completionists face a considerably steeper challenge because of the concentration of desirable cards among the special illustration rares and inaugural gold pair.",
+      related_expansions: [
+        {
+          name: "Mega Brave (M1L)",
+          reason:
+            "The Japanese source expansion featuring Mega Lucario ex, Mega Venusaur ex and the connected Bulbasaur evolutionary artwork. Its Riolu Art Rare 068/063 became English Black Star Promo MEP 010, distributed through the Mega Lucario Elite Trainer Box.",
+        },
+        {
+          name: "Mega Symphonia (M1S)",
+          reason:
+            "The complementary Japanese source expansion featuring Mega Gardevoir ex and Mega Latias ex. Its Alakazam Art Rare 071/063 became English Black Star Promo MEP 009. Both Japanese expansions launched on August 1, 2025.",
+        },
+        {
+          name: "XY",
+          reason:
+            "The original 2014 expansion introduced Mega Evolution Pokémon-EX to the English TCG. Comparing M Venusaur-EX with ME01's Mega Venusaur ex illustrates how the mechanic, artwork, card layout and Evolution requirements changed between generations.",
+        },
+        {
+          name: "Mega Evolution—Ascended Heroes",
+          reason:
+            "This subsequent expansion introduced Mega Attack Rares featuring prominent Japanese attack lettering. Its associated Premium Poster Collections include alternate Mega Lucario ex and Mega Gardevoir ex promotional cards, extending collections dedicated to ME01's two mascots.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — Mega Evolution announcement and rarity breakdown",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-First-Expansion-of-New-Pokemon-Trading-Card-Game-Mega-Evol",
+        },
+        {
+          title:
+            "Pokémon TCG — Official Mega Evolution card gallery and checklist",
+          url: "https://tcg.pokemon.com/en-us/galleries/mega-evolution/#seeall",
+        },
+        {
+          title:
+            "Pokémon TCG — Mega Evolution mechanics, artwork and expansion highlights",
+          url: "https://tcg.pokemon.com/en-us/expansions/mega-evolution/",
+        },
+        {
+          title: "Pokémon Card Game Japan — Mega Brave and Mega Symphonia",
+          url: "https://www.pokemon-card.com/ex/m1/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 188,
     era: "Mega Evolution",
     releaseYear: 2025,
   },
   "ME02: Phantasmal Flames": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "ME02: Phantasmal Flames",
+        series: "Mega Evolution",
+        release_date: "2025-11-14",
+        main_set_count: 94,
+        secret_rare_count: 36,
+        total_card_count: 130,
+        master_set_count: 214,
+        key_features: [
+          "Mega Charizard X",
+          "Mega Gengar",
+          "Mega Evolution Pokémon ex",
+          "Fire and Darkness Types",
+          "Illustration Rares",
+          "Mega Hyper Rare",
+        ],
+        summary: [
+          "Phantasmal Flames is the second main expansion of the Mega Evolution Series, bringing Mega Charizard X and Mega Gengar back into the spotlight. Its emphasis on Fire- and Darkness-type Pokémon recalls the XY era, while its modern illustration rares and gold-etched Mega Hyper Rare give the expansion a distinctive collecting identity.",
+          "Released on November 14, 2025, the English expansion contains 94 main-set cards and 36 secret rares, totaling 130 numbered cards. It features six Mega Evolution Pokémon ex, four regular Pokémon ex and 13 illustration rares, with a comparatively compact checklist that makes collecting the main set particularly approachable.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The expanding Mega Evolution roster",
+          description:
+            "Mega Charizard X, Mega Gengar, Mega Heracross, Mega Diancie, Mega Sharpedo and Mega Lopunny represent six distinct Mega Evolutions. Under the modern rules, these powerful Pokémon surrender three Prize cards when Knocked Out and require no additional Evolution stage. Collectors can therefore assemble complete Evolution lines using the cards printed within this expansion.",
+        },
+        {
+          title: "Regular Pokémon ex join the series",
+          description:
+            "Phantasmal Flames introduces regular Pokémon ex to the Mega Evolution Series through Oricorio, Rotom, Mismagius and Empoleon. Their inclusion creates an interesting comparison between conventional two-Prize Pokémon ex and their three-Prize Mega counterparts, all sharing the same double rare classification.",
+        },
+        {
+          title: "Evolution expressed through artwork",
+          description:
+            "The expansion continues the distinctive ultra rare treatment introduced in Mega Evolution, incorporating silhouettes of Pokémon's original forms behind their Mega Evolutions. These designs visually connect both forms within a single composition, rewarding collectors who appreciate the transformation itself.",
+        },
+        {
+          title: "A compact but varied rarity structure",
+          description:
+            "The 36 secret rares comprise 13 illustration rares, 17 ultra rares, five special illustration rares and one Mega Hyper Rare. The ultra rare selection extends beyond Pokémon and Supporters to include Items, Pokémon Tools, a Stadium and a Special Energy card, giving Trainer-focused collections considerable variety.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Mega Charizard X ex",
+          number: "125/094",
+          description:
+            "Illustrator danciao surrounds Mega Charizard X with swirling blue flames while Charmander, Charmeleon and Charizard appear below in warm orange light. The contrasting colors tell the entire Evolution story within one illustration. Its combination of Kanto nostalgia, dramatic composition and character history makes it the expansion's defining chase card.",
+        },
+        {
+          name: "Mega Charizard X ex",
+          number: "130/094",
+          description:
+            "The expansion's only Mega Hyper Rare presents Mega Charizard X with outstretched wings against a gold-etched holographic background. Its restrained, monochromatic treatment emphasizes the Pokémon's silhouette and makes it a natural companion to the gold Mega Lucario and Mega Gardevoir cards from the preceding expansion.",
+        },
+        {
+          name: "Mega Charizard X ex",
+          number: "109/094",
+          description:
+            "Takuyoa's ultra rare combines blue flames, a dark foreground figure and a brightly outlined silhouette of ordinary Charizard. It captures the visual transition between both forms exceptionally well and offers a more accessible alternative for collectors interested in the expansion's signature Pokémon.",
+        },
+        {
+          name: "Mega Sharpedo ex",
+          number: "127/094",
+          description:
+            "Nagimiso's special illustration rare uses sweeping underwater movement, angular teeth and contrasting flashes of color to convey the speed of an approaching predator. Its aggressive artwork complements Hungry Jaws, an attack that increases from 120 to 270 damage when Mega Sharpedo already has damage counters.",
+        },
+        {
+          name: "Dawn",
+          number: "129/094",
+          description:
+            "Atsushi Furusawa depicts Dawn pushing her bicycle through a mountainous landscape, evoking the exploration of Sinnoh in Pokémon Diamond and Pearl. The expansion's only special illustration rare Supporter also has a meaningful gameplay connection to Evolution collecting, searching for a Basic, Stage 1 and Stage 2 Pokémon simultaneously.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Meowth",
+          number: "106/094",
+          description:
+            "Uninori illustrates Meowth peacefully draped across a tree branch above a residential garden. The artwork originally appeared on Japanese promotional card 192/SV-P in November 2024. Its eventual English release makes it especially interesting for collectors tracking Japanese promotional artwork across international expansions.",
+        },
+        {
+          name: "Paldean Wooper",
+          number: "102/094",
+          description:
+            "OKACHEKE places Paldean Wooper on a sunlit path in Paldea's South Province, with puddles and small flowers adding environmental detail. Originally Japanese promo 193/SV-P, it debuted alongside Meowth 192/SV-P in the same Generations Start Deck Special Battle Set. The two illustration rares form a historically connected pair.",
+        },
+        {
+          name: "Yamper",
+          number: "099/094",
+          description:
+            "Tono's softly lit bedroom scene initially looks perfectly peaceful. A closer inspection reveals a chewed Poké Ball cushion and scattered stuffing beside Yamper. That small detail turns a cozy portrait into a story about living with a mischievous Pokémon.",
+        },
+        {
+          name: "Rotom ex",
+          number: "126/094",
+          description:
+            "Yoshimi Miyoshi surrounds Rotom with its Heat, Wash and Mow forms in a colorful electrical composition. These forms correspond to Rotom cards from Destined Rivals whose Gadget Show attack benefits directly from this card's Multi Adapter Ability. The artwork effectively illustrates a connection between two expansions.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 94-card main set consists of 43 commons, 31 uncommons, 10 rares and 10 double rares. Completing the numbered checklist requires another 36 cards, running from Ludicolo 095/094 through Mega Charizard X ex 130/094.",
+          "The booster-pack master set contains 214 cards, comprising 130 numbered cards and 84 reverse holos. A 216-pocket binder accommodates the entire collection with two spare pockets. Leaving those pockets immediately before the secret rares allows all 36 secret rares to occupy four complete nine-pocket pages.",
+          "The greatest jump in acquisition cost comes from completing the secret rares, particularly the two highest-rarity Mega Charizard X ex cards. Collectors purchasing singles can complete most of the checklist before committing to those individual purchases.",
+        ],
+        variants: [
+          "All 43 commons and 31 uncommons have standard non-holographic and reverse holo versions.",
+          "All 10 regular rares have standard holographic and reverse holo versions. Reverse holos feature reflective treatment around the artwork and a light-colored PFL set-code box with dark lettering.",
+          "The 10 double rares and 36 secret rares have no additional reverse holo versions in standard booster packs.",
+          "Retailer-stamped cards, alternate product-exclusive foil treatments, prerelease cards and separately numbered Black Star Promos are excluded from the 214-card master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "The main set is relatively easy to assemble through ungraded singles. Completing all 130 numbered cards is substantially more demanding because acquisition costs are concentrated in a handful of Charizard cards. The 214-card master set adds considerable sorting and sourcing work, although most reverse holos individually present a modest financial obstacle.",
+        suggested_goals: [
+          {
+            title: "The six Mega Evolutions",
+            description:
+              "Collect the double rare versions numbered 004, 013, 041, 056, 061 and 084. These six cards represent every Mega Evolution in the expansion at their most accessible rarity. The small checklist and broad availability of ordinary double rares keep the difficulty low.",
+            difficulty: 8,
+          },
+          {
+            title: "Complete the 94-card main set",
+            description:
+              "Collect one standard printing of every card from 001/094 through 094/094. This captures the complete main roster, including all ten Pokémon ex. Acquiring 94 individual cards requires some organization, but the absence of secret rares keeps the overall cost manageable.",
+            difficulty: 18,
+          },
+          {
+            title: "Dawn and the Piplup Evolution line",
+            description:
+              "Build a nine-pocket page with Piplup 027, Prinplup 028 and Empoleon ex 070 in the first row. Follow with Piplup 098, reverse holo Prinplup 028 and Empoleon ex 114. Complete the page with Dawn 087, 118 and 129. The illustration rare Piplup and special illustration rare Dawn account for most of the challenge.",
+            difficulty: 29,
+          },
+          {
+            title: "All 13 illustration rares",
+            description:
+              "Collect the uninterrupted sequence from 095/094 through 107/094. This group ranges from domestic Pokémon scenes to Legendary Pokémon and elaborate natural landscapes. Thirteen individually illustrated cards require a moderate budget, with Meowth and Piplup among the more desirable acquisitions.",
+            difficulty: 35,
+          },
+          {
+            title: "Complete the 130 numbered cards",
+            description:
+              "Collect every numbered card across all eight rarity classifications. The four different Mega Charizard X ex printings provide a particularly rewarding visual comparison. Securing both 125/094 and 130/094 makes this a financially demanding project despite the relatively small checklist.",
+            difficulty: 74,
+          },
+          {
+            title: "Complete the 214-card booster master set",
+            description:
+              "Add all 84 reverse holos to the numbered collection. This preserves every standard booster finish and creates a comprehensive record of the expansion. The expensive Charizard cards remain the principal financial challenge, while identifying and sourcing every remaining reverse holo adds significant completion work.",
+            difficulty: 80,
+          },
+        ],
+        product_notes:
+          "Phantasmal Flames received a standard retail release with individual boosters, booster displays, Booster Bundles and Elite Trainer Boxes. The standard Elite Trainer Box contains nine booster packs and a full-art Charcadet promo numbered MEP 022. The Mega Charizard X ex Ultra-Premium Collection includes separately numbered Mega Charizard X ex MEP 023 and Oricorio ex MEP 024. These promotional cards are optional additions to a booster master set.",
+      },
+      interesting_trivia: [
+        {
+          title: "Four Charizards, one Gengar",
+          description:
+            "Despite sharing the expansion's promotional spotlight, Mega Charizard X ex receives four numbered printings while Mega Gengar ex appears only once, at 056/094. Gengar's additional premium artwork treatments arrived in Ascended Heroes.",
+        },
+        {
+          title: "An attack named after the Japanese expansion",
+          description:
+            "Mega Charizard X ex's attack is called Inferno X, sharing its name with the Japanese expansion that introduced the card. Discarding four Fire Energy cards produces 360 damage, exactly matching Mega Charizard X ex's own HP.",
+        },
+        {
+          title: "Piplup can call Dawn for help",
+          description:
+            "Piplup's Call for Support attack can search for Dawn, whose effect can then retrieve Piplup, Prinplup and Empoleon ex together. This creates a particularly fitting mechanical connection between the Sinnoh protagonist and one of her region's starter Pokémon.",
+        },
+        {
+          title: "Two illustration rares without main-set counterparts",
+          description:
+            "Meowth and Paldean Wooper appear exclusively as illustration rares within Phantasmal Flames. Their corresponding regular English cards belong to Shrouded Fable and Journey Together respectively, giving collectors a reason to look beyond this expansion when assembling artwork comparisons.",
+        },
+      ],
+      collector_verdict:
+        "Phantasmal Flames has lasting appeal through its distinctive interpretation of Mega Charizard X, its return to familiar Kanto characters and its unusually manageable main checklist. Budget-conscious collectors can obtain every featured Mega Evolution without pursuing secret rares, while illustration enthusiasts have a varied selection of standalone artwork. Its principal limitation is the concentration of acquisition cost in two Charizard cards, making complete numbered collections considerably less accessible than the set's modest size suggests.",
+      related_expansions: [
+        {
+          name: "Inferno X",
+          reason:
+            "The principal Japanese source expansion contains 116 numbered cards and supplied most of Phantasmal Flames. Its Charcadet 083/080 and Oricorio ex 111/080 became English product promos. The English expansion also incorporates cards from the Japanese Mega Gengar ex and Mega Diancie ex Starter Sets, making the two checklists meaningfully different.",
+        },
+        {
+          name: "Mega Evolution",
+          reason:
+            "The preceding expansion established the modern three-Prize Mega Evolution mechanic and silhouette-based ultra rare artwork. Its gold Mega Gardevoir ex 187/132 and Mega Lucario ex 188/132 form a cohesive three-card display alongside Mega Charizard X ex 130/094.",
+        },
+        {
+          name: "Ascended Heroes",
+          reason:
+            "This subsequent special expansion provides Mega Gengar ex with a Mega Attack Rare at 269/217 and a special illustration rare at 284/217. The latter is illustrated by danciao, who also created Phantasmal Flames' Charizard 125/094. Its gold Mega Charizard Y ex 294/217 additionally provides a matching counterpart to Mega Charizard X.",
+        },
+        {
+          name: "Scarlet & Violet—Destined Rivals",
+          reason:
+            "The expansion's Rotom, Heat Rotom, Wash Rotom and Mow Rotom cards share the Gadget Show attack. Phantasmal Flames' Rotom ex supports this strategy and depicts the corresponding forms in its special illustration rare artwork, creating a collection connected through both illustration and gameplay.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International – Phantasmal Flames announcement and rarity breakdown",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-The-Pokemon-Trading-Card-Game-Heats-Up-with-New-Mega-Evolu",
+        },
+        {
+          title:
+            "Pokémon TCG Trainers Website – Complete English Phantasmal Flames card gallery",
+          url: "https://asia.pokemon-card.com/sg/card-search/list/?expansionCodes=ME02",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan – Inferno X expansion and card gallery",
+          url: "https://www.pokemon-card.com/ex/m2/",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan – Generations Special Battle Set promotional artwork",
+          url: "https://www.pokemon-card.com/ex/svm/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 130,
     era: "Mega Evolution",
     releaseYear: 2025,
   },
   "ME03: Perfect Order": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "ME03: Perfect Order",
+        series: "Mega Evolution",
+        release_date: "2026-03-27",
+        main_set_count: 88,
+        secret_rare_count: 36,
+        total_card_count: 124,
+        master_set_count: 203,
+        key_features: [
+          "Mega Zygarde ex",
+          "Pokémon Legends: Z-A",
+          "Lumiose City",
+          "Four Mega Evolution Debuts",
+          "Illustration Rares",
+          "Mega Hyper Rare",
+        ],
+        summary: [
+          "Perfect Order is the third main expansion of the Mega Evolution series and its first set in Lumiose City. Drawing directly from Pokémon Legends: Z-A, it introduces four previously unseen Mega Evolution Pokémon ex, with Mega Zygarde at the center of a collection that explores the relationship between the city and its Pokémon.",
+          "Released on March 27, 2026, the English expansion contains 88 main-set cards and 36 secret rares, bringing the numbered collection to 124 cards. Its relatively compact checklist includes 11 illustration rares, 18 ultra rares, six special illustration rares and a single gold Mega Hyper Rare.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Lumiose City as a recurring backdrop",
+          description:
+            "Perfect Order establishes Lumiose City as a visual thread throughout the expansion. Prism Tower appears behind Pokémon such as Mawile and Fletchling, while Lumiose City and Lumiose Galette translate recognizable locations and items from the games into Trainer cards. Even inexpensive commons contribute to a cohesive collection of Kalos scenery.",
+        },
+        {
+          title: "Four new Mega Evolutions enter the TCG",
+          description:
+            "Mega Zygarde, Mega Starmie, Mega Clefable and Mega Skarmory make their Pokémon TCG debuts here. Their substantial HP and offensive capabilities come with the risk of surrendering three Prize cards when Knocked Out. For collectors documenting the introduction of new Mega Evolutions, all four are available within the standard numbered set.",
+        },
+        {
+          title: "A dedicated Pokémon Tool for Mega Zygarde",
+          description:
+            "Core Memory grants Mega Zygarde ex access to Geobuster, a 350-damage attack that discards all Energy attached to it. The Tool specifically names Mega Zygarde ex, making it a meaningful companion piece for collectors who enjoy exploring how individual Pokémon and Trainer cards interact.",
+        },
+        {
+          title: "A compact but illustration-rich checklist",
+          description:
+            "Illustration rares and special illustration rares account for 17 of the 124 numbered cards. The expansion also features ten ultra rare Trainer cards, including two Stadiums. Four of those Trainers, Energy Recycler, Forest of Vitality, Sacred Ash and Wondrous Patch, have no corresponding standard-numbered printing within Perfect Order.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Mega Zygarde ex",
+          number: "124/088",
+          description:
+            "The expansion's sole Mega Hyper Rare features takuyoa's gold-etched interpretation of its central Legendary Pokémon. The symmetrical composition and oversized geometric forms emphasize Mega Zygarde's imposing design. It completes a four-card progression through double rare, ultra rare, special illustration rare and Mega Hyper Rare treatments, making it the natural centerpiece of a comprehensive Zygarde collection.",
+        },
+        {
+          name: "Meowth ex",
+          number: "121/088",
+          description:
+            "Natsumi Yoshida combines thick black outlines, saturated colors, floral motifs and comic-book-style patterns in an unusually playful interpretation of Meowth. Its appeal extends to competitive players through Last-Ditch Catch, an Ability that searches for a Supporter when Meowth enters the Bench from the hand. The combination of distinctive artwork, Generation I nostalgia and practical utility gives it unusually broad appeal.",
+        },
+        {
+          name: "Mega Zygarde ex",
+          number: "120/088",
+          description:
+            "Illustrator kantaro incorporates Zygarde's 10% Forme, 50% Forme and Complete Forme alongside its Mega Evolution, with Cells and Cores woven into the composition. The luminous silhouettes and radiating colors reward close inspection. Few individual cards capture so much of Zygarde's transformation history in a single illustration.",
+        },
+        {
+          name: "Mega Clefable ex",
+          number: "119/088",
+          description:
+            "Cona Nitanda depicts Mega Clefable soaring through a pastel sky filled with sparkling stars and luminous clouds. Its strongest collecting connection is Clefairy 094/088, illustrated by the same artist with a complementary palette and celestial imagery. Together they form a particularly cohesive two-card evolution display.",
+        },
+        {
+          name: "Mega Starmie ex",
+          number: "118/088",
+          description:
+            "Takuyoa frames Mega Starmie's glowing central jewel against a nighttime cityscape, with a concentrated beam cutting across the illustration. The cinematic lighting gives its unconventional new anatomy a powerful silhouette. As the special illustration rare from Mega Starmie's debut expansion, it holds particular interest for collectors following the reinvention of original Kanto Pokémon.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Lumiose City",
+          number: "111/088",
+          description:
+            "MARINA Chikazawa expands the street-level perspective of the standard Stadium card into a full-art view toward Prism Tower. Look closely at the bottom-left corner to find Bunnelby standing on the pavement. Displaying it beside 077/088 reveals how the additional illustration space changes the scene.",
+        },
+        {
+          name: "Raticate",
+          number: "099/088",
+          description:
+            "Mina Nakai places Raticate above a dimly lit alley, with two Rattata emerging from the shadows. The supporting Pokémon have a mechanical connection to the illustration. Retaliatory Incisors deals 40 damage for every damage counter on your Benched Rattata, giving the scene an additional layer of storytelling.",
+        },
+        {
+          name: "Doublade",
+          number: "098/088",
+          description:
+            "Anesaki Dynamic integrates Doublade into a candlelit armory surrounded by crossed swords, axes and suits of armor. Its pink tassels distinguish the living Pokémon from the weapons on display. The attack Weaponized Swords also references every member of its evolutionary family, making this an especially rewarding centerpiece for a Honedge evolution page.",
+        },
+        {
+          name: "Lapras ex",
+          number: "022/088",
+          description:
+            "This seemingly ordinary double rare has an interesting distribution history. Its Japanese counterpart debuted as Pokémon Card Gym promo 002/M-P in August 2025. Perfect Order brought the artwork into regular English booster packs. Lapras is also the only one of the expansion's nine double rare Pokémon ex without a corresponding ultra rare in the set.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 88-card main set consists of 44 commons, 24 uncommons, 11 rares and nine double rares. Collecting one copy of every numbered card requires another 36 cards, covering illustration rares 089–099, ultra rares 100–117, special illustration rares 118–123 and Mega Hyper Rare 124.",
+          "A booster-pack master set adds 79 reverse holos to the 124 numbered cards, bringing the total to 203. This excludes promotional cards, retailer stamps, exclusive non-holo printings and other product-specific variants.",
+          "A nine-pocket binder requires 14 page sides for the numbered collection or 23 for the master set. The 36 secret rares fit exactly across four nine-pocket sides, making them particularly convenient to display separately.",
+        ],
+        variants: [
+          "All 44 commons, 24 uncommons and 11 rares have reverse holo versions. These retain their original artwork, collector number and rarity symbol.",
+          "Standard commons and uncommons are non-holographic. Standard rares feature holographic artwork, while reverse holos apply the reflective treatment to the card background outside the illustration. Tilting the card under directional light helps distinguish the finishes.",
+          "The three Special Energy cards numbered 086/088 through 088/088 are rares and each requires both its standard holo and reverse holo printing for master-set completion.",
+          "Double rares and cards numbered above 088 do not have additional reverse holo versions. Their separately numbered alternative artworks already count toward the 124-card numbered set.",
+          "Stamped Gengar, Luxray and Aurorus promotional variants share collector numbers with regular cards but fall outside the booster-pack master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "The main set is accessible by modern standards, particularly when purchasing ungraded singles. Difficulty rises considerably beyond 088/088, where six special illustration rares and the sole Mega Hyper Rare concentrate much of the acquisition cost. The 79 reverse holos add substantial sorting and sourcing work, although the highest-rarity cards remain the principal financial obstacle. Official rarity-specific pull rates have not been published, so individual completion costs cannot reliably be predicted from booster quantities.",
+        suggested_goals: [
+          {
+            title: "A tour of Lumiose City",
+            description:
+              "Collect Mawile 032/088, Bunnelby 064/088, Fletchling 066/088, Lumiose City 077/088 and Lumiose Galette 078/088. These five commons and uncommons capture recognizable aspects of the game's setting and are straightforward to acquire as inexpensive singles.",
+            difficulty: 4,
+          },
+          {
+            title: "The nine Pokémon ex",
+            description:
+              "Collect all nine double rares, including the four debuting Mega Evolutions. They fill exactly one nine-pocket binder side and represent the expansion's complete standard Pokémon ex lineup. The modest card count and absence of secret rares keep the project accessible, although playable cards such as Meowth ex can require a larger share of the budget.",
+            difficulty: 12,
+          },
+          {
+            title: "The complete main set",
+            description:
+              "Collect one standard printing of every card from 001/088 through 088/088. This captures all four new Mega Evolutions, the complete standard Trainer lineup and the three Special Energy cards. The 88-card checklist requires some organization, but 68 positions are commons or uncommons and only nine are double rares.",
+            difficulty: 18,
+          },
+          {
+            title: "The eleven illustration rares",
+            description:
+              "Complete the uninterrupted sequence from Spewpa 089/088 to Raticate 099/088. The selection ranges from quiet everyday encounters to atmospheric fantasy scenes. Eleven individually numbered illustration rares require more selective purchasing than the main set, while avoiding the substantially more demanding special illustration rare and gold cards.",
+            difficulty: 26,
+          },
+          {
+            title: "All four Mega Zygarde ex artworks",
+            description:
+              "Collect 047/088, 104/088, 120/088 and 124/088 to compare the four rarity treatments of the expansion's central Pokémon. Despite requiring only four cards, the inclusion of both the special illustration rare and the sole Mega Hyper Rare makes this a relatively expensive character collection.",
+            difficulty: 48,
+          },
+          {
+            title: "Every numbered card",
+            description:
+              "Complete all 124 collector numbers, including the full 36-card secret rare sequence. This secures every distinct numbered artwork without duplicating cards for foil finishes. The six special illustration rares and gold Mega Zygarde ex account for much of the challenge, especially when seeking clean, ungraded copies.",
+            difficulty: 57,
+          },
+          {
+            title: "The 203-card booster master set",
+            description:
+              "Add all 79 reverse holos to the complete numbered collection. This preserves every regular booster-pack printing and allows direct comparisons between finishes. The higher difficulty reflects the combined expense of the secret rares and the additional work of tracking individual reverse holos, particularly missing rares and Special Energy cards.",
+            difficulty: 63,
+          },
+        ],
+        product_notes:
+          "Perfect Order received a standard retail release with individual booster packs, six-pack Booster Bundles and 36-pack Booster Display Boxes. The regular Elite Trainer Box contains nine packs and a full-art Tyrunt Black Star Promo numbered MEP 070. The Pokémon Center edition contains eleven packs and an additional Pokémon Center-stamped Tyrunt. Both promo versions are optional additions outside the master set. Collectors interested exclusively in completing the numbered expansion can avoid purchasing exclusive products.",
+      },
+      interesting_trivia: [
+        {
+          title: "The Japanese expansion name became an attack",
+          description:
+            "The Japanese set title ムニキスゼロ is also the Japanese name of Mega Zygarde ex's second attack. The English card translates that attack as Nullifying Zero, while the expansion itself received the separate title Perfect Order.",
+        },
+        {
+          title: "The booster artwork predicts four consecutive cards",
+          description:
+            "The four English booster wrapper subjects correspond exactly to the four Pokémon special illustration rares numbered 118/088 through 121/088. Mega Starmie, Mega Clefable, Mega Zygarde and Meowth can therefore be collected as matching packaging and card displays.",
+        },
+        {
+          title: "Two different ways to collect Clefairy's artists",
+          description:
+            "Natsumi Yoshida illustrated both the standard Clefairy 030/088 and the pop-art Meowth ex 121/088. Meanwhile, Cona Nitanda illustrated Clefairy 094/088 and Mega Clefable ex 119/088. The two Clefairy cards provide a starting point for two distinct illustrator collections.",
+        },
+        {
+          title: "One Mega Evolution stops at ultra rare",
+          description:
+            "Mega Skarmory ex is the only one of the four debuting Mega Evolutions without a special illustration rare in Perfect Order. Its two numbered appearances are 055/088 and 106/088, compared with three each for Mega Starmie and Mega Clefable and four for Mega Zygarde.",
+        },
+      ],
+      collector_verdict:
+        "Perfect Order is particularly rewarding for Kalos enthusiasts, Pokémon Legends: Z-A fans and collectors interested in the first appearances of new Mega Evolutions. Its compact main set and varied illustration rares offer achievable collecting projects across several budgets. Completionists face a more demanding final stretch because a small group of premium cards accounts for much of the collection's cost. Its most distinctive lasting appeal lies in the combination of recognizable Lumiose City scenery and the unusually comprehensive representation of Zygarde.",
+      related_expansions: [
+        {
+          name: "Munikisu Zero (ムニキスゼロ, M3)",
+          reason:
+            "The principal Japanese source expansion, released January 23, 2026, contains 80 main-set cards and 37 secret rares. Its Tyrunt art rare 089/080 became the English Elite Trainer Box promo MEP 070, explaining why Perfect Order contains eleven illustration rares instead of twelve. The English expansion also incorporates additional cards, including the Japanese Gym promo Lapras ex.",
+        },
+        {
+          name: "Mega Evolution—Ascended Heroes",
+          reason:
+            "The preceding special expansion introduced additional Pokémon Legends: Z-A Mega Evolutions, including Mega Dragonite ex, and debuted Mega Attack Rares featuring Japanese attack lettering. It complements Perfect Order for collectors documenting the new Mega Evolutions and comparing the series' different premium artwork treatments.",
+        },
+        {
+          name: "Mega Evolution—Chaos Rising",
+          reason:
+            "The following main expansion continues the Lumiose City setting with Mega Greninja ex confronting Mega Floette ex after nightfall. Collecting the two expansions together creates a broader portrait of the same city and extends the collection of Mega Evolutions introduced through Pokémon Legends: Z-A.",
+        },
+        {
+          name: "XY—Fates Collide",
+          reason:
+            "Zygarde 52/124, Zygarde 53/124 and Zygarde-EX 54/124 depict its 10%, 50% and Complete Formes respectively. These three consecutive cards make a historically meaningful companion display for Mega Zygarde ex 120/088, whose illustration incorporates all three earlier forms.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — Perfect Order announcement and rarity breakdown",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-Pokemon-Trading-Card-Game-Mega-EvolutionPerfect-Order-Laun",
+        },
+        {
+          title: "Pokémon TCG — Official Perfect Order English card checklist",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/por_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon.com — Perfect Order product showcase and exclusive promos",
+          url: "https://www.pokemon.com/us/news/pokemon-tcg-mega-evolution-perfect-order-product-showcase",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — Munikisu Zero expansion and card artwork",
+          url: "https://www.pokemon-card.com/ex/m3/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 124,
     era: "Mega Evolution",
     releaseYear: 2026,
   },
   "ME04: Chaos Rising": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "ME04: Chaos Rising",
+        series: "Mega Evolution",
+        release_date: "2026-05-22",
+        main_set_count: 86,
+        secret_rare_count: 36,
+        total_card_count: 122,
+        master_set_count: 198,
+        key_features: [
+          "Mega Greninja ex",
+          "Mega Floette ex",
+          "Pokémon Legends: Z-A",
+          "Lumiose City",
+          "Connected Evolution Artwork",
+          "Four Deoxys Formes",
+          "Mega Hyper Rare",
+        ],
+        summary: [
+          "Chaos Rising is the fourth main expansion of the Mega Evolution series. Drawing on Pokémon Legends: Z-A, it follows Mega Greninja and its allies as Mega Floette threatens Lumiose City. The expansion captures the unfolding crisis through interconnected illustrations, recurring landmarks and Stadium cards that recreate events from the game.",
+          "Released on May 22, 2026, the English expansion contains 86 main-set cards and 36 secret rares, totaling 122 numbered cards. Five Mega Evolution Pokémon ex headline a compact checklist that includes 11 illustration rares, six special illustration rares and a single gold Mega hyper rare.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Lumiose City tells a story",
+          description:
+            "The climax of Pokémon Legends: Z-A unfolds across multiple cards. Prism Tower appears illuminated throughout the expansion, while the Ange Floette Stadium depicts its transformation. Playing Ange Floette requires discarding Prism Tower from play and grants every Mega Floette ex an additional 150 HP. The mechanics give collectors a compelling reason to display these two Stadium cards together.",
+        },
+        {
+          title: "A new generation of Mega Evolutions",
+          description:
+            "Mega Greninja, Mega Floette, Mega Pyroar and Mega Dragalge make their English Pokémon TCG debuts alongside Mega Gallade ex. All five follow the three-Prize-card Mega Evolution rule. Four receive ultra rare illustrations incorporating silhouettes of their original forms, creating a particularly cohesive group for collectors interested in Pokémon design and transformation.",
+        },
+        {
+          title: "All four Deoxys Formes reunited",
+          description:
+            "Deoxys occupies four consecutive positions from 031/086 through 034/086, representing its Normal, Attack, Defense and Speed Formes. Each has a different illustrator and distinct gameplay characteristics. This is the first English expansion since 2008's Legends Awakened to feature all four Formes together, and all four are accessible uncommons.",
+        },
+        {
+          title: "A compact expansion with substantial art variety",
+          description:
+            "The 36 cards beyond the main numbering comprise 11 illustration rares, 18 ultra rares, six special illustration rares and one Mega hyper rare. Nearly 30% of the numbered checklist therefore sits above 086. The relatively small main set makes the expansion approachable while leaving considerable depth for illustration-focused collectors.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Mega Greninja ex",
+          number: "116/086",
+          description:
+            "Susumu Maeya depicts Mega Greninja diving headfirst through a spectacular swirl of water, surrounded by brilliant pink, orange and blue reflections. The illustration completes a continuous scene with Froakie and Frogadier from the same expansion. Greninja's Mega Evolution debut and the opportunity to assemble an entire illustrated evolutionary sequence make this the defining chase card.",
+        },
+        {
+          name: "Mega Greninja ex",
+          number: "122/086",
+          description:
+            "The expansion's sole Mega hyper rare reinterprets Greninja through monochromatic gold etching and intricate geometric ornamentation. Illustrated by takuyoa, it offers a striking alternative to the colorful special illustration rare and completes Greninja's four distinct numbered appearances within the set.",
+        },
+        {
+          name: "Cinccino ex",
+          number: "119/086",
+          description:
+            "Keisin captures Cinccino tumbling among patterned cushions, heart-shaped pillows and pastel bedding. The elaborate domestic setting complements its luxurious fur and Smooth Coat Ability. Its cheerful, character-driven composition gives the expansion a memorable alternative to its dramatic Mega Evolution artwork.",
+        },
+        {
+          name: "Mega Dragalge ex",
+          number: "118/086",
+          description:
+            "Kazumasa Yasukuni surrounds Mega Dragalge with swirling purple, turquoise and fluorescent pink patterns that echo its poisonous nature and elaborate aquatic anatomy. The visual connection extends to Pernicious Poison, which places 16 damage counters during Pokémon Checkup instead of the usual one.",
+        },
+        {
+          name: "Mega Floette ex",
+          number: "117/086",
+          description:
+            "Teeziro places the diminutive Floette beneath its enormous dark flower, with rainbow light and distant city lights emphasizing the contrast in scale. As the central threat in the expansion's storyline, it makes a meaningful companion to Mega Greninja ex and AZ's Tranquility.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Watchog",
+          number: "097/086",
+          description:
+            "MARINA Chikazawa illustrates a group of Watchog overlooking the glowing Prism Tower at night. The same artist illustrated both Prism Tower and Ange Floette, making this an unusually rewarding third piece for collectors reconstructing the game's climactic events through card artwork.",
+        },
+        {
+          name: "Prism Tower",
+          number: "111/086",
+          description:
+            "Look near the upper-left corner of this aerial view of Lumiose City to discover a small Beldum floating above the rooftops. The outlined buildings, dark skyline and brightly illuminated tower reward close inspection, particularly alongside the more conventional street-level artwork on 080/086.",
+        },
+        {
+          name: "Metang",
+          number: "094/086",
+          description:
+            "Kurata So depicts Metang helping a construction worker maneuver a steel beam, with another Metang visible below. The industrial setting gives a practical purpose to the Pokémon's strength and levitation. Its common counterpart, 060/086, also features the Quasartico Inc. building from Pokémon Legends: Z-A.",
+        },
+        {
+          name: "Weedle",
+          number: "001/086",
+          description:
+            "The very first card quietly introduces the expansion's central event. Illustrator sowsow places Weedle among foliage beneath the illuminated Prism Tower. Pair it with Goomy 066/086 and Watchog 097/086 to see the same landmark from three different Pokémon perspectives.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set contains 38 commons, 26 uncommons, 12 rares and 10 double rares. Collecting one copy of every numbered card adds 36 secret rares for a complete set of 122.",
+          "The booster-pack master set adds 76 reverse holos, bringing the total to 198 cards. This fits exactly into 22 nine-pocket binder sides, or 11 double-sided sheets. The main set with its reverse holos occupies 18 sides, leaving four sides for the secret rares.",
+        ],
+        variants: [
+          "All 38 commons, 26 uncommons and 12 rares have reverse holofoil versions. These retain their original card numbers and feature reflective foil across the card body surrounding the illustration.",
+          "Double rares and higher rarities do not have additional reverse holofoil versions. Their separately numbered alternative illustrations already count toward the 122-card checklist.",
+          "The three Special Energy cards numbered 084/086 through 086/086 also have reverse holofoil versions. Remember to include these when organizing a master set.",
+          "Retailer-stamped cards, promotional cards, exclusive foil treatments and non-holo Build & Battle variants fall outside the 198-card booster-pack master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Relatively accessible for main-set collectors and moderately demanding for completionists purchasing ungraded singles. Both premium Mega Greninja ex cards account for a substantial share of the acquisition cost. Completing the reverse holos mainly adds sourcing and organizational work. Budgeting for the two Greninja cards early helps establish whether a complete numbered set is realistic.",
+        suggested_goals: [
+          {
+            title: "The four Deoxys Formes",
+            description:
+              "Collect 031/086 through 034/086 in both standard and reverse holofoil finishes. These eight accessible uncommon printings document every Forme and four different artistic interpretations. Their low rarity makes this an inexpensive introductory project.",
+            difficulty: 5,
+          },
+          {
+            title: "Lumiose City after dark",
+            description:
+              "Combine Weedle 001/086, Goomy 066/086, Ange Floette 075/086, Prism Tower 080/086, Watchog 097/086 and Prism Tower 111/086. Together they document the city's transformation from several perspectives. Four inexpensive main-set cards and two higher-rarity singles keep the project manageable.",
+            difficulty: 10,
+          },
+          {
+            title: "The four Mega Evolution silhouettes",
+            description:
+              "Collect Mega Pyroar ex 099/086, Mega Greninja ex 100/086, Mega Floette ex 101/086 and Mega Dragalge ex 104/086. Their shared visual treatment creates a cohesive display. All four are ultra rares, with Greninja carrying the greatest acquisition burden.",
+            difficulty: 16,
+          },
+          {
+            title: "Complete the 86-card main set",
+            description:
+              "Collect one standard printing of every card from 001/086 through 086/086. This captures all five Mega Evolution Pokémon ex and the expansion's principal gameplay themes. The ten double rares present the main challenge, while most remaining cards are readily obtainable as singles.",
+            difficulty: 22,
+          },
+          {
+            title: "Greninja's connected evolution artwork",
+            description:
+              "Display Froakie 088/086, Frogadier 089/086 and Mega Greninja ex 116/086 from left to right. Susumu Maeya's continuous aquatic composition makes this an especially satisfying three-card display. The two illustration rares are relatively accessible, while the final special illustration rare accounts for most of the difficulty.",
+            difficulty: 43,
+          },
+          {
+            title: "Complete the 198-card master set",
+            description:
+              "Acquire all 122 numbered cards and 76 eligible reverse holos. The six special illustration rares and single Mega hyper rare create the largest financial hurdles, particularly the two premium Greninja cards. The compact checklist and absence of multiple reverse holo patterns keep completion achievable compared with larger modern expansions.",
+            difficulty: 64,
+          },
+        ],
+        product_notes:
+          "Chaos Rising received conventional booster displays containing 36 packs, six-pack Booster Bundles and standard Elite Trainer Boxes containing nine packs and a full-art Fennekin promo. The Pokémon Center Elite Trainer Box also offers a stamped Fennekin variant. Collectors seeking all three Kalos starter illustration artworks should obtain Fennekin MEP 080 separately, as it is unavailable in English booster packs.",
+      },
+      interesting_trivia: [
+        {
+          title: "Greninja's attack names the Japanese expansion",
+          description:
+            "Mega Greninja ex's Ninja Spinner attack shares its name with the Japanese source expansion. The English localization retained that connection in the attack name despite adopting Chaos Rising as the expansion title.",
+        },
+        {
+          title: "Two Pokémon appear four times for different reasons",
+          description:
+            "Deoxys receives four distinct gameplay cards representing its different Formes. Mega Greninja ex receives four artistic treatments of the same gameplay card at 022/086, 100/086, 116/086 and 122/086.",
+        },
+        {
+          title: "AZ and Floette share a quieter moment",
+          description:
+            "OKACHEKE's AZ's Tranquility 120/086 depicts AZ seated among flowers with his Eternal Flower Floette. The regular and ultra rare versions instead feature the interior of Hotel Z. Together, the three illustrations connect AZ's personal history with his role in Pokémon Legends: Z-A.",
+        },
+        {
+          title:
+            "Four Trainer cards exist exclusively above the main numbering",
+          description:
+            "Energy Retrieval 108/086, Jumbo Ice Cream 109/086, Surfing Beach 114/086 and Tool Scrapper 115/086 have no corresponding main-set printing in Chaos Rising. Collectors pursuing every distinct card name therefore need to venture beyond 086.",
+        },
+      ],
+      collector_verdict:
+        "Chaos Rising has lasting appeal for Greninja enthusiasts, Kalos collectors and anyone who enjoys discovering narrative connections across illustrations. Its compact checklist, inexpensive Deoxys collection and recurring Lumiose City scenery offer rewarding projects at several budget levels. The principal limitation for completionists is the concentration of acquisition cost in two premium Greninja cards. For art-focused collectors, the connected Greninja sequence and Prism Tower illustrations capture much of the expansion's identity.",
+      related_expansions: [
+        {
+          name: "Ninja Spinner",
+          reason:
+            "The Japanese source expansion released on March 13, 2026, with 83 main-set cards and 37 secret rares. Chaos Rising incorporates three Japanese promotional cards, Mega Gallade ex, Krookodile ex and Adversity Policy, while moving Fennekin's illustration rare 085/083 to the English Elite Trainer Box promo lineup. Japanese collectors can obtain all three Kalos starter illustration rares within the numbered expansion.",
+        },
+        {
+          name: "Perfect Order",
+          reason:
+            "The preceding main expansion introduced Lumiose City as the setting for the Mega Evolution series, with Mega Zygarde ex protecting the city. Its urban illustrations and Pokémon Legends: Z-A characters provide the narrative foundation for the crisis depicted in Chaos Rising.",
+        },
+        {
+          name: "Diamond & Pearl—Legends Awakened",
+          reason:
+            "The 2008 expansion previously united all four Deoxys Formes at 1/146 and 24/146 through 26/146. Displaying those four cards alongside Chaos Rising's consecutive Deoxys quartet creates a distinctive comparison spanning nearly 18 years of Pokémon TCG illustration and card design.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — Chaos Rising announcement and rarity breakdown",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Mega-EvolutionChaos-Rising-E",
+        },
+        {
+          title: "Pokémon — Official Chaos Rising card checklist",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/cri_web_cardlist_en.pdf",
+        },
+        {
+          title: "Pokémon Trainers Website — Chaos Rising English card gallery",
+          url: "https://asia.pokemon-card.com/sg/card-search/list/?expansionCodes=ME04",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — Ninja Spinner expansion and card mechanics",
+          url: "https://www.pokemon-card.com/ex/m4/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 122,
     era: "Mega Evolution",
     releaseYear: 2026,
   },
   "ME05: Pitch Black": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "ME05: Pitch Black",
+        series: "Mega Evolution",
+        release_date: "2026-07-17",
+        main_set_count: 84,
+        secret_rare_count: 36,
+        total_card_count: 120,
+        master_set_count: 194,
+        key_features: [
+          "Mega Darkrai ex",
+          "Mega Zeraora ex",
+          "Mega Dimension",
+          "Hide ’n’ Sneak",
+          "Connected Illustrations",
+          "Mega Hyper Rare",
+        ],
+        summary: [
+          "Pitch Black is the fifth main expansion of the Mega Evolution series and the first to draw specifically from the Pokémon Legends: Z-A Mega Dimension DLC. Mega Darkrai ex and Mega Zeraora ex embody opposing forces of darkness and lightning, while mysterious black mist connects illustrations throughout the expansion.",
+          "Released July 17, 2026, the English set comprises 84 main-set cards and 36 secret rares. Its 120 numbered cards include six Mega Evolution Pokémon ex, 11 illustration rares, six special illustration rares and a single Mega Hyper Rare. The compact checklist makes it particularly suited to themed collections.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "A new chapter for Mega Evolution",
+          description:
+            "Pitch Black brings Mega Evolutions introduced in the Mega Dimension DLC into the TCG, including Mega Darkrai and Mega Zeraora. Its six Mega Evolution Pokémon ex retain the series’ three-Prize liability when Knocked Out. Collectors following the video games can trace newly introduced forms into their first trading card appearances.",
+        },
+        {
+          title: "Darkness spreads across Lumiose City",
+          description:
+            "Recurring black mist appears throughout the artwork, from Charcadet confronting it in an alley to Slowpoke stumbling through it and Thievul traversing the rooftops. Different illustrators interpret the same disturbance, creating a visual narrative that extends into inexpensive commons and uncommons.",
+        },
+        {
+          title: "Ghost Pokémon hiding in plain sight",
+          description:
+            "Poltchageist, Sinistcha, Shuppet and Banette share the Hide ’n’ Sneak Ability, protecting them from opposing Pokémon’s attack effects and Abilities while still allowing damage. Sinistcha and Dhelmise reward players for putting these Pokémon into the discard pile. The interaction also extends into the artwork, giving collectors an unusually cohesive group to assemble.",
+        },
+        {
+          title: "An empty hand becomes an advantage",
+          description:
+            "Several cards reward players for exhausting their hand. Slowbro gains substantial damage, Thievul can copy an opposing attack, and Silvally can search for a Supporter. Gladion’s Final Battle is playable only as the last card in hand. These interlocking effects give otherwise unrelated Pokémon a shared mechanical identity.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Mega Darkrai ex",
+          number: "116/084",
+          description:
+            "AKIRA EGAWA surrounds Mega Darkrai with turbulent black-and-white currents, unsettling eye-like shapes and restrained flashes of color. The intricate composition captures the nightmare theme of Darkrai’s Mega Evolution debut. Its Abyss Eye attack reinforces that identity by instantly Knocking Out an opposing Active Pokémon affected by a Special Condition.",
+        },
+        {
+          name: "Mega Darkrai ex",
+          number: "120/084",
+          description:
+            "The expansion’s only Mega Hyper Rare. 5ban Graphics renders Mega Darkrai in monochromatic gold, emphasizing its distinctive silhouette and geometric surroundings. Displayed alongside the special illustration rare, it demonstrates how dramatically two premium treatments can reinterpret the same Pokémon.",
+        },
+        {
+          name: "Morpeko ex",
+          number: "117/084",
+          description:
+            "NC Empire depicts Hangry Mode Morpeko screaming against explosive strokes of black, neon pink and green. Its exaggerated expression gives the card exceptional personality, while Hangry Blaster becomes stronger as Morpeko accumulates damage counters. The artwork and attack communicate the same escalating temper.",
+        },
+        {
+          name: "Mega Zeraora ex",
+          number: "114/084",
+          description:
+            "GIDORA uses sweeping blue lightning, brilliant white highlights and a dramatically foreshortened fist to convey acceleration. The electric palette makes this special illustration rare an especially effective companion to Mega Darkrai’s near-monochromatic artwork, capturing both sides of the expansion’s central confrontation.",
+        },
+        {
+          name: "Mega Chandelure ex",
+          number: "115/084",
+          description:
+            "REND frames Mega Chandelure at an intimate angle, with lavender flames illuminating its dark metalwork. Its Binding Flame Ability increases the opponent’s Retreat Cost, which directly strengthens Phantom Maze. This unusually self-contained interaction complements the illustration’s sense of being trapped within the chandelier’s flames.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Dhelmise",
+          number: "091/084",
+          description:
+            "Nakamura Ippan fills a waterside antiques shop with intricate linework and four concealed companions. Look for Poltchageist, Sinistcha, Shuppet and Banette among the merchandise and windows. All four possess the Hide ’n’ Sneak Ability that powers Dhelmise’s Vengeful Anchor attack, making the illustration a visual explanation of its deck strategy.",
+        },
+        {
+          name: "Silvally",
+          number: "095/084",
+          description:
+            "DOM’s illustration connects directly with Gladion’s Final Battle 118/084. Place Silvally on the left and Gladion on the right to complete the sweeping landscape. Their gameplay relationship is equally deliberate. Silvally’s Call a Buddy Ability can retrieve Gladion’s Supporter when the player’s hand is empty.",
+        },
+        {
+          name: "Slowpoke",
+          number: "029/084",
+          description:
+            "Nelnal’s wide-eyed Slowpoke appears surrounded by creeping black mist in a city alley. Its wonderfully named All-You-Can-Yeet attack lets players discard any number of cards, preparing the empty hand that makes Slowbro’s All Out attack reach 210 damage. Pair it with Slowbro 090/084 for a humorous evolution display.",
+        },
+        {
+          name: "Thievul",
+          number: "092/084",
+          description:
+            "Jerky uses angular rooftops, glowing windows and a deep turquoise sky to frame Thievul mid-leap. The drifting black mist links the scene to the wider expansion, while Skill Thief allows an empty-handed player to steal an opponent’s attack. The illustration and gameplay both draw on Thievul’s identity as a nocturnal thief.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 84-card main set contains 37 commons, 26 uncommons, 11 rares and 10 double rares. The remaining 36 numbered cards comprise 11 illustration rares, 18 ultra rares, six special illustration rares and one Mega Hyper Rare.",
+          "A complete numbered collection requires 120 cards. Adding the 74 eligible reverse holos brings the booster-pack master set to 194 cards, requiring 22 nine-pocket binder pages. Promos, retailer stamps and product-exclusive finishes are excluded.",
+          "The two premium Mega Darkrai ex cards account for a substantial portion of the acquisition cost. Collectors buying singles can assemble most of the expansion relatively economically before deciding whether to pursue those final expensive additions.",
+        ],
+        variants: [
+          "All 37 commons, 26 uncommons and 11 rares have reverse holo versions. These retain the original artwork and collector number, with reflective foil across the card body surrounding the illustration.",
+          "Commons and uncommons have standard nonfoil versions, while the 11 rares have standard holofoil versions. Double rares and higher rarities have no additional reverse holo counterparts.",
+          "Armarouge 012/084, Primarina 020/084 and Zarude 056/084 received retailer-exclusive What's Your Favorite? anniversary stamps. These are optional additions for collectors pursuing product variants.",
+          "Certain Build & Battle Box cards, including Miraidon, Spiritomb, Bastiodon and Silvally, received exclusive nonfoil printings. Keep these separate from the ordinary booster checklist.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "The main set is comparatively accessible through ungraded singles. Difficulty rises considerably across the six special illustration rares and the sole Mega Hyper Rare, particularly the two premium Darkrai cards. Completing the reverse holos adds substantial sorting and sourcing work, although most individual parallels are inexpensive. The relatively small checklist makes this a manageable modern master set for collectors who budget for the principal chase cards.",
+        suggested_goals: [
+          {
+            title: "The haunted antiques shop",
+            description:
+              "Place Dhelmise 091/084 in the center of a nine-pocket page and surround it with the standard and reverse holo versions of Poltchageist, Sinistcha, Shuppet and Banette. All nine cards share a direct artistic or mechanical connection. Only Dhelmise requires an illustration rare, keeping acquisition costs and difficulty low.",
+            difficulty: 8,
+          },
+          {
+            title: "All six Mega Evolutions",
+            description:
+              "Collect the double rare versions of Mega Delphox, Mega Zeraora, Mega Slowbro, Mega Chandelure, Mega Darkrai and Mega Excadrill. Six readily obtainable singles capture every Mega Evolution represented in the expansion without requiring premium artwork.",
+            difficulty: 11,
+          },
+          {
+            title: "The complete illustration rare collection",
+            description:
+              "Collect cards 085/084 through 095/084. These 11 consecutive cards cover botanical scenes, underwater environments, urban mysteries and character-driven illustrations. Their modest individual acquisition costs make this a rewarding intermediate project without requiring special illustration rares.",
+            difficulty: 21,
+          },
+          {
+            title: "Complete the main set",
+            description:
+              "Assemble one standard printing of every card from 001/084 through 084/084. The 84-card checklist requires some sourcing across ten double rares and eleven holo rares, but excludes the expensive secret rares and duplicate finishes.",
+            difficulty: 23,
+          },
+          {
+            title: "Four faces of Mega Darkrai",
+            description:
+              "Collect Mega Darkrai ex 048/084, 101/084, 116/084 and 120/084. This four-card display progresses through double rare, ultra rare, special illustration rare and Mega Hyper Rare treatments. The two highest-rarity versions make it a demanding project despite the small card count.",
+            difficulty: 46,
+          },
+          {
+            title: "Booster-pack master set",
+            description:
+              "Collect all 120 numbered cards and 74 reverse holos. The six special illustration rares and gold Mega Darkrai create the principal financial challenge, while the reverse holo checklist requires additional coordination across sellers. The absence of a separate numbered subset or multiple reverse holo patterns keeps the overall project achievable.",
+            difficulty: 60,
+          },
+        ],
+        product_notes:
+          "Pitch Black is a standard expansion available in individual booster packs, 36-pack booster displays and Elite Trainer Boxes. The standard Elite Trainer Box includes nine packs and the full-art Zarude Black Star Promo MEP 088. The Pokémon Center edition also includes a Pokémon Center-stamped version. Neither promo contributes to the 194-card booster master set.",
+      },
+      interesting_trivia: [
+        {
+          title: "A panorama separated by 23 card numbers",
+          description:
+            "Silvally 095/084 and Gladion’s Final Battle 118/084 form a continuous illustration by DOM despite belonging to different rarity categories. A strictly numerical binder arrangement conceals their visual connection.",
+        },
+        {
+          title: "Four ultra rares without main-set equivalents",
+          description:
+            "Brave Bangle 104/084, Crushing Hammer 105/084, Energy Switch 107/084 and Iron Defender 110/084 appear exclusively as ultra rares within Pitch Black. Collectors assembling the 84-card main set therefore miss four distinct Trainer cards.",
+        },
+        {
+          title: "A familiar artist behind the packaging",
+          description:
+            "Illustrator akagi created all four booster wrapper designs and also illustrated the standard version of Gladion’s Final Battle 077/084. The wrappers offer an additional collectible for anyone building an artist-focused display.",
+        },
+        {
+          title: "Two contrasting Special Energy cards",
+          description:
+            "The final two main-set positions mirror the expansion’s central conflict. Shadowy Darkness Energy 083/084 protects Benched Darkness Pokémon from attack damage, while Voltaic Lightning Energy 084/084 increases the damage Lightning Pokémon deal to the opposing Active Pokémon by 20.",
+        },
+      ],
+      collector_verdict:
+        "Pitch Black is particularly rewarding for collectors who appreciate interconnected artwork, Ghost Pokémon and the newer Mega Evolutions. Its atmospheric commons and affordable illustration rares offer considerable depth on a modest budget. The concentration of value in two Mega Darkrai cards makes full completion significantly more demanding, although its compact size and straightforward reverse holo structure remain attractive to master-set collectors.",
+      related_expansions: [
+        {
+          name: "Abyss Eye",
+          reason:
+            "The Japanese source expansion, released May 22, 2026, contains 118 cards comprising 81 main-set cards and 37 secret rares. Pitch Black adds three Japanese Gym promos, Mega Delphox ex, Mega Slowbro ex and Jett. Japan’s Zarude Art Rare 090/081 became English Elite Trainer Box promo MEP 088, explaining the difference in illustration rare counts.",
+        },
+        {
+          name: "Sun & Moon—Cosmic Eclipse",
+          reason:
+            "Silvally-GX 227/236 depicts Gladion resting alongside Silvally. Displaying it with Pitch Black’s connected Silvally and Gladion illustrations creates a three-card retrospective of their partnership, contrasting a quiet personal moment with a dramatic battle scene.",
+        },
+        {
+          name: "Crown Zenith",
+          reason:
+            "The Galarian Gallery features both Zeraora VSTAR GG43/GG70 and Darkrai VSTAR GG50/GG70. These provide natural predecessors to Pitch Black’s two headline Mega Evolutions and allow collectors to compare premium illustrations of both Mythical Pokémon across different TCG eras.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — Pitch Black announcement and rarity breakdown",
+          url: "https://press.pokemon.com/en/releases/MEDIA-ALERT-New-Pokemon-Trading-Card-Game-Mega-EvolutionPitch-Black-Ex",
+        },
+        {
+          title: "Pokémon TCG — Official Pitch Black card checklist",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/pbl_web_cardlist_en.pdf",
+        },
+        {
+          title: "Pokémon Trainers Website — Pitch Black English card database",
+          url: "https://asia.pokemon-card.com/sg/card-search/list/?expansionCodes=ME05",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — Abyss Eye expansion and card gallery",
+          url: "https://www.pokemon-card.com/ex/m5/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 120,
     era: "Mega Evolution",
     releaseYear: 2026,
   },
   "MEE: Mega Evolution Energies": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "MEE: Mega Evolution Energies",
+        series: "Mega Evolution",
+        release_date: "2025-09-26",
+        main_set_count: 16,
+        secret_rare_count: 0,
+        total_card_count: 16,
+        master_set_count: 24,
+        key_features: [
+          "Basic Energy",
+          "Mega Evolution Sigil",
+          "Reverse Holo Energy",
+          "30th Anniversary",
+          "YOSHIROTTEN Artwork",
+        ],
+        summary: [
+          "Mega Evolution Energies (MEE) is the dedicated Basic Energy collection accompanying the Pokémon TCG’s Mega Evolution Series. Its original design incorporates a sparkling spiral reminiscent of the Mega Evolution symbol, giving even the most frequently encountered cards a visual connection to the returning mechanic.",
+          "The collection debuted on September 26, 2025, with eight numbered cards covering every contemporary Basic Energy type. Ascended Heroes subsequently introduced foil variants, while 30th Celebration added eight new illustrations by Japanese artist YOSHIROTTEN on September 16, 2026. Together, these form a 16-card numbered collection with no secret rares and 24 distinct booster-pack printings.",
+        ],
+        expansion_type: "Basic Energy Set",
+        subsets: [
+          {
+            name: "Mega Evolution Basic Energy",
+            card_count: 8,
+          },
+          {
+            name: "30th Celebration Basic Energy",
+            card_count: 8,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "A numbering system shared across expansions",
+          description:
+            "Basic Energy cards carry the dedicated MEE identifier and a three-digit collector number without a denominator. This allows the same design to appear across multiple expansions without occupying positions in their individual checklists. Collectors can therefore maintain one separate Energy collection for the entire series.",
+        },
+        {
+          title: "The Mega Evolution design",
+          description:
+            "Cards 001–008 surround a glossy Energy sphere with sweeping trails of luminous particles that echo the intertwined curves of the Mega Evolution sigil. Each type retains its recognizable color and symbol, making the eight cards particularly cohesive when displayed together.",
+        },
+        {
+          title: "An anniversary reinterpretation by YOSHIROTTEN",
+          description:
+            "Cards 009–016 replace the original sparkling backgrounds with soft gradients, translucent spheres and reflective Energy symbols. Their multicolored Pikachu anniversary emblem and individual illustrator credits distinguish them immediately. The same visual language appears throughout YOSHIROTTEN’s Futuristic rare Pokémon artwork in 30th Celebration, giving these accessible cards a direct connection to the expansion’s headline illustrations.",
+        },
+        {
+          title: "Eight types, two coordinated designs",
+          description:
+            "Both groups follow the same sequence of Grass, Fire, Water, Lightning, Psychic, Fighting, Darkness and Metal. Adding eight to an original collector number identifies its anniversary counterpart. This makes it easy to assemble matching pairs and compare how the same symbol was interpreted across two releases.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Basic Psychic Energy",
+          number: "013",
+          description:
+            "YOSHIROTTEN’s pink and violet sphere gives the familiar Psychic eye a striking, almost liquid appearance. The same orb appears in the lower-right corner of the artist’s Futuristic rare Mew ex and the upper-left corner of Mewtwo ex. It makes an especially meaningful centerpiece for collectors displaying those two anniversary cards together.",
+        },
+        {
+          name: "Basic Lightning Energy",
+          number: "012",
+          description:
+            "A sharply defined lightning bolt shifts between black and luminous gold against a yellow-green gradient. The sphere also appears prominently in YOSHIROTTEN’s Mew ex artwork. Its connection to Pikachu’s type and the rainbow Pikachu anniversary emblem makes it a natural addition to a Pikachu-themed anniversary collection.",
+        },
+        {
+          name: "Basic Darkness Energy",
+          number: "015",
+          description:
+            "Deep teal, midnight blue and green reflections give the Darkness symbol an unusually atmospheric treatment. Its subdued palette provides a strong contrast to the brighter anniversary Energies, particularly when displayed alongside Psychic Energy in a collection celebrating Espeon and Umbreon.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Basic Metal Energy",
+          number: "016",
+          description:
+            "The final numbered card exchanges Metal’s conventional cool gray palette for warm champagne, cream and muted gold. The reflective symbol almost disappears into the surrounding sphere at its brightest points. Pairing it with MEE 008 reveals one of the most dramatic changes between the two design groups.",
+        },
+        {
+          name: "Basic Psychic Energy",
+          number: "005",
+          description:
+            "The original Psychic Energy has an easily overlooked anniversary variant from the Espeon ex 30th Celebration Battle Deck. It retains the original sparkling artwork and collector number while adding an anniversary stamp. Displaying it alongside 013 documents two distinct approaches to commemorating the same Energy type.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The numbered collection comprises 16 cards across two eight-card design groups. A booster-only master set contains 24 cards, comprising eight original nonfoil Energies, eight corresponding reverse holos and eight anniversary foils. There are no additional secret-rare numbers.",
+          "Collectors pursuing expanded variant collections can also seek stamped Play! Pokémon Prize Pack printings and four anniversary Battle Deck exclusives. These retain existing collector numbers and fall outside the booster-only master set.",
+          "Check the lower-left identifier when buying singles. Energy cards from different generations frequently share names, and listings sometimes use generic images. The MEE code, printed number, finish and presence of a stamp are the most useful identifiers.",
+        ],
+        variants: [
+          "Standard nonfoil — MEE 001–008. The original Mega Evolution design features a central Energy sphere surrounded by sparkling, curved trails.",
+          "Reverse holo — MEE 001–008. Available from Ascended Heroes booster packs, these retain the original artwork and numbering with a reflective finish. Check the surface under angled light when distinguishing them from nonfoil copies.",
+          "30th Celebration holo — MEE 009–016. These feature YOSHIROTTEN’s gradient artwork, a rainbow Pikachu anniversary emblem and an illustrator credit. Each has its own collector number.",
+          "Play! Pokémon Prize Pack variants — MEE 001–008. Series Eight and Series Nine include both nonfoil and foil printings bearing the organized-play stamp. These are excluded from the booster-only master set.",
+          "30th Celebration Battle Deck variants — MEE 002 and 005 appear in the Espeon ex deck, while 004 and 007 appear in the Umbreon ex deck. These stamped foil cards retain the original Mega Evolution artwork and are product exclusives.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Very easy for the numbered collection and easy for the booster-only master set when purchasing ungraded singles. The main challenge is distinguishing finishes and identifying correctly numbered copies. Stamped organized-play variants require more deliberate sourcing because their distribution is restricted to specific products and events.",
+        suggested_goals: [
+          {
+            title: "The original eight Energy types",
+            description:
+              "Collect one nonfoil copy of MEE 001–008. These widely distributed cards establish the visual identity of the Mega Evolution Series and fit neatly around a central Pokémon card on a nine-pocket binder page. Their abundance and small checklist make this an exceptionally accessible project.",
+            difficulty: 2,
+          },
+          {
+            title: "YOSHIROTTEN’s anniversary collection",
+            description:
+              "Collect all eight foil Energies numbered 009–016. They form a coordinated artist collection that captures the anniversary’s futuristic aesthetic. Every 30th Celebration booster contains a foil Basic Energy, keeping these singles accessible despite their distinctive appearance.",
+            difficulty: 5,
+          },
+          {
+            title: "All 16 numbered designs",
+            description:
+              "Pair each original Energy with its anniversary counterpart, arranging them in matching type order across facing binder pages. Completing both groups requires sourcing cards from different releases, but the absence of secret rares and the small number of inexpensive singles keep the difficulty low.",
+            difficulty: 7,
+          },
+          {
+            title: "The 24-card booster master set",
+            description:
+              "Add all eight unstamped reverse holos to the complete numbered collection. This documents every eligible booster-pack finish and creates three distinct presentations of each Energy type. The additional effort comes from locating correctly identified foil singles and avoiding similarly numbered stamped copies.",
+            difficulty: 12,
+          },
+        ],
+        product_notes:
+          "MEE has no dedicated booster box or standalone expansion packs. The original Energies accompany Mega Evolution Series products, and Ascended Heroes supplies their reverse holo counterparts. Each 30th Celebration booster contains five foil cards plus one foil Basic Energy. That guarantee establishes the pack contents without establishing the individual odds of receiving any particular Energy type. Purchasing missing singles is the most direct way to complete the collection.",
+      },
+      interesting_trivia: [
+        {
+          title: "Energy artwork hidden inside the anniversary chase cards",
+          description:
+            "YOSHIROTTEN incorporated the anniversary Energy spheres into the artwork of Mew ex and Mewtwo ex. The matching Psychic, Lightning and Metal spheres are particularly easy to recognize when comparing the individual Energy cards with the surrounding objects in those illustrations.",
+        },
+        {
+          title: "An early appearance at PokémonXP",
+          description:
+            "Visitors to the 30th Celebration booth at PokémonXP in August 2026 received a foil Basic Energy designed by YOSHIROTTEN before the expansion’s September retail launch. Identical printings subsequently appeared in booster packs, so attendance is not required to complete the numbered collection.",
+        },
+        {
+          title: "Different identifiers in Japan",
+          description:
+            "The Japanese anniversary Energies use the M6a expansion code followed by type abbreviations such as PSY and MET. Their English counterparts continue the MEE numerical sequence. Collectors comparing international editions can therefore identify matching artwork despite the different cataloguing systems.",
+        },
+        {
+          title: "The anniversary stamp can be misleading",
+          description:
+            "Two English Psychic Energy cards carry 30th Anniversary branding. The Battle Deck printing retains number 005 and the original Mega Evolution design, while the anniversary booster printing is numbered 013 and credits YOSHIROTTEN. The collector number resolves the distinction immediately.",
+        },
+      ],
+      collector_verdict:
+        "Mega Evolution Energies is a particularly approachable collection for budget-conscious completionists and collectors interested in the evolution of Pokémon card design. YOSHIROTTEN’s anniversary illustrations give the set lasting visual interest through their direct relationship with Mew ex and Mewtwo ex. Its limited subject variety offers less incentive for character-focused collectors, although matching Energy cards can enhance themed binder displays considerably.",
+      related_expansions: [
+        {
+          name: "Mega Evolution",
+          reason:
+            "The opening expansion of the Mega Evolution Series introduced MEE 001–008 alongside the return of Mega Evolution Pokémon. Its visual identity provides the inspiration for the original Energy design.",
+        },
+        {
+          name: "Mega Evolution—Ascended Heroes",
+          reason:
+            "This special expansion supplies the eight foil counterparts to the original MEE designs. It is the key companion release for collectors progressing from a numbered collection to a booster-only master set.",
+        },
+        {
+          name: "30th Celebration",
+          reason:
+            "The anniversary expansion introduced MEE 009–016 and connects them artistically to YOSHIROTTEN’s Futuristic rare Pokémon. Its Japanese edition contains the corresponding Energy designs under the M6a identifier.",
+        },
+        {
+          name: "Scarlet & Violet Energies",
+          reason:
+            "The preceding SVE collection established the modern approach of assigning Basic Energy cards a dedicated series-wide identifier. Its successive eight-card design groups make it a natural companion for collectors documenting changes in Energy artwork across generations.",
+        },
+      ],
+      sources: [
+        {
+          title: "The Pokémon Company — Mega Evolution series launch",
+          url: "https://press.pokemon.com/en/releases/Mighty-Mega-Evolution-Pokemon-Return-in-Pokemon-Trading-Card-Game-Mega",
+        },
+        {
+          title: "Pokémon — Prize Pack Series Nine official card checklist",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/prize_pack_series_9_web_cardlist_en.pdf#page=1",
+        },
+        {
+          title:
+            "The Pokémon Company — 30th Celebration release and booster contents",
+          url: "https://press.pokemon.com/en/MEDIA-ALERT-Pokemon-Unveils-New-Pokemon-Trading-Card-Game-30th-Celebra",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — 30th Celebration Energy artwork gallery",
+          url: "https://www.30th.pokemon-card.com/product/m6a",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 8,
     era: "Mega Evolution",
     releaseYear: 2025,
@@ -10441,7 +21673,212 @@ const SET_DIRECTORY_METADATA_BY_NAME: Readonly<
     era: "Other",
   },
   "My First Battle": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "My First Battle",
+        series: "Scarlet & Violet",
+        release_date: "2023-09-29",
+        main_set_count: null,
+        secret_rare_count: 0,
+        total_card_count: null,
+        master_set_count: null,
+        key_features: [
+          "Kanto Pokémon",
+          "Blue Borders",
+          "Poké Ball Stamps",
+          "Deck Silhouettes",
+          "Exclusive Card Backs",
+          "Unnumbered Cards",
+        ],
+        summary: [
+          "My First Battle is a Scarlet & Violet-era introductory product featuring 28 original Kanto Pokémon across four miniature decks. Its distinctive blue borders, character silhouettes and specially designed card backs give collectors an unusual combination of original artwork and variants created specifically to teach the game.",
+          "Released on September 29, 2023, the two boxed editions contain 68 cards between them, representing 34 distinct card names and 48 different printings. The cards have no printed collector numbers or secret rares. Eight blue-bordered cards identify the Pokémon and Energy that players use to begin each battle.",
+        ],
+        expansion_type: "Introductory Deck Kit",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "A distinctive card back and simplified layout",
+          description:
+            "Every card carries a dedicated My First Battle logo against a striped blue background. Pokémon cards omit Weakness, Resistance and Retreat Cost, while the entire release lacks conventional collector numbers and regulation marks. These design differences make the cards immediately identifiable and ineligible for tournament play.",
+        },
+        {
+          title: "Blue borders with a gameplay purpose",
+          description:
+            "Each deck contains a designated starting Pokémon and matching Basic Energy distinguished by navy-blue borders and Poké Ball symbols. Both cards also appear in conventional silver-bordered versions, creating eight collectible pairs with identical gameplay functions.",
+        },
+        {
+          title: "Original Kanto artwork",
+          description:
+            "The 28 Pokémon illustrations were new when the product launched and had not previously appeared in Japan. Released just one week after Scarlet & Violet—151, My First Battle offered another substantial group of Kanto illustrations outside the expansion's numbered checklist.",
+        },
+        {
+          title: "Four decks built around matching structures",
+          description:
+            "Each miniature deck contains seven Pokémon species, including three Basic Pokémon and their respective evolutions, plus one standalone Basic Pokémon. The parallel structure makes it particularly rewarding to arrange the four decks side by side and compare their artwork, attack designs and evolution lines.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu (Blue Border)",
+          number: null,
+          description:
+            "saino misaki depicts Pikachu bounding through a sunlit woodland clearing surrounded by red and white flowers. The combination of its yellow Lightning-type frame, dark blue border, Poké Ball emblem and miniature Pikachu silhouette makes this an especially distinctive addition to a Pikachu collection.",
+        },
+        {
+          name: "Squirtle (Blue Border)",
+          number: null,
+          description:
+            "ryoma uratsuka illustrates a smiling Squirtle floating above vivid pink and purple underwater scenery. The contrasting colors and rounded shapes give the illustration a playful character, while the navy border complements the aquatic setting.",
+        },
+        {
+          name: "Bulbasaur (Blue Border)",
+          number: null,
+          description:
+            "Saya Tsuruta places Bulbasaur on a bright woodland path bordered by clusters of berries. Soft shading and sunlight emphasize the greens of its bulb and surroundings. The unusual border makes this particularly appealing to collectors following Tsuruta's work or assembling Bulbasaur variants.",
+        },
+        {
+          name: "Charmander (Blue Border)",
+          number: null,
+          description:
+            "Kurata So captures Charmander beside stone steps and sunlit vegetation, with its burning tail raised behind it. The everyday setting gives the illustration a gentler character than many battle-focused depictions and completes the original Kanto starter trio in matching blue borders.",
+        },
+        {
+          name: "Gyarados",
+          number: null,
+          description:
+            "NC Empire's illustration uses angular waves, white spray and a charging Gyarados to convey considerable movement within a conventional artwork window. Its 160 HP and 120-damage Hyper Beam also make it a striking counterpart to the deck's exceptionally modest Magikarp.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Gloom",
+          number: null,
+          description:
+            "Natsumi Yoshida depicts Gloom resting on a low brick wall beside a flower bed, using bold outlines and a pastel palette. The dangling strand of apparent drool has a delightful explanation in the card's Pokédex entry, which identifies it as sticky, sweet honey.",
+        },
+        {
+          name: "Magikarp",
+          number: null,
+          description:
+            "Amelicart's exaggerated shapes, bright tropical scenery and airborne Magikarp create a humorous contrast with NC Empire's dramatic Gyarados. Displaying the two together highlights both the species' transformation and two radically different approaches to illustrating Water Pokémon.",
+        },
+        {
+          name: "Magneton",
+          number: null,
+          description:
+            "GOSSAN surrounds Magneton with dark clouds and jagged electrical discharges. Its Magnetic Circle attack gains 20 damage for each Benched Pokémon, making it an interesting example of a card whose maximum damage of 80 reflects the format's three-Pokémon Bench limit.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The most useful English-language checklist contains 48 distinct printings. These comprise 32 Pokémon cards representing 28 species, eight Basic Energy cards and eight Trainer cards. Each of the four decks contributes exactly 12 different printings.",
+          "Collecting one of each card name requires 34 cards. Adding the eight blue-bordered alternatives and six additional deck-specific Trainer variants brings the collection to 48. Reconstructing all four playable decks requires 68 physical cards, including duplicates.",
+          "Conventional numbered-set and booster-based master-set counts are inapplicable because every card is unnumbered and distributed through fixed products. Numbers assigned by third-party databases are cataloguing identifiers.",
+        ],
+        variants: [
+          "Pikachu, Bulbasaur, Charmander and Squirtle each have a silver-bordered version and a blue-bordered starting version. The latter carries a Poké Ball emblem at the lower-right corner of the illustration.",
+          "Basic Grass, Fire, Water and Lightning Energy each have silver-bordered and blue-bordered versions. The starting Energy cards carry their Poké Ball emblem near the lower-left corner.",
+          "Potion and Switch each appear with four different colored silhouettes identifying the Bulbasaur, Charmander, Squirtle and Pikachu decks. Inspect the lower-right portion of the card to distinguish them.",
+          "The cards are non-holographic. There are no conventional reverse-holo parallels or randomized foil rarities.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Relatively accessible by modern collecting standards. Fixed deck contents eliminate randomized acquisition, although the popularity of the four lead Pokémon makes their individual variants more demanding to acquire than most supporting cards. When purchasing singles, verify borders, silhouettes and both sides of each card.",
+        suggested_goals: [
+          {
+            title: "The eight deck-specific Trainer cards",
+            description:
+              "Collect Potion and Switch with all four Pokémon silhouettes. These inexpensive variants form a compact introduction to the product's distinctive design. The main challenge is finding correctly identified listings for eight visually similar cards.",
+            difficulty: 7,
+          },
+          {
+            title: "All eight blue-bordered starting cards",
+            description:
+              "Pair each of the four starting Pokémon with its matching Energy. This captures the release's signature design in eight cards. The Energy cards are comparatively accessible, while demand for the four featured Pokémon accounts for most of the acquisition difficulty.",
+            difficulty: 21,
+          },
+          {
+            title: "All 28 Pokémon illustrations",
+            description:
+              "Collect one example of every Pokémon species, choosing either border for the four starters. This captures the complete Pokémon artwork selection while avoiding duplicate illustrations. Acquiring cards from all four decks and securing popular characters such as Pikachu, Arcanine and Gyarados adds moderate difficulty.",
+            difficulty: 25,
+          },
+          {
+            title: "Complete 48-printing collection",
+            description:
+              "Acquire all 12 distinct printings from each deck, including both borders for every starting Pokémon and Energy, plus all eight Trainer variants. Four 12-pocket binder pages provide a natural display. The modest checklist keeps the project manageable, although obtaining both versions of every popular starter increases the cost.",
+            difficulty: 32,
+          },
+        ],
+        product_notes:
+          "The two editions are Pikachu & Bulbasaur and Charmander & Squirtle. Each contains two fixed 17-card decks, two playmats, a rulebook, a metallic coin, damage counters and six Prize tokens. One complete copy of each edition supplies every original card printing. No booster packs or booster boxes were produced for this release.",
+      },
+      interesting_trivia: [
+        {
+          title: "An attack inherited through evolution",
+          description:
+            "All four featured Pokémon have 70 HP and attacks dealing 10 and 30 damage. Their respective evolutions have 100 HP and retain the same 30-damage attack as their first move, followed by a 60-damage attack. The pattern holds for Vine Whip, Ember, Water Gun and Electro Ball.",
+        },
+        {
+          title: "Energy belongs to the playmat",
+          description:
+            "Players place Energy in a dedicated area of the playmat, where any Active Pokémon can use it. This explains why the miniature decks need only four Energy cards each and why the starting Energy receives its own special border.",
+        },
+        {
+          title: "A separate artist for the packaging",
+          description:
+            "Atsushi Furusawa illustrated both product boxes. Collectors interested in Pokémon illustration can preserve the packaging alongside the cards to include artwork absent from the individual deck checklists.",
+        },
+        {
+          title: "The missing final evolutions",
+          description:
+            "The three original Kanto starter lines stop at Ivysaur, Charmeleon and Wartortle. Venusaur, Charizard and Blastoise are deliberately absent from the deck lists, making the middle evolutions the final stages available in this format.",
+        },
+      ],
+      collector_verdict:
+        "My First Battle has lasting appeal for Kanto enthusiasts, individual Pokémon collectors and anyone interested in unconventional card designs. Its 28 Pokémon illustrations and distinctive starting-card variants give a relatively small release considerable collecting depth. The fixed distribution makes completion predictable, although popular starter singles can represent a substantial portion of the total cost. Collectors primarily interested in elaborate foil treatments or competitive play will find less here.",
+      related_expansions: [
+        {
+          name: "Scarlet & Violet—151",
+          reason:
+            "Released seven days earlier, this expansion features all 151 original Kanto Pokémon. Collectors can compare different contemporary illustrations of all 28 My First Battle species and complete the three starter evolution lines with Venusaur ex, Charizard ex and Blastoise ex.",
+        },
+        {
+          name: "Scarlet & Violet",
+          reason:
+            "The base expansion's Potion (188/198) and Switch (194/198) share their artwork with the unnumbered My First Battle versions. Each standard card can be displayed alongside its four deck-specific silhouette variants.",
+        },
+        {
+          name: "Battle Academy 2024",
+          reason:
+            "Another introductory product featuring preconstructed decks and guided gameplay. Its three full-sized decks offer an interesting comparison with My First Battle's miniature decks, simplified card layouts and dedicated card backs.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — My First Battle release and product images",
+          url: "https://press.pokemon.com/en-CA/Pokemon-TCG-My-First-Battle/Focus/Pokemon-TCG-My-First-Battle-Product-Images",
+        },
+        {
+          title: "Pokémon Parents — My First Battle and Battle Academy",
+          url: "https://parents.pokemon.com/en-us/trading-card-game/",
+        },
+        {
+          title:
+            "Bulbapedia — My First Battle deck lists, rules and card details",
+          url: "https://bulbapedia.bulbagarden.net/wiki/My_First_Battle_(TCG)",
+        },
+        {
+          title: "HoloHoard — Complete My First Battle variant checklist",
+          url: "https://holohoard.app/explore/game/pokemon-tcg/my-first-battle/checklist",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 34,
     era: "Scarlet & Violet",
     releaseYear: 2023,

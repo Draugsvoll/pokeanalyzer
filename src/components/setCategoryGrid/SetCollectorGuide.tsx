@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { formatDateStamp } from "../../utils/formatDateStamp";
+import { Badge } from "../ui/Badge";
 import "./SetCollectorGuide.scss";
 
 type GuideRecord = Record<string, unknown>;
@@ -192,8 +193,6 @@ function Snapshot({
         (feature): feature is string => typeof feature === "string",
       )
     : [];
-  const summaries = Array.isArray(snapshot.summary) ? snapshot.summary : [];
-  const subsets = Array.isArray(snapshot.subsets) ? snapshot.subsets : [];
   const releaseDate =
     typeof snapshot.release_date === "string" ? snapshot.release_date : null;
   const formattedReleaseDate = releaseDate
@@ -218,17 +217,6 @@ function Snapshot({
           </div>
         </div>
 
-        {features.length > 0 && (
-          <div
-            className="set-collector-guide__feature-list"
-            aria-label="Key features"
-          >
-            {features.map((feature) => (
-              <span key={feature}>{feature}</span>
-            ))}
-          </div>
-        )}
-
         {metrics.length > 0 && (
           <dl className="set-collector-guide__metrics">
             {metrics.map(([label, value]) => (
@@ -240,30 +228,16 @@ function Snapshot({
           </dl>
         )}
 
-        {summaries.length > 0 && <TextList items={summaries} />}
-
-        {subsets.length > 0 && (
-          <div className="set-collector-guide__subsets">
-            <h4>Included subsets</h4>
-            <ul>
-              {subsets.map((subset, index) => {
-                const subsetRecord = isRecord(subset) ? subset : {};
-                const name =
-                  typeof subsetRecord.name === "string"
-                    ? subsetRecord.name
-                    : `Subset ${index + 1}`;
-                return (
-                  <li key={`${name}:${index}`}>
-                    <span>{name}</span>
-                    {typeof subsetRecord.card_count === "number" && (
-                      <strong>
-                        {subsetRecord.card_count.toLocaleString("en-US")}
-                      </strong>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+        {features.length > 0 && (
+          <div
+            className="set-collector-guide__feature-list"
+            aria-label="Key features"
+          >
+            {features.map((feature) => (
+              <Badge accent="neutral" key={feature} size="sm">
+                {feature}
+              </Badge>
+            ))}
           </div>
         )}
 
@@ -387,6 +361,8 @@ export function SetCollectorGuide({
 }: SetCollectorGuideProps) {
   const revealRef = useScrollReveal<HTMLDivElement>();
   const snapshot = isRecord(guide.set_snapshot) ? guide.set_snapshot : null;
+  const snapshotSummary =
+    snapshot && Array.isArray(snapshot.summary) ? snapshot.summary : [];
   const notes = isRecord(guide.collecting_notes)
     ? guide.collecting_notes
     : null;
@@ -414,8 +390,7 @@ export function SetCollectorGuide({
 
   return (
     <div
-      className={`set-collector-guide${viewMode === "collection" ? " set-collector-guide--collection" : " ui-scroll-reveal"}`}
-      ref={revealRef}
+      className={`set-collector-guide${viewMode === "collection" ? " set-collector-guide--collection" : ""}`}
     >
       {snapshot ? (
         <Snapshot
@@ -437,54 +412,71 @@ export function SetCollectorGuide({
         </section>
       )}
 
-      {viewMode === "guide" && (
-        <>
-          {collectorVerdict && (
+      {(snapshotSummary.length > 0 || viewMode === "guide") && (
+        <div
+          key={`${activeSetName}:${viewMode}`}
+          className={`set-collector-guide__below${viewMode === "guide" ? " ui-scroll-reveal" : ""}`}
+          ref={revealRef}
+        >
+          {snapshotSummary.length > 0 && (
             <GuideSection
-              title="Collector’s note"
-              className="set-collector-guide__collector-note"
+              title="About this set"
+              className="set-collector-guide__intro"
             >
-              <p>{collectorVerdict}</p>
+              <TextList items={snapshotSummary} />
             </GuideSection>
           )}
 
-          {sections.map(([key, title]) => {
-            const items = Array.isArray(guide[key])
-              ? (guide[key] as unknown[])
-              : [];
-            if (items.filter(hasContent).length === 0) return null;
-            return (
-              <GuideSection key={key} title={title}>
-                <SummaryCards items={items} />
-              </GuideSection>
-            );
-          })}
+          {viewMode === "guide" && (
+            <>
+              {collectorVerdict && (
+                <GuideSection
+                  title="Collector’s note"
+                  className="set-collector-guide__collector-note"
+                >
+                  <p>{collectorVerdict}</p>
+                </GuideSection>
+              )}
 
-          {notes && <CollectingNotes notes={notes} />}
+              {sections.map(([key, title]) => {
+                const items = Array.isArray(guide[key])
+                  ? (guide[key] as unknown[])
+                  : [];
+                if (items.filter(hasContent).length === 0) return null;
+                return (
+                  <GuideSection key={key} title={title}>
+                    <SummaryCards items={items} />
+                  </GuideSection>
+                );
+              })}
 
-          {Array.isArray(guide.related_expansions) &&
-            guide.related_expansions.filter(hasContent).length > 0 && (
-              <GuideSection title="Related expansions">
-                <SummaryCards items={guide.related_expansions} />
-              </GuideSection>
-            )}
+              {notes && <CollectingNotes notes={notes} />}
 
-          {Array.isArray(guide.sources) &&
-            guide.sources.filter(isRecord).length > 0 && (
-              <GuideSection
-                title="Sources"
-                className="set-collector-guide__sources"
-              >
-                <SourceList items={guide.sources} />
-              </GuideSection>
-            )}
+              {Array.isArray(guide.related_expansions) &&
+                guide.related_expansions.filter(hasContent).length > 0 && (
+                  <GuideSection title="Related expansions">
+                    <SummaryCards items={guide.related_expansions} />
+                  </GuideSection>
+                )}
 
-          {extraEntries.map(([key, value]) => (
-            <GuideSection key={key} title={humanize(key)}>
-              <GenericValue value={value} />
-            </GuideSection>
-          ))}
-        </>
+              {Array.isArray(guide.sources) &&
+                guide.sources.filter(isRecord).length > 0 && (
+                  <GuideSection
+                    title="Sources"
+                    className="set-collector-guide__sources"
+                  >
+                    <SourceList items={guide.sources} />
+                  </GuideSection>
+                )}
+
+              {extraEntries.map(([key, value]) => (
+                <GuideSection key={key} title={humanize(key)}>
+                  <GenericValue value={value} />
+                </GuideSection>
+              ))}
+            </>
+          )}
+        </div>
       )}
     </div>
   );
