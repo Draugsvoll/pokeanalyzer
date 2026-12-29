@@ -11,6 +11,7 @@ import { formatPokeTraceMoney } from "../../shared/pokeTraceCurrency";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useModalDialog } from "../hooks/useModalDialog";
 import Button from "../components/button/Button";
+import { CloseButton } from "../components/closeButton/CloseButton";
 import {
   PurchasePriceDialogContext,
   type PurchasePriceDialogResult,
@@ -125,6 +126,11 @@ export function PurchasePriceDialogProvider({
                 <h2 id="purchase-price-title">
                   {request.title ?? "Add to portfolio"}
                 </h2>
+                <CloseButton
+                  ariaLabel="Close purchase price dialog"
+                  className="purchase-price-dialog__close"
+                  onClick={close}
+                />
               </header>
               <div className="purchase-price-dialog__preview">
                 {request.preview ?? (
@@ -208,14 +214,6 @@ export function PurchasePriceDialogProvider({
                 </div>
               </div>
               <div className="purchase-price-dialog__actions">
-                <Button
-                  onClick={() => finish(null)}
-                  size="large"
-                  type="button"
-                  variant="secondary"
-                >
-                  Cancel
-                </Button>
                 <Button
                   disabled={
                     !isPurchasePriceValid || !isQuantityValid || isUnchangedEdit
