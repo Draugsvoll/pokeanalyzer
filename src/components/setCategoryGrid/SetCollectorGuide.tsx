@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
+import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { formatDateStamp } from "../../utils/formatDateStamp";
 import "./SetCollectorGuide.scss";
 
 type GuideRecord = Record<string, unknown>;
@@ -194,73 +196,82 @@ function Snapshot({
   const subsets = Array.isArray(snapshot.subsets) ? snapshot.subsets : [];
   const releaseDate =
     typeof snapshot.release_date === "string" ? snapshot.release_date : null;
+  const formattedReleaseDate = releaseDate
+    ? formatDateStamp(releaseDate)
+    : null;
 
   return (
     <section className="set-collector-guide__snapshot">
-      <div className="set-collector-guide__snapshot-heading">
-        <div className="set-collector-guide__snapshot-title">
-          <span className="set-collector-guide__eyebrow">Set at a glance</span>
-          <h3>
-            {typeof snapshot.name === "string" ? snapshot.name : "Set snapshot"}
-          </h3>
-          <p className="set-collector-guide__snapshot-meta">
-            {[snapshot.series, snapshot.expansion_type, releaseDate]
-              .filter((value): value is string => typeof value === "string")
-              .join(" · ")}
-          </p>
+      <div className="set-collector-guide__snapshot-content">
+        <div className="set-collector-guide__snapshot-heading">
+          <div className="set-collector-guide__snapshot-title">
+            <h3>
+              {typeof snapshot.name === "string"
+                ? snapshot.name
+                : "Set snapshot"}
+            </h3>
+            <p className="set-collector-guide__snapshot-meta">
+              {[snapshot.series, snapshot.expansion_type, formattedReleaseDate]
+                .filter((value): value is string => typeof value === "string")
+                .join(" · ")}
+            </p>
+          </div>
         </div>
+
+        {features.length > 0 && (
+          <div
+            className="set-collector-guide__feature-list"
+            aria-label="Key features"
+          >
+            {features.map((feature) => (
+              <span key={feature}>{feature}</span>
+            ))}
+          </div>
+        )}
+
+        {metrics.length > 0 && (
+          <dl className="set-collector-guide__metrics">
+            {metrics.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value.toLocaleString("en-US")}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {summaries.length > 0 && <TextList items={summaries} />}
+
+        {subsets.length > 0 && (
+          <div className="set-collector-guide__subsets">
+            <h4>Included subsets</h4>
+            <ul>
+              {subsets.map((subset, index) => {
+                const subsetRecord = isRecord(subset) ? subset : {};
+                const name =
+                  typeof subsetRecord.name === "string"
+                    ? subsetRecord.name
+                    : `Subset ${index + 1}`;
+                return (
+                  <li key={`${name}:${index}`}>
+                    <span>{name}</span>
+                    {typeof subsetRecord.card_count === "number" && (
+                      <strong>
+                        {subsetRecord.card_count.toLocaleString("en-US")}
+                      </strong>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
+        <SetViewToggle
+          onViewModeChange={onViewModeChange}
+          viewMode={viewMode}
+        />
       </div>
-
-      {summaries.length > 0 && <TextList items={summaries} />}
-
-      {metrics.length > 0 && (
-        <dl className="set-collector-guide__metrics">
-          {metrics.map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value.toLocaleString("en-US")}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
-      {features.length > 0 && (
-        <div
-          className="set-collector-guide__feature-list"
-          aria-label="Key features"
-        >
-          {features.map((feature) => (
-            <span key={feature}>{feature}</span>
-          ))}
-        </div>
-      )}
-
-      {subsets.length > 0 && (
-        <div className="set-collector-guide__subsets">
-          <h4>Included subsets</h4>
-          <ul>
-            {subsets.map((subset, index) => {
-              const subsetRecord = isRecord(subset) ? subset : {};
-              const name =
-                typeof subsetRecord.name === "string"
-                  ? subsetRecord.name
-                  : `Subset ${index + 1}`;
-              return (
-                <li key={`${name}:${index}`}>
-                  <span>{name}</span>
-                  {typeof subsetRecord.card_count === "number" && (
-                    <strong>
-                      {subsetRecord.card_count.toLocaleString("en-US")}
-                    </strong>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-
-      <SetViewToggle onViewModeChange={onViewModeChange} viewMode={viewMode} />
     </section>
   );
 }
@@ -374,6 +385,7 @@ export function SetCollectorGuide({
   onViewModeChange,
   viewMode,
 }: SetCollectorGuideProps) {
+  const revealRef = useScrollReveal<HTMLDivElement>();
   const snapshot = isRecord(guide.set_snapshot) ? guide.set_snapshot : null;
   const notes = isRecord(guide.collecting_notes)
     ? guide.collecting_notes
@@ -402,7 +414,8 @@ export function SetCollectorGuide({
 
   return (
     <div
-      className={`set-collector-guide${viewMode === "collection" ? " set-collector-guide--collection" : ""}`}
+      className={`set-collector-guide${viewMode === "collection" ? " set-collector-guide--collection" : " ui-scroll-reveal"}`}
+      ref={revealRef}
     >
       {snapshot ? (
         <Snapshot
@@ -412,14 +425,15 @@ export function SetCollectorGuide({
         />
       ) : (
         <section className="set-collector-guide__snapshot">
-          <div className="set-collector-guide__snapshot-title">
-            <span className="set-collector-guide__eyebrow">Set guide</span>
-            <h3>{activeSetName}</h3>
+          <div className="set-collector-guide__snapshot-content">
+            <div className="set-collector-guide__snapshot-title">
+              <h3>{activeSetName}</h3>
+            </div>
+            <SetViewToggle
+              onViewModeChange={onViewModeChange}
+              viewMode={viewMode}
+            />
           </div>
-          <SetViewToggle
-            onViewModeChange={onViewModeChange}
-            viewMode={viewMode}
-          />
         </section>
       )}
 

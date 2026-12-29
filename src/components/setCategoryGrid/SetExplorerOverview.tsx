@@ -149,15 +149,20 @@ export function SetExplorerOverview({
       className="set-explorer-overview ui-scroll-reveal"
       ref={revealRef}
     >
-      <header className="set-explorer-overview__header ui-render-fade">
-        <div className="set-explorer-overview__identity">
-          <h2 className="app-overview-value">{activeSetName}</h2>
-        </div>
-        {!showingGuide && progressPanel}
-      </header>
+      {(!hasGuide || !showingGuide) && (
+        <header className="set-explorer-overview__header ui-render-fade">
+          {!hasGuide && (
+            <div className="set-explorer-overview__identity">
+              <h2 className="app-overview-value">{activeSetName}</h2>
+            </div>
+          )}
+          {!showingGuide && progressPanel}
+        </header>
+      )}
 
       {hasGuide && (
         <SetCollectorGuide
+          key={`${activeSetName}:${viewMode}`}
           activeSetName={activeSetName}
           guide={collectorGuide!}
           onViewModeChange={onViewModeChange}
