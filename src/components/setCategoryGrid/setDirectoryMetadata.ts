@@ -46301,43 +46301,1615 @@ const SET_DIRECTORY_METADATA_BY_NAME: Readonly<
     releaseYear: 2014,
   },
   "XY - Phantom Forces": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "XY - Phantom Forces",
+        series: "XY",
+        release_date: "2014-11-05",
+        main_set_count: 119,
+        secret_rare_count: 3,
+        total_card_count: 124,
+        master_set_count: 224,
+        key_features: [
+          "Mega Gengar-EX",
+          "Mega Manectric-EX",
+          "Silver Dialga-EX",
+          "Spirit Links",
+          "Team Flare Hyper Gear",
+          "Night March",
+        ],
+        summary: [
+          "Phantom Forces is the fourth main expansion of the XY Series, combining Gengar’s ghostly imagery with the technological designs of Team Flare. Its distinctive visual identity extends from psychedelic Pokémon-EX illustrations to an unusually minimalist, silver-etched Dialga-EX.",
+          "Released on November 5, 2014, the English expansion contains 119 standard numbered cards and three secret rares. It introduced Spirit Links to the expansion lineup, transformed how Mega Evolution worked in competitive play and established Night March, one of the defining deck strategies of the XY era.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Spirit Links transform Mega Evolution",
+          description:
+            "Mega Evolution originally ended the player's turn. Gengar Spirit Link and Manectric Spirit Link removed that penalty for their respective Pokémon, allowing an immediate attack. These two uncommon Trainers mark an important turning point in the mechanic's development and began a series of character-specific Tools that continued throughout the XY era.",
+        },
+        {
+          title: "Team Flare turns Pokémon Tools against opponents",
+          description:
+            "Head Ringer and Jamming Net introduced Tools that attach to opposing Pokémon-EX. Head Ringer increases attack costs, while Jamming Net reduces damage by 20. Their striking red frames and prominent Team Flare branding make them instantly recognizable within the otherwise conventional Trainer lineup.",
+        },
+        {
+          title: "Night March gives ordinary cards historical importance",
+          description:
+            "Joltik, Lampent and Pumpkaboo share an attack that deals 20 damage for every Pokémon with Night March in the player's discard pile. Battle Compressor accelerated the strategy by discarding selected cards directly from the deck. Together, these inexpensive cards represent a competitive archetype that remained prominent at the 2016 World Championships.",
+        },
+        {
+          title: "A distinctive visual language",
+          description:
+            "Floating multicolored shapes, distorted landscapes and intense lighting recur across Gengar, Pumpkaboo and Dimension Valley. Collecting these illustrations together reveals a coherent supernatural aesthetic that extends beyond the expansion's headline Pokémon.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Dialga-EX",
+          number: "122/119",
+          description:
+            "The expansion's signature silver secret rare. 5ban Graphics renders Dialga through etched outlines against a metallic silver surface, allowing reflected light to define its armored silhouette. Officially promoted as a Full Metal card, its unusual finish gives it a distinctive place among XY-era Full Arts and makes surface condition especially important.",
+        },
+        {
+          name: "Gengar-EX",
+          number: "114/119",
+          description:
+            "Ryo Ueda's Full Art places an enormous, grinning Gengar against swirling ribbons of saturated color. The gold outlines emphasize its familiar silhouette, creating one of the expansion's most recognizable compositions. Its position within the standard numbering makes it a substantial obstacle even for collectors skipping secret rares.",
+        },
+        {
+          name: "M Gengar-EX",
+          number: "121/119",
+          description:
+            "Gold accents and oversized Japanese attack lettering distinguish this secret rare from the regular Mega Gengar-EX. Its Phantom Gate attack can copy an attack from any opposing Pokémon in play, reinforcing the character's mischievous identity. It is particularly rewarding alongside Gengar-EX 114/119.",
+        },
+        {
+          name: "M Manectric-EX",
+          number: "120/119",
+          description:
+            "Electric-blue lightning, angular yellow armor and gold lettering create a natural visual counterpart to Mega Gengar. Its Turbo Bolt attack combined damage with Energy recovery, giving the card genuine competitive significance. It offers a comparatively accessible entry into the expansion's secret rares.",
+        },
+        {
+          name: "Lysandre’s Trump Card",
+          number: "118/119",
+          description:
+            "Hitoshi Ariga depicts Lysandre wearing his mechanical headgear in a dramatic Full Art portrait. Its ability to recycle both players' discard piles led to a tournament ban in June 2015. That history gives this Supporter lasting significance for collectors interested in controversial card designs and competitive Pokémon.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Totodile",
+          number: "15/119",
+          description:
+            "Kagemaru Himeno places Totodile in the fountain on Kalos Route 4, with golden Horsea and Clamperl sculptures visible behind it. The illustration connects a Johto starter with a recognizable location from Pokémon X and Y. The same artwork later appeared in the 2016 and 2021 McDonald's collections.",
+        },
+        {
+          name: "Diancie",
+          number: "71/119",
+          description:
+            "Diancie’s English TCG debut captures the Mythical Pokémon surrounded by sparkling gemstones and rainbow-colored light. Its Fairy-type frame adds historical appeal for collectors documenting the discontinued card type, while its regular holo rarity keeps this first appearance relatively accessible.",
+        },
+        {
+          name: "Trick Coin",
+          number: "108/119",
+          description:
+            "Look closely at the gold coin resting in the gloved hand. Toyste Beach engraved Zoroark into its face, a fitting choice for a Pokémon associated with deception. It is an easily overlooked addition to a Zoroark collection and originally appeared as a Japanese promotional card.",
+        },
+        {
+          name: "Lampent",
+          number: "42/119",
+          description:
+            "Artist kawayoo depicts Lampent drifting through an ornate, dimly lit staircase. Its competitive history is equally interesting. Successful Night March decks carried four Lampent without including Litwick, since discarding Lampent strengthened the other attackers without requiring it to enter play.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The original English booster checklist contains 119 standard numbered cards and three secret rares, giving 122 distinct booster cards. Two subsequently released lettered alternate artworks bring the total number of distinct collector numbers to 124.",
+          "The booster-only master set contains 224 cards, comprising the 122 original cards and 102 reverse holos. Adding both product-exclusive lettered artworks brings a broader collection to 226 cards before other promotional finishes.",
+        ],
+        variants: [
+          "The official checklist identifies 102 cards with parallel versions. Reverse holos feature reflective foil across the card body surrounding the illustration.",
+          "The eight regular Pokémon-EX, two Team Flare Hyper Gear cards, seven Full Arts and three secret rares have no standard reverse-holo counterparts.",
+          "M Manectric-EX 24a/119 and Aegislash-EX 65a/119 feature alternate artwork and a yellow A symbol. They originated in the Mega Powers Collection and Premium Trainer’s XY Collection respectively, excluding them from the booster-only master set.",
+          "Additional product-exclusive finishes include Cracked Ice holo Talonflame and Galvantula from the theme decks, alongside non-holo versions of selected normally holographic rares.",
+          "The secret rare Mega Pokémon reuse the regular cards' compositions with gold detailing. Verify the printed collector numbers when purchasing, particularly for M Gengar-EX 35/119 and 121/119.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "High. Acquisition costs are heavily concentrated in silver Dialga-EX and the Gengar cards. Completing the standard numbering already requires Full Art Gengar-EX, while the secret rares introduce two further major obstacles. Reverse holos add considerable sourcing effort, especially when maintaining consistent condition across older singles.",
+        suggested_goals: [
+          {
+            title: "The Night March collection",
+            description:
+              "Collect Joltik 26/119, Lampent 42/119, Pumpkaboo 44/119, Battle Compressor 92/119, Dimension Valley 93/119 and Double Colorless Energy 111/119. These six cards explain the central strategy of an influential competitive deck. Their common and uncommon rarities keep the project affordable, although Battle Compressor can require more searching.",
+            difficulty: 12,
+          },
+          {
+            title: "A nine-card Team Flare page",
+            description:
+              "Combine the three Team Flare Gear cards, both red Hyper Gear cards and both printings of Lysandre’s Trump Card and Xerosic. The nine cards fill a standard binder page and tell a complete villain-themed story. Two Full Art Supporters account for most of the collecting difficulty.",
+            difficulty: 31,
+          },
+          {
+            title: "Both Mega Evolution lines",
+            description:
+              "Collect Manectric-EX 23/119, M Manectric-EX 24/119, Gengar-EX 34/119, M Gengar-EX 35/119 and their two Spirit Links. This six-card display captures the expansion's defining mechanical innovation. The regular Gengar cards make it a substantial project despite avoiding Full Arts and secret rares.",
+            difficulty: 52,
+          },
+          {
+            title: "Complete the original 119-card checklist",
+            description:
+              "Acquire one standard printing of every card from Venonat through Xerosic. This preserves the expansion's original checklist and includes all seven Full Arts. The highly desirable Gengar-EX 114/119 and both regular Gengar cards create a significant financial barrier.",
+            difficulty: 74,
+          },
+          {
+            title: "Complete the 224-card booster master set",
+            description:
+              "Collect all 122 original numbered cards and every eligible reverse holo. Silver Dialga-EX and secret rare Mega Gengar substantially increase acquisition costs, while sourcing 102 distinct reverse holos in consistent condition makes completion a lengthy undertaking.",
+            difficulty: 89,
+          },
+        ],
+        product_notes:
+          "Phantom Forces received a conventional English booster release with 10-card packs, booster boxes, the Burning Winds and Bolt Twister theme decks, and a Mega Gengar Elite Trainer Box containing eight boosters. Purchasing individual cards is the more predictable approach for completing specific rarity groups or filling remaining binder spaces.",
+      },
+      interesting_trivia: [
+        {
+          title: "The attack name reveals the Japanese expansion",
+          description:
+            "Mega Gengar's Phantom Gate attack shares its name with the original Japanese expansion. The English card displays Japanese lettering across the artwork, while its Japanese counterpart displays PHANTOM GATE in English.",
+        },
+        {
+          title: "Silver Dialga originated in a Japanese deck",
+          description:
+            "The Japanese equivalent of Dialga-EX 122/119 was numbered 019/018 and distributed through the Hyper Metal Chain Deck. Collectors looking for its Japanese counterpart need to search outside the Phantom Gate expansion.",
+        },
+        {
+          title: "Gengar Spirit Link arrived early",
+          description:
+            "In the UK, a special Gengar Spirit Link two-pack became available on October 15, 2014, three weeks before Phantom Forces launched. It contained two Furious Fists boosters and the new Trainer card.",
+        },
+        {
+          title: "Team Flare technology helps Manectric",
+          description:
+            "Manectric-EX's Assault Laser deals an additional 60 damage when the opposing Active Pokémon has a Tool attached. Head Ringer and Jamming Net let players deliberately satisfy that condition while simultaneously weakening an opponent's Pokémon-EX.",
+        },
+      ],
+      collector_verdict:
+        "Phantom Forces has lasting appeal through its expressive Gengar artwork, experimental silver Dialga and unusually influential Trainer lineup. Budget-conscious collectors can build meaningful collections around Night March, Team Flare or Diancie’s debut. Completionists face a much steeper challenge because several of the expansion's most desirable cards are concentrated around a single popular Pokémon, with silver Dialga adding another major acquisition.",
+      related_expansions: [
+        {
+          name: "Phantom Gate (Japanese XY4)",
+          reason:
+            "Released on September 13, 2014, the principal Japanese source expansion contains 88 standard cards and nine additional rares. Its 97-card checklist differs substantially from the English release, which incorporated Japanese promotional and deck-exclusive material. Gengar Spirit Link originally appeared in Japan as a V Jump magazine promo numbered 055/XY-P.",
+        },
+        {
+          name: "Hyper Metal Chain Deck (Japanese XYB)",
+          reason:
+            "This Japanese constructed deck supplied the English expansion with important Metal-type cards, including Dialga-EX and Aegislash-EX. Its secret silver Dialga makes it especially relevant to collectors comparing regional release formats and artwork.",
+        },
+        {
+          name: "XY—Primal Clash",
+          reason:
+            "The next main English expansion expanded the Spirit Link mechanic through Aggron, Gardevoir, Groudon and Kyogre. Together, the two releases document how the mechanic developed from its initial introduction into broader support for Mega Evolution and Primal Reversion.",
+        },
+        {
+          name: "XY—Ancient Origins",
+          reason:
+            "Vespiquen 10/98 introduced Bee Revenge, an attack strengthened by Pokémon in the discard pile. Its natural synergy with Night March produced a competitive partnership represented at the 2016 World Championships, making the two expansions rewarding companions for historical deck collectors.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon TCG — Phantom Forces Official Card Checklist",
+          url: "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/xy4_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "The Pokémon Company International — Phantom Forces Launch Announcement",
+          url: "https://www.gamespress.com/Two-Pokemon-Character-Distribution-Treats-Shiny-Gengar-and-Diancie-Are",
+        },
+        {
+          title: "Pokémon Card Game Japan — Phantom Gate Expansion",
+          url: "https://www.pokemon-card.com/products/xy/xy4.html",
+        },
+        {
+          title: "Play! Pokémon — 2016 World Championships Popular Decks",
+          url: "https://www.pokemon.com/us/play-pokemon/worlds/2016/decks/popular/",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 124,
     era: "XY",
     releaseYear: 2014,
   },
   "XY - Primal Clash": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "XY - Primal Clash",
+        series: "XY",
+        release_date: "2015-02-04",
+        main_set_count: 160,
+        secret_rare_count: 4,
+        total_card_count: 164,
+        master_set_count: 296,
+        key_features: [
+          "Primal Reversion",
+          "Ancient Traits",
+          "Hoenn",
+          "Full Art Mega Pokémon-EX",
+          "Gold Secret Rare Trainers",
+        ],
+        summary: [
+          "XY—Primal Clash is the fifth main expansion of the XY Series, returning to Hoenn following the release of Pokémon Omega Ruby and Alpha Sapphire. The rivalry between Groudon and Kyogre shapes everything from the expansion’s artwork to its mechanics, with both Legendary Pokémon making their Primal Reversion debut in the TCG.",
+          "Released on February 4, 2015, the English expansion contains 160 main-set cards and four secret rares. Its defining innovation is Ancient Traits, which introduced distinctive extended artwork across multiple rarities. It also marks the arrival of dedicated Full Art versions of Mega Evolution Pokémon-EX.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The debut of Primal Reversion",
+          description:
+            "Primal Kyogre-EX and Primal Groudon-EX introduced a transformation that follows Mega Evolution rules, normally ending the player's turn upon evolution. Their respective Spirit Link cards prevent this drawback. Both Pokémon received regular and Full Art versions, giving collectors two interpretations of their inaugural Primal forms.",
+        },
+        {
+          title: "Ancient Traits and three-quarter artwork",
+          description:
+            "Four Ancient Traits debuted here. α Growth accelerates Energy attachment, α Recovery doubles healing, Ω Barrage permits two attacks per turn, and Ω Barrier protects against most opposing Trainer effects. These powers operate independently of Abilities. The 18 non-EX Pokémon carrying them feature illustrations extending deep into the text area, making even inexpensive uncommons visually distinctive.",
+        },
+        {
+          title: "A turning point for Mega Evolution artwork",
+          description:
+            "Primal Clash established the practice of giving Mega Evolution Pokémon-EX both regular and separate Full Art treatments. The textured backgrounds, dramatic poses and oversized Japanese attack lettering became defining elements of later XY-era Mega cards. Collectors interested in the development of this design have a natural starting point here.",
+        },
+        {
+          title: "Hoenn's rivalry extends beyond the Pokémon",
+          description:
+            "Archie's Ace in the Hole and Maxie's Hidden Ball Trick mirror one another through their last-card-in-hand requirements and respective Water and Fighting Pokémon effects. Rough Seas and Scorched Earth reinforce the opposing environments. These connections make the Trainer section particularly rewarding for collectors who appreciate the games' storytelling.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Primal Kyogre-EX",
+          number: "149/160",
+          description:
+            "5ban Graphics depicts Kyogre surging diagonally through vivid pink and blue streaks, with luminous markings and green Japanese attack lettering. Its debut status, distinctive α Growth mechanic and striking contrast make it one of the expansion's most recognizable collectibles.",
+        },
+        {
+          name: "Primal Groudon-EX",
+          number: "151/160",
+          description:
+            "Groudon's immense claws, glowing yellow markings and explosive blue accents dominate this Full Art illustration. Its Ω Barrier and Gaia Volcano attack capture the destructive land-based counterpart to Kyogre. Together, the two Primal Full Arts form the definitive pairing of the expansion.",
+        },
+        {
+          name: "Kyogre-EX",
+          number: "148/160",
+          description:
+            "A sweeping underwater composition places Kyogre against turbulent blue water, with gold outlines emphasizing its silhouette. The uninterrupted view of its original form makes it especially effective alongside the more elaborate Primal Kyogre-EX immediately following it in the checklist.",
+        },
+        {
+          name: "Groudon-EX",
+          number: "150/160",
+          description:
+            "The low viewing angle, floating rocks and intense yellow background give Groudon an imposing sense of scale. Its placement between the two Primal Full Arts helps turn cards 148–151 into an unusually cohesive four-card sequence.",
+        },
+        {
+          name: "M Gardevoir-EX",
+          number: "156/160",
+          description:
+            "Gardevoir's flowing silhouette contrasts beautifully with angular yellow energy and deep purple tones. As one of the earliest Full Art Mega Evolution cards, it also represents the discontinued Fairy type, giving it particular appeal to collectors preserving the visual identity of the XY era.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Volbeat",
+          number: "17/160",
+          description:
+            "Place this common beside Illumise 18/160 to complete Tomokazu Komiya's connected illustration. The relationship extends to gameplay, since Illumise can inflict Confusion and Volbeat's Pester attack deals additional damage against Pokémon affected by a Special Condition.",
+        },
+        {
+          name: "Tentacool",
+          number: "71/160",
+          description:
+            "Mizue uses a waterline dividing the scene above and below the surface to make exceptional use of the Ancient Trait layout. Tentacool's translucent body, bright red gems and submerged tentacles create a miniature marine scene on an easily overlooked uncommon.",
+        },
+        {
+          name: "Bunnelby",
+          number: "121/160",
+          description:
+            "Hitoshi Ariga's illustration captures Bunnelby digging with its enormous ears. Its Ω Barrage trait allows repeated use of Burrow or Rototiller, enabling it to discard opposing deck cards or recover resources. This humble uncommon has an unusually interesting competitive history for an individual species collectible.",
+        },
+        {
+          name: "Spheal",
+          number: "46/160",
+          description:
+            "Kagemaru Himeno's illustration originally appeared on Japanese promotional card 040/XY-P, distributed through Pokémon Card Gym events in 2014. Its inclusion as an ordinary English common gives collectors an accessible way to obtain artwork with a distinct Japanese promotional history.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set runs from Weedle 1/160 through Teammates 160/160. Four gold secret rares complete the 164-card numbered collection. These are Dive Ball 161/160, Enhanced Hammer 162/160, Switch 163/160 and Weakness Policy 164/160.",
+          "A booster-only master set contains 296 cards, comprising 164 numbered cards and 132 reverse holos. This requires 33 nine-pocket binder pages when counting individual page faces, leaving one spare pocket.",
+          "The main set already includes 12 regular Pokémon-EX and 16 Full Arts, comprising 12 Pokémon and four Supporters. Most of the financial difficulty therefore arrives before the secret rares. Collectors working toward completion should prioritize the Legendary Full Arts while gradually filling inexpensive reverse holo gaps.",
+        ],
+        variants: [
+          "Reverse holos are available for 132 cards. Look for reflective patterns across the card's background and text area. Standard holo rares generally concentrate their foil treatment within the illustration.",
+          "The 12 regular Pokémon-EX, 16 Full Arts and four secret rares have no separate reverse holo versions.",
+          "Ancient Trait artwork represents distinct numbered cards. For example, Torchic 25/160 and Torchic 26/160 are separate cards, each with its own reverse holo printing.",
+          "Earth's Pulse and Ocean's Core theme decks contain exclusive cracked ice holo versions of Groudon 84/160 and Kyogre 53/160 respectively. These share their booster counterparts' numbers but are excluded from the 296-card master set.",
+          "Other product-exclusive variations include non-holo versions of Milotic 44/160 and Manectric 61/160, along with special foil printings of Treecko, Torchic and Mudkip from the Collector Chest.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "High. The four consecutive Legendary Full Arts numbered 148–151 represent the largest combined acquisition challenge. Completing the reverse holo collection adds considerable searching, especially for clean copies of older foil cards. Purchasing individual cards is generally the most practical approach, particularly once the remaining gaps consist of specific Full Arts and reverse holos.",
+        suggested_goals: [
+          {
+            title: "The Hoenn starter families",
+            description:
+              "Collect cards 6–9, 25–28 and 33–36. These 12 cards cover all three Hoenn starter evolution lines, including the Ancient Trait versions of Sceptile, Torchic and Swampert. The absence of Pokémon-EX and Full Arts keeps this nostalgic collection relatively accessible.",
+            difficulty: 15,
+          },
+          {
+            title: "Two pages of Ancient Traits",
+            description:
+              "Collect all 18 non-EX Ancient Trait cards in their standard finishes. The nine α cards are 36, 37, 41, 52, 64, 71, 104, 108 and 117. The nine Ω cards are 9, 24, 26, 60, 69, 77, 81, 97 and 121. They fill two nine-pocket pages perfectly. Several holo rares increase the challenge, but the expensive Primal EX cards can be skipped.",
+            difficulty: 28,
+          },
+          {
+            title: "Land and sea in six cards",
+            description:
+              "Arrange Kyogre 53–55 and Groudon 84–86 in parallel rows. Both sequences progress from regular Pokémon to Pokémon-EX and finally Primal Reversion, with matching illustrator progressions from Mitsuhiro Arita to Ryota Murayama and 5ban Graphics. The two regular Primal Pokémon-EX account for most of the difficulty.",
+            difficulty: 43,
+          },
+          {
+            title: "The Legendary Full Art quartet",
+            description:
+              "Collect cards 148–151 to display both Legendary Pokémon before and after Primal Reversion. The sequence is compact and visually cohesive, but it brings together four of the expansion's most sought-after and expensive singles. Finding all four in comparable condition adds further difficulty.",
+            difficulty: 74,
+          },
+          {
+            title: "Complete numbered collection",
+            description:
+              "Obtain one standard printing of all 164 numbered cards, including the four gold secret rares. The 16 Full Arts, particularly the Legendary Pokémon and Mega Gardevoir, make this a substantial undertaking even without reverse holos.",
+            difficulty: 82,
+          },
+          {
+            title: "Booster-only master set",
+            description:
+              "Complete all 296 eligible printings. Beyond the cost of the numbered collection, tracking down 132 individual reverse holos requires patience, multiple sellers and careful condition checks. The challenge is particularly pronounced when aiming for consistently clean foil surfaces.",
+            difficulty: 89,
+          },
+        ],
+        product_notes:
+          "Primal Clash was a standard booster expansion with individual packs, booster boxes, two theme decks and Elite Trainer Boxes featuring either Primal Groudon or Primal Kyogre. Each Elite Trainer Box contained eight booster packs and 65 matching sleeves. The two box designs offer complementary sealed collectibles, while the theme decks are particularly relevant to collectors pursuing exclusive foil variations.",
+      },
+      interesting_trivia: [
+        {
+          title: "The Japanese expansion names appear on the cards",
+          description:
+            "Gaia Volcano and Tidal Storm are both the names of the Japanese source expansions and the signature attacks of Primal Groudon-EX and Primal Kyogre-EX respectively. The Japanese Full Arts display these attacks in English lettering, while the English cards feature Japanese lettering.",
+        },
+        {
+          title: "Four cards explain the regional difference",
+          description:
+            "The two Japanese source expansions contain 80 cards each, including their secret rares. The English set adds Spheal 46/160, Kyogre 53/160, Groudon 84/160 and Energy Retrieval 126/160, bringing its total to 164.",
+        },
+        {
+          title: "One illustrator drew every Full Art Supporter",
+          description:
+            "Hitoshi Ariga illustrated all four Full Art Supporters numbered 157–160. Their regular versions feature three different illustrators, making the Full Art sequence an especially cohesive collection of character artwork.",
+        },
+        {
+          title: "The original Legendary artwork debuted internationally",
+          description:
+            "Mitsuhiro Arita's regular Kyogre 53/160 and Groudon 84/160 appeared in English before their Japanese equivalents. Japan subsequently received these illustrations in the Double Mega BREAK Set in November 2015.",
+        },
+      ],
+      collector_verdict:
+        "Primal Clash is particularly rewarding for Hoenn nostalgia collectors and enthusiasts of early Full Art Mega Evolution designs. Its 18 non-EX Ancient Trait cards offer an unusually strong, affordable illustration collection within an otherwise expensive expansion. Completionists face a demanding concentration of desirable Legendary Full Arts, but the set's carefully matched Pokémon, Trainers and artwork make smaller thematic collections equally satisfying.",
+      related_expansions: [
+        {
+          name: "Gaia Volcano (Japanese XY5)",
+          reason:
+            "The land-themed Japanese source expansion contains Primal Groudon-EX, M Aggron-EX and the Ω Ancient Trait cards. Its Full Art Primal Groudon-EX 074/070 provides a direct comparison with English card 151/160, particularly through the reversed language treatment of the attack lettering.",
+        },
+        {
+          name: "Tidal Storm (Japanese XY5)",
+          reason:
+            "The sea-themed counterpart contains Primal Kyogre-EX, M Gardevoir-EX and the α Ancient Trait cards. Collectors can trace the English expansion's Water and Fairy selections back to this release, including the original Japanese Full Art Primal Kyogre-EX 073/070.",
+        },
+        {
+          name: "XY—Roaring Skies",
+          reason:
+            "Continues the Ancient Trait design with Δ Plus, Δ Evolution and Δ Wild. Mega Rayquaza-EX introduces the third member of Hoenn's Legendary weather trio to this collecting theme, while cards such as Articuno 17/108 extend the three-quarter artwork style.",
+        },
+        {
+          name: "XY—Ancient Origins",
+          reason:
+            "Features Shiny Primal Kyogre-EX 96/98 and Shiny Primal Groudon-EX 97/98 alongside Shiny M Rayquaza-EX 98/98. Their θ Max Ancient Trait and alternative colour schemes make them natural companions to the original Primal Clash Full Arts.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon.com — XY—Primal Clash expansion overview",
+          url: "https://www.pokemon.com/uk/pokemon-tcg/xy-primal-clash?section=overview",
+        },
+        {
+          title:
+            "Pokémon TCG — Official English card and parallel foil checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/xy5_web_cardlist_en.pdf",
+        },
+        {
+          title: "Pokémon Card Game Japan — Gaia Volcano and Tidal Storm",
+          url: "https://www.pokemon-card.com/products/xy/xy5.html",
+        },
+        {
+          title: "Pokémon Card Game Japan — The four original Ancient Traits",
+          url: "https://www.pokemon-card.com/products/xy/xy5/xy5_000157.html",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 164,
     era: "XY",
     releaseYear: 2015,
   },
   "XY - Roaring Skies": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "XY - Roaring Skies",
+        series: "XY",
+        release_date: "2015-05-06",
+        main_set_count: 108,
+        secret_rare_count: 2,
+        total_card_count: 112,
+        master_set_count: 196,
+        key_features: [
+          "Mega Rayquaza",
+          "Mega Latios",
+          "Dragon-type Pokémon",
+          "Delta Ancient Traits",
+          "Half-Art Pokémon",
+          "Full-Art Pokémon-EX",
+          "Gold Trainer Cards",
+        ],
+        summary: [
+          "Roaring Skies is the sixth main expansion of the XY Series, drawing inspiration from Pokémon Omega Ruby and Alpha Sapphire. Mega Rayquaza makes its Pokémon TCG debut in two distinct types, supported by an expansion filled with airborne Pokémon, legendary dragons and some of the era’s most influential competitive cards.",
+          "Released on May 6, 2015, the English expansion contains 108 main-set cards and two secret rares. Its defining features include three new Delta Ancient Traits, 11 full-art cards and extended illustrations that give even ordinary commons and rares considerable display appeal.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "Two interpretations of Mega Rayquaza",
+          description:
+            "Roaring Skies features separate Dragon-type and Colorless-type versions of both Rayquaza-EX and its Mega Evolution. Each has different attacks, and the Mega Evolutions have distinct Ancient Traits. Collectors can assemble six Rayquaza cards encompassing two evolutionary pairings and two additional full-art treatments.",
+        },
+        {
+          title: "Delta Ancient Traits",
+          description:
+            "Building on Primal Clash, the expansion introduces Δ Plus, Δ Evolution and Δ Wild. These respectively award an additional Prize for attack-damage Knock Outs, allow unusually early evolution and reduce damage from four Pokémon types. Their distinctive green banners make them immediately recognizable in a binder.",
+        },
+        {
+          title: "Extended artwork across ordinary rarities",
+          description:
+            "Nine non-EX Pokémon feature Ancient Traits accompanied by illustrations extending behind the attack text. Each species also receives a conventional card elsewhere in the expansion, creating natural comparison pairs. The selection spans common, rare and holo rare cards, making this distinctive XY-era artwork accessible at several budgets.",
+        },
+        {
+          title: "A carefully connected competitive design",
+          description:
+            "Sky Field expands each player's Bench from five Pokémon to eight, Winona searches for Colorless Pokémon, and Mega Turbo accelerates Energy attachment. Together with Double Dragon Energy and three Spirit Link cards, these Trainers explain how the expansion's featured Pokémon were designed to work together.",
+        },
+        {
+          title: "Eleven consecutive full-art cards",
+          description:
+            "Numbers 98–108 form an uninterrupted run of nine full-art Pokémon-EX and two full-art Supporters, Wally and Winona. The two gold Item cards follow beyond the printed set number, giving the expansion a particularly coherent finishing sequence.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "M Rayquaza-EX",
+          number: "105/108",
+          description:
+            "The expansion's signature full art. 5ban Graphics combines Rayquaza's emerald body, gold outlines, vivid magenta accents and oversized Japanese attack lettering. Its Emerald Break attack could reach 240 damage with a full Sky Field Bench, connecting the artwork to one of the expansion's defining strategies.",
+        },
+        {
+          name: "Rayquaza-EX",
+          number: "104/108",
+          description:
+            "Ryo Ueda depicts Rayquaza roaring against sweeping blue and white light, with gold outlines emphasizing its serpentine silhouette. Its consecutive numbering with 105/108 makes these two cards an especially satisfying full-art evolution pairing.",
+        },
+        {
+          name: "M Rayquaza-EX",
+          number: "61/108",
+          description:
+            "The Dragon-type Mega combines 230 HP with the formidable 300-damage Dragon Ascent attack. It is the expansion's only Pokémon with Δ Wild, and its Japanese counterpart originated in a constructed deck. Its distinctive mechanics and artwork give it an identity independent of the full-art Colorless version.",
+        },
+        {
+          name: "M Latios-EX",
+          number: "102/108",
+          description:
+            "The sharply angled composition, purple wings and contrasting pink and blue streaks give this 5ban Graphics illustration a strong impression of speed. Pairing it with Latios-EX 101/108 creates another consecutive full-art evolution line, offering Hoenn collectors an alternative centerpiece.",
+        },
+        {
+          name: "Shaymin-EX",
+          number: "106/108",
+          description:
+            "Ryo Ueda's full-art Sky Forme Shaymin represents one of the XY era's defining competitive Pokémon. Its Set Up Ability let players replenish their hand to six cards when played onto the Bench. Its widespread tournament use gives this card historical importance extending well beyond its rarity.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Meowth",
+          number: "67/108",
+          description:
+            "Akira Komayama illustrates a delighted Meowth carrying a Berry while an Inkay quietly watches from the background. The musical notes and Feelin’ Fine attack establish the first half of a visual joke that continues elsewhere in the set.",
+        },
+        {
+          name: "Inkay",
+          number: "41/108",
+          description:
+            "The second half of Komayama's Berry theft story shows Inkay escaping with the fruit while an ink-covered Meowth gives chase. Its appropriately named Rip Off attack completes the joke. Displaying 67/108 before 41/108 reveals the intended narrative.",
+        },
+        {
+          name: "Natu",
+          number: "28/108",
+          description:
+            "Kagemaru Himeno's 40 HP Natu is the expansion's only common Pokémon with an Ancient Trait. Its extended illustration and Δ Plus banner make it an unusually elaborate common and an excellent demonstration of how Roaring Skies distributed special artwork across rarities.",
+        },
+        {
+          name: "Articuno",
+          number: "17/108",
+          description:
+            "This non-holo rare combines an expansive illustration of Articuno emerging through shattered ice with Δ Plus. Jacob Van Wagner included one copy in his 2015 World Championship-winning Masters deck, giving this affordable Legendary Pokémon a genuine competitive pedigree.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set contains 26 commons, 32 uncommons, 18 non-holo rares, 10 holo rares, 11 regular Pokémon-EX and 11 full-art cards. Energy Switch 109/108 and VS Seeker 110/108 bring the original booster checklist to 110 cards.",
+          "Two subsequently released Yellow A alternate cards, Shaymin-EX 77a/108 and Trainers’ Mail 92a/108, bring the uniquely numbered English total to 112. Both are product exclusives and therefore excluded from the booster master set.",
+          "The booster master set comprises 110 numbered booster cards and 86 reverse holos, totaling 196 cards. A binder accommodating 22 nine-pocket pages provides 198 spaces, leaving exactly two additional pockets for the lettered alternates.",
+        ],
+        variants: [
+          "All 86 common, uncommon, non-holo rare and holo rare positions have reverse-holo parallels. These retain the original collector number and feature reflective patterned backgrounds outside the illustration.",
+          "The 11 regular Pokémon-EX, 11 full-art cards and two secret rares have no additional reverse-holo versions.",
+          "Shaymin-EX 77a/108 originates from the Premium Trainer’s XY Collection. Trainers’ Mail 92a/108 originates from the Black Kyurem vs. White Kyurem Battle Arena Decks and exists in holo and non-holo finishes. Both alternate designs carry a yellow A identifier.",
+          "Theme-deck exclusives include cracked-ice holo Articuno 16/108 and Zapdos 23/108, alongside non-holo versions of several normally holographic rares. These finishes fall outside the booster master set.",
+          "Additional promotional variants include Build-A-Bear Workshop stamped Pikachu and Meowth, plus Cosmos Holo versions of Dragonite and Salamence distributed through Evolutions blisters.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderately challenging for a representative collection and demanding for a complete set. The six Rayquaza cards concentrate much of the acquisition cost, particularly the consecutive full arts. Completing the reverse-holo run adds substantial sourcing work, with clean copies of older foils requiring careful inspection for scratches and edge wear.",
+        suggested_goals: [
+          {
+            title: "The stolen Berry story",
+            description:
+              "Collect Meowth 67/108 and Inkay 41/108 in their regular finishes. Both are inexpensive commons, making this two-card illustrated adventure an exceptionally accessible starting point.",
+            difficulty: 5,
+          },
+          {
+            title: "Nine-pocket Ancient Trait gallery",
+            description:
+              "Collect Dustox 8, Articuno 17, Natu 28, Banette 32, Togekiss 46, Dragonite 52, Swellow 72, Altaria 74 and Unfezant 81. Together they fill one nine-pocket page with every non-EX Ancient Trait design. Several holo rares, particularly Dragonite, account for most of the difficulty.",
+            difficulty: 26,
+          },
+          {
+            title: "All six Rayquaza cards",
+            description:
+              "Assemble numbers 60, 61, 75, 76, 104 and 105 to showcase both types and their full-art counterparts. The small checklist disguises a substantial challenge because it contains several of the expansion's most sought-after singles.",
+            difficulty: 72,
+          },
+          {
+            title: "Complete original booster checklist",
+            description:
+              "Collect one original printing of every card from 1/108 through 110/108. This captures all 11 full arts, both gold Items and every Rayquaza design. The concentration of desirable Pokémon-EX makes the final stages considerably more demanding than the first 90 cards.",
+            difficulty: 79,
+          },
+          {
+            title: "Complete 196-card booster master set",
+            description:
+              "Add all 86 reverse holos to the 110-card booster checklist. Completing this goal requires every major chase card alongside dozens of individually sourced foil parallels, with consistent condition becoming increasingly difficult to maintain.",
+            difficulty: 86,
+          },
+        ],
+        product_notes:
+          "Roaring Skies was a regular expansion distributed through 10-card booster packs, booster boxes, an eight-pack Elite Trainer Box and two 60-card theme decks, Aurora Blast and Storm Rider. The four booster artworks feature Mega Rayquaza, Mega Latios, Mega Gallade and Deoxys. Purchasing singles is generally more practical for completion, particularly when targeting specific full arts or reverse holos.",
+      },
+      interesting_trivia: [
+        {
+          title: "An expansion named after an attack",
+          description:
+            "Emerald Break, the Japanese expansion's name, is also the attack printed on the Colorless M Rayquaza-EX. The Japanese full art displays the attack name in English across its artwork, while the English release uses Japanese lettering.",
+        },
+        {
+          title: "A story originally distributed with bread",
+          description:
+            "The connected Inkay and Meowth illustrations originally appeared in Japan as promotional cards 105/XY-P and 106/XY-P, distributed with Pokémon-branded bread products in January 2015. Their Japanese promotional artwork carries the Pokémon Pan logo.",
+        },
+        {
+          title: "A hidden Rayquaza on Shaymin",
+          description:
+            "The later Shaymin-EX 77a/108 alternate artwork by TOKIYA features Mega Rayquaza in the background. This makes the exclusive printing particularly relevant to collectors assembling a Rayquaza-themed collection.",
+        },
+        {
+          title: "Two Altaria with different types",
+          description:
+            "Mitsuhiro Arita's Altaria 53/108 is Dragon-type, while Naoki Saito's Altaria 74/108 is Colorless. The latter's Clear Humming Ability removes Weakness from Colorless Pokémon, meaning it can protect the Colorless Mega Rayquaza but cannot protect its Dragon-type counterpart.",
+        },
+      ],
+      collector_verdict:
+        "Roaring Skies is particularly rewarding for Rayquaza enthusiasts, Hoenn collectors and anyone interested in the competitive history of the XY era. Its nine non-EX Ancient Trait cards and connected common-card illustrations offer unusually satisfying collecting projects at accessible budgets. Complete-set collectors face a considerably steeper challenge because several of the expansion's most desirable cards depict the same Legendary Pokémon.",
+      related_expansions: [
+        {
+          name: "XY6 — Emerald Break",
+          reason:
+            "The Japanese source expansion was released on March 14, 2015, with 78 main-set cards and 13 cards numbered beyond the standard checklist. English Roaring Skies also incorporated material from other Japanese releases, including the Dragon-type Rayquaza pair from the M Rayquaza-EX Mega Battle Deck.",
+        },
+        {
+          name: "XY—Primal Clash",
+          reason:
+            "The preceding main expansion introduced Ancient Traits and featured Primal Groudon and Primal Kyogre. Combining its extended-art Pokémon with those from Roaring Skies creates a broader collection of Hoenn's legendary trio and the early Ancient Trait designs.",
+        },
+        {
+          name: "XY—Ancient Origins",
+          reason:
+            "Shiny M Rayquaza-EX 98/98 retains Emerald Break while replacing Δ Evolution with the θ Max Ancient Trait. Its black coloration and alternative mechanic make it a natural companion to both Colorless Mega Rayquaza cards from Roaring Skies.",
+        },
+        {
+          name: "Celebrations — Classic Collection",
+          reason:
+            "The anniversary collection revisits M Rayquaza-EX 76/108 with a distinctive 25th-anniversary Pikachu stamp, textured surface and confetti holofoil. The retained collector number makes checking the anniversary stamp particularly important when purchasing the original.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "The Pokémon Company International — Roaring Skies Release and Expansion Features",
+          url: "https://pokemon.gamespress.com/Pokemon-TCG-XYRoaring-Skies-is-the-latest-expansion-to-the-Pokemon-Tra",
+        },
+        {
+          title:
+            "Pokémon — Official Roaring Skies Card and Reverse-Holo Checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/xy6_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — Emerald Break and Colorless Mega Rayquaza",
+          url: "https://www.pokemon-card.com/products/xy/xy6/xy6_000085.html",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — Dragon-Type Mega Rayquaza Battle Deck",
+          url: "https://www.pokemon-card.com/products/xy/xyd/xyd_000269.html",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 112,
     era: "XY",
     releaseYear: 2015,
   },
   "XY - Steam Siege": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "XY - Steam Siege",
+        series: "XY",
+        release_date: "2016-08-03",
+        main_set_count: 114,
+        secret_rare_count: 2,
+        total_card_count: 116,
+        master_set_count: 209,
+        key_features: [
+          "Dual-Type Pokémon",
+          "Shiny Pokémon",
+          "Pokémon BREAK",
+          "Mega Evolution Pokémon-EX",
+          "Volcanion Debut",
+          "Magearna Debut",
+          "Gold-Bordered Secret Rares",
+        ],
+        summary: [
+          "Steam Siege is the eleventh main expansion of the XY Series, centered on Volcanion defending the Gear Palace against Shiny Mega Gardevoir. Released near the end of the generation, it brought dual-type Pokémon back to the card game for the first time since the HeartGold & SoulSilver era.",
+          "Released on August 3, 2016, the English expansion contains 114 main-set cards and two secret rares. Its eight distinct dual-type Pokémon, seven Pokémon BREAK and six Pokémon-EX designs make it a diverse showcase of late-XY collecting, with several Shiny Pokémon available even at ordinary rarities.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The return of dual-type Pokémon",
+          description:
+            "Steam Siege revived Pokémon with two simultaneous types, represented by diagonally divided card backgrounds and paired type symbols. These Pokémon can exploit Weaknesses to either type and benefit from support cards associated with both. The distinctive split-color design gives collectors an immediately recognizable group that spans multiple rarities.",
+        },
+        {
+          title: "Shiny Pokémon throughout the rarity structure",
+          description:
+            "Seven of the eight distinct dual-type Pokémon depict their Shiny forms, with Volcanion-EX being the exception. Shiftry, Volcarona, Galvantula, Bisharp and Azumarill bring alternate coloration to conventional cards, making a substantial Shiny collection achievable without pursuing exclusively high-rarity pulls.",
+        },
+        {
+          title: "Seven gold Pokémon BREAK",
+          description:
+            "The expansion features Yanmega, Talonflame, Pyroar, Clawitzer, Yveltal, Xerneas and Hydreigon as Pokémon BREAK. Their horizontal layouts allow them to cover the illustration of the preceding Pokémon while retaining its attacks and Abilities. The metallic gold artwork and matching evolutionary cards make these especially rewarding to display together.",
+        },
+        {
+          title: "The closing chapter of Japan's XY BREAK era",
+          description:
+            "Steam Siege combines the final two main Japanese XY BREAK expansions. It brings together BREAK Evolution, Mega Evolution and returning dual types while introducing Volcanion and Magearna to the TCG, capturing several defining developments of the generation in a single English release.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Gardevoir-EX",
+          number: "116/114",
+          description:
+            "Mitsuhiro Arita places Gardevoir in front of a looming Yveltal, surrounding its flowing white silhouette with crimson wings and swirling blue energy. The composition, gold border and unexpected Legendary Pokémon cameo make this the centerpiece of the expansion for many character and illustration collectors.",
+        },
+        {
+          name: "M Gardevoir-EX",
+          number: "112/114",
+          description:
+            "The Shiny Mega Evolution's black gown and turquoise hair stand out against a vivid pink and purple background. Gold outlines and oversized Japanese attack lettering capture the visual identity of XY-era Mega Evolutions, while its Fairy/Psychic typing makes it particularly representative of Steam Siege.",
+        },
+        {
+          name: "Volcanion-EX",
+          number: "115/114",
+          description:
+            "Mitsuhiro Arita pairs Volcanion with Xerneas amid machinery and escaping steam. The artwork complements Gardevoir-EX 116/114 and gives collectors both sides of the expansion's central conflict. Its Fire/Water typing and historically useful Steam Up Ability add significance beyond the illustration.",
+        },
+        {
+          name: "M Steelix-EX",
+          number: "109/114",
+          description:
+            "Shiny Mega Steelix's golden body fills the frame, surrounded by sharp blue accents and prominent Japanese lettering. This Metal/Fighting Full Art represents Mega Steelix's debut expansion and forms a particularly effective display pair with the darker M Gardevoir-EX.",
+        },
+        {
+          name: "Professor Sycamore",
+          number: "114/114",
+          description:
+            "A delighted Chespin clings to Professor Sycamore as his paperwork scatters across the illustration. The playful scene gives personality to one of the XY era's most recognizable draw Supporters. Its Japanese counterpart was distributed as a promotional card, adding an interesting regional collecting connection.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Azumarill",
+          number: "77/114",
+          description:
+            "Sanosuke Sakuma's bright yellow Shiny Azumarill swims through sparkling blue water above a divided Fairy/Water background. Its uncommon rarity makes it one of the most accessible examples of the expansion's signature design, particularly attractive in reverse holo.",
+        },
+        {
+          name: "Nidoking",
+          number: "45/114",
+          description:
+            "Mina Nakai depicts a surprisingly gentle Nidoking sheltering a small Nidoran♂ at the entrance to a leafy cave. Its King's Palace Ability strengthens Nidoqueen, creating an additional connection to the female evolutionary line found in Primal Clash.",
+        },
+        {
+          name: "Shellos",
+          number: "28/114",
+          description:
+            "Sanosuke Sakuma brings the pink West Sea and blue East Sea forms together against a golden sunset. Gastrodon 29/114 continues the idea with both evolved forms in a quieter underwater scene, creating an inexpensive two-card display celebrating geographical variation.",
+        },
+        {
+          name: "Talonflame",
+          number: "96/114",
+          description:
+            "Gale Wings allows this Stage 2 Pokémon to begin the game as the Active Pokémon directly from the opening hand. Its unusual setup mechanic becomes even more interesting beside Talonflame BREAK 21/114, which changes the evolutionary line's card typing from Colorless to Fire.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The main set contains 114 cards, including eight Full Arts numbered 107–114. Volcanion-EX 115/114 and Gardevoir-EX 116/114 bring the complete numbered collection to 116 cards.",
+          "The official checklist identifies 93 eligible reverse holos, producing a booster-only master set of 209 cards. This requires 24 nine-pocket binder pages. Promotional stamps, theme-deck exclusives and other separately distributed finishes are excluded.",
+          "For collectors buying ungraded singles, the ordinary dual types and Pokémon BREAK offer relatively accessible entry points. The largest increases in acquisition difficulty come from the Full Art Mega Evolutions, the two secret rares and locating clean copies of every reverse holo.",
+        ],
+        variants: [
+          "The 93 reverse holos feature reflective backgrounds outside the illustration window. The official checklist marks eligible parallel versions with blue checkboxes.",
+          "The seven Pokémon BREAK, six regular Pokémon-EX, eight Full Arts and two secret rares have no reverse holo counterparts.",
+          "Shiftry 11/114 and Bisharp 64/114 have standard holo and reverse holo versions. Volcarona 15/114, Galvantula 42/114 and Azumarill 77/114 have standard non-holo and reverse holo versions.",
+          "Cracked Ice holo versions of Volcanion 25/114 and Hoopa 51/114 came from theme decks. Non-holo Ampharos 40/114 and Klinklang 73/114 are also theme-deck variants. These are optional additions beyond the booster-only master set.",
+          "Stamped League and tournament cards, including Volcarona, Ninja Boy and Pokémon Ranger, can expand a specialist collection but are excluded from the master-set count.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderate for a numbered collection and moderately challenging for a master set. The relatively compact checklist limits the number of expensive cards required, although the concentration of collector demand around Gardevoir and the effort involved in sourcing 93 well-preserved reverse holos create meaningful obstacles.",
+        suggested_goals: [
+          {
+            title: "The five conventional Shiny dual types",
+            description:
+              "Collect Shiftry, Volcarona, Galvantula, Bisharp and Azumarill in their standard finishes. Five comparatively accessible cards capture the expansion's most distinctive visual feature, with only two standard holos required.",
+            difficulty: 9,
+          },
+          {
+            title: "All seven Pokémon BREAK",
+            description:
+              "Collect cards 8, 21, 24, 35, 66, 82 and 87. Their consistent gold artwork creates a cohesive display. The small checklist keeps the project manageable, although Xerneas and Yveltal attract additional interest from Legendary Pokémon collectors.",
+            difficulty: 19,
+          },
+          {
+            title: "Every dual-type printing",
+            description:
+              "Collect the eight original dual-type cards, their five eligible reverse holos, the three corresponding Full Arts and secret rare Volcanion-EX. These 17 cards document the complete mechanic across booster finishes. The two Full Art Mega Evolutions and secret rare account for most of the difficulty.",
+            difficulty: 43,
+          },
+          {
+            title: "Complete the 114-card main set",
+            description:
+              "Collect every position through Professor Sycamore 114/114. This includes all seven BREAK cards, both Mega Evolutions and all eight Full Arts. The ordinary cards are relatively straightforward to assemble, while the Full Art Pokémon require a more substantial commitment.",
+            difficulty: 49,
+          },
+          {
+            title: "Complete all 116 numbered cards",
+            description:
+              "Add both Mitsuhiro Arita secret rares to the main set. These two cards complete the expansion's visual narrative and introduce a significant additional acquisition cost, particularly for collectors seeking clean Gardevoir-EX copies.",
+            difficulty: 60,
+          },
+          {
+            title: "Build the 209-card booster master set",
+            description:
+              "Add all 93 eligible reverse holos to the numbered collection. The additional challenge comes from tracking individual finishes, finding undamaged reflective surfaces and sourcing less frequently listed reverse holos alongside the major chase cards.",
+            difficulty: 71,
+          },
+        ],
+        product_notes:
+          "Steam Siege received conventional 10-card booster packs, 36-pack booster displays, an Elite Trainer Box and two 60-card theme decks, Gears of Fire and Ring of Lightning. Collectors pursuing sealed artwork can target the four booster designs featuring Volcanion, Mega Gardevoir, Xerneas BREAK and Yveltal BREAK.",
+      },
+      interesting_trivia: [
+        {
+          title: "Two secret rares, two matching Japanese numbers",
+          description:
+            "Volcanion-EX and Gardevoir-EX were both numbered 059/054 in their respective Japanese expansions. Their consecutive English numbers, 115/114 and 116/114, bring the two illustrations together in a single checklist.",
+        },
+        {
+          title: "A curious illustrator discrepancy",
+          description:
+            "English Professor Sycamore 114/114 credits Yusuke Ohmura, while the matching Japanese promotional card 246/XY-P credits Megumi Mizutani. The Japanese illustration also carries both source expansions' logos across the lower portion of the artwork.",
+        },
+        {
+          title: "Galvantula received an official correction",
+          description:
+            "The original English wording of Double Thread on Galvantula 42/114 allowed a broader interpretation than intended. Official errata clarified that the attack can target only two opposing Benched Pokémon, an unusual detail for collectors interested in translation and production history.",
+        },
+        {
+          title: "A Shiny Mega Evolution with a regular-colored predecessor",
+          description:
+            "The standard Gardevoir-EX cards depict its familiar green coloration, while both M Gardevoir-EX cards depict the Shiny Mega Evolution. Displaying the evolutionary pair together makes the dramatic color change particularly apparent.",
+        },
+      ],
+      collector_verdict:
+        "Steam Siege is particularly rewarding for collectors interested in Shiny Pokémon, unconventional card layouts and the distinctive Mega Evolution artwork of the XY era. Its accessible dual-type cards make a compelling budget collection, while the two Arita secret rares provide a memorable finishing point for experienced collectors. Its main limitation is the absence of a separately numbered art subset, leaving much of the master-set workload concentrated in traditional reverse holos.",
+      related_expansions: [
+        {
+          name: "Fever-Burst Fighter (XY11-Bb)",
+          reason:
+            "One of the two Japanese source expansions, released June 17, 2016. It contains Volcanion-EX, M Steelix-EX and Xerneas BREAK, including the original Japanese Volcanion-EX secret rare numbered 059/054.",
+        },
+        {
+          name: "Cruel Traitor (XY11-Br)",
+          reason:
+            "The complementary Japanese expansion contains Gardevoir-EX, M Gardevoir-EX, Magearna-EX and Yveltal BREAK. Its Gardevoir-EX 059/054 completes the Japanese secret rare pairing. Professor Sycamore's matching Full Art was distributed separately as a Japanese promotion.",
+        },
+        {
+          name: "XY—Primal Clash",
+          reason:
+            "M Gardevoir-EX 156/160 provides a striking regular-colored counterpart to Steam Siege's Shiny Full Art 112/114. Both were illustrated by 5ban Graphics. Primal Clash also supplies the Nidoran♀ evolutionary line referenced by Steam Siege's Nidoran♂ and Nidoking.",
+        },
+        {
+          name: "XY—BREAKthrough",
+          reason:
+            "The expansion introduced Pokémon BREAK and contains two gold-bordered Mewtwo-EX secret rares illustrated by Mitsuhiro Arita. Collectors can trace both the BREAK mechanic and Arita's multi-Pokémon secret rare compositions from their earlier XY appearances through Steam Siege.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon TCG — Official Steam Siege Card Checklist",
+          url: "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy11_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "The Pokémon Company International — Steam Siege Release and Product Specifications",
+          url: "https://deviramericas.com/wp-content/uploads/2016/05/XY11_Sell_Sheet.pdf",
+        },
+        {
+          title:
+            "Pokémon Card Game Japan — XY11 Expansions and Dual-Type Pokémon",
+          url: "https://www.pokemon-card.com/products/xy/xy11.html",
+        },
+        {
+          title:
+            "Limitless TCG — Complete Steam Siege Card Gallery and Printing Details",
+          url: "https://limitlesstcg.com/cards/STS?display=full",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 116,
     era: "XY",
     releaseYear: 2016,
   },
   "XY Base Set": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "XY Base Set",
+        series: "XY",
+        release_date: "2014-02-05",
+        main_set_count: 146,
+        secret_rare_count: 0,
+        total_card_count: 146,
+        master_set_count: 271,
+        key_features: [
+          "Mega Evolution Debut",
+          "Fairy-Type Pokémon",
+          "Kalos Starters",
+          "Xerneas & Yveltal",
+          "Full Art Pokémon-EX",
+          "Regional Vivillon Patterns",
+        ],
+        summary: [
+          "XY opened the first main expansion of the Pokémon TCG's sixth generation, bringing the Kalos region and its legendary mascots, Xerneas and Yveltal, into booster packs. Its defining innovation was Mega Evolution, which gave familiar Pokémon such as Venusaur and Blastoise extraordinarily powerful new cards with a distinctive, typography-heavy design.",
+          "Released in English on February 5, 2014, XY contains 146 numbered cards, including six full-art Pokémon-EX and two Mega Evolution Pokémon, with no secret rares. It also established Fairy-type Pokémon as a significant presence in booster expansions, following their introduction in the earlier Kalos Starter Set.",
+        ],
+        expansion_type: "Standard Expansion",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "The beginning of Mega Evolution",
+          description:
+            "XY introduced Mega Evolution Pokémon to the TCG. These cards evolved from corresponding Pokémon-EX and immediately ended the player's turn upon evolution, creating a strategic cost for their exceptional strength. Their oversized attack lettering, explosive compositions and distinctive Mega Evolution rule boxes established a visual identity that continued throughout the XY era.",
+        },
+        {
+          title: "Fairy becomes an established TCG type",
+          description:
+            "Following its debut in the Kalos Starter Set, the Fairy type received a dedicated run of cards numbered 87–97, supported by Fairy Garden and basic Fairy Energy. Familiar Pokémon such as Jigglypuff and Mr. Mime appeared alongside newly introduced species. The pink card designs document a distinct period in TCG history, particularly since the type was later discontinued as a standalone card type.",
+        },
+        {
+          title: "A bridge between Kanto and Kalos",
+          description:
+            "The expansion combines all three Kalos starter evolution lines with new interpretations of established Pokémon. Venusaur and Blastoise demonstrate the generation's signature mechanic, while Chesnaught, Delphox and Greninja represent its new roster. This makes XY particularly rewarding for collectors whose interests span multiple generations.",
+        },
+        {
+          title: "A compact full-art lineup",
+          description:
+            "The final six numbered positions are dedicated exclusively to full-art Pokémon-EX. Each has a corresponding regular Pokémon-EX earlier in the set, making direct artwork comparisons possible. There are no full-art Supporters, separately numbered galleries or secret rares, giving the expansion a particularly straightforward structure for systematic collecting.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Blastoise-EX",
+          number: "142/146",
+          description:
+            "Ryo Ueda's full-art illustration brings Blastoise's cannon into the foreground, creating a striking sense of depth against a luminous blue background. The gold outlines and close perspective distinguish it from the regular print. Its connection to the first Mega Blastoise card gives it additional historical appeal for Kanto collectors.",
+        },
+        {
+          name: "Venusaur-EX",
+          number: "141/146",
+          description:
+            "The opening card of the full-art sequence presents Venusaur from a low, imposing perspective, with its enormous flower framed by streaks of green. Illustrated by Ryo Ueda, it forms a particularly cohesive pair with Blastoise-EX 142/146, sharing an illustrator, visual treatment and connection to the original Mega Evolution lineup.",
+        },
+        {
+          name: "Xerneas-EX",
+          number: "146/146",
+          description:
+            "The final card in the expansion captures Xerneas against a radiant, multicolored background that emphasizes its illuminated antlers. The 5ban Graphics illustration combines the visual identity of Pokémon X with the newly established Fairy type, making it one of the clearest representations of the generation's arrival.",
+        },
+        {
+          name: "Yveltal-EX",
+          number: "144/146",
+          description:
+            "Deep reds, black wings and luminous gold outlines give this 5ban Graphics full art a dramatic contrast with Xerneas-EX. Its competitive significance adds another dimension. Evil Ball scaled with the Energy attached to both Active Pokémon, making Yveltal-EX a formidable attacker and a memorable part of XY-era gameplay.",
+        },
+        {
+          name: "M Blastoise-EX",
+          number: "30/146",
+          description:
+            "One of the original two Mega Evolution cards, featuring 220 HP and the Japanese lettering for Hydro Bombard across the illustration. Its attack could deal 120 damage to the Active Pokémon and another 30 to each of two Benched Pokémon. The original XY printing is particularly appealing to collectors tracing the evolution of Mega card design.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Vivillon",
+          number: "17/146",
+          description:
+            "An unusually rewarding card for variant collectors. English boosters contain both the pink Meadow Pattern and orange High Plains Pattern under the same collector number, each available as a standard holo and reverse holo. The regional artwork differences reflect Vivillon's geographic variation in the video games and extend into several other language editions.",
+        },
+        {
+          name: "Aegislash",
+          number: "86/146",
+          description:
+            "This Shield Forme holo works particularly well alongside Blade Forme Aegislash 85/146. Both possess Stance Change, allowing one card to replace the other from the player's hand while retaining damage and attachments. The two illustrations and complementary attacks translate Aegislash's video game transformation into a physical card interaction.",
+        },
+        {
+          name: "Lapras",
+          number: "35/146",
+          description:
+            "Hitoshi Ariga illustrates Lapras cutting through a turbulent wave, with its curved neck following the movement of the water. The composition gives an ordinarily gentle Pokémon an unusually dynamic presence. Its traditional illustration makes it an appealing alternative to the computer-rendered Pokémon-EX artwork that dominates the expansion's premium cards.",
+        },
+        {
+          name: "Aromatisse",
+          number: "93/146",
+          description:
+            "Its Fairy Transfer Ability allowed players to redistribute Fairy Energy between their Pokémon, enabling flexible attacking and healing strategies. Aromatisse was central to Michikazu Tsuda's third-place Masters Division deck at the 2014 World Championships. This relatively accessible holo captures an important chapter in the competitive history of the Fairy type.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The numbered collection contains 146 cards, with no additional secret rares or separately numbered subsets. Collecting both Vivillon wing patterns brings the standard-print collection to 147 physical cards.",
+          "The English booster master set contains 271 cards. Pokémon's official checklist includes 147 standard entries and 124 parallel foil entries when both Vivillon patterns are counted separately. Checklists that consolidate the two patterns into a single entry may instead report 269 cards.",
+          "The principal collecting expense is concentrated in the six full-art Pokémon-EX. Collectors can build a substantial representation of the expansion through its evolution lines, regular holos and standard Pokémon-EX before committing to the premium cards.",
+        ],
+        variants: [
+          "Reverse holos feature a reflective treatment across the card body surrounding the illustration. The expansion has 123 eligible numbered positions, producing 124 distinct reverse holos when both Vivillon patterns are included.",
+          "Vivillon 17/146 has four English booster versions. Look for pink Meadow wings or orange High Plains wings, then distinguish the standard holo from the reverse holo.",
+          "The eight regular and Mega Pokémon-EX, six full-art Pokémon-EX and nine basic Energy cards have no booster-pack reverse holo counterparts. Double Colorless Energy 130/146 and Rainbow Energy 131/146 do have reverse holos.",
+          "Additional promotional and product-exclusive finishes exist, including Cracked Ice Xerneas and Yveltal, stamped Aegislash and Cosmos Holo variants. These fall outside the 271-card booster master set.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Moderate for a representative collection, challenging for the complete numbered set and considerably harder for a master set in consistently excellent condition. The absence of secret rares keeps the premium checklist manageable, although demand for the original full arts creates substantial individual hurdles. Reverse holos introduce a different challenge through their quantity, fragmented availability and susceptibility to visible surface wear. Difficulty scores assume collectors are purchasing ungraded singles.",
+        suggested_goals: [
+          {
+            title: "The Kalos starter page",
+            description:
+              "Collect Chespin through Chesnaught (12–14), Fennekin through Delphox (24–26) and Froakie through Greninja (39–41). The nine cards fill a standard binder page with three complete evolution lines. Six lower-rarity cards and three holographic final evolutions keep this goal accessible.",
+            difficulty: 17,
+          },
+          {
+            title: "The original Mega Evolution pairs",
+            description:
+              "Collect Venusaur-EX 1/146, M Venusaur-EX 2/146, Blastoise-EX 29/146 and M Blastoise-EX 30/146. These four cards document the entire debut Mega Evolution lineup and its required evolution stages. The two Megas carry greater demand, but the small checklist keeps the goal manageable.",
+            difficulty: 35,
+          },
+          {
+            title: "All four English Vivillon variants",
+            description:
+              "Find the Meadow and High Plains patterns in both standard and reverse holo finishes. This compact collection demonstrates one of the expansion's most unusual production choices. Difficulty comes primarily from sellers grouping the patterns under one number and the need to verify individual photographs.",
+            difficulty: 32,
+          },
+          {
+            title: "The six full-art Pokémon-EX",
+            description:
+              "Complete cards 141–146, bringing together both Kanto starters, both Kalos mascots, Emolga and Skarmory. The consecutive numbering and shared gold-outlined aesthetic create a cohesive display. All six are Ultra Rares, and several attract substantial demand from character collectors.",
+            difficulty: 66,
+          },
+          {
+            title: "Complete numbered expansion",
+            description:
+              "Obtain one standard printing of every number from 1/146 through 146/146. This captures every distinct numbered card, including all six full arts and both Megas. The premium cards account for much of the difficulty, while the remaining collection requires sourcing a broad selection of older singles.",
+            difficulty: 73,
+          },
+          {
+            title: "English booster master set",
+            description:
+              "Collect all 147 standard entries and 124 reverse holos, including every English Vivillon combination. Beyond the full-art investment, completing the parallel collection requires tracking individual finishes and inspecting older foil surfaces. The 271 cards require at least 31 single-sided nine-pocket binder pages.",
+            difficulty: 84,
+          },
+        ],
+        product_notes:
+          "XY was a regular expansion distributed through 10-card booster packs and booster displays. Four pack illustrations feature Mega Venusaur, Mega Blastoise, Xerneas and Yveltal. The accompanying Resilient Life and Destruction Rush theme decks contain exclusive Cracked Ice versions of Xerneas 96/146 and Yveltal 78/146 respectively. Collectors seeking booster-exclusive completion should verify the foil pattern when purchasing these cards.",
+      },
+      interesting_trivia: [
+        {
+          title: "Mega Evolution lettering changes languages",
+          description:
+            "English Mega Evolution cards display their attack names in Japanese within the artwork, while Japanese editions use English lettering. Comparing the two languages reveals a deliberate visual exchange that became a hallmark of the original Mega Evolution era.",
+        },
+        {
+          title: "Six Japanese secret rares became regular numbered cards",
+          description:
+            "Collection X and Collection Y each contained three full arts numbered 061/060 through 063/060. English XY incorporated all six within its advertised 146-card numbering, explaining how an expansion with six premium full arts can have zero secret rares.",
+        },
+        {
+          title: "Vivillon changes with the language edition",
+          description:
+            "Japanese Collection X pairs Meadow with Elegant Pattern, while English XY substitutes High Plains. German cards feature Continental, Italian and Spanish cards feature Marine, and Brazilian Portuguese cards include Savanna. The French edition contains only Meadow, making Vivillon an unusually interesting international collecting project.",
+        },
+        {
+          title: "Pikachu appeared in an unexpected cinema promotion",
+          description:
+            "A Cosmos Holo version of Pikachu 42/146 was distributed to attendees of The LEGO Movie in selected North American theaters in February 2014. It retains the expansion's collector number, illustrating why matching numbers alone cannot establish whether a printing originated in booster packs.",
+        },
+      ],
+      collector_verdict:
+        "XY has lasting appeal as the starting point for Mega Evolution and the first major booster expansion built around Kalos. Its compact full-art lineup, complete starter families and unusual Vivillon variants support several rewarding collecting goals at different budgets. Collectors seeking elaborate illustration subsets will find fewer options here, while enthusiasts of early modern card design and Generation VI history have compelling reasons to pursue the complete set.",
+      related_expansions: [
+        {
+          name: "Collection X",
+          reason:
+            "Released in Japan on December 13, 2013, this source expansion contains Mega Venusaur, Xerneas-EX and the full-art versions of Venusaur-EX, Skarmory-EX and Xerneas-EX. Its Elegant Pattern Vivillon provides a distinctive Japanese counterpart to the English High Plains printing.",
+        },
+        {
+          name: "Collection Y",
+          reason:
+            "The companion Japanese expansion contains Mega Blastoise, Yveltal-EX and the full-art versions of Blastoise-EX, Emolga-EX and Yveltal-EX. Its Tierno 059/060 was omitted from English XY, having already appeared in the English Kalos Starter Set.",
+        },
+        {
+          name: "XY—Kalos Starter Set",
+          reason:
+            "Released on November 8, 2013, this 39-card introductory set brought Fairy-type Pokémon and basic Fairy Energy into the English TCG before XY booster packs arrived. Its separate prints of the three Kalos starter families offer a natural comparison with their main-expansion counterparts.",
+        },
+        {
+          name: "XY—Flashfire",
+          reason:
+            "The immediate successor introduced both Mega Charizard X and Mega Charizard Y through M Charizard-EX cards. Combined with XY's Mega Venusaur and Mega Blastoise, these complete the original Kanto starter trio's Mega Evolution forms.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon — Official XY Card and Parallel Foil Checklist",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/xy1_web_cardlist_en.pdf",
+        },
+        {
+          title:
+            "The Pokémon Company International — XY Release and Fairy-Type Introduction",
+          url: "https://pokemon.gamespress.com/The-World-of-Pokemon-X-and-Pokemon-Y-is-Coming-to-Pokemon-TCG-Fans-Aro",
+        },
+        {
+          title: "Pokémon — Original XY Rulebook and Mega Evolution Rules",
+          url: "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/rulebook/xy1-rulebook-en.pdf#page=24",
+        },
+        {
+          title: "Pokémon Card Game Japan — Collection X and Collection Y",
+          url: "https://www.pokemon-card.com/products/xy/xy1.html",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 146,
     era: "XY",
     releaseYear: 2014,
   },
   "XY Promos": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "XY Promos",
+        series: "XY",
+        release_date: "2013-10-12",
+        main_set_count: 211,
+        secret_rare_count: 0,
+        total_card_count: 216,
+        master_set_count: null,
+        key_features: [
+          "Black Star Promos",
+          "Mega Evolution Pokémon-EX",
+          "Pokémon BREAK",
+          "20th Anniversary",
+          "Mythical Pokémon",
+          "Red & Blue Collection",
+          "Kanto Gym Badges",
+          "World Championships",
+          "Yellow A Alternates",
+        ],
+        summary: [
+          "The XY Black Star Promos document the Pokémon TCG's sixth generation through exclusive artwork, tournament rewards and commemorative releases. The series spans the introduction of Kalos, the rise of Mega Evolution and Pokémon's 20th anniversary, bringing together cards distributed through products and events between 2013 and 2017.",
+          "The first three promos arrived on October 12, 2013, alongside Pokémon X and Y. The regular numbering runs from XY01 through XY211, with five lettered alternate prints bringing the total to 216 unique numbers and no secret rares. Highlights include Pokémon-EX, Pokémon BREAK and the 2016 anniversary collections.",
+        ],
+        expansion_type: "Promotional Set",
+        subsets: null,
+      },
+      what_defines_this_set: [
+        {
+          title: "A collection shaped by distribution",
+          description:
+            "The Black Star symbol and XY prefix unite cards released through collection boxes, tins, retail promotions, Pokémon Leagues and competitive events. Distribution history explains much of the variation in availability. Two cards carrying the same promotional rarity can present dramatically different collecting challenges.",
+        },
+        {
+          title: "Pokémon's 20th anniversary in 17 consecutive cards",
+          description:
+            "Numbers XY110–XY126 form a particularly cohesive anniversary sequence. Eleven Mythical Pokémon full arts are followed by four Red & Blue Collection Pokémon-EX and the Mewtwo-EX and Mew-EX pair. Together, they showcase several approaches to full-card illustration within the same commemorative campaign.",
+        },
+        {
+          title: "Mega Evolution in complete groups",
+          description:
+            "Several releases group a Pokémon-EX, its Mega Evolution and the corresponding Spirit Link Trainer card under consecutive numbers. Aerodactyl occupies XY97–XY99 and Mawile occupies XY103–XY105. Spirit Links allowed players to Mega Evolve without immediately ending their turn, making these three-card groups particularly informative displays of the era's mechanics.",
+        },
+        {
+          title: "Eight horizontal Pokémon BREAK cards",
+          description:
+            "The promotional series includes eight Pokémon BREAK cards across three BREAK Evolution Box releases. Their horizontal layouts and golden Pokémon distinguish them visually from conventional cards. In play, BREAK Evolution preserved the previous Pokémon's attacks and Abilities while adding new capabilities.",
+        },
+        {
+          title: "The return of Kanto's Gym Leaders",
+          description:
+            "Gym Badge XY203–XY210 features the original eight Kanto Gym Leaders, from Brock through Giovanni. All eight cards share the same gameplay effect but have individual artwork and collector numbers. Distributed through Pokémon League during the Evolutions seasons, they form a compact tribute to the original games.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Pikachu-EX",
+          number: "XY124",
+          description:
+            "Megumi Mizutani depicts Pikachu charging forward through streaks of electricity, accompanied by Jolteon and Electabuzz. The unusually fierce expression and coordinated yellow palette give this anniversary full art a distinctive identity among Pikachu cards. Its connection to two additional Kanto favorites broadens its appeal to cameo and Eeveelution collectors.",
+        },
+        {
+          name: "Charizard-EX",
+          number: "XY121",
+          description:
+            "Kouki Saitou surrounds Charizard with sweeping flames, with Magmar above and Flareon tucked beneath the attack text. The illustration transforms the familiar Wing Attack and Combustion Blast card from Flashfire into a three-Pokémon anniversary scene. It is a particularly strong centerpiece for a collection tracing Charizard's different XY-era illustrations.",
+        },
+        {
+          name: "Blastoise-EX",
+          number: "XY122",
+          description:
+            "Illustrator kawayoo uses dramatic perspective, with one of Blastoise's cannons pointing toward the viewer while Vaporeon and Gyarados emerge behind it. The composition rewards close inspection and gives collectors of all three species a reason to seek out this particular printing.",
+        },
+        {
+          name: "Gyarados",
+          number: "XY60",
+          description:
+            "TOKIYA's Ancient Origins prerelease illustration places a fisherman behind an enormous Gyarados surging through the water. The same artist illustrated Gyarados 21/98 in Ancient Origins from a different perspective. Displaying them together reveals how dramatically the composition changes while retaining the same gameplay design. The additional STAFF-stamped version presents a substantially harder challenge.",
+        },
+        {
+          name: "Champions Festival",
+          number: "XY176",
+          description:
+            "Distributed at the 2016 World Championships, Naoki Saito's illustration celebrates San Francisco with the Golden Gate Bridge, a cable car and a Krabby-inspired Fisherman's Wharf sign. Pikachu, Psyduck and the three original starters populate the scene. Its combination of competitive history, anniversary nostalgia and location-specific artwork makes it a standout event collectible.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Ditto",
+          number: "XY40",
+          description:
+            "5ban Graphics captures Ditto halfway through transforming into Pikachu, complete with pointed ears and red cheeks on an unmistakably pink body. Its Metamorphosis Gene Ability reinforces the visual joke by allowing Ditto to copy an opposing Active Pokémon's attacks. An imaginative addition to a Pikachu collection.",
+        },
+        {
+          name: "Magikarp",
+          number: "XY143",
+          description:
+            "Saya Tsuruta's golden Shiny Magikarp bursts from a red-and-orange background. Originally available through the Shiny Mega Gyarados Box in Europe and Australia and subsequently through a Target event in North America, it makes a natural evolutionary pairing with the red Shiny Gyarados XY109.",
+        },
+        {
+          name: "Snorlax",
+          number: "XY179",
+          description:
+            "This retro-styled card revisits Ken Sugimori's original Jungle Snorlax illustration. Compare the two cards and the modernization becomes apparent. Snorlax gained 40 HP, Body Slam increased from 30 to 50 damage, and its original Pokémon Power became an Ability called Immunity. A rewarding companion to an original Jungle collection.",
+        },
+        {
+          name: "Pikachu",
+          number: "XY202",
+          description:
+            "Ken Sugimori's classic Pikachu artwork returns in a nostalgic layout with a Pokémon League stamp. The illustration recalls an early Wizards Black Star Promo, while its position immediately before the eight Gym Badge cards makes it the ideal centerpiece for a nine-pocket Kanto-themed binder page.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The standard checklist contains 211 numbered positions. Completing every distinct collector number requires another five cards, bringing the total to 216. This fits exactly into 24 nine-pocket binder pages.",
+          "A conventional booster-based master set count is inapplicable because the entire series consists of promotional releases. Collectors pursuing every physical variation should maintain a separate checklist for event stamps, oversized editions and other printing differences.",
+          "The 2016 anniversary cards offer a particularly coherent collecting route. The eleven Mythical Pokémon occupy XY110–XY120, while the four Red & Blue Collection cards occupy XY121–XY124. These are product-based groups within the continuous XY numbering.",
+        ],
+        variants: [
+          "The five lettered alternates are Jirachi XY67a, Yveltal-EX XY150a, Karen XY177a, M Camerupt-EX XY198a and M Sharpedo-EX XY200a. Look for the lowercase letter in the collector number and the yellow A symbol beside the promotional symbol. All five came from the Premium Trainer's XY Collection.",
+          "Prerelease promos exist in participant and STAFF-stamped versions. Both retain the same XY number. Check for the additional gold STAFF marking when comparing listings, especially for desirable cards such as Gyarados XY60.",
+          "Champions Festival XY27, XY91 and XY176 each have additional World Championships printings associated with staff and competitive placements, including Top Thirty-Two, Top Sixteen, Quarter Finalist, Semi-Finalist, Finalist and Champion. These stamps represent separate collecting challenges without increasing the numbered checklist.",
+          "Several collection boxes included oversized reproductions of standard-sized promos. Confirm the dimensions when purchasing from cropped photographs, particularly for the Red & Blue Collection cards. Oversized reproductions do not add unique collector numbers.",
+          "There is no systematic reverse-holographic parallel set. Foil treatments vary according to the original product and printing.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Very high for all 216 numbered cards and exceptionally high when competitive placement variants are included. Many ordinary blister and collection-box singles remain relatively approachable, but the three World Championships releases, popular anniversary full arts and selected prerelease cards create substantial obstacles. English-language event cards in excellent condition deserve particular attention when planning a complete collection.",
+        suggested_goals: [
+          {
+            title: "The original Kalos trio",
+            description:
+              "Collect Chespin XY01, Fennekin XY02 and Froakie XY03. These three cards commemorate the beginning of the promotional series and the launch of the sixth-generation games. The small checklist and original retail distribution make this an accessible starting point, although clean copies have become more challenging to locate with age.",
+            difficulty: 16,
+          },
+          {
+            title: "A complete Mega Evolution display",
+            description:
+              "Collect Aerodactyl-EX XY97, M Aerodactyl-EX XY98 and Aerodactyl Spirit Link XY99. All three originated in the same Premium Collection and together demonstrate how Mega Evolution worked. The limited number of purchases keeps the goal manageable, with the Mega Evolution card generally presenting the main obstacle.",
+            difficulty: 23,
+          },
+          {
+            title: "Kanto's eight Gym Badges",
+            description:
+              "Arrange Gym Badge XY203–XY210 around Pikachu XY202 in a nine-pocket page. The result recreates the original Kanto Gym challenge using cards from the same League campaign. Restricted distribution and the need to locate eight individual badge designs make this moderately challenging.",
+            difficulty: 46,
+          },
+          {
+            title: "The eleven Mythical Pokémon",
+            description:
+              "Complete XY110–XY120, from Mew through Meloetta. Each card features a different Mythical Pokémon and illustrator, creating a varied anniversary collection. The eleven separate product releases and demand for favorites such as Mew and Jirachi raise the difficulty considerably.",
+            difficulty: 62,
+          },
+          {
+            title: "The Red & Blue full-art quartet",
+            description:
+              "Collect Charizard-EX XY121, Blastoise-EX XY122, Venusaur-EX XY123 and Pikachu-EX XY124. The four illustrations share a multi-Pokémon composition and celebrate the original generation. Strong demand across several popular species makes this expensive and challenging despite requiring only four singles.",
+            difficulty: 76,
+          },
+          {
+            title: "Every numbered English XY promo",
+            description:
+              "Acquire XY01–XY211 and all five lettered alternates in standard size. This captures the complete numbered history of the series without requiring additional STAFF or placement stamps. The combination of 216 cards, event-exclusive distribution and several highly sought-after full arts makes it a demanding long-term project.",
+            difficulty: 95,
+          },
+        ],
+        product_notes:
+          "XY Promos had no dedicated booster packs or booster boxes. The desired cards were supplied through specific products and events. The 2016 Mythical Pokémon Collections contained two Generations boosters each, while the Red & Blue Collections contained four each. Their featured promotional cards were packaged separately. Buying loose Generations boosters cannot complete either promotional group.",
+      },
+      interesting_trivia: [
+        {
+          title: "The first XY promos came with Black & White packs",
+          description:
+            "The October 2013 Chespin, Fennekin and Froakie Figure Boxes each contained three Black & White Series booster packs. Collectors could own an XY promotional card months before the main English XY expansion arrived in February 2014.",
+        },
+        {
+          title: "Three hidden Eeveelutions",
+          description:
+            "Flareon appears on Charizard-EX XY121, Vaporeon on Blastoise-EX XY122 and Jolteon on Pikachu-EX XY124. Venusaur-EX XY123 completes the quartet with Scyther and Vileplume instead.",
+        },
+        {
+          title: "Three World Championships in miniature",
+          description:
+            "Naoki Saito illustrated all three XY-era Champions Festival cards. XY27 references Washington, D.C., with a Psyduck-shaped boat and the Washington Monument. XY91 includes a Rapidash and an Arceus statue inspired by Boston. XY176 moves the celebration to San Francisco.",
+        },
+        {
+          title: "The highest number was not the final release",
+          description:
+            "Lucario Spirit Link XY211 arrived in the Mega Powers Collection in May 2017. The five lettered alternates followed later that year in the Premium Trainer's XY Collection, whose official launch was November 17, 2017.",
+        },
+        {
+          title: "A Japanese bakery connection",
+          description:
+            "The Japanese counterparts of Pikachu XY202 and Snorlax XY179 were distributed through specially packaged Pokémon bread products in 2016. Their Japanese printings carry the Daiichi Pan promotional logo, giving collectors an unusual international comparison.",
+        },
+      ],
+      collector_verdict:
+        "XY Promos is particularly rewarding for collectors who enjoy Kanto nostalgia, alternative artwork and the history of organized play. Its strongest feature is the number of coherent smaller collections that can be completed independently, from three-card Mega Evolution groups to the anniversary full arts. Budget-conscious collectors can build distinctive displays through selected singles, while the World Championships cards make full completion a considerably more demanding undertaking.",
+      related_expansions: [
+        {
+          name: "Generations",
+          reason:
+            "The closest companion to the 2016 anniversary promos. Its booster packs were included in the Mythical Pokémon and Red & Blue Collections, while its Elite Trainer Box supplied Shaymin-EX XY148. Collecting both lines provides a broader picture of Pokémon's 20th anniversary.",
+        },
+        {
+          name: "XY—Evolutions",
+          reason:
+            "The retro layouts of Snorlax XY179, Pikachu XY202 and the eight Gym Badge cards complement Evolutions' revival of early Pokémon TCG designs. The Gym Badge cards were distributed through the expansion's associated League seasons.",
+        },
+        {
+          name: "XY—Ancient Origins",
+          reason:
+            "Gyarados XY60 provides an alternate illustration of Gyarados 21/98 by the same artist, TOKIYA. The expansion also contains the original gameplay counterparts of Shiny Magikarp XY143 and Shiny Gyarados XY109, making it especially relevant to collectors of this evolutionary line.",
+        },
+        {
+          name: "Expansion Pack 20th Anniversary (CP6)",
+          reason:
+            "Japan's anniversary expansion includes Megumi Mizutani's Pikachu-EX artwork from XY124 as secret rare 094/087, presented in a retro-inspired card layout. The two releases offer a direct comparison of how identical artwork was distributed and presented across markets.",
+        },
+      ],
+      sources: [
+        {
+          title: "Pokémon – Official XY Promo Card Gallery",
+          url: "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards?xyp=on",
+        },
+        {
+          title: "Pokémon – Kalos Figure Boxes and Original Release Date",
+          url: "https://www.pokemon.com/us/pokemon-tcg/product-gallery/bw-kalos-figure-box",
+        },
+        {
+          title:
+            "The Pokémon Company – 20th Anniversary Trading Card Collections",
+          url: "https://press.pokemon.com/en/Pokemon-Celebrates-20-Years-with-Ad-in-Super-Bowl-50",
+        },
+        {
+          title: "Pokémon – Premium Trainer’s XY Collection",
+          url: "https://www.pokemon.com/us/pokemon-tcg/product-gallery/premium-trainers-xy-collection",
+        },
+      ],
+      errors: null,
+    },
     cardCount: 216,
     era: "XY",
     releaseYear: 2013,
   },
   "XY Trainer Kit: Bisharp & Wigglytuff": {
-    collector_guide: {},
+    collector_guide: {
+      set_snapshot: {
+        name: "XY Trainer Kit: Bisharp & Wigglytuff",
+        series: "XY",
+        release_date: null,
+        main_set_count: 60,
+        secret_rare_count: 0,
+        total_card_count: 60,
+        master_set_count: 60,
+        key_features: [
+          "Metal and Fairy Types",
+          "Numbered Half Decks",
+          "Exclusive Set Symbols",
+          "Kagemaru Himeno Holos",
+          "All-Reprint Checklist",
+        ],
+        summary: [
+          "Released in November 2014, the second XY Trainer Kit paired Metal-type Bisharp with Fairy-type Wigglytuff in a guided introduction to the Pokémon TCG. It became the first Trainer Kit composed entirely of previously released card designs, giving collectors an unusual opportunity to explore early XY artwork through individually numbered deck printings.",
+          "The kit contains two fixed 30-card half decks, each numbered independently from 1/30 to 30/30. Across 60 numbered positions are just 22 distinct card names, two featured holos and no secret rares. Even repeated Basic Energy cards carry individual collection numbers that preserve the original teaching sequence.",
+        ],
+        expansion_type: "Trainer Kit",
+        subsets: [
+          {
+            name: "Bisharp Half Deck",
+            card_count: 30,
+          },
+          {
+            name: "Wigglytuff Half Deck",
+            card_count: 30,
+          },
+        ],
+      },
+      what_defines_this_set: [
+        {
+          title: "A checklist built around a scripted battle",
+          description:
+            "Each card's collection number identifies its position in the introductory game. Players could restore the original deck order after shuffling by sorting the cards numerically. Collectors consequently need multiple individually numbered copies of otherwise identical cards to reconstruct either half deck.",
+        },
+        {
+          title: "The first entirely reprinted Trainer Kit",
+          description:
+            "Earlier Trainer Kits featured exclusive card designs or alternative artwork. Bisharp & Wigglytuff reused existing illustrations and attacks throughout, drawing from the Kalos Starter Set, XY, Flashfire, Furious Fists and promotional releases. Its distinctive features are the deck-specific symbols, numbering and absence of rarity symbols.",
+        },
+        {
+          title: "An early showcase for Fairy Pokémon",
+          description:
+            "The Wigglytuff deck illustrates how the XY era incorporated the then-new Fairy type into familiar evolutionary families. Jigglypuff, Wigglytuff, Clefairy and Clefable appear alongside Kalos newcomer Swirlix, creating a compact collection of pink-bordered Fairy-type designs from the mechanic's introductory era.",
+        },
+      ],
+      key_chase_cards: [
+        {
+          name: "Wigglytuff",
+          number: "30/30",
+          description:
+            "Kagemaru Himeno depicts Wigglytuff moving through a luminous woodland framed by twisting branches and colorful flowers. The holographic treatment complements the sunlight filtering through the canopy. Originally released in English as XY 90/146, this Fairy-type printing makes an especially appealing addition to a Wigglytuff collection spanning its different TCG types.",
+        },
+        {
+          name: "Bisharp",
+          number: "30/30",
+          description:
+            "Himeno places Bisharp on a moss-covered rock surrounded by rushing water and sunlight, contrasting its angular armor with the soft natural setting. The illustration originated in the Kalos Starter Set. Its holographic Trainer Kit printing pairs particularly well with Wigglytuff because both feature the same illustrator, woodland lighting and final collection number.",
+        },
+      ],
+      hidden_gems: [
+        {
+          name: "Trevor",
+          number: "20/30",
+          description:
+            "This Bisharp deck Supporter reproduces Ken Sugimori's XY33 Black Star Promo illustration, featuring the Kalos rival on Route 14. Trevor had previously been available in English through the Xerneas vs. Yveltal Battle Arena Decks. Its additional appearance at 24/30 in the Wigglytuff deck gives character collectors three distinct English collector-number printings to compare.",
+        },
+        {
+          name: "Bidoof",
+          number: "12/30",
+          description:
+            "Kagemaru Himeno's cheerful Bidoof bounds across rocks beside a woodland stream. The setting and lighting echo the two featured holos, making this easily overlooked Bisharp deck card a natural centerpiece for a three-card artist display. Its original English printing is XY 106/146.",
+        },
+        {
+          name: "Honedge",
+          number: "11/30",
+          description:
+            "This 5ban Graphics illustration connects the beginner kit to competitive Pokémon history. The original XY 83/146 design also appeared as a crosshatch holo for the 2014–2015 Autumn Regional Championships, including a Staff-stamped version. The kit printing offers an accessible starting point for collecting the different distributions of one illustration.",
+        },
+      ],
+      collecting_notes: {
+        summary: [
+          "The 60-card checklist comprises 30 Pokémon, eight Trainers and 22 Basic Energy cards. Both half decks contain 11 individually numbered Energy cards. With no secret rares or additional booster variants, the main, complete and master checklists each contain 60 cards.",
+          "Collectors interested primarily in artwork can represent every distinct card name with 22 singles. A complete numbered collection requires another 38 positions, many featuring identical illustrations and gameplay text. Maintain separate checklists for the two half decks to avoid counting overlapping numbers incorrectly.",
+        ],
+        variants: [
+          "Bisharp appears as a non-holo at 16/30 and a holo at 30/30 in the Bisharp Half Deck.",
+          "Wigglytuff appears as a non-holo at 14/30 and a holo at 30/30 in the Wigglytuff Half Deck.",
+          "The four featured printings already occupy separate numbered positions. There are no additional reverse-holo parallels to collect.",
+          "Check the deck symbol and printed collection number when buying singles. Ordinary expansion printings with identical artwork and standard Basic Energy cards do not complete the Trainer Kit checklist.",
+        ],
+        pull_rates: null,
+        pull_rates_sources: null,
+        completion_difficulty:
+          "Relatively easy for the featured holos and moderately challenging for a complete numbered collection. Every original kit supplied the same cards, but individual Energy numbers and less prominent non-holos can be difficult to locate separately. Buying intact half decks or carefully photographed lots can reduce both search time and cumulative shipping costs.",
+        suggested_goals: [
+          {
+            title: "Collect both featured holos",
+            description:
+              "Acquire Bisharp and Wigglytuff at 30/30. Both were guaranteed inclusions and are readily recognizable, making this an inexpensive two-card introduction to the kit and a coordinated Kagemaru Himeno display.",
+            difficulty: 8,
+          },
+          {
+            title: "Build a nine-pocket evolution and illustrator page",
+            description:
+              "Combine Pawniard 13/30 and 21/30, both Bisharp printings, Jigglypuff 12/30 and 25/30, and both Wigglytuff printings. Place Bidoof 12/30 between the featured holos. Finding nine specific singles requires some patience, particularly for the individually numbered Basics, but creates a display unique to this kit.",
+            difficulty: 23,
+          },
+          {
+            title: "Collect all 22 distinct card names",
+            description:
+              "Choose one Trainer Kit printing of each Pokémon, Trainer and Energy name, favoring the holographic versions of the featured Pokémon. The flexibility to choose between repeated numbers keeps acquisition relatively manageable while representing the full range of illustrations.",
+            difficulty: 32,
+          },
+          {
+            title: "Reconstruct both original half decks",
+            description:
+              "Acquire all 60 numbered positions and arrange each deck in its original teaching order. The challenge comes from locating exact copies of repeated cards, particularly the 22 numbered Energy cards. Limited individual listings and multiple purchases can make completion substantially more demanding than the small checklist suggests.",
+            difficulty: 49,
+          },
+        ],
+        product_notes:
+          "This fixed-content, two-player learning product contained no booster pack. Accessories included two instructional guides, a rulebook, playmat, deck box, damage and status counters, a Pikachu coin and a Pokémon TCG Online code card. Collectors reconstructing the complete retail product should track these separately from the numbered card checklist.",
+      },
+      interesting_trivia: [
+        {
+          title: "Claw Barrage combined both halves",
+          description:
+            "The Pokémon TCG Online code unlocked a combined theme deck called Claw Barrage, a name drawn from Bisharp's Metal Claw and Wigglytuff's Balloon Barrage attacks.",
+        },
+        {
+          title: "Two matching stretches of Energy",
+          description:
+            "Positions 5/30 through 10/30 are entirely Basic Energy in both decks. These six consecutive matching positions make the scripted structure particularly visible when the collections are displayed side by side.",
+        },
+        {
+          title: "An attack name ahead of its time",
+          description:
+            "The Japanese name of Bisharp's Wicked Jab attack matches the Japanese name of Throat Chop, a move subsequently introduced in the Generation VII video games.",
+        },
+        {
+          title: "Uneven European distribution",
+          description:
+            "The kit received English, German and Italian editions. A French edition was never released, an important distinction for collectors assembling multilingual Trainer Kit collections.",
+        },
+      ],
+      collector_verdict:
+        "Bisharp & Wigglytuff is particularly rewarding for XY nostalgia collectors, Kagemaru Himeno enthusiasts and collectors interested in unusual numbered printings. Its two coordinated holos provide an affordable display, while the individually numbered Energy cards give completionists a surprisingly substantial challenge. Collectors seeking exclusive illustrations or elaborate rarity treatments will find comparatively little new material here.",
+      related_expansions: [
+        {
+          name: "Kalos Starter Set",
+          reason:
+            "The source of Bisharp 20/39, Pawniard, Swirlix and several Trainer designs. Bisharp's artwork originated in Japan's XY Beginning Set as 020/039, providing a direct comparison across Japanese, English starter and Trainer Kit printings.",
+        },
+        {
+          name: "XY",
+          reason:
+            "The source of Wigglytuff 90/146, Jigglypuff, Bidoof, Honedge and Doublade. Wigglytuff originally appeared in Japan's Xerneas Half Deck as 002/014. Collectors should distinguish its Himeno illustration from the separate Wigglytuff 89/146 illustrated by Mizue.",
+        },
+        {
+          name: "XY Trainer Kit: Sylveon & Noivern",
+          reason:
+            "The preceding XY Trainer Kit also featured a Fairy-type half deck and individually numbered cards. Its exclusive featured Pokémon designs make it an instructive companion to the entirely reprinted Bisharp & Wigglytuff release.",
+        },
+        {
+          name: "XY Black Star Promos",
+          reason:
+            "Trevor XY33 connects the promotional series to both half decks. Collecting the original promo alongside the two Trainer Kit printings documents how the same Kalos character illustration crossed three different collector numbers.",
+        },
+      ],
+      sources: [
+        {
+          title:
+            "Pokémon — Official XY Rulebook and Trainer Kit Packaging, Page 16",
+          url: "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/rulebook/xy5-rulebook-en.pdf#page=16",
+        },
+        {
+          title:
+            "Bulbapedia — Bisharp & Wigglytuff Product History and Complete Deck Lists",
+          url: "https://bulbapedia.bulbagarden.net/wiki/XY_Trainer_Kit:_Bisharp_&_Wigglytuff_(TCG)",
+        },
+        {
+          title: "Pokémon Card Game Japan — Original Bisharp 020/039",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/30020",
+        },
+        {
+          title: "Pokémon Card Game Japan — Original Wigglytuff 002/014",
+          url: "https://www.pokemon-card.com/card-search/details.php/card/30176",
+        },
+      ],
+      errors: null,
+    },
     era: "XY",
     releaseYear: 2014,
   },
