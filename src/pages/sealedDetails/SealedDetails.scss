@@ -85,6 +85,13 @@
   min-height: 24rem;
   padding: var(--space-4);
   width: 100%;
+}
+
+.sealed-details__image-depth {
+  border-radius: var(--border-radius-details-image);
+  max-height: 31rem;
+  max-width: 100%;
+  width: fit-content;
 
   img {
     border-radius: var(--border-radius-details-image);

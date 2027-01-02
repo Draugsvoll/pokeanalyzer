@@ -1,4 +1,5 @@
 import { AssetSaveActions } from "../../components/assetSaveActions/AssetSaveActions";
+import { CardImageDepth } from "../../components/ui/CardImageDepth";
 import { SealedProductView } from "../../components/sealedProductView/SealedProductView";
 import { ArrowUp, Search, ShoppingCart } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -537,14 +538,16 @@ export default function SealedDetails() {
         <>
           <div className="sealed-details__image-frame">
             {product.image && failedImageSrc !== product.image && (
-              <img
-                alt={product.name}
-                onError={(event) => {
-                  event.currentTarget.hidden = true;
-                  setFailedImageSrc(product.image ?? null);
-                }}
-                src={product.image}
-              />
+              <CardImageDepth className="sealed-details__image-depth">
+                <img
+                  alt={product.name}
+                  onError={(event) => {
+                    event.currentTarget.hidden = true;
+                    setFailedImageSrc(product.image ?? null);
+                  }}
+                  src={product.image}
+                />
+              </CardImageDepth>
             )}
           </div>
           <AssetSaveActions

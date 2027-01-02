@@ -36,6 +36,7 @@
     "poketrace:refresh-oldest": "tsx server/scripts/refreshOldestPokeTraceCards.ts",
     "poketrace:refresh-daily": "tsx server/scripts/refreshOldestPokeTraceCards.ts",
     "poketrace:generate-catalog": "tsx server/scripts/generatePokeTraceCatalog.ts",
+    "setdirectory:populate-card-images": "tsx server/scripts/populateSetDirectoryCardImages.ts",
     "poketrace:warm-catalog": "tsx server/scripts/warmPokeTraceCatalog.ts",
     "poketrace:warm-sealed-catalog": "tsx server/scripts/warmPokeTraceSealedCatalog.ts",
     "poketrace:warm-all-catalogs": "tsx server/scripts/warmPokeTraceCatalogs.ts",

@@ -70,9 +70,9 @@ import {
   normalizePortfolioSetName,
 } from "./portfolioSetMetrics";
 import { SetExplorerOverview } from "./SetExplorerOverview";
-import { SetExplorerProgress } from "./SetExplorerProgress";
 import {
   getSetDirectoryMetadata,
+  isValidCollectorGuide,
   type SetDirectoryMetadata,
 } from "./setDirectoryMetadata";
 import { selectUniqueSetCards, type SetCardScope } from "./setCardScope";
@@ -97,7 +97,42 @@ type DemoPortfolioState = {
 type SetDirectoryChronologicalSort = "newest" | "oldest";
 type SetDirectorySort =
   SetDirectoryChronologicalSort | "change-high-low" | "change-low-high";
-type SetExplorerView = "collection" | "guide";
+type SetExplorerView =
+  | "collection"
+  | "overview"
+  | "discover"
+  | "related"
+  | "collecting-notes"
+  | "trivia";
+
+function hasGuideContent(value: unknown): boolean {
+  if (typeof value === "string") return value.trim().length > 0;
+  if (Array.isArray(value)) return value.some(hasGuideContent);
+  if (typeof value === "object" && value !== null) {
+    return Object.values(value).some(hasGuideContent);
+  }
+  return value !== null && value !== undefined;
+}
+
+function resolveSetExplorerView(
+  value: string | null,
+  guide: Record<string, unknown> | undefined,
+): SetExplorerView {
+  if (value === "collection") return "collection";
+  if (!guide || Object.keys(guide).length === 0) return "collection";
+
+  if (value === "overview" || value === "discover") return value;
+  if (value === "related" && hasGuideContent(guide.related_expansions)) {
+    return "related";
+  }
+  if (value === "collecting-notes" && hasGuideContent(guide.collecting_notes)) {
+    return "collecting-notes";
+  }
+  if (value === "trivia" && hasGuideContent(guide.interesting_trivia)) {
+    return "trivia";
+  }
+  return "collection";
+}
 
 const SET_DIRECTORY_SORT_OPTIONS: Array<{
   label: string;
@@ -541,8 +576,6 @@ export function SetCategoryGrid() {
   >(null);
   const [selectedSetName, setSelectedSetName] = useState<string | null>(null);
   const [activeSetName, setActiveSetName] = useState<string | null>(null);
-  const [setExplorerView, setSetExplorerView] =
-    useState<SetExplorerView>("collection");
   const [cards, setCards] = useState<PokemonCard[]>([]);
   const [cardScope, setCardScope] = useState<SetCardScope>(DEFAULT_CARD_SCOPE);
   const [changePeriod, setChangePeriod] = useState<PriceChangePeriod>("7d");
@@ -720,12 +753,6 @@ export function SetCategoryGrid() {
     }
   }, [hasOwnedCardsInSet, highlightMyCards]);
   /* eslint-enable react-hooks/set-state-in-effect */
-  const activeSetCollectorGuide = activeSetName
-    ? getSetDirectoryMetadata(activeSetName)?.collector_guide
-    : undefined;
-  const hasActiveSetCollectorGuide =
-    activeSetCollectorGuide != null &&
-    Object.keys(activeSetCollectorGuide).length > 0;
   const requestedSetName = useMemo(() => {
     if (!requestedSetParameter) return null;
     return (
@@ -737,6 +764,27 @@ export function SetCategoryGrid() {
       )?.value ?? null
     );
   }, [requestedSetParameter, setNameOptions]);
+  const activeSetCollectorGuide =
+    activeSetName && activeSetName === requestedSetName
+      ? getSetDirectoryMetadata(activeSetName)?.collector_guide
+      : undefined;
+  const validActiveSetCollectorGuide = isValidCollectorGuide(
+    activeSetCollectorGuide,
+  )
+    ? activeSetCollectorGuide
+    : undefined;
+  const hasActiveSetCollectorGuide = validActiveSetCollectorGuide != null;
+  const shouldShowSetExplorerOverview =
+    !loading &&
+    Boolean(activeSetName) &&
+    (cards.length > 0 || hasActiveSetCollectorGuide);
+  const requestedTabParameter = searchParams.get("tab");
+  const setExplorerView = resolveSetExplorerView(
+    requestedTabParameter,
+    validActiveSetCollectorGuide,
+  );
+  const shouldShowSetCardGrid =
+    setExplorerView === "collection" || !hasActiveSetCollectorGuide;
   const highlightedSetName = loading
     ? (requestedSetName ?? activeSetName)
     : activeSetName;
@@ -833,12 +881,6 @@ export function SetCategoryGrid() {
   ]);
 
   const openSet = useCallback(async (setName: string) => {
-    const collectorGuide = getSetDirectoryMetadata(setName)?.collector_guide;
-    setSetExplorerView(
-      collectorGuide && Object.keys(collectorGuide).length > 0
-        ? "guide"
-        : "collection",
-    );
     setHighlightMyCards(false);
     requestControllerRef.current?.abort();
     requestControllerRef.current = null;
@@ -914,9 +956,34 @@ export function SetCategoryGrid() {
     setInputValue(requestedSetName);
     setSelectedSetName(requestedSetName);
     setInvalid(false);
+    pendingScrollSetNameRef.current = requestedSetName;
     void openSet(requestedSetName);
   }, [openSet, requestedSetName, requestedSetParameter]);
   /* eslint-enable react-hooks/set-state-in-effect */
+
+  useEffect(() => {
+    if (
+      !requestedSetName ||
+      requestedSetName !== activeSetName ||
+      loading ||
+      requestedTabParameter === null ||
+      setExplorerView !== "collection"
+    ) {
+      return;
+    }
+
+    const nextSearchParams = new URLSearchParams(searchParams);
+    nextSearchParams.delete("tab");
+    setSearchParams(nextSearchParams, { replace: true });
+  }, [
+    activeSetName,
+    loading,
+    requestedSetName,
+    requestedTabParameter,
+    searchParams,
+    setExplorerView,
+    setSearchParams,
+  ]);
 
   useEffect(() => {
     const pendingSetName = pendingScrollSetNameRef.current;
@@ -939,7 +1006,20 @@ export function SetCategoryGrid() {
 
     const nextSearchParams = new URLSearchParams(searchParams);
     nextSearchParams.set("set", setName);
+    nextSearchParams.delete("tab");
     setSearchParams(nextSearchParams);
+  }
+
+  function handleSetExplorerViewChange(nextView: SetExplorerView) {
+    const nextSearchParams = new URLSearchParams(searchParams);
+    if (nextView === "collection") {
+      nextSearchParams.delete("tab");
+    } else {
+      nextSearchParams.set("tab", nextView);
+    }
+    if (nextSearchParams.toString() !== searchParams.toString()) {
+      setSearchParams(nextSearchParams);
+    }
   }
 
   function openSelectedSet() {
@@ -1021,9 +1101,10 @@ export function SetCategoryGrid() {
     setInputValue("");
     setSelectedSetName(null);
     setInvalid(false);
-    if (searchParams.has("set")) {
+    if (searchParams.has("set") || searchParams.has("tab")) {
       const nextSearchParams = new URLSearchParams(searchParams);
       nextSearchParams.delete("set");
+      nextSearchParams.delete("tab");
       setSearchParams(nextSearchParams);
     }
   }
@@ -1320,106 +1401,87 @@ export function SetCategoryGrid() {
 
       {(loading || error || activeSetName) && (
         <div className="set-category-grid__results" ref={resultsRef}>
-          {!loading &&
-            activeSetName &&
-            (cards.length > 0 || hasActiveSetCollectorGuide) && (
-              <SetExplorerOverview
-                activeSetName={activeSetName}
-                cardScope={cardScope}
-                collectorGuide={activeSetCollectorGuide}
-                controls={resultControls}
-                onViewModeChange={setSetExplorerView}
-                progressPanel={
-                  <SetExplorerProgress
-                    key={portfolioFeatureResetKey}
-                    onFailure={handlePortfolioFeatureFailure}
-                    ownedCards={ownedNumberedCardCount}
-                    portfolioTitle={
-                      authUid || portfolioOverviewStatus === "loading"
-                        ? "My progress"
-                        : "Demo progress"
-                    }
-                    status={
-                      portfolioOverviewStatus === "ready" &&
-                      !portfolioMappingAvailable
-                        ? "unavailable"
-                        : portfolioOverviewStatus
-                    }
-                    totalCards={overview.uniqueCards}
-                  />
-                }
-                onCardScopeChange={handleCardScopeChange}
-                onFilter={handleFeaturedFilter}
-                overview={overview}
-                viewMode={setExplorerView}
-                updating={isScopePending}
-              />
-            )}
-
-          {!(setExplorerView === "guide" && hasActiveSetCollectorGuide) && (
-            <CardCategoryGrid
-              allowGradingFilter={false}
-              replayKey={`${gradingActive ? "grading" : "all"}:${sortedCards
-                .map((card) => card.id)
-                .join(",")}`}
-              emptyMessage={
-                gradingActive
-                  ? "No cards match the grading criteria in this set."
-                  : activeSetName
-                    ? cardFilter.trim()
-                      ? "No cards match this filter."
-                      : `No cards were found in ${activeSetName}.`
-                    : null
-              }
-              error={error}
-              footer={footer}
-              items={visibleCards.map((card) => {
-                const price = resolvePokeTraceCardPrice(
-                  card,
-                  DEFAULT_CONDITION,
-                );
-                const comparisonPrice =
-                  card.pokeTrace.marketPriceSnapshots?.[changePeriod];
-                const changePercent = calculateDisplayedPriceChangePercent(
-                  price?.price ?? null,
-                  comparisonPrice,
-                );
-                const conditionLabel =
-                  POKETRACE_RAW_CONDITION_LABELS[DEFAULT_CONDITION];
-                return {
-                  card,
-                  dimmed:
-                    highlightMyCards &&
-                    hasOwnedCardsInSet &&
-                    !portfolioReferences.has(
-                      portfolioReferenceKey("single", card.id),
-                    ),
-                  savedBorderOverride: authUid
-                    ? undefined
-                    : portfolioReferences.has(
-                        portfolioReferenceKey("single", card.id),
-                      ),
-                  badge: gradingActive ? (
-                    <GradingOpportunityBadge
-                      multiplier={gradingMultiplier(card)!}
-                    />
-                  ) : undefined,
-                  marketDisplay: {
-                    condition: DEFAULT_CONDITION,
-                    changeLabel: `${formatPriceChangePeriodLong(changePeriod)} TCGplayer ${conditionLabel} change`,
-                    changePeriod,
-                    ...(changePercent != null && { changePercent }),
-                    price: price?.price,
-                    priceLabel: `TCGplayer ${conditionLabel} market price`,
-                    primaryText: price ? undefined : "—",
-                    source: "tcgplayer",
-                  },
-                };
-              })}
-              loading={loading}
-              revealOnScroll
-              sorting={isUpdatingResults}
-            />
+          {(shouldShowSetExplorerOverview || shouldShowSetCardGrid) && (
+            <SetExplorerOverview
+              activeSetName={activeSetName}
+              cardScope={cardScope}
+              collectorGuide={validActiveSetCollectorGuide}
+              controls={resultControls}
+              onViewModeChange={handleSetExplorerViewChange}
+              progressPanel={null}
+              onCardScopeChange={handleCardScopeChange}
+              onFilter={handleFeaturedFilter}
+              overview={overview}
+              showOverview={shouldShowSetExplorerOverview}
+              viewMode={setExplorerView}
+              updating={isScopePending}
+            >
+              {shouldShowSetCardGrid && (
+                <CardCategoryGrid
+                  allowGradingFilter={false}
+                  replayKey={`${gradingActive ? "grading" : "all"}:${sortedCards
+                    .map((card) => card.id)
+                    .join(",")}`}
+                  emptyMessage={
+                    gradingActive
+                      ? "No cards match the grading criteria in this set."
+                      : activeSetName
+                        ? cardFilter.trim()
+                          ? "No cards match this filter."
+                          : `No cards were found in ${activeSetName}.`
+                        : null
+                  }
+                  error={error}
+                  footer={footer}
+                  items={visibleCards.map((card) => {
+                    const price = resolvePokeTraceCardPrice(
+                      card,
+                      DEFAULT_CONDITION,
+                    );
+                    const comparisonPrice =
+                      card.pokeTrace.marketPriceSnapshots?.[changePeriod];
+                    const changePercent = calculateDisplayedPriceChangePercent(
+                      price?.price ?? null,
+                      comparisonPrice,
+                    );
+                    const conditionLabel =
+                      POKETRACE_RAW_CONDITION_LABELS[DEFAULT_CONDITION];
+                    return {
+                      card,
+                      dimmed:
+                        highlightMyCards &&
+                        hasOwnedCardsInSet &&
+                        !portfolioReferences.has(
+                          portfolioReferenceKey("single", card.id),
+                        ),
+                      savedBorderOverride: authUid
+                        ? undefined
+                        : portfolioReferences.has(
+                            portfolioReferenceKey("single", card.id),
+                          ),
+                      badge: gradingActive ? (
+                        <GradingOpportunityBadge
+                          multiplier={gradingMultiplier(card)!}
+                        />
+                      ) : undefined,
+                      marketDisplay: {
+                        condition: DEFAULT_CONDITION,
+                        changeLabel: `${formatPriceChangePeriodLong(changePeriod)} TCGplayer ${conditionLabel} change`,
+                        changePeriod,
+                        ...(changePercent != null && { changePercent }),
+                        price: price?.price,
+                        priceLabel: `TCGplayer ${conditionLabel} market price`,
+                        primaryText: price ? undefined : "—",
+                        source: "tcgplayer",
+                      },
+                    };
+                  })}
+                  loading={loading}
+                  revealOnScroll
+                  sorting={isUpdatingResults}
+                />
+              )}
+            </SetExplorerOverview>
           )}
         </div>
       )}

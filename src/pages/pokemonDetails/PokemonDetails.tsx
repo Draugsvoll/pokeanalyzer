@@ -1,5 +1,6 @@
 import { DEMO_SOURCE_CARD_ID } from "../../../shared/demoCard";
 import { AssetSaveActions } from "../../components/assetSaveActions/AssetSaveActions";
+import { CardImageDepth } from "../../components/ui/CardImageDepth";
 import { PokemonCardView } from "../../components/pokemonCardView/PokemonCardView";
 import {
   type MouseEvent,
@@ -880,13 +881,17 @@ function PokemonDetailsForCard() {
       media={
         <>
           {card.image && failedCardImageSrc !== card.image ? (
-            <img
+            <CardImageDepth
               key={card.id}
-              className="card-view__image ui-render-fade"
-              src={card.image}
-              alt={card.name}
-              onError={() => setFailedCardImageSrc(card.image ?? null)}
-            />
+              className="card-view__image-depth"
+            >
+              <img
+                className="card-view__image ui-render-fade"
+                src={card.image}
+                alt={card.name}
+                onError={() => setFailedCardImageSrc(card.image ?? null)}
+              />
+            </CardImageDepth>
           ) : (
             <div className="card-view__image-placeholder" role="img">
               <Search aria-hidden="true" />

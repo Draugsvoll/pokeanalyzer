@@ -10,7 +10,7 @@
   --surface4: #0f131b;
   --surface5: #181f2b;
   --card-border-color: rgba(152, 172, 203, 0.18);
-  --card-border-color-hover: rgba(152, 172, 203, 0.7);
+  --card-border-color-hover: rgba(165, 182, 208, 0.65);
   --portfolio-saved-border-color: color-mix(
     in srgb,
     var(--custom-color-blue) 65%,
@@ -40,6 +40,16 @@
   --teal: #38c7c3;
   --shadow:
     0 1px 0 rgba(255, 255, 255, 0.025) inset, 0 14px 44px rgba(0, 0, 0, 0.22);
+  --card-image-depth-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  --card-image-depth-shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.42);
+  --card-image-depth-hover-lift: 3px;
+  --card-image-depth-reflection-opacity: 0.22;
+  --set-view-nav-underline-color: var(--custom-color-blue);
+  --set-view-nav-underline-height: 2px;
+  --set-view-nav-font-size: 14px;
+  --set-view-nav-gap: clamp(var(--space-5), 3vw, var(--space-8));
+  --set-guide-icon-color: var(--primary-color);
+  --set-guide-icon-size: 1.1em;
 
   /* Aliases used across the codebase */
   --bg-elevated: var(--bg2);
@@ -109,6 +119,7 @@
   --radius-xs: 6px;
   --radius-sm: 6px;
   --radius-md: 6px; /* buttons, inputs, search, chips */
+  --radius-mdx: 14px; /* buttons, inputs, search, chips */
   --radius-lg: 18px; /* cards / panels */
   --radius-xl: 22px;
   --radius-control: var(--radius-md);

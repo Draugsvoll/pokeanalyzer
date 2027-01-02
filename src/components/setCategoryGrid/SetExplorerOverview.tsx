@@ -8,6 +8,7 @@ import { InfoTooltip } from "../ui/InfoTooltip";
 import { PriceChange } from "../priceChange/PriceChange";
 import { OverviewScopeControl } from "../overviewPanel/OverviewScopeControl";
 import { SetCollectorGuide } from "./SetCollectorGuide";
+import { isValidCollectorGuide } from "./setDirectoryMetadata";
 import {
   formatAbsolutePriceChangePercent,
   priceChangeTone,
@@ -21,12 +22,28 @@ type SetExplorerOverviewProps = {
   cardScope: SetCardScope;
   collectorGuide?: Record<string, unknown>;
   controls: ReactNode;
-  onViewModeChange: (mode: "collection" | "guide") => void;
+  children?: ReactNode;
+  showOverview?: boolean;
+  onViewModeChange: (
+    mode:
+      | "collection"
+      | "overview"
+      | "discover"
+      | "related"
+      | "collecting-notes"
+      | "trivia",
+  ) => void;
   progressPanel: ReactNode;
   onCardScopeChange: (scope: SetCardScope) => void;
   onFilter: (value: string) => void;
   overview: SetExplorerOverviewData;
-  viewMode: "collection" | "guide";
+  viewMode:
+    | "collection"
+    | "overview"
+    | "discover"
+    | "related"
+    | "collecting-notes"
+    | "trivia";
   updating: boolean;
 };
 
@@ -115,6 +132,7 @@ function FeaturedCardMetric({
 export function SetExplorerOverview({
   activeSetName,
   cardScope,
+  children,
   collectorGuide,
   controls,
   onViewModeChange,
@@ -122,13 +140,15 @@ export function SetExplorerOverview({
   onCardScopeChange,
   onFilter,
   overview,
+  showOverview = true,
   viewMode,
   updating,
 }: SetExplorerOverviewProps) {
   const revealRef = useScrollReveal<HTMLElement>();
-  const hasGuide =
-    collectorGuide != null && Object.keys(collectorGuide).length > 0;
-  const showingGuide = hasGuide && viewMode === "guide";
+  const collectionRevealRef = useScrollReveal<HTMLDivElement>();
+  const hasGuide = showOverview && isValidCollectorGuide(collectorGuide);
+  const showingGuide = hasGuide && viewMode !== "collection";
+  const viewLabel = showingGuide ? viewMode : "market overview";
   const changePeriodLong = formatPriceChangePeriodLong(overview.changePeriod);
   const tone =
     overview.movementPercent == null
@@ -144,19 +164,21 @@ export function SetExplorerOverview({
 
   return (
     <section
-      aria-label={`${activeSetName} ${showingGuide ? "set guide" : "market overview"}`}
+      aria-label={`${activeSetName} ${viewLabel}`}
       aria-busy={updating || undefined}
       className="set-explorer-overview ui-scroll-reveal"
       ref={revealRef}
     >
-      <header className="set-explorer-overview__header ui-render-fade">
-        {!hasGuide && (
-          <div className="set-explorer-overview__identity">
-            <h2 className="app-overview-value">{activeSetName}</h2>
-          </div>
-        )}
-        {progressPanel}
-      </header>
+      {showOverview && (!hasGuide || progressPanel) && (
+        <header className="set-explorer-overview__header ui-render-fade">
+          {!hasGuide && (
+            <div className="set-explorer-overview__identity">
+              <h2 className="app-overview-value">{activeSetName}</h2>
+            </div>
+          )}
+          {progressPanel}
+        </header>
+      )}
 
       {hasGuide && (
         <SetCollectorGuide
@@ -168,8 +190,12 @@ export function SetExplorerOverview({
         />
       )}
 
-      {!showingGuide && (
-        <>
+      {showOverview && !showingGuide && (
+        <div
+          key={`${activeSetName}:${viewMode}`}
+          className="set-explorer-overview__collection-content ui-scroll-reveal"
+          ref={collectionRevealRef}
+        >
           <OverviewPanel
             ariaLabel={`${activeSetName} summary`}
             className="set-explorer-overview__summary"
@@ -275,7 +301,15 @@ export function SetExplorerOverview({
           </OverviewPanel>
 
           {controls}
-        </>
+        </div>
+      )}
+
+      {children && (
+        <div
+          className={`set-explorer-overview__cards${showOverview ? "" : " set-explorer-overview__cards--only"}`}
+        >
+          {children}
+        </div>
       )}
     </section>
   );

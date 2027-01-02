@@ -1,0 +1,81 @@
+.card-image-depth {
+  --card-image-depth-rest-y: 0rem;
+
+  box-shadow: var(--card-image-depth-shadow);
+  isolation: isolate;
+  position: relative;
+  transform: perspective(900px)
+    rotateX(var(--card-image-depth-tilt-x, 0deg))
+    rotateY(var(--card-image-depth-tilt-y, 0deg));
+  transform-origin: var(--card-image-depth-transform-origin, center center);
+  transform-style: preserve-3d;
+  translate: 0 var(--card-image-depth-rest-y);
+  transition:
+    opacity var(--animation-duration-enter) var(--animation-ease-standard),
+    transform var(--delay-short) ease,
+    translate var(--delay-short) ease,
+    box-shadow var(--delay-short) ease;
+}
+
+.card-image-depth::after {
+  background:
+    linear-gradient(
+      115deg,
+      transparent 27%,
+      rgb(255 255 255 / 12%) 44%,
+      rgb(113 220 255 / 11%) 49%,
+      rgb(204 160 255 / 12%) 54%,
+      transparent 72%
+    ),
+    radial-gradient(
+      circle at var(--card-image-depth-glare-x, 50%)
+        var(--card-image-depth-glare-y, 50%),
+      rgb(255 255 255 / 22%),
+      rgb(151 224 255 / 11%) 24%,
+      transparent 62%
+    );
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity var(--delay-short) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-image-depth:hover {
+    box-shadow: var(--card-image-depth-shadow-hover);
+    translate: 0
+      calc(
+        var(--card-image-depth-rest-y, 0rem) -
+          var(--card-image-depth-hover-lift)
+      );
+    z-index: var(--card-image-depth-hover-z-index, auto);
+  }
+
+  .card-image-depth:hover::after {
+    opacity: var(--card-image-depth-reflection-opacity);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-image-depth,
+  .card-image-depth::after {
+    transition: none;
+  }
+
+  .card-image-depth {
+    transform: none;
+  }
+
+  .card-image-depth:hover {
+    box-shadow: var(--card-image-depth-shadow);
+    translate: 0 var(--card-image-depth-rest-y, 0rem);
+  }
+
+  .card-image-depth:hover::after {
+    opacity: 0;
+  }
+}
